@@ -1,0 +1,2 @@
+const socialPaces={natural:'Open to conversation & mutual interest',slow:'Become friends before flirting',platonic:'Friendly chats only',quiet:'Do not approach me'};
+const historySkills={new:['New start · no special training',''],service:['Hospitality · Social +1','social'],kitchen:['Kitchen work · Cooking +1','cooking'],team:['Team sports · Fitness +1','body'],repair:['Apprenticeship · Mechanics +1','mechanic'],study:['Academic · Logic +1','logic'],maker:['Creative studio · Art +1','art']};

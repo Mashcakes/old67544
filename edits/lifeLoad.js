@@ -1,0 +1,4 @@
+g.cover=!!raw.cover;g.premium=int(raw.premium,0,0,600);g.newsDay=int(raw.newsDay);g.bulletin=arr(raw.bulletin).slice(-9).map(v=>({headline:text(v.headline,'',68),more:text(v.more,'',185),place:own(L,v.place)?v.place:'',icon:own(paths,v.icon)?v.icon:'sun'}));
+for(let [k,v] of Object.entries(raw.stocks||{})){let [place,item]=k.split(':');if(own(L,place)&&own(ITEMS,item))g.stocks[place+':'+item]=int(v,0,0,200)}
+if(g.rideJob)for(let a of Object.values(g.people)){if(a.id===g.rideJob.person)a.ride=g.rideJob.carId}
+if(g.people.me.dead){g.people.me.dead=false;g.people.me.hp=1;g.people.me.ward=true;g.people.me.recover=g.day*24+1}

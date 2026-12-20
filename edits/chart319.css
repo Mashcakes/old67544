@@ -1,0 +1,8 @@
+#panel .strip319{display:grid;gap:10px;background:#102831;color:#c4eced;border-radius:14px;border:1px solid #8ae5ed35;padding:13px 15px;font-size:12px;line-height:1.38;overflow-wrap:anywhere}
+#panel .strip319>div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+#panel .strip319 span{display:grid;gap:3px;color:#b1ccd6;font-size:12px}
+#panel .strip319 b{font-size:15px;letter-spacing:-.03em;color:#e4ffff;font-variant-numeric:tabular-nums}
+#panel .strip319 small{color:#82d7c8;letter-spacing:0}
+#panel .strip319 p{font-size:12px;color:#c4e8ee;margin:0;line-height:1.4}
+#panel .report319 .actions{flex-wrap:wrap;gap:6px;margin:5px 0}
+#panel .report319 .btn{font-size:12px;flex-grow:1;padding:8px}

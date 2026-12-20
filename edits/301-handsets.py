@@ -1,0 +1,18 @@
+# The line is shared with the active resident. Spares go into an actual
+# bag slot, or home storage; they can't lend their battery, apps or Wi-Fi.
+after(1579,part('spares301.js'))
+edit(1497,'G=g;', 'G=g;prepare301(g);')
+edit(1092,'restoreBagLocations(g,raw.carry);','restoreBagLocations(g,raw.carry);restore301(g,raw.modern);')
+edit(1579,'const load300=()=>Object.entries(G.modern.desks).reduce((n,[id,d])=>n+(d.place300===carried300()?volume300(id):0),0);', 'const load300=()=>Object.entries(G.modern.desks).reduce((n,[id,d])=>n+(d.place300===carried300()?volume300(id):0),packed301());')
+edit(1496,'for(const [id,u] of Object.entries(G.modern.desks))if(u.place300===carried300()&&load300()>limit)',"for(const u of [...Object.values(G.modern.desks),...Object.values(G.modern.phones)])if(u.place300===carried300()&&load300()>limit)")
+edit(1496,"function shelfLink(){const n=itemCount(G.carry.shelf)+", "function shelfLink(){const n=itemCount(G.carry.shelf)+spares301().filter(u=>spareAt301(u)==='shelf').length+")
+edit(1496,'loadMeter(true)+storageBagLink()+shelf300()+', 'loadMeter(true)+storageBagLink()+shelf300()+phoneShelf301()+')
+edit(1610,'${carryLinks300()}','${carryLinks300()}${phoneBag301()}')
+edit(1579,"if(pc)return use300(k);const a=G.modern,slot=pc?'pc':'phone';if(!(pc?a.desks:a.phones)[k])return;if(!pc)backupMobile43();a[slot]=k;", "if(pc)return use300(k);if(!switch301(k))return; ")
+section(1579,'V.devices=o=>{','function openDeviceShop(pc)',"V.devices=o=>o.pc?machines300(o):phones301(o);")
+edit(1579,"owned?btn(current?'In use':'Switch',()=>changeMachine(pc,k),'fill',current)","owned?btn(current?'In use':location301(handUnit(false,k)),()=>show('devices',{spare301:k}),'fill',current)")
+edit(1580,"'Your current phone and its apps stay in My devices.'", "'Your current phone and its apps stay in '+(canPack301()?'your bag (1 L).':'home storage. This bag is full.')")
+edit(1580,"if(!stockedDevice(techAt(),o.model,false)||G.modern.phones[o.model]", "if(o.trade&&u.data.found121>now())return toast('Recover this phone before trading it in.');if(!stockedDevice(techAt(),o.model,false)||G.modern.phones[o.model]")
+edit(1580,'backupMobile43();b.phones[o.model]=loadMachine(null,false);b.phone=o.model;',"if(u.data.found121<=now())backupMobile43();if(!trade)u.data.place300=canPack301()&&u.data.found121<=now()?carried300():'shelf';b.phones[o.model]=loadMachine(null,false);b.phone=o.model;")
+edit(1551,'Each computer has its own drive and location.', 'Your active phone stays in a pocket. Pack an extra phone from Home shelves to switch on the go. Stored phones are off: their alarms and downloads do not run. Each computer has its own drive and location.')
+edit(286,'</style>',part('spares301.css')+'\n</style>')

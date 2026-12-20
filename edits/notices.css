@@ -1,0 +1,2 @@
+.box.citations,.box.alert-card{margin:12px 0}.box.alert-card{border-left:3px solid #ffae5f}.alert-card p{margin:7px 0}.citations .listrow>div:last-child{justify-content:end;flex-shrink:0;gap:6px}#panel[data-screen=reports] .box small{font-size:12px}.content .alert-card p{margin:5px 0}
+@media(max-width:580px){.citations .listrow{align-items:flex-start;flex-direction:column;gap:8px}.citations .listrow .btn{min-height:33px}.citations .listrow>div:last-child{width:100%}.citations .btn{flex:1}}

@@ -1,0 +1,22 @@
+#panel .wardrobe-filter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:7px}
+#panel .wardrobe-filter .btn{min-width:0;padding:7px 2px;font-size:12px}
+.rail248{margin-bottom:9px;color:#dde1ec}.rail248 button{cursor:pointer;background:none;color:inherit;border:0;font:inherit;line-height:1.24;padding:0}.racktop248,.care248{display:flex;align-items:center;gap:6px;font-size:11px;color:#b7bed0}.racktop248{min-height:30px;margin-bottom:5px;font-variant-numeric:tabular-nums}.rail248 .racktop248 button{border:1px solid #ffffff18;border-radius:7px;min-width:32px;min-height:28px;display:flex;justify-content:center;align-items:center;gap:5px}.racktop248>:first-child{margin-right:auto}.rail248 .racktop248 .sort248{padding:0 9px}.rail248 button:is(:hover,:focus-visible){background:#363949;color:white}.railitems248{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.railitems248 button{position:relative;display:flex;flex-direction:column;align-items:center;border-radius:10px;padding:8px 5px 6px;background:linear-gradient(168deg,#303446,#1f2231);border:1px solid #fff1;font-size:11.5px;font-weight:650;gap:5px}.railitems248 button[aria-pressed=true],.rail248 .racktop248 .sort248[aria-pressed=true]{background:linear-gradient(160deg,#543b35,#2e272a);border-color:#ffa55c;color:#ffdbb8}.railitems248 svg{height:46px;width:44px;filter:drop-shadow(0 4px 4px #0006)}.railitems248 b{margin-top:auto;font-size:11px;color:#ffbd85}.care248{margin:7px 0;flex-wrap:wrap}.care248 b{color:#e6e6ee}.bag248{margin-top:8px}.bag248 small{display:block;line-height:1.42;margin-top:6px}
+@media(max-width:460px){#panel .wardrobe-filter .btn{font-size:11px;letter-spacing:0}.railitems248 button{font-size:11px;padding:6px 3px}.railitems248 svg{height:39px}}
+@media(max-width:710px){
+ #panel[data-screen=look] .style-tabs .tabs{display:grid;grid-template-columns:1fr 1fr 1.24fr 1fr;gap:3px;width:100%}
+ #panel[data-screen=look] .style-tabs .tabs .btn{padding-inline:2px;min-width:0;font-size:clamp(10px,3vw,12px)}
+ #panel[data-screen=look] .create-cols:has(.rail248){display:flex;flex-flow:column nowrap;align-items:stretch;gap:0}
+ #panel[data-screen=look] .create-cols:has(.rail248)>div{display:contents}
+ #panel[data-screen=look] .create-cols:has(.rail248) #preview{order:-10;width:100%;height:clamp(138px,21dvh,217px);background-color:#1c1e2b}
+ #panel[data-screen=look] .create-cols:has(.rail248) .creation-look>.actions{order:-9;margin:6px 0 9px}
+ #panel[data-screen=look] .create-cols:has(.rail248) .fit-notice{order:-8;margin:0 0 7px;padding:5px 8px;line-height:1.35;font-size:11px}
+ #panel[data-screen=look] .create-cols:has(.rail248) .style-tabs{order:-7;margin:0 0 6px;padding:0}
+ #panel[data-screen=look] .catalog-mode{order:-6}#panel[data-screen=look] .catalog-mode .tabs{margin-bottom:6px}
+ #panel[data-screen=look] .wardrobe-filter{order:-5}#panel[data-screen=look] .rail248{order:-4}
+ #panel[data-screen=look] .fit-receipt{order:-3;padding:10px;margin:3px 0 7px}
+ #panel[data-screen=look] .bag248{order:-2;margin:0 0 14px}
+ #panel[data-screen=look] .create-cols:has(.rail248) .creation-look>details{order:2}
+}
+@media(max-width:710px) and (min-height:655px){
+ #panel[data-screen=look] .create-cols:has(.rail248) #preview{position:sticky;top:70px;z-index:2;box-shadow:0 -4px 0 #181c26,0 4px 12px #10142052}
+}

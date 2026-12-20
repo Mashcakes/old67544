@@ -1,0 +1,7 @@
+#panel[data-screen=map] .controls153{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+#panel[data-screen=map] .controls153 .btn{min-width:32px;min-height:33px}
+#panel[data-screen=map] .legend153{border:1px solid #7bafbd43;background:#162936;border-radius:11px;display:flex;align-items:center;gap:6px 17px;flex-wrap:wrap;padding:13px 15px;margin:0 0 10px;font-size:12px}
+.legend153 b,.legend153 small{width:100%}.legend153 b{font-weight:720;color:#e4f5ff;font-size:14px}.legend153 span:before{content:'';display:inline-block;width:13px;height:4px;border-radius:4px;background:#54dab3;margin-right:6px;vertical-align:middle}.legend153 span:nth-child(3):before{background:#ffc461}.legend153 span:nth-child(4):before{background:#ff7765}
+@media(min-width:711px){#panel[data-screen=map] #bigmap{max-width:min(100%,max(256px,calc(94dvh - 344px)))}#panel[data-screen=map] .mapcols>div:first-child:has(.office-layers) #bigmap{max-width:min(100%,max(234px,calc(94dvh - 399px)))}}
+@media(max-width:710px){#panel[data-screen=map] #bigmap{max-width:min(100%,max(253px,43dvh))}#panel[data-screen=map] .controls153 .btn.small{padding:6px;font-size:11px;gap:5px}#panel[data-screen=map] .controls153{gap:4px}}
+@media(max-width:385px){#panel[data-screen=map] .controls153 svg{display:none}}

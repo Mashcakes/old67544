@@ -1,0 +1,23 @@
+// Original cartridge illustrations and reversible tiles, shared between
+// the two handheld skins, the windowed player and the home cabinet.
+function vista231(i){
+ const sea=i?'#197b93':'#27206c';
+ const art=i?`<circle cx="217" cy="50" r="30" fill="#ffedaa"/><path fill="#d05558" d="M142 81l30-30 19 13 5-4 29 20 40-21 63 17v13H142z"/><path fill="#0c6074" d="M120 70h200v50H120z"/><path stroke="#ffca86" d="M196 73h41m-37 5h30m-25 4h20m-41 9h36m-16 5h24" stroke-width="3"/><path fill="#fff6dc" d="M230 81l18-33v33zm21-26 10 25h-10zm-24 28h38l-8 6h-23z"/><path fill="#f8ab62" d="M158 120q53-7 111-15l51-31v46z"/><path d="M293 109q-1-37-19-80l-5 4q13 42 11 78z" fill="#342440"/><path d="M271 33q-25-6-44 11 16-29 41-15-18-20-42-11 24-20 44 8-4-20-20-27 25-1 24 28 11-29 36-21-22 6-32 24 27-19 44 4-23-7-43 0 21-2 24 24-10-19-28-22-17 5-17 28-11-16 7-29zM250 119q42-36 73-30v31z" fill="#123446"/>`:
+ `<circle cx="215" cy="34" r="19" fill="#a8f4fc"/><circle cx="208" cy="29" r="17" fill="#4139a1"/><path d="M110 93V49h24v22h15V58h15V34h13v42h13V56h14V39h4v22h13v11h28V45h13V31h13v47h12V58h23v37z" fill="#272273"/><path d="M131 95V76h22V61h13v22h19V70h14v-9h12v18h13V52h16V39h14v35h8V56h19V39h12v44h12V30h15v65z" fill="#16174d"/><path stroke="#928aff" stroke-width="3" stroke-dasharray="3 4" d="M160 66v19m31-10v18m15-28v11m42-30v17m21 0v27m6-27v27m13-46v21m23-28v33"/><path fill="#ffbe5b" d="M257 8l-26 42h14l-10 25 31-42h-15z"/><path stroke="#4beef6" stroke-width="4" fill="none" d="M116 102h67V89h51V78h37v26h64"/><path d="M206 96h32m-55 14h60m39-32h40m-55 35h32m-144-73h17" stroke="#8987fc" stroke-width="2"/><g fill="#fff4de"><circle cx="184" cy="16" r="2"/><circle cx="281" cy="19" r="2"/><circle cx="242" cy="12" r="1"/><circle cx="302" cy="28" r="1.6"/></g>`;
+ return `<svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="120" fill="${i?'#fa8469':'#4139a1'}"/><rect y="87" width="320" height="33" fill="${sea}"/>${art}</svg>`
+}
+const prints231=[
+ ['Palm','#ffe196','<path fill="#975043" d="M22 39q6-9 0-24h4q9 13 4 24Z"/><path fill="#11866a" d="M23 19Q11 14 5 23q3-13 15-9Q9 7 4 15q6-13 19-3Q21 6 16 4q9-1 10 9 7-10 17-3-7 0-14 6 11-6 15 7-8-6-17-4 7 4 2 12-1-9-6-11-9 0-10 10-4-8 5-11Z"/><path d="M9 40q15-9 31 0z" fill="#e98c43"/>'],
+ ['Sailboat','#86e4eb','<path fill="#f24a42" d="M6 33h37l-8 8H13z"/><path fill="#244e83" d="M23 6h2v28h-2z"/><path fill="#fff5db" d="M22 7V31H6zm4 5v19h15z"/><path fill="#fa9a31" d="M22 6l-9 4h9z"/>'],
+ ['Sun','#ecc8ff','<circle cx="24" cy="24" r="12" fill="#ffad2b"/><path d="M24 4v4m0 32v4M4 24h4m32 0h4M10 10l3 3m22 22 3 3m-28 0 3-3m22-22 3-3" stroke="#e65145" stroke-width="3.5" stroke-linecap="round"/><circle cx="20" cy="23" r="1.7"/><circle cx="28" cy="23" r="1.7"/><path fill="none" stroke="#402860" stroke-width="1.7" d="M20 28q4 4 8 0"/>'],
+ ['Orange','#b6eed6','<circle cx="24" cy="28" r="15" fill="#fc762a"/><path fill="#138366" d="M24 15Q22 1 8 5q2 12 16 10m0-2Q28 1 41 6q-7 10-17 7"/><path stroke="#ffd777" fill="none" stroke-width="3" d="M13 26q0-5 6-8"/>'],
+ ['Camera','#ffa9c3','<rect x="7" y="14" width="34" height="25" rx="4" fill="#334078"/><path d="M15 14l3-6h13l3 6M7 20h34v7H7z" fill="#f9f5df"/><circle cx="24" cy="26" r="10" fill="#7366c8"/><circle cx="24" cy="26" r="7" fill="#14295d"/><circle cx="22" cy="23" r="3" fill="#b5fbf2"/>'],
+ ['Ice pop','#b7dcfc','<path stroke="#bc7042" stroke-width="5" d="M24 28v16"/><path d="M13 33V16a11 11 0 0 1 22 0v17Z" fill="#ef446a"/><path d="M17 23v-7q0-6 5-6" stroke="#ffb5be" fill="none" stroke-width="3"/><path d="M13 25h22v9H13Z" fill="#ffe28d"/>'],
+ ['Shell','#ffc594','<path fill="#ef5362" d="M19 37Q-4 27 10 17 9 8 18 11Q24 4 30 11 39 9 38 17 52 26 29 37l2 3H17Z"/><path stroke="#ffe9ca" stroke-width="2" d="M24 35V12m-2 23-8-20m12 20 8-20M19 35 8 23m21 12 11-12"/>'],
+ ['Soda','#bcaff9','<path fill="#ffc65c" d="M11 14h26l-4 27H15Z"/><path d="M24 16l6-12h10" fill="none" stroke="#32416c" stroke-width="3"/><path d="M14 26h21l-1 8H14Z" fill="#e34c57"/><path fill="#fffae5" d="M9 13h30v6H9z"/>']
+];
+function face231(id){const [,color,line]=prints231[id];return `<svg aria-hidden="true" viewBox="0 0 48 48" style="background:${color}">${line}</svg>`}
+function path231(mask,power){
+ const path=['M24 24V0','M24 24H48','M24 24V48','M24 24H0'].filter((_,d)=>mask&(1<<d)).join('');
+ return `<svg aria-hidden="true" viewBox="0 0 48 48"><path d="${path}" stroke="currentColor" stroke-width="5"/>${power?'<circle cx="24" cy="24" r="12" fill="#ffe383"/><path fill="#633596" d="M26 14l-10 12h7l-2 8 11-13h-8z"/>':'<circle cx="24" cy="24" fill="currentColor" r="6"/><circle cx="24" cy="24" r="2.6" fill="#161942"/>'}</svg>`
+}

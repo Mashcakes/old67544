@@ -1,0 +1,12 @@
+#cover #cinema{background:linear-gradient(#3a2347 0,#ec754a 34%,#ce8159 43%,#37324a 57%,#211b2c 100%)}
+#cover #cinema #view,#cover #cinema #softview{filter:saturate(1.15) contrast(1.055)}
+#cover:not(.classic) #shade{background:linear-gradient(90deg,#080c1be6 0%,#160e24b2 20%,#26112972 37%,#31112113 55%,transparent 72%),linear-gradient(0deg,#080e20c4,transparent 23%,transparent 85%,#14142244)}
+@media(max-aspect-ratio:1/1){#cover:not(.classic) #shade{background:linear-gradient(0deg,#090d19 0%,#100f1e 43%,#110f20ab 49%,transparent 62%,transparent 80%,#0d13284f)}#cover #cinema{height:57%}}
+#panel[data-screen=map] .map-tabs:is([data-views="11"],[data-views="12"]){grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(min-width:711px){
+ #panel[data-screen=map] .mapcols>div:first-child:has(.office-layers) #bigmap{max-width:min(100%,max(228px,calc(92dvh - 377px)))}
+ #panel[data-screen=map] .mapcols>div:first-child>.actions{margin-top:9px}
+}
+@media(max-width:890px){#panel[data-screen=map] .map-tabs:is([data-views="11"],[data-views="12"]){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:375px){#panel[data-screen=map] .map-tabs:is([data-views="9"],[data-views="10"]){grid-template-columns:repeat(4,minmax(0,1fr))}}
+.map-tabs{flex-wrap:wrap}.map-tabs .btn.small{flex:1 1 auto;min-width:55px}.sight-list{display:grid;gap:9px;margin:4px 0 12px}.trip-stop{--tone:#ffc476;display:grid;grid-template-columns:38px 1fr auto;align-items:center;padding:14px;background:#232a3a;gap:3px 12px;border:1px solid #ffffff16;text-align:left;border-radius:13px}.trip-stop>span{grid-row:span 2;display:grid;place-items:center;background:color-mix(in srgb,var(--tone) 13%,#141b2c);color:var(--tone);border-radius:10px;height:38px;font-weight:850;font-size:19px}.trip-stop>svg{grid-column:3;grid-row:1/3;color:var(--tone)}.trip-stop>small{color:#c3ccdb;font-size:11px}.trip-stop>strong{font-size:15px}.trip-stop>p{grid-column:1/-1;margin:7px 0 0;font-size:12px}.trip-stop:hover{border-color:var(--tone)}.passport-note{padding:14px;background:linear-gradient(130deg,#483146,#27263b);border:1px solid #ffdba234;border-radius:12px;margin:4px 0 10px}.passport-note p{margin:7px 0 10px}

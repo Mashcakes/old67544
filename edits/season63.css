@@ -1,0 +1,14 @@
+#spectator .tune63{position:relative;display:flex;align-items:center;height:100%;gap:5px;padding-right:6px;cursor:pointer;color:inherit;margin:0;letter-spacing:inherit;font-size:inherit}
+#spectator .tune63::after{content:'';border:solid currentColor;border-width:0 1.5px 1.5px 0;width:6px;height:6px;transform:rotate(45deg) translateY(-2px);opacity:.85}
+#spectator .tune63:focus-within{outline:2px solid #ff9554;outline-offset:1px;border-radius:6px}
+#spectator .tune63 select{position:absolute;inset:0;width:100%;height:100%;padding:0;cursor:pointer;opacity:0;color:#fff;background:#141928;pointer-events:auto;min-height:0}
+#fixture63{position:absolute;pointer-events:none;z-index:3;right:5%;bottom:14%;border:1px solid #ffdfc039;border-radius:11px;text-align:center;backdrop-filter:blur(8px);background:linear-gradient(90deg,#311d25ef,#121423f0 48%,#14243bf2);padding:9px 19px;color:#fff4dc;box-shadow:0 4px 19px #0d0b2429;font-variant-numeric:tabular-nums}
+#fixture63 div{display:flex;gap:15px;align-items:center;justify-content:center;font:var(--heading);font-size:18px;text-transform:uppercase}#fixture63 div strong{font-size:23px;color:#ffa569}#fixture63 small{font-weight:700;font-size:11px;color:#e7e1dc}
+#cover.observing #fixture63{bottom:14%;top:auto}#cover.classic #fixture63,#hud.spectating63~#touch{display:none!important}
+#panel .duration63{font-size:12px;color:#a6cdbd;margin:0 0 10px}
+#match-hud .match-bar .box-control button{white-space:nowrap;padding-inline:3px;gap:4px}#match-hud .match-bar .box-control button:first-child{flex:.6;color:#a0f0bb}
+#match-hud .match-progress i{transition:none}#match-hud .match-bar b{line-height:1.22}
+@media(orientation:portrait){#fixture63{right:5%;top:calc(108px + env(safe-area-inset-top));bottom:auto;padding:6px 10px}#fixture63 div{font-size:15px;gap:10px}#fixture63 div strong{font-size:18px}#fixture63 small{font-size:10px}#cover.observing #fixture63{top:calc(78px + env(safe-area-inset-top));bottom:auto}}
+@media(orientation:portrait) and (max-height:670px){#fixture63{top:max(65px,calc(env(safe-area-inset-top) + 47px));padding:3px 8px}}
+@media(max-width:720px){#spectator .tune63{padding:0 3px}#match-hud .box-control kbd{display:none}#match-hud .box-control{gap:4px}#match-hud .match-bar .box-control button{flex:1;font-size:11px}}
+@media(max-height:560px) and (orientation:landscape){#fixture63{bottom:16%;padding:5px 10px}#fixture63 div{font-size:13px}#fixture63 div strong{font-size:16px}#match-hud .box-control kbd{display:none}}

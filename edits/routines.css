@@ -1,0 +1,11 @@
+#panel .care-quick{margin:0 0 12px;gap:7px;flex-wrap:wrap}
+#panel[data-screen=object] .stack .field{margin:8px 0 0}#panel[data-screen=object] .stack small{display:block;margin-bottom:5px}
+#queue button{min-height:34px;font-size:12px;line-height:1.3;letter-spacing:0;gap:7px;border-radius:8px;padding:8px 10px}
+#queue button span{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#queue button:first-child svg{color:var(--orange)}#queue button i{transition:width 90ms linear}
+#queue button[data-finish]{color:var(--green);border-color:#6fe2bf66;background:#16292bf5}
+#hud.performing #helpbar,#hud.performing #objective,#hud.performing #prompts{display:none}
+#hud.performing #queue{gap:6px;align-items:center}#hud.performing #queue button:first-child{min-height:39px;padding:10px 13px;font-size:13px;border-color:#ffa067}
+#hud.performing #queue button[data-finish]{order:-1;min-height:39px}#hud.performing #queue button:first-child{order:-2}
+@media(max-width:710px){#queue button span{max-width:calc(100vw - 207px)}#hud.performing #queue button{min-height:36px;font-size:12px;padding:8px}#hud.performing #queue button:nth-child(n+4):not([data-finish]){display:none}}
+@media(max-height:550px) and (orientation:landscape){#queue button span{max-width:105px}#hud.performing #queue button{min-height:31px;font-size:11px;padding:6px}}

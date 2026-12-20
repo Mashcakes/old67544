@@ -1,0 +1,12 @@
+#panel .drive-display>div:last-child strong,#panel .drive-display>div:last-child small{color:#202637}
+@media(max-width:710px){#panel .creation-look .box:has(.kit-summary){display:block;margin-top:9px!important;padding:0;background:transparent;border:0}#panel .creation-look .box:has(.kit-summary)>:not(.kit-summary){display:none}#panel .creation-look .kit-summary{margin:0;flex-wrap:nowrap}#panel .kit-summary>span{text-align:right;font-size:11px}}
+#spectator button[aria-pressed=true]{background:#fa8943;color:#1b1621}
+#cover.observing #cinema{height:100%;cursor:grab;touch-action:none;pointer-events:auto}
+#cover.observing #cinema:active{cursor:grabbing}
+#cover.observing>:not(#cinema,#spectator,#return-city,#grain){display:none!important}
+#cover.observing #spectator{height:44px;left:auto;right:clamp(12px,4.6vw,74px);top:max(env(safe-area-inset-top),22px);padding:3px 4px 3px 13px;gap:3px;z-index:4}
+#cover.observing #live-place{display:block;font-size:16px}
+#return-city:not([hidden]){position:absolute;left:50%;transform:translateX(-50%);bottom:max(5%,env(safe-area-inset-bottom));background:#0b101fea;display:flex;align-items:center;gap:5px;color:#f6efe2;z-index:3;border:1px solid #ffffff38;border-radius:26px;padding:5px;box-shadow:0 8px 36px #08081442;white-space:nowrap}
+#return-city button{border:0;border-radius:50%;background:#ffffff14;color:#fff;min-width:39px;height:39px;font-size:20px;cursor:pointer;line-height:1}#return-city button:hover{background:#ffffff32}#return-city span{font-size:12px;margin:0 10px;color:#e2d6ce}#return-city #end-watch{border-radius:25px;padding:0 19px 0 14px;background:#ff934d;color:#25141a;font:italic 800 18px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+@media(max-width:470px){#spectator{gap:0;padding-left:10px}#live-place{margin:0 2px 0 5px;padding:0 5px 0 9px}#return-city:not([hidden]){max-width:96vw;gap:3px}#return-city span{font-size:11px;white-space:normal;line-height:1.25;width:74px;text-align:center;margin:0 2px}#return-city #end-watch{font-size:16px;padding:0 12px}#cover:not(.observing) #spectator button{min-width:30px}}
+@media(max-width:365px){#cover:not(.observing) #spectator .live-mark{display:none}#cover:not(.observing) #live-place{border-left:0;padding:0 2px 0 0}}

@@ -1,0 +1,5 @@
+.art190[data-key209]:before{filter:blur(14px);opacity:.4}.art190[data-key209].printed209:before{display:none}
+.art190.printed209:after{content:'';position:absolute;inset:0;background:var(--shot209) 51% 24%/cover no-repeat;filter:saturate(1.19) contrast(1.09);pointer-events:none}
+:is(.hero190,.airCard100)>.art190.printed209:after{background-position:62% 16%}.face190 .art190.printed209:after{filter:saturate(1.24) contrast(1.1)}
+.card190 .face190:before{background:linear-gradient(0deg,#060512eb,#09061497 18%,transparent 55%)}
+@media(prefers-reduced-motion:no-preference){.printed209:after{animation:still209 .16s ease-out}@keyframes still209{from{opacity:.4}to{opacity:1}}}

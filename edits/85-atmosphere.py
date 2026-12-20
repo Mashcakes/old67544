@@ -1,0 +1,30 @@
+# In-world names only. Keep the currency, MPH, spoken language, formatting
+# locale and old IDs of addresses and media intact.
+edit(1542,'Key positions · US layout','Key positions · QWERTY')
+edit(1551,'local game rules, not U.S. legal advice.', 'fictional rules of the Palmera Federation.')
+edit(1654,'Match’s 2026 Singles in America survey found', 'A 2026 singles survey found')
+section(2493,'function countyBreeze(){','function countyPark(',part('ensign85.js'))
+# Weather categories are still save-compatible. Front strength, cloud base,
+# evaporation, wave conditions and daylight are functions of the same clock.
+before(1180,part('seasons85.js'))
+edit(1180,"return Math.round(24+sin((h-9)*PI/12)*4.5+sin(day*.75)*2+(w==='Rain'?-5:w==='Clouds'?-1.5:w==='Haze'?2:0))", "const [cloud,haze,water]=Math.abs(t-now())<.001?airMix72():(air72[w]||air72.Clear);return Math.round(22+solar85(t).season*4.65+sin((h-9)*PI/12)*(4.9-cloud*1.43)+sin(day*.75)*1.54-4.25*water-cloud*1.6+haze*1.41)")
+edit(1180,'${label}</b><span>', '${name85(t,label)}</b><span>')
+edit(1180,"const gust=breeze72(now())+(G.weather==='Rain'?13:0);",'const gust=wind85(),sun=solar85(now()),tide=tide85();')
+edit(1180,'${G.weather} · ${usTemp44()}', '${name85(now(),G.weather)} · ${usTemp44()}')
+edit(1180,'<div class="hours72">${rows}</div></section>', '<div class="hours72">${rows}</div><div class="forecast85"><span>Sunrise ${usClock44(sun.rise)} · Sunset ${usClock44(sun.set)}</span><span>${tide.name} · ${tide.swell.toFixed(1)} m swell</span></div></section>')
+edit(2719,'const sunHeight=sin((h-6.12)*PI/12),day=easeBody(portion(sunHeight,-.18,.383));','const solar=solar85(time),sunHeight=solar.height,day=easeBody(portion(sunHeight,-.18,.383));')
+edit(2719,'(h-17.99)','(h-solar.set+.12)')
+edit(2719,'(h-6.38)','(h-solar.rise-.28)')
+edit(2719,'const mist=haze*.74+(.15+.29*haze)*Math.exp(-(((h-6.6)/1.9)**2)),swell=cl(.79+.16*sin(time*4.8+G.seed%13)+.109*sin(time*13.52),.53,1);', '''const offshore=p&&!p.lot?easeBody(portion(seaward(p),170,448)):0;
+ const mist=cl(haze*(.64+offshore*.2)+(.11+.23*haze+.11*offshore)*Math.exp(-(((h-solar.rise-.35)/1.98)**2)),0,1),swell=cl(.69+.2*sin(time*3.42+G.seed%13)+.125*sin(time*9.25)+.146*cos(time*1.71),.34,1);''')
+edit(2719,'const shower=water*swell;', 'const shower=water*swell,overcast=cloud*cl(1.13-shower*.5,.75,1);')
+edit(2719,"top=blend(top,blend('#1a2237','#6f829c',day),cl(cloud*.51+shower*.62,0,.98));", "top=blend(top,blend('#151f36','#7089a5',day),cl(overcast*.56+shower*.58,0,.98));")
+edit(2719,"return {day,sunset:low,rain:shower>.44,shower,water,top,cloud,mist,twilight}", "return {day,sunset:low,rain:shower>.44,shower,water,top,cloud,mist,twilight,solar,wind:wind85(),trail}")
+edit(2719,"wind=(breeze72(now())+13)*cos(CAM.a-.71)*4.7;", "wind=state.wind*cos(CAM.a-.71)*4.1;")
+edit(2719,'i*173.3+wind*t*v+77*band','i*173.3+t*61*v+wind*y/537+77*band')
+section(3147,'function skyBody(state){','function drawHorizon(',part('clouds85.js'))
+edit(3147,'g.globalAlpha=easeBody(portion(sunset,.018,.88));', 'g.globalAlpha=easeBody(portion(sunset,.018,.88))*(.65+.35*haze);')
+edit(3147,'cloudDeck72(g,t,state);','skyBelt85(g,state,horizon);cloudDeck72(g,t,state);')
+edit(3147,'g.arc(x+sin(PI*phase)*r*2.06,y,r,0,TAU);','g.arc(x+(phase>.5?-1:1)*(1-cos(phase*TAU))*r*1.04,y,r,0,TAU);')
+edit(1551,'<h2>Coastal weather</h2>','<h2>Coastal weather</h2><p>The coast of the Palmera Federation follows a 112-day seasonal cycle. The hour of sunset, ocean temperature and length of daylight change with the season. A fresh front can bring low marine clouds or a passing shower. Check Palmera Daily before heading out.</p>')
+edit(286,'</style>','.coast72 .forecast85{display:flex;gap:4px 9px;flex-wrap:wrap;justify-content:space-between;margin-top:10px}.coast72 .forecast85 span{font-size:11px;color:#fffbf4}.coast72 .hours72 b{line-height:1.23;align-self:center}.coast72 .hours72>div{grid-template-rows:auto 1fr auto}</style>')

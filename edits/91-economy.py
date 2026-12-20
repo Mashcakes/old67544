@@ -1,0 +1,58 @@
+# Palmera's dollar economy: round retail prices at the register. Keep the
+# storage units of the tank, item keys, addresses and older signed loans.
+after(947,part('retail91.js'))
+after(1650,part('budget91.js'))
+edit(820,'const carValue=i=>CAR[i].pay*3;', '''const sticker91=[26400,21900,23500,33400,38900,46900,28400,42600,0,0,70300,0,35200,76500,79800,19900,45100,43100,0,31500,9290,11290,319,649,69,385,1120,52900,77600,52100,47200,40500,28800,66800,85900,89500,29900,3890,7650,20350,5975,5490,33800,58100,44700,114500,4590,9950,17950,36900];
+const carValue=i=>sticker91[i]??CAR[i].pay*3;''')
+edit(2111,'CAR[c.type].pay*(c.own?1.8:1)*(.35+.65*c.hp/100)', '(c.own?resale91(c):CAR[c.type].pay*(.35+.65*c.hp/100))')
+edit(790,'v[4]=Math.round(v[4]*wageArea73(id))','v[4]=Math.max(65,Math.round(v[4]*.56*wageArea73(id)))')
+edit(1654,'Math.round((rnd(88,169)+a.skills.social*2)*wageArea73(d.work))', 'Math.round((careers[d.work]?.[4]||95*wageArea73(d.work))*(.91+.021*a.skills.social+rnd(0,.14)))')
+edit(1654,'const spend=Math.round((d.student?29:52)*cost);', 'const spend=Math.round((d.student?28:45)*cost+(G.market-1)*13);')
+edit(1845,"'Espresso',.1,9,()=>{if(spend(9,'Espresso'))", "'Espresso',.1,price('coffee',p.lot),()=>{if(spend(price('coffee',p.lot),'Espresso'))")
+edit(1188,'G.market=Math.round(rnd(.86,1.16)*100)/100;', 'G.market=marketDay91();')
+edit(1650,'return base*(stock(id,k)<3?1.1:1)', 'return base*(stock(id,k)<3?1.07:1)*supply91(k)')
+edit(2025,"Math.floor(d[1]*(o.id==='pawn'?.72:.5))", "Math.max(1,Math.floor(d[1]*(o.id==='pawn'?.5:.35)))")
+edit(1576,"const powerUnit=c=>electric(c)?'kWh':'L';", "const powerUnit=c=>electric(c)?'kWh':G.modern.miles?'gal':'L';\nconst pumpQty91=(c,q)=>(q/(powerUnit(c)==='gal'?3.785411784:1)).toFixed(1);")
+edit(1576,'(ev?.34:1.44)*local*daily*(1+(G.market-1)*.6)*100)/100','(ev?.34:.957)*local*daily*(1+(G.market-1)*.6)*1000)/1000')
+edit(1576,"pumpRate(l,ev).toFixed(2)+(ev?'/kWh':'/L')", "(pumpRate(l,ev)*(!ev&&G.modern.miles?3.785411784:1)).toFixed(2)+(ev?'/kWh':G.modern.miles?'/gal':'/L')")
+edit(1576,'q.qty.toFixed(1)','pumpQty91(c,q.qty)')
+edit(1576,"Math.round(size*c.fuel/100)+' / '+size+' '+unit", "pumpQty91(c,size*c.fuel/100)+' / '+pumpQty91(c,size)+' '+unit")
+edit(1576,"'Add '+n+' '+unit", "'Add '+pumpQty91(c,n)+' '+unit")
+edit(1576,'let amounts=[5,Math.round(size/2),size]',"let amounts=[unit==='gal'?3.785411784:5,Math.round(size/2),size]")
+# Express the old location index in residential dollars. Preserve the start
+# generator's original distance vs. price weights and its random draw count.
+edit(1496,'const fitCost={house:1850,shop:1350};','const fitCost={house:86750,shop:64250};')
+edit(1496,'const price=l.villa?l.villa.price:50*Math.round(base*local*local*localRates73(area).land*(.89+(l.seq%13)*.03)/50);', '''const rank91=l.villa?l.villa.price:50*Math.round(base*local*local*localRates73(area).land*(.89+(l.seq%13)*.03)/50);
+  const price=500*Math.round(rank91*(l.villa?49:type==='empty'?62:type==='shop'?87:71)/500);''')
+edit(1496,'l.parcel={area,price,type,dues:Math.round(price*.0035)', 'l.parcel={area,price,rank91,type,dues:Math.max(5,Math.round(price*.000059))')
+edit(1496,'abs(l.parcel.price-budget)', 'abs(l.parcel.rank91-budget)')
+edit(1496,"(use==='let'?.012*localRates73(l.parcel.area).rent:use==='shop'?.023:0)","(use==='let'?.00014*localRates73(l.parcel.area).rent:use==='shop'?.00032:0)")
+edit(1496,"G.mode==='hard'?110:65", "G.mode==='hard'?78:46")
+edit(1496,"if(G.town.loan?.id===l.id&&!next)return toast('Clear the mortgage before selling.');",'')
+edit(1496,'!next?-Math.round(marketValue(l)*.8):0;', '!next?-netSale91(l):0;')
+edit(1496,"const details=!next?'Ownership and income end immediately.'", "const details=!next?(debt91(l)?'Includes payoff of '+money(debt91(l))+'. ':'')+'Net of 6% closing costs. Ownership and income end immediately.'")
+edit(1496,"if(price>0&&!spend(price,verb+' · '+l.n))return back();", "if(!next&&-price!==netSale91(l))return back();if(price>0&&!(!next?jointPay(price,verb+' · '+l.n):spend(price,verb+' · '+l.n)))return back();if(!next&&debt91(l))G.town.loan=null;")
+edit(1496,"if(u!=='let')body+=btn('Sell · '+money(Math.round(marketValue(l)*.8)),()=>titleTrade(l,''),'fill',inside,'money');", "if(u!=='let')body+=btn('Sell · '+(netSale91(l)<0?'pay ':'receive ')+money(abs(netSale91(l))),()=>titleTrade(l,''),'fill',inside||-netSale91(l)>G.cash+G.bank,'money');")
+edit(1576,"const rentCharge=()=>G.flags.rent?Math.max(0,homeRate()+G.house.length*6+G.pets.length*4+G.children.length*6+Math.round(G.room.fs.length*.4)-(ordinance('housing')?12:0)):0;", "const rentCharge=()=>G.flags.rent?houseCost91().total:0;")
+edit(1650,'${nightBudget()}<h3>Household budget', '${nightBudget()}${budget91()}<h3>Household budget')
+edit(1091,'g.market=num(raw.market,1,.68,1.65);','g.market=num(raw.market,1,.68,1.65);g.saveCents91=num(raw.saveCents91,0,0,.99999999);')
+edit(1191,"if(G.bank>0)bankChange(Math.floor(G.bank*.003),'Savings interest');", "if(G.bank>0){const a=savings91();G.saveCents91=a-Math.floor(a);bankChange(Math.floor(a),'Savings interest')}")
+edit(1650,'Savings earn 0.3% per city day at midnight, rounded down.', 'Savings earn 0.01% each night. Fractional dollars carry forward.')
+edit(1650,"loan.owed>0?{id:loan.id,owed", "loan.owed>0?{rate91:loan.rate91===true,remainder:num(loan.remainder,0,0,.99999999),id:loan.id,owed")
+edit(1650,'return q?Math.min(q.owed,q.payment+q.missed):0', 'return q?Math.min(q.owed+Math.floor(interest91(q)),q.payment+q.missed):0')
+edit(1650,'G.bank-Math.floor(G.bank*.003)', 'G.bank-Math.floor(savings91())')
+edit(1650,'const bill=nextPayment(),paid=', 'const bill=nextPayment(),a=interest91(q);q.owed+=Math.floor(a);q.remainder=a-Math.floor(a);const paid=')
+section(1650,'function mortgageTerms(l){','function financeDeed(l){', '''function mortgageTerms(l){
+ const down=Math.ceil(l.parcel.price*(l.parcel.type==='house'?.05:.18)),borrow=l.parcel.price-down;
+ const payment=Math.ceil(borrow*.00015/(1-Math.pow(1.00015,-7200)));
+ return {id:l.id,rate91:true,remainder:0,down,borrow,owed:borrow,initial:borrow,payment,missed:0,start:G.day}
+}''')
+edit(1650,"' at midnight for 28 days. Total including finance charge: '+money(q.down+q.owed)+'. Savings are used first, then cash.'", "' at midnight for up to 7,200 days. Interest is 0.015% of the remaining balance each night. Savings are used first, then cash.'")
+edit(1650,"${timeFact('Balance',money(q.owed))}","${timeFact('Balance',money(q.owed))}${q.rate91?timeFact('Interest tonight',money(Math.floor(interest91(q)))):timeFact('Signed loan','Fixed fee included')}")
+edit(1650,"100*(1-q.owed/q.initial)","cl(100*(1-q.owed/q.initial),0,100)")
+edit(1650,"${timeFact('Down payment','25%')}${timeFact('Finance charge','8% of amount borrowed')}${timeFact('Term','28 city days')}", "${timeFact('Down payment','5% home · 18% other')}${timeFact('Interest','0.015% nightly')}${timeFact('Term','Up to 7,200 payments')}<p>Extra payments reduce the balance and future interest.</p>")
+edit(1650,'A mortgaged property cannot be sold until paid off.', 'Selling settles the remaining loan from the proceeds. Cover any shortfall at closing.')
+edit(1650,"'Pay off before selling'", "'Pay down or settle at closing'")
+edit(1650,"${timeFact('28 payments of up to',money(q.payment))}${timeFact('Total with fee',money(q.down+q.owed))}","${timeFact('Loan balance',money(q.owed))}${timeFact('Payment / night',money(q.payment))}<p>0.015% interest per night on the balance. Up to 7,200 payments. ${l.parcel.type==='house'?'Payment + owner upkeep: '+money(q.payment+l.parcel.dues)+'/day before utilities.':''}</p>")
+edit(1550,'<h2>Money and shopping</h2>','<h2>Money and shopping</h2><p>Bank → Budget compares the same basket at four stores. A low catch pushes up fish prices. Drought and storm runoff can raise the price of produce. The nightly estimate includes household size, appliances and climate. New property loans charge interest on what you still owe. An existing fixed-fee loan keeps its signed terms. Pay extra from the Mortgage tab, or sell a non-primary property to settle it. Sale proceeds are net of closing costs.</p>')
+edit(286,'</style>',part('budget91.css')+'\n</style>')

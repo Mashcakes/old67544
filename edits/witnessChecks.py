@@ -1,0 +1,37 @@
+from check import *
+p=openGame((1180,760),debug=True);q=lambda js:sim(p,js)
+def test(n,js):
+ a=q('(()=>{try{'+js+'}catch(e){return e.stack}})()');print(n,a,flush=True)
+ if type(a)==str and ' at ' in a:errors.append(a)
+ return a
+def capture(n):
+ q("updateHUD();$('banner').classList.remove('show');$('toast').innerHTML='';0");snap(p,n,170,True)
+def run():
+ q('''window.boot=()=>{startWorld(newState(profile({gender:'woman',shades:false}),'free',{...opt.flags,traffic:false,streetLife:false,approaches:false,motives:false,rent:false}));rate=0;G.h=13;G.cars=G.cars.slice(0,1);walkers=[];let c=G.cars[0];Object.assign(c,{x:road(-1),z:road(-1)+5,a:0,s:0,hp:100});Object.assign(p,coords(c));p.x-=6;camYaw=0;return c};window.steps=(n,stop=()=>false)=>{for(let i=0;i<n&&!stop();i++)simulate(.05)};window.trafficAt=(x,z,unit=false)=>{let b=makeCar(nextCarId(),unit?8:9,x,z,PI,'#daa53b');Object.assign(b,{stand:true,patrol:unit});G.cars.push(b);driverOf(b);return b};window.personAt=(x,z,id='bea')=>{let a=G.people[id];Object.assign(a,{x,z,lot:'',a:angle({x,z},p),visit:now()+3,where:'park',role:'Staff'});return a};window.copySave=()=>{saveGame('witness',true);let g=readState(store.json('witness'));if(!g)throw Error('Invalid save');startWorld(g,true);rate=0};0''')
+ test('open',"let c=boot();return [G.flags.streetLife,G.h,Object.keys(G.people).slice(0,17),coords(c),opt.timeScale]")
+ test('no fines',"let c=boot();sitIn(c);let e=settleImpact(c,null,'Property damage',80,2);let e2=changeHeat(3,'Test');advance(.5);steps(470);return [e.statements.length,e.status,e2.statements.length,e2.status,G.cash,G.fines.length,G.heat,G.warrant.level]")
+ test('no outcome when unseen',"let c=boot();let e=logDispatch('Test',c,{charge:122,citation:true,player:p.id,statements:[]});queueReport(e);let b=G.people.vance;Object.assign(b,coords(p),{a:0,visit:now()+3,lot:''});steps(170);return [e.status,G.cash,G.fines.length,G.heat]")
+ test('witness call',"let c=boot();sitIn(c);let b=trafficAt(c.x,c.z-7);b.a=0;c.s=19;let h=moveVehicle(c,0,-5);Object.assign(p,coords(c));let e=G.local.log.at(-1);steps(19);return [e.kind,e.status,e.statements.map(s=>[s.id,s.unit,s.filed,callerBusy(callerFor(s))]),e.reported,G.heat,G.fines,c.hp]")
+ capture('curCall')
+ test('save and reload',"copySave();steps(33);let e=G.local.log.find(x=>x.player);return [e.pending,e.reported,e.statements.map(s=>[s.call,s.filed]),e.charge,e.status,G.stat.arrests,G.fines.length]")
+ q("show('reports');0");capture('curPending');q('closeAll();0')
+ test('review',"let e=G.local.log.find(x=>x.player);let a=[];steps(330,()=>{if(e.review&&!a.includes(e.review))a.push(e.review);return !!inspection?.o&&inspection.o.emerging<=0});return [a,e.status,inspection?.c?.duty,inspection?.o?.f.name,G.fines.length,G.heat,Math.round(worldTime)]")
+ capture('curInspect');test('verdict',"let e=G.local.log.find(x=>x.player);steps(1320,()=>!e.review);return [e.status,e.reviewer,e.reported,G.cash,G.heat,G.stat.arrests,G.points,G.fines.length,Math.round(worldTime)]")
+ test('pending patrol',"let c=boot();sitIn(c);let cop=trafficAt(c.x,c.z-16,true);let e=settleImpact(c,null,'Property damage',93,2);steps(45);return [e.status,e.reviewer,e.reported,G.fines.length,G.heat]")
+ test('patrol verdict',"steps(305);let e=G.local.log.at(-1);return [e.status,e.reviewer,e.reported,G.fines.length,G.heat,G.cash,G.points]")
+ test('observer',"let c=boot();let w=personAt(p.x,p.z-4);let e=changeHeat(2,'Witness memory',{victim:w});steps(45);return [e.statements.map(s=>[s.id,s.filed]),e.status,G.heat,callerBusy(w),w.react,w.motion,prompts().map(a=>a[1])]")
+ capture('curCaller')
+ test('interrupted',"let w=G.people.bea;w.down=true;w.groundUntil=worldTime+25;w.recover=now()+20;steps(120);let e=G.local.log.find(e=>e.player);return [e.status,e.statements[0].failed,G.heat,G.fines.length,G.local.bolos.length]")
+ test('outfit',"let c=boot();let w=personAt(p.x,p.z-13);let e=changeHeat(2,'Clothing description');steps(140);let b=G.local.bolos[0];if(!b)return [e.statements,e.status];p.f.look=13;let result=[idEvidence(b),b.outfit,followsNotice(b),G.heat];clearHeat();copySave();let patrol=trafficAt(p.x+5,p.z-3,true);G.local.bolos=G.local.bolos.filter(b=>b.kind==='Clothing description');let b2=G.local.bolos[0];patrolTick(1);result.push(G.heat,idEvidence(b2));p.f.look=b2.outfit.look;patrolTick(1);result.push(G.heat,police.includes(patrol));return result")
+ test('face and clothes',"let c=boot();let w=personAt(p.x+1,p.z);let e=changeHeat(2,'Store incident',{victim:w});steps(140);let b=G.local.bolos[0];p.f.look=12;return [idEvidence(b),b.outfit?.look,followsNotice(b),relation(w.id).reported,G.heat,e.reported,G.local.trail.lot,police.length]")
+ test('support',"let y=trafficAt(p.x,p.z-14,true);patrolTick(1);return [police.length,police.includes(y),!G.cars.includes(y),G.heat]")
+ q("show('reports',{tab:'alerts'});0");capture('curFace');q("closeAll();0")
+ test('custody',"let seq=[];steps(790,()=>{if(G.officers.length&&!seq.length)seq.push(G.officers[0].f.name,G.officers[0].emerging);return !G.heat});return [seq,G.stat.arrests,G.heat,G.local.bolos.length,G.officers.length,G.cars.filter(c=>c.patrol).map(c=>[c.id,c.duty])]")
+ test('vehicle only',"let c=boot();sitIn(c);let y=trafficAt(c.x,c.z-21,true),x=trafficAt(c.x,c.z+19,true);let e=changeHeat(2,'Reported vehicle');let b=G.local.bolos[0];let arr=[idEvidence(b),e.statements.map(s=>s.unit),police.length,police.includes(x)&&police.includes(y),G.heat];clearHeat();leaveCar();patrolTick(1);arr.push([G.heat, G.warrant.identified]);sitIn(c);patrolTick(1);arr.push([G.heat,G.warrant.identified]);return arr")
+ test('vehicle arrest',"let history=[];steps(920,()=>{let k=exchange?.kind||G.officers[0]?.order?'order':police[0]?.duty;if(!history.includes(k))history.push(k);if(exchange?.kind==='pull'&&!history.includes('pull'))history.push('pull');return !G.heat});return [history,G.stat.arrests,G.heat,G.warrant.identified,G.local.bolos.length,Math.round(worldTime)]")
+ test('border',"let c=boot();let r=[];for(let w of [true,false]){worldTime+=10;let q=w?{x:WORLD_MIN+13,z:road(2),a:-PI/2}:{x:road(3),z:WORLD_MIN+13,a:0};Object.assign(c,q,{s:24});sitIn(c);let cop=trafficAt(q.x+(w?13:0),q.z+(!w?13:0),true);let hit=moveVehicle(c,w?-11:0,w?0:-11);r.push([hit?.environment,c.hp,G.fines.length,G.local.log.filter(e=>e.player).length,G.heat]);}return r")
+ test('NPC',"boot();G.flags.streetLife=true;let count=0,seen=0;visitAt(L.cannery);for(let i=0;i<2800;i++){simulate(.075);if(scene?.event?.pending)count++;if(responseWalker)seen++}return [count,seen,G.local.log.filter(e=>e.local).map(e=>[e.kind,e.status]),G.fines.length,G.heat]")
+ print('errors',errors,flush=True)
+if __name__=='__main__':
+ try:run()
+ finally:browser.close();pl.stop()

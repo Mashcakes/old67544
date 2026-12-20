@@ -1,0 +1,2 @@
+.map-tabs{display:flex;gap:5px;margin:0 0 12px}.map-tabs .btn.small{flex:1;white-space:nowrap;font-size:12px;min-height:34px;padding:6px}.zone-legend{margin:12px 0;display:flex;gap:14px;font-size:12px;font-weight:700}.districts-list{overflow-y:auto;max-height:41dvh;margin-top:10px}.content p.report-details{font-size:12px;line-height:1.5;margin:6px 0 0}.local-services{margin-bottom:9px}
+@media(max-width:710px){.districts-list{max-height:35dvh}.map-tabs{gap:3px}.map-tabs .btn.small{padding:5px;min-height:30px}}

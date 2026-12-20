@@ -1,0 +1,15 @@
+# Keep leaveGarage70 as the only way to deploy a stored vehicle: recheck
+# the bay and the people around the car before leaving either floor.
+edit(2994,'if(p.lot){', "if(p.lot){\n if(inHome70()&&homeLot().apron&&!p.q.length)a.push(['g','Home garage',()=>show('homeGarage')]);")
+edit(3059,"case 'g':show('vehicles');", "case 'g':show(inHome70()&&homeLot().apron?'homeGarage':'vehicles');")
+edit(1964,"${floorLink67()}${careShortcuts()}${inHome70()&&homeLot().apron?btn('Home garage',()=>show('homeGarage'),'fill small',false,'car'):''}", "${floorLink67()}${garageTile158()}${careShortcuts()}")
+edit(2103,'${vehicleHeader()}', '${garageTile158()}${vehicleHeader()}')
+edit(1654,"if(drive){c.s=0;sitIn(c)}", "if(drive){c.s=0;sitIn(c);if(inside){camYaw=c.a;camPitch=.211;camHold=.85;boom108=null}}")
+edit(1654,' if(!c.stored&&(c.removed'," if(drive&&(c.hp<=0||!footPowered(c)&&c.fuel<=0))return toast('Arrange roadside service before driving.');\n if(!c.stored&&(c.removed")
+edit(1654,'if(c.stored&&(people().some(inBay)||walkers.some(inBay)))', 'if((c.stored||inside)&&(people().some(inBay)||walkers.some(inBay)))')
+edit(1654,'V.homeGarage=()=>{',part('motorPool158.js')+'\nV.homeGarage=()=>{')
+edit(1654,"<strong>${name}</strong>${tag(stored?'Stored':'Outside'", "<strong><span class=\"bullet\" style=\"background:${c.col}\"></span>${name}</strong>${tag(stored?'Stored':'Outside'")
+edit(1654,'<p>${meta}</p><div class="flex">${btn(isOpenRide(c)?\'Leave on ride\'', '''<p>${meta}${footPowered(c)?'':' · '+Math.floor(c.fuel)+'% '+(electric(c)?'charge':'fuel')}</p><div class="flex">${btn(isOpenRide(c)?'Leave on ride\'''' )
+edit(1654,"return panel('Home garage',esc(home.n),`<div", "return panel('Home garage',esc(home.n),`${inside?'<h3>Choose a vehicle</h3>':''}<div")
+edit(1654,"</div><p>${inside?'Leave from the driver’s seat or bring a vehicle out and stay on foot.'", "</div>${inside?streetCars158(fleet,busy):''}<p>${inside?'Leave from the driver’s seat or bring a vehicle out and stay on foot.'")
+edit(1551,'From Home garage inside the house, choose Leave in car or Retrieve only.', 'At home use <kbd>G</kbd> or Home actions → Home garage. Choose Leave in car or Retrieve only. Arrange a timed pickup to bring a parked vehicle home first.')

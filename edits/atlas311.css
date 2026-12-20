@@ -1,0 +1,41 @@
+#panel.navigator160[data-screen=map]{width:min(1170px,97vw);max-width:97vw}
+#panel.navigator160[data-screen=map] .mapcols>div:first-child{background:#101b27;gap:9px}
+#panel.navigator160 .map-tabs{position:relative;scrollbar-width:none;overscroll-behavior:contain}
+#panel.navigator160 .map-tabs::-webkit-scrollbar{display:none}
+#panel.navigator160 .map-tabs .btn svg{height:16px;width:16px;flex:none}
+#panel.navigator160 .map-tabs .btn.small:not(.selected){background:none;color:#bfccdd}
+#panel.navigator160 .map-tabs .btn.small:not(.selected):hover{background:var(--navrow160)}
+#panel.navigator160 .controls153 .btn.small{min-height:34px;background:var(--navrow160);margin:0;padding:5px 7px}
+#panel.navigator160 .controls153 .btn.small.selected,#panel.navigator160 .map-tabs .btn.small.selected{background:var(--tone160);color:#091c35}
+#panel.navigator160 .sheet160{overscroll-behavior:contain}
+#panel.navigator160 .surface160{min-width:0;min-height:0;display:grid;place-items:center;overflow:hidden}
+#panel.navigator160[data-screen=map] .sheet160 #matches311:not(:empty){display:grid;margin-bottom:13px;gap:1px;overflow:hidden;border-radius:15px;background:var(--edge160)}
+#matches311 button{display:flex;align-items:center;gap:11px;text-align:left;background:var(--navrow160);border:none;border-radius:0;color:var(--tone160);width:100%;padding:11px 12px;font-size:13px;cursor:pointer;box-shadow:none;line-height:1.32}
+#matches311 button:hover{background:var(--chip160)}#matches311 button span{display:grid;flex:1;min-width:0;overflow-wrap:anywhere;color:#f1f6ff}#matches311 button small{font-size:11.5px;color:var(--muted);margin-top:3px}
+@media(min-width:945px){
+ #panel.navigator160[data-screen=map] .mapcols{grid-template-columns:minmax(0,1.56fr) minmax(338px,1fr)}
+ #panel.navigator160[data-screen=map] .mapcols>div:first-child{display:grid;grid-template-columns:93px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:0 12px;padding:10px 12px 11px 8px;max-height:max(385px,calc(94dvh - 117px));min-height:min(62dvh,499px)}
+ #panel.navigator160[data-screen=map] .map-tabs[data-views]{grid-area:1/1/-1/2;display:flex;flex-direction:column;justify-content:flex-start;align-self:stretch;overflow-y:auto;gap:4px;min-height:0;flex-wrap:nowrap;padding-right:7px;border-right:1px solid #98aaca22}
+ #panel.navigator160[data-screen=map] .map-tabs .btn.small{font-size:12px;min-height:38px;flex:1 0 auto;max-height:62px;justify-content:center;gap:4px;font-weight:580;flex-direction:column;border-radius:12px;padding:5px 1px}
+ #panel.navigator160[data-screen=map] .office-layers{grid-area:1/2;margin:0 0 8px;display:flex;gap:4px;flex-wrap:wrap}
+ #panel.navigator160[data-screen=map] .office-layers .btn{font-size:11px;flex:1 0 auto;padding:6px 8px}
+ #panel.navigator160[data-screen=map] .surface160{grid-area:2/2;container-type:size;width:100%;height:100%}
+ #panel.navigator160[data-screen=map] .mapcols>div:first-child #bigmap{max-width:min(100cqw,100cqh);height:auto;width:100%;border-radius:14px}
+ #panel.navigator160[data-screen=map] .controls153{grid-area:3/2;margin:9px 0 0}
+}
+@media(max-width:944px){
+ #panel.navigator160[data-screen=map] .map-tabs[data-views]{display:flex;overflow-x:auto;gap:4px;scroll-snap-type:x proximity;flex-wrap:nowrap;justify-content:flex-start;align-items:center;padding:2px 0}
+ #panel.navigator160[data-screen=map] .map-tabs .btn.small{scroll-snap-align:start;flex:0 0 auto;min-height:34px;white-space:nowrap;gap:6px;padding:6px 11px;font-size:12px}
+ #panel.navigator160[data-screen=map] .map-tabs .btn.small:not(.selected){background:var(--navrow160)}
+ #panel.navigator160[data-screen=map] .mapcols>div:first-child #bigmap{max-width:min(100%,max(247px,calc(94dvh - 231px)))}
+ #panel.navigator160 .sheet160{overscroll-behavior:auto}
+}
+@media(max-width:710px){
+ #panel.navigator160[data-screen=map] .mapcols>div:first-child{gap:8px;padding-top:6px}
+ #panel.navigator160[data-screen=map] .mapcols>div:first-child #bigmap{max-width:min(100%,max(235px,46dvh))}
+ #panel.navigator160 .controls153 .btn.small{padding:5px 4px;font-size:11px;gap:4px}
+ #panel.navigator160[data-screen=map] .sheet160{padding-top:10px}
+ #panel.navigator160 .controls153{margin-top:1px}
+ #panel.navigator160 .query160 input{font-size:14px}
+}
+@media(max-width:390px){#panel.navigator160 .controls153 .btn.small svg{display:none}}

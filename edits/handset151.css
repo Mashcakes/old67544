@@ -1,0 +1,32 @@
+#panel .ink151{background:linear-gradient(155deg,var(--top151),var(--base151));position:relative;isolation:isolate;box-shadow:0 4px 9px #06102038}
+#panel .ink151:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 1px 1px #fff6,inset 0 -1px 1px #050a2921;border-radius:inherit}
+#panel .ink151 svg.logo151{display:block;width:100%;height:100%;border-radius:inherit;filter:none;overflow:hidden;font-family:Inter,sans-serif}
+#panel .market-title i.ink151,.find151 i{display:grid;width:35px;height:35px;place-items:center;border-radius:10px;background-color:var(--logo);flex:none}
+#panel.clone-os .market-title i,#panel.clone-os .find151 i{border-radius:50%}
+#panel .phone-icon.fruit .logo151 path:first-child{fill:#baffee}
+#panel .handset .logo151 text,.handset .logo151 text{font-family:Inter, sans-serif;letter-spacing:-.25px}
+#panel .find151 button:not([hidden]){display:flex;align-items:center;width:100%;padding:10px 3px;gap:12px;border:0;border-bottom:1px solid #e2e8ff22;color:white;background:transparent;text-align:left;cursor:pointer}
+#panel .find151 button:hover{background:#0d172555}#panel .find151 span{display:grid;font-size:13px;font-weight:650}#panel .find151 small{color:#e1e9f3;font-size:11px;margin-top:2px;font-weight:400}#panel .find151 b{margin-left:auto;font-size:11px;border-radius:20px;background:#ffffff22;padding:6px 13px}
+#panel .phone-weather.blue151,.day151.blue151{background:linear-gradient(154deg,#365c96,#5bace1 66%,#ffad73)}
+#panel .phone-weather.night151,.day151.night151{background:linear-gradient(150deg,#152c5e,#72558a)}
+#panel .phone-weather.grey151,.day151.grey151{background:linear-gradient(150deg,#425374,#8895a6)}
+#panel .phone-weather.gold151,.day151.gold151{background:linear-gradient(144deg,#674b86,#f2916e)}
+#panel .phone-weather>svg{right:-1%;bottom:-1%;width:102%;height:101%}#panel .phone-weather{color:#fff;text-shadow:0 1px 4px #041433ad}#panel .phone-weather small{color:white}
+#panel .phone-weather:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#182c5070,transparent 86%)}
+@media(min-height:771px){#panel.handset:not(.library) .app-list{row-gap:clamp(9px,1.48dvh,15px)}#panel.handset:not(.library) .app-list .phone-icon>span{--size:clamp(43px,5.95dvh,50px)}}
+#panel .clone-os .droid-time strong,.droid-time strong{font-size:clamp(21px,3.62dvh,32px);white-space:nowrap}
+#panel[data-screen=phone].handset.native151{grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);background:#101f32;color:white}
+#panel.handset.native151 .device-scroll{grid-column:1;grid-row:3}#panel.handset.native151 .phone-home{grid-column:1;grid-row:4;width:100%}#panel.handset.native151 .phone-home span{width:88px;height:4px;margin:auto}
+#panel .nativeNav151{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:5px;padding:9px 1px 12px}
+#panel .nativeNav151 button,#panel .day151 button{font-size:12px;display:flex;align-items:center;gap:3px;color:#d6eaff;cursor:pointer;padding:6px 0;min-height:30px;border:0;background:transparent;font-weight:650}
+#panel .nativeNav151 button:last-child{justify-self:end;padding:4px 8px}#panel .nativeNav151 strong{font-size:15px}
+#panel .day151{border-radius:21px;position:relative;isolation:isolate;overflow:hidden;min-height:171px;padding:13px 17px 17px;line-height:1.2;text-shadow:0 1px 6px #1923586b}#panel .day151 svg{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+#panel .day151 strong{display:block;font-size:52px;letter-spacing:-2px;font-weight:580;line-height:1.14;margin-top:5px}
+#panel .day151 button{min-width:37px;border-radius:24px;background:#17284b96;color:white;justify-content:center}#panel .day151 small{color:#fff;font-size:11px}#panel .day151 span{font-size:13px;font-weight:700}
+.hours151,.measure151,.week151{margin-top:10px;border-radius:16px;background:#ffffff0e;display:grid;gap:4px;padding:6px}
+.hours151{grid-template-columns:repeat(6,minmax(0,1fr));gap:1px}#panel .hours151 button{border:0;border-radius:12px;display:grid;justify-items:center;gap:9px;padding:11px 0;font-size:13px;background:none;color:white;cursor:pointer}#panel .hours151 button small{color:#e6efff;font-size:10px;font-weight:600;white-space:nowrap}#panel .hours151 button svg{color:#ffd798}#panel .hours151 button[aria-pressed=true]{background:#4678ba}#panel .hours151 button:hover{background-color:#5988ac}
+.measure151{grid-template-columns:1fr 1fr;padding:14px 17px;gap:13px 6px}.measure151>div{display:grid;gap:3px}.measure151 b{font-size:14px}#panel .measure151 small,.week151 span{color:#b7cce6;font-size:11px}
+.week151{padding:7px 17px;gap:0}.week151 div{display:grid;grid-template-columns:1fr 1.2fr auto;align-items:center;padding:10px 0;gap:7px;font-size:12px}.week151 div+div{border-top:1px solid #c5def524}.week151 strong{font-variant-numeric:tabular-nums}
+.weatherLinks151{display:grid;gap:5px;margin:10px 0 5px}#panel .weatherLinks151 .btn{justify-content:start;min-height:40px;font-size:12px;color:#d6edff}
+@media(max-width:374px){#panel .hours151 button small{font-size:9px}#panel .nativeNav151{padding:4px 0 7px}#panel .day151{min-height:152px}#panel .day151 strong{font-size:46px}}
+@media(max-height:520px) and (orientation:landscape){#panel.handset.native151 .phone-home{padding:9px}#panel.handset.native151 .phone-home span{width:85px;height:3px}#panel.handset.native151 .nativeNav151{padding:2px 0 4px}}

@@ -1,0 +1,40 @@
+#panel.basin332{width:min(96vw,458px)}
+.basin332 .uses332{--sea332:#82d5e8;gap:9px}
+.basin332 .flow332{padding:13px 14px;display:grid;gap:13px;border-radius:13px;background:linear-gradient(117deg,#21343f,#202636);border:1px solid #7bbed341}
+.basin332 .choices332{display:flex;gap:3px;padding:4px;background:#0b152496;border-radius:10px;min-width:0}
+.basin332 .choices332 button{flex:1;color:#c4ced8;padding:6px 3px;border:1px solid transparent;font:inherit;font-weight:660;line-height:1.2;font-size:13px;min-height:34px;cursor:pointer;border-radius:7px;background:none;white-space:nowrap}
+.basin332 .choices332 button:hover{background:#ffffff12}
+.basin332 .choices332 button[aria-pressed=true]{background:#305666;color:#e2fbff;border-color:#85d9e16b;box-shadow:0 2px 5px #040b1936}
+.basin332 .readings332{display:grid;grid-template-columns:1fr .85fr 1.15fr;margin:1px -5px;text-align:center}
+.basin332 .readings332>div{display:grid;gap:3px;justify-items:center;color:var(--sea332);position:relative}
+.basin332 .readings332>div+div:before{content:'';position:absolute;left:0;inset-block:8%;width:1px;background:#badced2e}
+.basin332 .readings332>div:last-child{color:#7cdcb6}
+.basin332 .readings332 b{font-variant-numeric:tabular-nums;font-size:clamp(16px,4vw,20px);line-height:1.25;letter-spacing:-.04em}
+.basin332 .readings332 small,.basin332 .flow332>small,.basin332 .exhaust332 small{font-weight:500;color:#bdc8d5;letter-spacing:0}
+.basin332 .flow332>small.gold{color:#ffc085}
+.basin332 .choices332,.basin332 .flow332,.basin332 .fixture332,.basin332 .exhaust332{box-sizing:border-box}
+.basin332 .mixer332,.basin332 .supply332,.basin332 .supply332 span,.basin332 .fixture332>div{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:620;gap:7px}
+.basin332 .mixer332{border-top:1px solid #badced2e;padding-top:11px}
+.basin332 .mixer332 .choices332{width:46%;min-width:123px;flex-shrink:0}
+.basin332 .mixer332 button{font-size:12px;min-height:30px}
+.basin332 .mixer332 button:last-child[aria-pressed=true]{background:#614432;color:#ffdfbd;border-color:#ffa66868}
+.basin332 .gauge332{display:grid;grid-template-columns:auto 1fr;gap:8px;font-size:12px;align-items:center;color:#bbccd4}
+.basin332 .gauge332 b{text-align:right;font-size:11px;color:#e1ebf2}
+.basin332 .gauge332>i{grid-column:1/-1;border-radius:4px;background:#09172099;height:5px}
+.basin332 .gauge332>i i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#eca381,#ffbe84)}
+.basin332 .exhaust332{font:inherit;color:#cccdda;text-align:left;display:flex;align-items:center;gap:11px;min-height:48px;padding:8px 12px;background:#9096cf10;border:1px solid #d0d8fa2b;border-radius:10px;cursor:pointer}
+.basin332 .exhaust332:hover{border-color:#90bccd80}
+.basin332 .exhaust332 span{display:grid;font-size:13px;gap:2px;flex:1}
+.basin332 .exhaust332>i{display:block;width:31px;height:19px;background:#6c6979;border-radius:19px;padding:3px}
+.basin332 .exhaust332>i:before{content:'';display:block;height:13px;width:13px;background:white;border-radius:50%}
+.basin332 .exhaust332[aria-pressed=true]{color:var(--sea332)}
+.basin332 .exhaust332[aria-pressed=true] i{background:#268ca2}
+.basin332 .exhaust332[aria-pressed=true] i:before{margin-left:12px}
+.basin332 .fixture332{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px;margin-top:6px}
+.basin332 .fixture332 span{font-size:12px;color:#bcb9c9;font-weight:510}
+.basin332 .fixture332 b{padding-left:3px}
+.basin332 .service332{border-top:1px solid var(--line);padding-top:3px}
+.basin332 .service332 summary{cursor:pointer;padding:10px 1px;font-weight:630;color:#dcd9e7;font-size:13px}
+#panel.basin332 .uses332 h3{margin:8px 0 0;color:#b9bfcb;font-size:11px;letter-spacing:.08em}
+.basin332 .supply332 svg{flex-shrink:0}
+@media(max-width:365px){.basin332 .flow332{padding:10px}.basin332 .mixer332{font-size:12px}.basin332 .fixture332>div{flex-wrap:wrap}.basin332 .gauge332{font-size:11px}.basin332 .choices332 button{font-size:12px}}
