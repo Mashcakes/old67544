@@ -1,0 +1,65 @@
+# The numbered-edit system
+
+How the game is changed. Read this before writing an edit. A table of all 323 scripts is generated in `log/EDIT-FILES.md`.
+
+## How assembly works
+
+**[VERIFIED 2026-12-21]** by reading `edits/assemble.py` (15 lines) and running it.
+
+1. It reads the original HTML, `1797255460527_aml1ovxpi.html`, into a list with one entry per line: 3,169 **slots**. Slot `n` is original line `n`.
+2. It finds every file in `edits/` named `<number>-<name>.py`, sorts them by the number, and executes each one in turn in the same Python namespace.
+3. Each script calls helpers that change the text held in a slot. A slot can grow to thousands of lines; it is still one slot.
+4. It joins the slots and writes `palmera.html`.
+
+The original HTML is kept in `Older Builds/pre build 0.1a/`. `edits/assemble.py` looks for it in the root, so always start assembly with `npm run assemble`; `scripts/assemble.py` puts the file in place for the run and removes it afterwards. **[VERIFIED 2026-12-21]**
+
+| Helper | What it does |
+| --- | --- |
+| `edit(n, old, new)` | Requires `old` to be present in slot `n` (assembly stops if not), then replaces **every** occurrence in that slot |
+| `after(n, text)` / `before(n, text)` | Appends or prepends text to slot `n` |
+| `line(n, text)` | Replaces the whole of slot `n` |
+| `setlines(a, b, text)` | Puts `text` in slot `a` and empties slots up to `b` |
+| `part('file')` | Returns the contents of `edits/file`, with leading and trailing whitespace removed |
+| `section(n, start, stop, body)` | Replaces from `start` up to `stop` inside slot `n`. Defined in `35-daily-life.py`, so available to every later script |
+
+Consequences worth remembering:
+
+- **Order is everything.** A later script can change text an earlier one added. Scripts are not independent.
+- **Helpers defined in one script are visible to all later ones**, because they share a namespace.
+- **`edit` replaces all matches in the slot.** Make `old` long enough to be unique there.
+- **Slot numbers are original line numbers and never shift**, however much text has been added.
+- **Assembly is deterministic**, apart from the `fflate` bundle made by `260-palmzip.py`, which depends on two package versions (`ENVIRONMENT.md`).
+
+## Conventions the project follows
+
+- **[VERIFIED 2026-12-21, by observation]** One script per stage, named `<stage>-<topic>.py`. Larger code goes in a part file whose name ends with the stage number, for example `shared333.js`, pulled in with `part()`.
+- **[VERIFIED 2026-12-21, by observation]** New identifiers in the game's code end with the stage that introduced them: `setAside335`, `layers334`, `cue334`. This is how 334–336 could be told apart at all.
+- **[RECORDED]** Never renumber an existing address, person, wardrobe entry or vehicle model.
+- **[RECORDED]** Checks live beside the edits as `edits/<topic>Checks.py` and are run after assembly and build.
+- **[VERIFIED 2026-12-21]** In the working environment every part sits directly in `edits/`, because `part()` reads `edits/<name>`. The repo moved its parts to `edits/JS_CSS/` on 2026-12-21 without changing `part()`, so the repo's layout does not assemble as committed. Keep new parts directly in `edits/` unless the owner decides otherwise (`Repo Archive/README.md`, "Conflicts").
+- **[VERIFIED 2026-12-21]** Stage numbers are not continuous. No script carries 92, 93, 115–118, 125, 137, 138, 176–179, 187, 188, 195, 205 or 247, and 335 and 336 exist only inside the recovered script. A missing number is normal.
+
+## Adding a stage
+
+1. Decide the next free number. **[VERIFIED 2026-12-21]** The highest in use is 343, so the next is **344**.
+2. Create `edits/343-<topic>.py`. Put new code in `edits/<topic>343.js` or `.css` and bring it in with `before(n, part('<topic>343.js'))` or `after(...)`. Stages 337–342 are recent examples; 341 shows a new item, a saved body value and a hook in the hourly body step, and 342 a saved car flag.
+3. To change existing code, use `edit(n, old, new)`. To find `n`, search `edits/` for a nearby line of the code: the script that added it names the slot. Most game code sits in a few slots (1580, 2423, 1654, 1576, 2179, 1889 are the most used).
+4. Run `npm run assemble`. A failed `assert` names the slot and the text it could not find.
+5. Run `npm run build`, test the affected path, then write the pass into the log (`Memory/README.md` has the template).
+
+## Version label
+
+**[VERIFIED 2026-12-21]** `edits/337-version.py` writes the title-screen label from `edits/version337.json` (`stage`, `fixed`, `number`, `build`). `npm run bump` adds one to `build`. Because the label is part of `palmera.html`, bumping changes the assembled file and both hashes; update `BUILDS.md` and `ENVIRONMENT.md` when you ship.
+
+## Writing a check
+
+**[VERIFIED 2026-12-21]** `edits/pursuitChecks.py` is a current example in the project's style: it imports `edits/check.py`, opens the game with a probe, builds a small world with `boot()`, and steps the simulation with `simulate(.05)`. Reproduce a fault with a check before fixing it; stage 340 was done that way.
+
+## The recovered script
+
+`edits/334-336-recovered.py` is not an original stage script. **[VERIFIED 2026-12-21]** It is the exact difference between the stage-333 build and the latest build, written as 57 `edit()` calls across eight slots, and assembly with it reproduces the latest build. Treat it as one unit. Add new work as 337 onward; do not edit this file to add features. Its header comment and `DECISIONS.md` D7 explain why it is one file.
+
+## What is not known
+
+- **[INFERRED]** Why numbers are skipped: most of the missing ones are stages the log records at 0% (planned in a pass, not built), so no script was written. Not confirmed by the owner.
+- **[VERIFIED 2026-12-21]** Scripts 1–21 and 76–84 exist but the log has no pass notes for them. The earliest stage the notes describe is 22. For 76–84 only the owner's request survives (the "Mercy General" request in `PROMPTS.md`); **[INFERRED]** from the script names (`76-mercy.py` … `84-browser.py`) that they answer it.

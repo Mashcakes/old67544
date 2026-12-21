@@ -1,0 +1,206 @@
+# Decisions and the reasoning behind them
+
+Why things are the way they are. Newest first. Add an entry whenever you choose between real alternatives; say what you rejected and what evidence you had. Older design decisions made while building the game are in the log; the pointers are at the bottom.
+
+Each entry: **Decision** · **Why** · **Rejected** · **Evidence** · **Revisit if**.
+
+## 2026-12-21 · Build 5: stage 343 and 342b
+
+### D28 · A patrol car at a stop can be taken only while its officer is out of it
+- **Decision.** At someone else's traffic stop the unit is takeable from the moment its officer walks to the other car until he is back. The theft ends that stop, frees the other driver, and puts the officer on foot into the pursuit as a named witness. A crewed ambulance is a carjacking with a warning, not a refusal.
+- **Why.** Same rule as D23: an armed officer is not pulled from a car by hand, but an empty car with its lights on is exactly what gets stolen. The officer saw it happen, so the driver is identified; a parked unit taken unseen names only the vehicle.
+- **Also decided.** The "reports itself" rule moved from the door to the driving seat: any way of ending up at the wheel of a taken emergency vehicle triggers it once.
+- **Left for 342c.** The officer's car at the player's own stop.
+
+### D27 · The project download is a zip made by the build, checked in the browser, and not carried by the offline copy
+- **Decision.** `npm run build` writes two zips and a record of them beside the game. The debug menu reads the record, shows it, fetches the chosen zip, compares size and SHA-256 and only then saves it. The standalone HTML does not contain the project and says where to get it.
+- **Why.** The owner asked for an easy download of the build environment with the Memory, like the standalone download, efficient and space-aware. Building the zip once on the host costs nothing at play time. Checking the hash in the browser is how the menu can honestly say the file is what it claims. Putting 41 MB inside every 20 MB offline copy would triple it.
+- **Space.** Text is compressed at the highest level; pictures, audio and fonts are stored, because compressing them again gains nothing. Half the full download is pictures the build never reads (check screenshots, source art), so a second zip leaves them out: 17.4 MB instead of 41.4.
+- **Left out of both.** Anything a command recreates (`node_modules/`, `dist/`, the standalone), the superseded builds and the repo archive.
+- **Same on the host.** The host does not upload `.gitignore` and rewrites `vercel.json`, so a local build keeps a copy of both in `scripts/host-dotfiles.json` and a host build packs the copy.
+- **Rejected.** Building the zip in the browser from `/workspace/files/` (1,400 requests). A real `.bag` file in the game's own fiction (this is a developer tool, and a plain zip opens everywhere).
+- **Numbering.** This took edit number 343; the planned police stages moved to 344–348.
+
+## 2026-12-21 · The workspace is browsable from the preview window
+
+### D26 · A `/workspace/` page, made by the build, instead of moving files
+- **Decision.** `scripts/workspace-browser.mjs` lists the workspace at `/workspace/` and serves each file unchanged at `/workspace/files/<path>`. In the live preview it reads the disk; in the built site it is a copy written into `dist/workspace/` as the last step of `npm run build`. The same plugin makes `/out-on-parole.html` work in the live preview.
+- **Why.** The owner clarified that the workspace should be accessible in the preview window. The preview shows the site, and the site showed only the game. The platform's own code view cannot be seen or changed from a session, so the one place that can be made to show the files, and checked, is the site.
+- **Found by testing the live preview first.** **[VERIFIED 2026-12-21]** Plain paths did reach root files, but with no listing; HTML came back 251 bytes longer (Vite adds a script) and scripts came back rewritten; a missing path returned the game page with status 200; and the in-game download of the standalone returned that page shell instead of the game.
+- **Not published.** The five superseded builds and `Repo Archive/` (168 MB) are named on the published page but not copied into the site. The live preview serves them. Dot-files cannot be served through the preview; the three that matter are printed on the page.
+- **Costs.** `dist/` grows by about 77 MB. `vite.config.ts` and the `build` script each gained one line. The game, `palmera.html` and the folder structure are untouched.
+- **Rejected.** A link or button inside the game (it would change the build). Copying the workspace into `public/` (it would put a copy of the environment inside the environment).
+
+## 2026-12-21 · Root copy of the original HTML withdrawn
+
+### D25 · The original HTML lives only in `Older Builds/pre build 0.1a/`
+- **Decision.** Remove the copy D24 put in the root and put `scripts/assemble.py` back to lending the file for the length of a run. `npm run env:check` now reports a root copy as a fault.
+- **Why.** The owner corrected it in the next request: "I didn't ask for the old build to be moved to the root." D24 guessed that "root files" included this one. It did not.
+- **Lesson.** When the owner says the workspace lacks something that is on disk, the gap is in what they can see, not in the files. Verify, list what is there, and ask what their view shows. Do not move or copy files to guess at it.
+- **Kept from D24.** `npm run env:check`, `ENVIRONMENT-MANIFEST.tsv` (now also listing `dist/`), and the note beside the standalone.
+- **Evidence.** **[VERIFIED 2026-12-21]** The kept copy never changed (368,086 bytes, `8ed6f9029b191dd7`). With the root copy gone, `npm run release` left `palmera.html` unchanged and `npm run env:check -- --full` passed.
+
+## 2026-12-21 · Working environment made complete in the root
+
+### D24 · The original HTML is back in the root, as a second copy; correspondence is checked by a tool
+- **Withdrawn the same day by D25**, at the owner's correction. The root copy is gone; the check tool stays.
+- **Decision.** Put a copy of `1797255460527_aml1ovxpi.html` in the workspace root and leave the one in `Older Builds/pre build 0.1a/` where the owner asked for it. `scripts/assemble.py` no longer lends and removes the file; it compares the two and restores the root one if missing. Add `npm run env:check`, a manifest of every working-environment file, and a note beside the standalone.
+- **Why.** The owner asked for the complete working environment, root files included, in the same folder as the reference. The original HTML was the one file the build read from outside that folder. With it in place the root rebuilds on its own, and the reference's own instruction, `python edits/assemble.py`, works again.
+- **This overrides part of D14**, which rejected a second copy in the root. The owner's later request takes priority; the move the owner asked for in request 7 is not undone, because the file is still in `pre build 0.1a/`.
+- **Not done, on purpose.** The working `edits/` folder was not split into `edits/JS_CSS/` as the repo now is, although 1,327 files in one folder may be more than some file browsers list. The owner said in request 8 to leave that folder in place; it is offered as a question in `HANDOFF.md`.
+- **Evidence.** **[VERIFIED 2026-12-21]** A copy of the root alone, without `palmera.html`, rebuilt `palmera.html` and the standalone byte for byte. The check tool was also given a cut-off standalone and a missing `palmera.html` and failed on both.
+- **[UNKNOWN]** Why the owner's view of the workspace showed the environment and the standalone as missing. Everything asked for was already present here except the original HTML in the root.
+
+## 2026-12-21 · Build 4: stage 342
+
+### D23 · "Stealable" does not mean an officer hands over the keys
+- **Decision.** A patrol car or ambulance with nobody in it can be taken, and the theft is reported by the vehicle itself. A patrol car with an officer inside cannot be opened; trying is an offence and brings that officer out. A unit left on the street during a chase can be taken.
+- **Why.** The owner asked for every vehicle to be drivable and stealable, and for realism. An armed officer being pulled from a locked car by hand is not realistic; a patrol car left running at the kerb being driven off is. Modern fleet vehicles report their position, which is why no witness is needed and why the search does not lapse while it is driven.
+- **Rejected.** Letting the ordinary carjack animation remove an officer. Keeping the old flat refusal.
+- **Found on the way.** **[VERIFIED 2026-12-21]** Getting into a pursuit unit used to leave the player in a car the game could not find. The probe that recorded today's behaviour before any change is what showed it.
+- **Left for 342b.** Units flagged `response`, `booking` or `pilot`, and a crewed ambulance. Fire engines and tow trucks are not vehicles in this game at all; making them so is a question for the owner.
+
+## 2026-12-21 · Older prompt history taken into the Memory
+
+### D22 · A request is not a result: three columns kept apart
+- **Decision.** The twenty older requests are quoted word for word in `PROMPTS.md`, and each of their 82 asks gets a row in a generated ledger, `REQUESTS.md`, with three separate columns: what was asked, what the log estimates, and whether a name belonging to the feature is found in today's build.
+- **Why.** The owner asked to distinguish historical requests from verified completed work. The log's estimates are the project's own and were never rechecked here; a text search proves only that code exists. Folding them together would make old claims look verified.
+- **Rejected.** Marking asks "done" from the log alone. Play-testing all 82 in this session: not possible in the time, and half-testing would be worse than saying untested.
+- **How requests were matched to stages.** **[INFERRED]** by subject and by order: the file runs oldest to newest and the stages rise with it. The log never quotes these requests, so a match can be wrong; the ledger says so at the top.
+- **What it settled.** Stages 334–336, recovered earlier from code alone, now have the owner's request behind them ("Older 19").
+- **Kept for later.** Unresolved themes are in `PLAN.md` section 7, attached to a current stage where they touch one. Standing choices the owner made along the way are rules in `DEMANDS.md` section G.
+
+## 2026-12-21 · Build 3: stage 341
+
+### D21 · Alcohol follows the standard estimate, with Palmera's own penalties
+- **Decision.** Blood alcohol uses the Widmark relation (14 g a drink; 68% of body mass for men, 55% for women; 0.015 cleared an hour). The limit is 0.08, and 0.02 under 21. Suspensions (14 days, 21 for refusing) and the 0.05 warning are invented for the game.
+- **Why.** The owner asked for realism based on the USA. The physiology is well established and easy to check against; penalties differ by state and the game's clock is compressed (a points suspension here is two days), so those are scaled, and labelled fictional as the standing rules ask.
+- **Evidence.** **[VERIFIED 2026-12-21]** Two drinks read 0.068 after an hour for the test character, the value the formula gives.
+
+### D20 · The sobriety check is part of the existing stop, and an arrest uses the existing custody path
+- **Decision.** Three extra phases inside the stop, after the documents. An arrest files the report, marks the driver as surrendering and lets the existing pursuit code take the driver out of the car and book them.
+- **Why.** One stop, one officer, one set of prompts; and booking, charges, release and court already work from that path.
+- **Rejected.** A separate DUI minigame, and a direct jump to booking that skips leaving the car.
+- **Also decided.** Alcohol clears for everyone on every clock step, before the body loop's early exits, so time in custody, in a ward or with simulation switches off still sobers a person up.
+
+## 2026-12-21 · Build 2: stages 337–340
+
+### D19 · Which parts of a very large request went first
+- **Decision.** Four small, checkable stages: the version label; the three things a driver can do to avoid a stop; tackles; the bus fault. Seven more stages are planned, not started.
+- **Why.** The owner asked for focused stages, each tested and recorded accurately. Three of the explicit asks (driving away during a pullover, tackles, buses stopped by bicycles) could each be reproduced, changed and checked in one sitting. Sobriety tests could not: there is no alcohol in the game to test for.
+- **Rejected.** Touching all eleven areas thinly. Nothing would have been tested properly.
+
+### D18 · Leaving a stop reuses the existing pursuit, it does not add a second one
+- **Decision.** Flight files an ordinary dispatch report from the stopping officer and hands that officer's car to the existing pursuit. Stepping out and driving off both need a second press.
+- **Why.** Bulletins, identification, search, custody and court already work from that report, so the new charges flow through them unchanged. A stray key press should not start a felony pursuit.
+- **Evidence.** **[VERIFIED 2026-12-21]** `witnessChecks.py` still passes; `pursuitChecks.py` covers each path, including getting back in and finishing the stop normally.
+- **Changed on purpose.** Refusing to pull over for 20 seconds used to be "referred" at level 1 and the patrol let go. It is now level 2 and that patrol chases.
+
+### D17 · Version label: data in one file, bumped by hand per shipped build
+- **Decision.** The label's four parts live in `edits/version337.json`; `npm run bump` raises the build number. It is not raised automatically on every local rebuild.
+- **Why.** The owner wants the number to change with every build. A rebuild to verify the same build must stay byte-identical, so "build" here means a build that is shipped.
+- **Revisit if.** The owner wants every local rebuild numbered.
+
+## 2026-12-21 · Workspace and build environment
+
+### D16 · After the repo's "Organization" commit: reference clone replaced, working layout left alone
+- **Decision.** Clone the updated repo (`111860e`) as the reference copy and remove the earlier clone folder. Leave the working `edits/` folder flat. Restore nothing, because nothing was missing or truncated.
+- **Why.** The owner asked to keep the working environment and `edits/` in place. The repo's new `edits/JS_CSS/` layout does not assemble with the repo's own `assemble.py`, so copying that layout into the working folder would have broken the build.
+- **Rejected.** Moving the working parts into `edits/JS_CSS/` and patching `part()`: it works (tested), but it changes a repo script and the working layout, and the owner has not asked for it. Keeping both clone folders: the new clone's history already contains the old commit.
+- **Evidence.** **[VERIFIED 2026-12-21]** All 1,346 files of commit `9409781` read back from the new clone match the old manifest. `npm run repo:check`: 0 missing, 0 truncated, 0 damaged in the working `edits/`. The repo layout fails at `edits/city.css`; with the two-line `part()` fallback it assembles to an identical `palmera.html`.
+- **Revisit when.** The owner chooses a layout.
+
+### D15 · The repo archive is a real git clone, separate from the working environment
+- **Decision.** `Repo Archive/old67544 @ 9409781/` was remade with `git clone`, so it carries the repo's history and can be compared with the repo using git. The working environment and `edits/` stay in the root.
+- **Why.** The owner clarified that they wanted a separate clone as its own reference copy, and had not meant for the working `edits/` folder or environment to move. Nothing had been moved; the earlier archive was a plain copy of the files without the history.
+- **Evidence.** **[VERIFIED 2026-12-21]** The clone is on commit `9409781` with a clean `git status`. All 1,310 repo files in the working `edits/` folder are identical to the clone's; the only extra file there is `334-336-recovered.py`.
+- **This replaces** the "rejected" line of D13 about keeping history: the clone now holds it.
+
+### D14 · The original HTML moved to `Older Builds/pre build 0.1a/`; assembly reaches it through a wrapper
+- **Stands.** D24 briefly put a second copy in the root; D25 took it out again.
+- **Decision.** Move the file as the owner asked, and add `scripts/assemble.py`, which copies it into the root for the length of an assembly run and removes it afterwards.
+- **Why.** The repo's `edits/assemble.py` reads the file from the root. Changing that one path would make the workspace's copy differ from the repo's, and a resync from the repo would silently break assembly.
+- **Rejected.** Editing `edits/assemble.py`. Leaving a second copy in the root. A symbolic link, which does not survive zip files or some systems.
+- **Evidence.** **[VERIFIED 2026-12-21]** `npm run assemble` reproduced `palmera.html` byte for byte with the root copy gone, and `edits/assemble.py` is still identical to the repo's.
+- **This overrides D11 for one file**, at the owner's request.
+
+### D13 · A full, untouched copy of the repo is kept in `Repo Archive/`
+- **Decision.** Keep every repo file in one folder that is never edited, with a manifest of hashes and a check script.
+- **Why.** The owner asked to be able to see all repo files for recovery and resync. Most of them are also the working files, but working files change; a separate copy cannot drift.
+- **Rejected.** Relying on the working files plus a list (three already differ, more will). A git bundle or zip (complete, but the files cannot be seen).
+- **Evidence.** **[VERIFIED 2026-12-21]** 1,346 files compared byte for byte with a fresh clone. No file exists in the repo's history that is not in its newest commit, so nothing older needed archiving.
+- **Cost.** About 70 MB duplicated. `.vercelignore` keeps it out of the site upload.
+
+### D12 · `REFERENCE.md` became the `Memory/` folder, split without loss
+- **Decision.** Move the whole reference, word for word, into six log files by stage range. Put short, purpose-built pages in front of it. Generate the indexes with a script.
+- **Why.** The reference had grown to about 200,000 characters and had to be read from the top to find the current state. The owner asked for a long-term log that does not have to be read in full.
+- **Rejected.** Rewriting or summarising the old passes: that would lose the exact wording of what was tested. Hand-written indexes: they go stale.
+- **Evidence.** **[VERIFIED 2026-12-21]** The split was checked by rebuilding the original text from the pieces and comparing; it matched exactly. A copy as received from the repo is in `log/snapshots/`.
+- **Revisit if.** The newest log file passes about ten passes; then start a new file (steps in `Memory/README.md`).
+
+### D11 · Build-critical files stay in the workspace root
+- **Decision.** Organise by naming and by a map, not by moving the working files into a subfolder.
+- **Why.** `edits/assemble.py`, `scripts/portable.mjs`, `src/App.tsx` and `edits/check.py` all use paths relative to the root. Moving them means editing the repo's own source, which the owner asked not to change.
+- **Rejected.** A `Working Environment/` folder holding everything.
+- **Evidence.** **[VERIFIED 2026-12-21]** by reading those four files.
+
+### D10 · `npm run build` unchanged; assembly is a separate command
+- **Decision.** Keep `build` as `tsc -b && vite build && node scripts/portable.mjs`. Add `assemble`, `standalone` and `release` beside it.
+- **Why.** The project's notes always ran assembly and the build as two steps. The hosting build runs `npm run build`, and it is **[UNKNOWN]** whether Python exists there; keeping Python out of `build` cannot break a deployment.
+- **Rejected.** Putting assembly inside `build`.
+- **Revisit if.** The hosted page is dropped; then `standalone` is the whole build.
+
+### D9 · `fflate` 0.8.2 and `esbuild` 0.28.2 pinned exactly
+- **Why.** `edits/260-palmzip.py` bundles `fflate` with `esbuild` during assembly and pastes the result, and the licence text, into the game.
+- **Evidence.** **[VERIFIED 2026-12-21]** With `fflate` 0.8.3 the assembled file was 7 bytes longer and carried a different licence year. With 0.8.2 it was identical to the latest build's `palmera.html`.
+- **Revisit if.** You upgrade either on purpose; expect `palmera.html` to change and record the new size.
+
+### D8 · Removed three unused packages
+- **Decision.** Dropped `framer-motion`, `lucide-react` and `react-router-dom`.
+- **Why.** The owner asked to require a tool only if it is actually needed. **[VERIFIED 2026-12-21]** Nothing in `src/`, `scripts/`, `index.html` or the Vite config imports them.
+
+### D7 · Stages 334–336 recovered as one edit script, not three
+- **Decision.** `edits/334-336-recovered.py` holds the net difference between the stage-333 build and the latest build.
+- **Why.** Later stages rewrote lines that earlier ones had added, so the state after 334 alone, or after 335 alone, no longer exists anywhere. Splitting would mean inventing it.
+- **Rejected.** Three files split by the number in each identifier's name.
+- **Evidence.** **[VERIFIED 2026-12-21]** Assembly from the original HTML with this script gives a `palmera.html` identical to the latest build's. Edits 1–333 alone give the earlier `palmera.html`.
+- **Revisit if.** The owner still has the original three scripts; replace the recovered file with them and re-run assembly to confirm the result is unchanged.
+
+### D6 · What 334–336 do was described from the code and labelled as such
+- **Why.** No notes existed. The owner asked for gaps to be reported, not guessed.
+- **Result.** The log entry lists what the code does and marks titles, estimates, tests and next step as not recorded.
+
+### D5 · `palmera.html` brought up to the latest build by reversing `portable.mjs`
+- **Decision.** Undo exactly what the packaging script does (swap each embedded asset back to its `/path`, restore three lines), instead of merging by hand.
+- **Why.** The loose `palmera.html` in the repo stopped at stage 333 while the standalone was at 336. Continuing from the loose file would have silently dropped three stages.
+- **Evidence.** **[VERIFIED 2026-12-21]** Running the unmodified `portable.mjs` on the reversed file reproduced the standalone byte for byte.
+
+### D4 · The hosted page mounts the game in the page, as the repo's own `src/App.tsx` does
+- **Decision.** Use the repo's `src/App.tsx` unchanged.
+- **Why.** The owner said the loose files are the build environment. The repo's comment explains the design: mounting in the top document keeps keyboard, WebGL and fullscreen out of a second browsing context.
+- **Rejected.** An earlier same-day version that showed the standalone file in a full-window frame. It was correct for the standalone (which copies its own page to offer the download) but was not the repo's environment.
+
+### D3 · Superseded work is moved, never deleted
+- **Decision.** The first-attachment experiment and the stage-333 `palmera.html` are in `Older Builds/`.
+- **Why.** The owner asked to preserve existing work.
+
+### D2 · The first attachment is not treated as part of the game's line
+- **Why.** **[RECORDED]** The owner said on 2026-12-21 that it is "a very old build, not the latest build". **[VERIFIED 2026-12-21]** It is also not the file the edits are applied to: assembly's first check fails against it.
+- **Result.** The "X1" expansion built on it is kept only as an archive. None of it is in the current game.
+
+### D1 · No claim that any file here is a checkout of an outside repository
+- **Why.** The owner asked for this explicitly on the first request. Throughout, sizes and hashes are given so identity can be checked, not asserted.
+
+## Things deliberately left alone
+
+- **[VERIFIED 2026-12-21]** `scripts/portable.mjs`, `edits/assemble.py`, `src/` and every numbered edit from the repo are unmodified. The one added script is `edits/334-336-recovered.py`.
+- **[VERIFIED 2026-12-21]** `index.html` carries scripts added by the hosting platform. Only three `<head>` lines were matched to the repo's copy.
+- **[RECORDED]** Faults noted in the log were not fixed during the workspace setup, because the owner asked for no other changes.
+
+## Where older reasoning lives
+
+**[RECORDED]**, not rechecked:
+
+- Casting, call times and "the take" (stages 54–56): `log/stages-054-138.md`, section "Checks and decisions".
+- Why each pass stopped where it did, and what its tests could not prove: the "Remaining" column of that pass. Find the pass in `log/INDEX.md`.
+- Research the project cited for relationship themes: `log/stages-001-053-and-early-requests.md`, "Follow-up — individual characters, skills and emotions".

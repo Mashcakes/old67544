@@ -1,0 +1,2 @@
+#version337{position:absolute;right:max(10px,env(safe-area-inset-right));bottom:max(4px,env(safe-area-inset-bottom));z-index:3;font:600 11px/1.15 inherit;font-family:inherit;letter-spacing:.07em;color:#fff1dcb0;text-shadow:0 1px 2px #000c;pointer-events:none;user-select:none;white-space:nowrap}
+@media(max-height:550px) and (orientation:landscape){#version337{font-size:9px;bottom:1px;right:max(6px,env(safe-area-inset-right))}}

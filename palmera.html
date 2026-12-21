@@ -1903,6 +1903,8 @@ body:has(#overlay:not([hidden]) #panel.reflection207) :is(#hud,#toast,#touch,#ba
 #panel.basin332 .uses332 h3{margin:8px 0 0;color:#b9bfcb;font-size:11px;letter-spacing:.08em}
 .basin332 .supply332 svg{flex-shrink:0}
 @media(max-width:365px){.basin332 .flow332{padding:10px}.basin332 .mixer332{font-size:12px}.basin332 .fixture332>div{flex-wrap:wrap}.basin332 .gauge332{font-size:11px}.basin332 .choices332 button{font-size:12px}}
+#version337{position:absolute;right:max(10px,env(safe-area-inset-right));bottom:max(4px,env(safe-area-inset-bottom));z-index:3;font:600 11px/1.15 inherit;font-family:inherit;letter-spacing:.07em;color:#fff1dcb0;text-shadow:0 1px 2px #000c;pointer-events:none;user-select:none;white-space:nowrap}
+@media(max-height:550px) and (orientation:landscape){#version337{font-size:9px;bottom:1px;right:max(6px,env(safe-area-inset-right))}}
 </style>
 </head>
 <body>
@@ -2127,6 +2129,7 @@ body:has(#overlay:not([hidden]) #panel.reflection207) :is(#hud,#toast,#touch,#ba
 <div id="menu-list"></div>
 </div>
 <div id="tools"></div>
+<div id="version337" aria-label="Game version">Version BetaFE 0.1A 5</div>
 <div id="spectator" aria-label="City scenes"><button id="switch196" type="button" aria-controls="guide196" aria-haspopup="dialog" aria-expanded="false"><span class="live-mark"><i></i><span>Live</span></span><span class="thumb196"></span><span id="live-place">Sunwheel Beach</span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><select aria-hidden="true" id="feed63" tabindex="-1"></select><button id="focus-city" aria-label="Spectate city" title="Spectate city · look around"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="live-toggle" aria-label="Pause city scenes"></button><button id="live-next" aria-label="Next city scene" title="Next city scene"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4l12 8L4 20zM17 5h3v14h-3z"/></svg></button></div>
 <div id="return-city" hidden><button id="end-watch" type="button">‹ &nbsp; Main menu</button><span>Drag to look around</span><button id="watch-out" aria-label="Zoom out">−</button><button id="watch-in" aria-label="Zoom in">+</button></div>
 <div id="fixture63" hidden></div>
@@ -4900,15 +4903,16 @@ function fabric248(t,model){
 function dryClothing(a,h,sleep){
  const b=a.bio,q=surroundings182(a),layer=layer182(a),swim=a===p&&!a.ride&&!a.lot&&(swimming()||surf.pool||surf.river126);
  const wind=q.wind||0,work=sleep?0:cl((b.load-24)/48+(a===p&&runAnim>.78?.47:0),0,1.15);
- const felt=q.feel+layer.warmth,hot=cl((felt-26)/7,0,1.93),chill=cl((18-felt)/8,0,1.76);
+ const folded=setAside335(a),felt=q.feel+(folded?0:layer.warmth),hot=cl((felt-26)/7,0,1.93),chill=cl((18-felt)/8,0,1.76);
  const sweat=(hot*.75+work*.89)*(1+cl(q.rh-55,0,45)*.008);
- if(!swim){
+ if(folded)b.wet=Math.max(0,b.wet-h*15.4*q.evap*layer.speed);
+ else if(!swim){
   const drying=38*q.evap*layer.speed*(1-q.rain),soak=q.rain*(120+wind*2)*layer.uptake;
   // Sweat alone cannot soak an entire outfit like a plunge in the bay.
   const moisture=soak+Math.max(0,1-b.wet/34)*sweat*32;
   b.wet=cl(b.wet+h*(moisture-drying),0,100)
  }
- const damp=b.wet*.01,wetCold=damp*cl((26-felt)/8,0,1.51);
+ const damp=folded?0:b.wet*.01,wetCold=damp*cl((26-felt)/8,0,1.51);
  b.exposure=cl(b.exposure+h*(hot*9+chill*10+wetCold*13-(hot+chill+wetCold<.38?13:1)),0,100);
  if(!G.flags.motives)return;
  const stress=hot+chill+wetCold;
@@ -5577,6 +5581,15 @@ function finish310(l){
  if(!tour310(l,G.day)||G.h<time+l.sight.duration-.007||G.h>time+2*l.sight.duration+.007)return;
  G.cool[visitKey310(l)]=G.day;changeNeed({social:10});skill(l.sight.skillName,.24);
  logMemory(name+' · '+l.n,'inspired');saveTimer=39
+}
+function setAside335(a){
+ let q=a===p?a.q?.[0]:residentSteps.get(a);
+ if(!q?.elapsed)return false;
+ if(q.cut336)q=segment336(q);
+ const cue=cue334(q,a);if(cue?.zone!==2)return false;
+ // Sample the interval being metered, not the last rendered frame. Outside
+ // advance(), use the exact same phase as the body and the camera.
+ return baseAt334(cue,q.flow331?.sample335??q.elapsed/q.total)
 }
 const SPAWN={x:L.office.x+1.8,z:L.office.z+4.5};
 const swatches={
@@ -6964,6 +6977,7 @@ function counterOpen(l){
 }
 const atPharmacy=()=>counterOpen(L[p.lot])&&(L[p.lot].template==='clinic'||p.lot==='chemist');
 function storeGoods(id,goods){
+ goods=stock341(id,goods);
  const extra=({market:['sportBottle','groceries','fruit','biscuit','deodorant','lotion'],bodega:['sportBottle','biscuit','cleanser','deodorant'],clinic:Object.keys(careGoods),cafe:['smoothie','biscuit','wrapMeal'],diner:['smoothie','wrapMeal','bowlMeal'],orchard:['smoothie'],forecourt:['sportBottle','biscuit','deodorant']})[id]||[];
  return [...new Set([...(goods||[]),...extra])]
 }
@@ -7166,6 +7180,66 @@ function crewDraw164(){
   }
  }
 }
+// Alcohol and impairment. Fictional Palmera rules and brands. The numbers
+// follow the Widmark relation used for estimates in the USA: one standard
+// drink is 14 g of alcohol, spread over about 68% of body mass for men and
+// 55% for women, and the body clears about 0.015 a hour. It is a game model,
+// not a way to judge whether a real person can drive.
+Object.assign(ITEMS,{
+ lager:['Tidewater lager',7,'1 standard drink · ages 21+',{water:5,bladder:-14,fun:6,comfort:3}],
+ wine:['Canyon red · glass',11,'1.2 standard drinks · ages 21+',{bladder:-10,fun:7,comfort:5}],
+ whiskey:['Rail End whiskey · double',14,'2 standard drinks · ages 21+',{bladder:-6,fun:8,comfort:4}]
+});
+const alcohol341={lager:1,wine:1.2,whiskey:2},LIMIT341=.08,MINOR341=.02;
+const shelves341={bodega:['lager','wine'],market:['lager','wine','whiskey'],forecourt:['lager'],diner:['lager','wine'],harbor:['lager']};
+const bac341=(a=p)=>a?.bio?.bac341||0;
+const limit341=(a=p)=>a.f.age<21?MINOR341:LIMIT341;
+function mass341(f){const h=cl(f.height>1.35?f.height/1.72:f.height||1,.8,1.25);return cl(70*h*h*(f.gender==='woman'?.88:f.gender==='man'?1.06:.97),44,125)}
+function perDrink341(f){return 14/((f.gender==='woman'?.55:f.gender==='man'?.68:.615)*mass341(f)*1000)*100}
+// Shops only offer alcohol to an adult who is not already visibly drunk.
+function stock341(id,goods){
+ const add=shelves341[id];if(!add||!p||p.f.age<21||bac341()>=.15)return goods;
+ return goods.concat(add.filter(k=>!goods.includes(k)))
+}
+function drink341(k,a=p){
+ const n=alcohol341[k];if(!n)return;
+ const b=a.bio,room=Math.max(0,.36-(b.bac341||0)-(b.gut341||0));
+ b.gut341=(b.gut341||0)+Math.min(room,n*perDrink341(a.f)*(a.need.food>60?.85:1));
+ b.rounds341=(b.rounds341||0)+n;
+ if(a===p){useHands('sip',2.15);stress(-2-n);if(car()&&atWheel())toast('Open container at the wheel.','var(--gold)')}
+}
+// Called for every person on every step of the city clock. dt is in hours.
+function sober341(a,dt){
+ const b=a.bio;if(!b||!a.need)return;
+ if(b.warned341>0)b.warned341=Math.max(0,b.warned341-dt);
+ if(b.hang341>0){b.hang341=Math.max(0,b.hang341-dt);if(!b.hang341&&a===p)toast('The hangover has passed.','var(--green)')}
+ if(!(b.bac341>0)&&!(b.gut341>0))return;
+ const take=(b.gut341||0)*cl(dt/(a.need.food>60?1:.5),0,1);
+ b.gut341=(b.gut341||0)-take;if(b.gut341<.0004){b.bac341=(b.bac341||0)+b.gut341;b.gut341=0}
+ b.bac341=Math.max(0,(b.bac341||0)+take-.015*dt);b.peak341=Math.max(b.peak341||0,b.bac341);
+ a.need.water=cl(a.need.water-dt*b.bac341*70,0,100);a.need.bladder=cl(a.need.bladder-dt*b.bac341*90,0,100);
+ if(b.bac341>=.25){a.hp=cl(a.hp-dt*6,1,100);if(!b.sick341){b.sick341=true;moodlet('unwell','I drank far too much.',5,70,a,true)}}
+ else if(b.bac341>=.15&&!b.dizzy341){b.dizzy341=true;moodlet('unwell','The room is spinning.',3,52,a)}
+ if(b.bac341<=0&&!b.gut341){
+  if(b.peak341>=.1){b.hang341=cl(b.peak341*55,5,12);changeNeed({water:-18,energy:-12,comfort:-10},a);moodlet('unwell','Hangover. Water and rest will help.',6,58,a,true)}
+  b.peak341=0;b.rounds341=0;b.sick341=b.dizzy341=false
+ }
+}
+const tier341=v=>v<=0?'Sober':v<.02?'Trace':v<.05?'Light':v<.08?'Impaired':v<.15?'Over the limit':'Heavily intoxicated';
+function alcoholText341(a=p){
+ const b=a.bio,v=bac341(a),hours=v>0?v/.015:0;
+ return v>0||b.gut341>0?v.toFixed(3)+' · '+tier341(v)+(b.gut341>.002?' · still rising':' · clear in about '+(hours<1?Math.ceil(hours*60)+' min':hours.toFixed(1)+' h')):b.hang341>0?'None · hangover '+b.hang341.toFixed(1)+' h':'None'
+}
+// Steering drifts with impairment. Nothing below 0.03; strong above 0.15.
+function sway341(){
+ const v=bac341();if(v<.03)return 0;
+ const amp=cl((v-.03)*4.2,0,.5);return amp*(sin(worldTime*1.31)*.6+sin(worldTime*.47+1.7)*.4)
+}
+// A patrol that watches an impaired driver long enough sees the weaving.
+function weave341(c,dt,mine){
+ if(!mine||bac341()<.06||abs(c.s)<4){if(c)c.weave341=0;return ''}
+ c.weave341=(c.weave341||0)+dt*cl((bac341()-.03)*10,.3,1.6);return c.weave341>2.2?'Weaving':''
+}
 const recipes=[
 ['Harbor chowder',['fish','dairy','veg'],80,'calm'],['Sunrise skillet',['protein','veg','spice'],88,'energized'],['Fruit parfait',['fruit','dairy','grain'],67,'happy'],['Garden flatbread',['grain','veg','dairy'],75,'inspired'],['Pier tacos',['fish','grain','spice'],85,'confident'],['Palmera bowl',['grain','protein','veg'],92,'focused'],['Spiced fruit tart',['fruit','grain','spice'],74,'affectionate']
 ,['Cinnamon lassi',['fruit','dairy','spice'],59,'calm'],['Dockside rice',['fish','grain','veg'],87,'focused'],['Breakfast melt',['protein','grain','dairy'],78,'happy']
@@ -7199,7 +7273,7 @@ return{x:l.x+(d.i%3-1)*2.1,z:l.z+(l.v<0?-1:1)*(1.7+d.i%2*1.4)};
 function actor(id,f,day=1,free=false){
 const n={};for(let k in NEEDS)n[k]=k==='room'?78:k==='food'?83:92;
 let sk={};for(let k in SKILLS)sk[k]=0;
-return{id,headspace:readMind51(),workbook:readWork50(),f:profile(f),...SPAWN,a:2.792,lot:'',ride:0,hp:100,armor:0,need:n,skills:sk,bio:{stress:15,stamina:100,debt:0,digestion:12,immunity:86,ill:0,sleep:7.5,todaySleep:0,cycleOffset:Math.floor(rnd(0,28)),fitness:(trainingLevels[f.training]||trainingLevels.regular)[1],ageDays:0,caffeine:0,sore:0,injury:0,nutrition:72,exposure:0,wet:0,swim:f.background==='lifeguard'?65:f.trait==='athlete'?32:16,load:12,alert:83,battery:84},perks:[],xp:0,gauge:46,wishes:makeWishes(day,f.asp,[],free),fears:[{i:0,done:false},{i:2,done:false}],moods:[],mem:[],job:null,q:[],visit:0,where:'',lastAuto:0,flavor:'',outfits:[],routine:0,purse:125,interestXP:0,lifeGoal:false};
+return{id,headspace:readMind51(),workbook:readWork50(),f:profile(f),...SPAWN,a:2.792,lot:'',ride:0,hp:100,armor:0,need:n,skills:sk,bio:{stress:15,stamina:100,debt:0,digestion:12,immunity:86,ill:0,sleep:7.5,todaySleep:0,cycleOffset:Math.floor(rnd(0,28)),fitness:(trainingLevels[f.training]||trainingLevels.regular)[1],ageDays:0,caffeine:0,bac341:0,gut341:0,peak341:0,rounds341:0,hang341:0,warned341:0,sore:0,injury:0,nutrition:72,exposure:0,wet:0,swim:f.background==='lifeguard'?65:f.trait==='athlete'?32:16,load:12,alert:83,battery:84},perks:[],xp:0,gauge:46,wishes:makeWishes(day,f.asp,[],free),fears:[{i:0,done:false},{i:2,done:false}],moods:[],mem:[],job:null,q:[],visit:0,where:'',lastAuto:0,flavor:'',outfits:[],routine:0,purse:125,interestXP:0,lifeGoal:false};
 }
 function makeCar(id,type,x,z,a,col,ownCar=false){return{id,type,x,z,a,col:col||pick(paints),own:ownCar,hp:100,fuel:100,s:0,tune:0,ai:false,stolen:false,ix:0,iz:0,d:0,cruise:11,removed:false,loan:false,km:0,service:100,stored:false,mods:{engine:0,tires:0,armor:0,audio:0,spoiler:false}}}
 function initialCars(seed){
@@ -7338,7 +7412,7 @@ met:!!r.met,last:num(r.last,-100),lastType:text(r.lastType),repeat:int(r.repeat)
 if(arr(raw.cars).length>0){
 const ids242=new Set();g.cars=[];for(let [i,v] of raw.cars.slice(0,900).entries()){
 if(!v)continue;let c=makeCar(int(v.id,i+1,1),int(v.type,0,0,CAR.length-1),num(v.x??v.pos?.x,SPAWN.x,WORLD_MIN-224,OUTER_LIMIT),num(v.z??v.pos?.z,SPAWN.z,WORLD_MIN,OUTER_LIMIT),num(v.a??v.angle),isColor(v.col||v.color)?v.col||v.color:paints[4],!!(v.own||v.owned));
-for(let k of ['ai','stolen','removed','loan','stand','patrol','vacant','serviceRide','transient'])c[k]=!!v[k];
+for(let k of ['ai','stolen','removed','loan','stand','patrol','vacant','serviceRide','transient','hot342'])c[k]=!!v[k];
 if(c.ai&&c.removed&&v.offShift61&&!c.own&&!c.stolen&&!c.loan)c.offShift61=true;
 if(v.driver){c.driver=profile(v.driver);factory147.set(c.driver,JSON.stringify(seedDriver147(c,g.seed)))}c.pilot=civicKeyText(v.pilot);c.booking=int(v.booking);c.returnKey=civicKeyText(v.returnKey);c.takenUntil=num(v.takenUntil);c.wasStand=!!v.wasStand;
 c.salt=num(v.salt,0,0,120);c.flooded=!!v.flooded;
@@ -7424,7 +7498,7 @@ if(raw.duty159)g.duty159=raw.duty159;if(raw.seat244)g.seat244=raw.seat244;return
 const factory147=new WeakMap();
 function savedCar147(c){
  const v={id:c.id,type:c.type,x:c.x,z:c.z,a:c.a,col:c.col,ix:c.ix,iz:c.iz};
- for(const k of ['own','ai','removed','stolen','stand','vacant','stored','patrol','loan','transient','serviceRide','offShift61','wasStand','local88','flooded','pilot','booking','returnKey','takenUntil','salt','claim','deck88','build','dust','tune','km','s','d','cruise'])if(c[k])v[k]=c[k];
+ for(const k of ['own','ai','removed','stolen','stand','vacant','stored','patrol','loan','transient','serviceRide','hot342','offShift61','wasStand','local88','flooded','pilot','booking','returnKey','takenUntil','salt','claim','deck88','build','dust','tune','km','s','d','cruise'])if(c[k])v[k]=c[k];
  for(const k of ['hp','fuel','service'])if(c[k]!==100)v[k]=c[k];
  if(c.mods&&(c.own||Object.values(c.mods).some(Boolean)))v.mods=c.mods;
  if(c.own&&c.cargo)v.cargo=c.cargo;
@@ -7743,7 +7817,7 @@ function day322(a,d,h,sleep){
  const dock=home&&!journeys65.has(a)&&!a.ride&&(sleep||b.charge<37)||a.where===d.work&&!a.ride&&b.charge<9&&!d.guard;
  const speed=handsetModels[b.phone][4];b.charge=cl(b.charge+h*(dock?26/speed:-(sleep?.31:1.74/Math.sqrt(speed))),0,100);
  if(!G.flags.motives)return;
- b.soil+=h;
+ if(!setAside335(a))b.soil+=h;
  if(b.soil>=.16){const cloth=linen79(a).pieces[worn96(a)]??={use:0};soil183(a,cloth,b.soil,sleep);b.soil=0}
  if(b.bought!==G.day&&!journeys65.has(a)&&!a.ride&&(home||['bodega','market','cafe','diner','commons'].includes(a.where))&&!sleep&&(!b.water||!b.snack)){
   let receipt=0;
@@ -8746,6 +8820,7 @@ return v
 }
 function lifeTick(dt,sleeping=null){
 for(let a of people()){
+sober341(a,dt);
 if(a.down||a.ward||detained(a))continue;
 let isHome=G.house.includes(a.id),sl=a===sleeping;
 updateFeeling(a,dt,sl);
@@ -8820,7 +8895,7 @@ if(!(bag[k]>0))return;
 if(bottleStages.includes(k))return sipBottle(k,bag,vehicle);
 if(vehicle&&!canReachCar(vehicle))return;if(isSupply(k))return openSupplies(k,bag);if(['fish','groceries'].includes(k)&&holdsKey(p.lot)&&bag===G.inv)return unpackInDorm(k);if(['fish','groceries','petfood'].includes(k)&&!atShelf())return toast('Visit your home first.');
 let d=ITEMS[k],c=vehicle||car()||nearestCar(7);
-if(d[3]){changeNeed(d[3]);if(k==='coffee')p.bio.caffeine+=4;if(k==='tea'){stress(-23);p.bio.sore=Math.max(0,p.bio.sore-3)}if(['fruit','meal','wrapMeal','bowlMeal','smoothie'].includes(k))p.bio.nutrition=cl(p.bio.nutrition+16,0,100);if(k==='soda')p.bio.nutrition=cl(p.bio.nutrition-4,0,100);if(k==='meal')moodlet('happy','That hit the spot.',3,31)}
+if(d[3]){changeNeed(d[3]);drink341(k);if(k==='coffee')p.bio.caffeine+=4;if(k==='tea'){stress(-23);p.bio.sore=Math.max(0,p.bio.sore-3)}if(['fruit','meal','wrapMeal','bowlMeal','smoothie'].includes(k))p.bio.nutrition=cl(p.bio.nutrition+16,0,100);if(k==='soda')p.bio.nutrition=cl(p.bio.nutrition-4,0,100);if(k==='meal')moodlet('happy','That hit the spot.',3,31)}
 else if(k==='med'){if(careOf(p)){toast('Your care team has already supplied treatment.');return}p.bio.injury=Math.max(0,p.bio.injury-4);p.hp=cl(p.hp+45,0,100);p.bio.ill=Math.max(0,p.bio.ill-7)}
 else if(k==='kit'||k==='fuel'){if(footPowered(c)&&k==='fuel')return toast('This ride is human powered.');if(!c){toast('Stand near a vehicle first.');return}if(k==='kit'&&c.hp>=100||k==='fuel'&&c.fuel>=99.9){toast(k==='kit'?'No repairs needed.':electric(c)?'Already fully charged.':'The tank is full.');return}if(unsafe289(c))return toast('Wait for the all-clear before servicing this vehicle.');if(k==='kit'){if(inSalt(c)){toast('The vehicle needs a tow and a dry engine first.');return}repair290(c,65);skill('mechanic',.32)}else c.fuel=100}
 else if(k==='groceries'){for(let j of ['grain','veg','protein'])G.pantry[j]++;toast('Groceries unpacked into the pantry.')}
@@ -10291,6 +10366,59 @@ $('panel').addEventListener('change',e=>{
 let el=e.target;if(el.dataset.change===undefined)return;if(el.type==='color'&&current()?.id==='look')return redraw(true);if(el.tagName==='SELECT'||el.type==='checkbox')handlers[+el.dataset.change]?.(el.type==='checkbox'?el.checked:el.value,el)
 });
 $('overlay').addEventListener('click',e=>{if(e.target===$('overlay')&&current()?.id!=='over')back()});
+// Project download in the debug menu. The hosted game fetches a zip that the build wrote beside
+// it (scripts/project-zip.mjs) and checks its size and SHA-256 before saving it. The offline copy
+// of the game does not carry the project: it would add over 20 MB to every copy.
+const project343={info:null,state:'',note:''};
+const projectFile343=name=>'/'+name;
+const mb343=n=>n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB';
+const projectOpen343=()=>['debug','project343'].includes(current()?.id);
+async function projectInfo343(){
+ if(standalone206||project343.info||project343.state)return;
+ project343.state='asking';
+ try{
+  const reply=await fetch(projectFile343('out-on-parole-project.json'),{cache:'no-cache'}),d=reply.ok?await reply.json():null;
+  if(!d||!Array.isArray(d.packs)||!d.packs.length||d.packs.some(k=>typeof k.sha256!=='string'||!(k.bytes>0)||!/^out-on-parole-project[\w-]*\.zip$/.test(k.file)))throw Error('No archive');
+  project343.info=d;project343.state=''
+ }catch{project343.state='missing'}
+ if(projectOpen343())redraw(true)
+}
+async function projectDownload343(id){
+ const d=project343.info?.packs.find(k=>k.id===id);if(!d||project343.state==='loading')return;
+ project343.state='loading';project343.note='Downloading '+mb343(d.bytes)+'…';if(projectOpen343())redraw(true);
+ try{
+  const reply=await fetch(projectFile343(d.file),{cache:'no-cache'});if(!reply.ok)throw Error('Unavailable');
+  const data=new Uint8Array(await reply.arrayBuffer());
+  // Never save a page shell or a cut-off reply as if it were the archive.
+  if(data.length!==d.bytes||data[0]!==80||data[1]!==75)throw Error('Incomplete');
+  let checked=false;
+  if(window.crypto?.subtle){
+   const sum=[...new Uint8Array(await crypto.subtle.digest('SHA-256',data))].map(b=>b.toString(16).padStart(2,'0')).join('');
+   if(sum!==d.sha256)throw Error('Changed');checked=true
+  }
+  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type:'application/zip'}));
+  link.download=d.name;link.href=url;document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  project343.note='Saved '+d.name+' · '+mb343(d.bytes)+(checked?' · checksum matches':' · size matches');project343.state=''
+ }catch{project343.note='Could not save the complete project. Try the download again.';project343.state=''}
+ if(projectOpen343())redraw(true)
+}
+function projectView343(){
+ const game=btn('Download game · one HTML file',()=>downloadGame({preventDefault(){},currentTarget:document.createElement('a')}),'',false,'download');
+ if(standalone206)return `<div class="box"><h3>Project files</h3><p>This offline copy is the game on its own. The project files it was built from are downloaded from the hosted game, in this same menu. They are left out of this file because they would add over 20 MB to every copy.</p><div class="actions">${game}</div></div>`;
+ projectInfo343();
+ const d=project343.info;
+ if(!d)return `<div class="box"><h3>Project files</h3><p>${project343.state==='missing'?'No project archive was published with this copy of the game.':'Looking for the project archive…'}</p><div class="actions">${game}</div></div>`;
+ const all=d.packs[0],busy=project343.state==='loading';
+ return `<div class="box"><h3>Project files</h3><p>The loose-file build environment this game is made from, with the Memory notes, as one compressed zip. Unzip it, run <b>npm install</b> and <b>npm run release</b>, and it rebuilds this game.</p>
+<div class="stats">${stat('Build',esc(d.label.replace('Version ','')))}${stat('Files',all.files.toLocaleString('en'))}${stat('Unpacked',mb343(all.unpacked))}${stat('Download',mb343(all.bytes))}</div>
+${d.packs.map((k,i)=>`<div class="listrow"><div><b>${esc(k.title[0].toUpperCase()+k.title.slice(1))}</b><br><small>${esc(k.note)} ${k.files.toLocaleString('en')} files.</small></div><div style="flex:0 0 auto">${btn('Download · '+mb343(k.bytes),()=>projectDownload343(k.id),i?'small':'small primary',busy,'download')}</div></div>`).join('')}
+<p role="status" aria-live="polite"><small>${esc(project343.note)}</small></p>
+${all.groups.map(g=>`<div class="listrow"><div><b>${esc(g.name)}</b><br><small>${esc(g.what)}</small></div><div style="flex:0 0 auto;text-align:right"><small>${g.files.toLocaleString('en')} ${g.files===1?'file':'files'}<br>${mb343(g.bytes)}</small></div></div>`).join('')}
+<p><small>Left out to keep it small: ${d.left_out.map(esc).join('; ')}.</small></p>
+<div class="actions">${game}</div></div>`
+}
+V.project343=()=>panel('Project files','Developer download',projectView343(),btn('Back',back,'fill'),'narrow','tool');
 const stopAliases={
   home:'home my house apartment sleep',college:'college university campus school education',clinic:'clinic hospital doctor medical health meds treatment cosmetic plastic surgery face surgeon laser hair removal',office:'parole appointment vance check in',station:'police cops jail',benchHall:'court hearing',county:'prison visitation',
   service:'mechanic car repair auto shop service',paint:'respray mechanic car repair auto shop tune',dealer:'new cars car dealership showroom car shop',taxi:'taxi cab',forecourt:'gas station fuel petrol electric ev charger charging',
@@ -10708,7 +10836,7 @@ function debugStart(o){
   if(load)loadGame(slots);else{const model=profile(o.fromCreate?draft:undefined);startWorld(newState(model,'free',o.fromCreate?draftFlags:opt.flags))}
   if(playing){tools108=true;show('debug',{tab:'player'})}
  }
- return panel('Debug menu','Palmera City',`<p>Choose a life to edit. Your temporary cheats end when you leave that game.</p><div class="stack">${slots?tile('folder','Continue & edit','Open the last autosave',()=>open(true)):''}${tile('play','Start free life',o.fromCreate?esc(draft.name)+' · use this character':'Start a new sandbox',()=>slots?confirmBox('Start free life?','Replace the autosave? Manual saves are kept.',()=>open(false),'Start'):open(false))}</div>`,btn('Close',back,'fill'),'narrow','tool')
+ return panel('Debug menu','Palmera City',`<p>Choose a life to edit. Your temporary cheats end when you leave that game.</p><div class="stack">${slots?tile('folder','Continue & edit','Open the last autosave',()=>open(true)):''}${tile('play','Start free life',o.fromCreate?esc(draft.name)+' · use this character':'Start a new sandbox',()=>slots?confirmBox('Start free life?','Replace the autosave? Manual saves are kept.',()=>open(false),'Start'):open(false))}${tile('download','Project files','Download the build environment and the Memory notes',()=>show('project343'))}</div>`,btn('Close',back,'fill'),'narrow','tool')
 }
 let editBindings=[];
 function editValue(obj,key,label,max=100,min=0,precision=0){
@@ -10751,6 +10879,7 @@ V.debug=o=>{
   html=`<div class="debug-split"><div><h3>Quick actions</h3><div class="cheat-quick">${quick('+$10,000',()=>G.cash=Math.min(1e9,G.cash+10000),'money')}${quick('Full recovery',()=>debugRestore(p),'care')}${quick('Max needs',()=>{for(let key in p.need)p.need[key]=100;p.bio.battery=100;p.bio.stamina=100},'heart')}${quick('Max skills',()=>{for(let key in SKILLS)p.skills[key]=10},'trophy')}${quick('All perks',()=>p.perks=Object.keys(PERKS),'star')}${quick('Clear bills',()=>{G.bills=0;recordOf(p).debt=0},'file')}</div><h3>Current life</h3>`+
    grid(editValue(G,'cash','Cash',1e9)+editValue(G,'bank','Bank',1e9)+editValue(G,'bills','Bills',1e9)+editValue(G,'score','Score',1e9)+editValue(p,'hp','Health',100,1)+editValue(p,'xp','Aspiration XP',1e8)+editValue(p.f,'age','Age',99,18)+editValue(G,'rep','Reputation',100,-100)+editValue(p,'gauge','Aspiration'))+
    `</div><div class="box"><h3>Session cheats</h3>${session('Unlimited money','rich')}${session('Invincibility','safe')}${session('Unlimited stamina','stamina')}${session('Keep needs full','needs')}${session('Keep phone charged','power108')}${session('No stress','calm108')}${session('Freeze city clock','clock')}${session('Unlimited fuel / charge','fuel')}${session('No vehicle wear','condition')}${btn('Disable all cheats',()=>{cheats={};redraw(true)},'small fill')}</div></div>`
+ }else if(t==='project343'){html=projectView343()
  }else if(t==='laundry218'){html=cheats218(quick,session)
  }else if(t==='values'){
   const a=G.people[o.who]||p;
@@ -10777,7 +10906,7 @@ V.debug=o=>{
   if(G.uni)html+='<hr><h3>Westgate University</h3>'+grid(editValue(G.uni,'credits','Credits',999)+editValue(G.uni,'prep','Preparation')+editValue(G.uni,'standing','Standing')+editValue(G.uni,'balance','Tuition due',600));
   html+='<hr><h3>Progress</h3>'+grid(editValue(G.stat,'earned','Earned',1e9)+editValue(G.stat,'fares','Rides',1e6)+editValue(G.stat,'wishes','Wishes',1e6))
  }
- return panel('Debug menu',esc(p.f.name)+' · '+short227(G.day)+' · '+clock(G.h)+' · '+money(G.cash),tabs({player:'Player',values:'Characters',world:'World',inventory:'Items',laundry218:'Laundry',auto:'Vehicles',progress:'Progress',studio108:'Studio'},t,k=>{o.tab=k;redraw()})+html,`<small>Edits apply live. Cheats reset on load.</small><div class="flex">${btn('Save game',()=>saveGame(),'small',false,'save')}${btn('Done',back,'primary')}</div>`,'debug-tools','tool')
+ return panel('Debug menu',esc(p.f.name)+' · '+short227(G.day)+' · '+clock(G.h)+' · '+money(G.cash),tabs({player:'Player',values:'Characters',world:'World',inventory:'Items',laundry218:'Laundry',auto:'Vehicles',progress:'Progress',studio108:'Studio',project343:'Project'},t,k=>{o.tab=k;redraw()})+html,`<small>Edits apply live. Cheats reset on load.</small><div class="flex">${btn('Save game',()=>saveGame(),'small',false,'save')}${btn('Done',back,'primary')}</div>`,'debug-tools','tool')
 };
 function titleTools(){
 $('tools').innerHTML=`<button type="button" id="backups181" title="Export or import Satchel backups">${ic('cloud',18)}<span>Backups</span></button><button type="button" id="download-game" title="Full offline game · one HTML file with graphics, music and voices">${ic('download',18)}<span>Download game</span></button><button class="iconbtn" id="mute-title" aria-label="Toggle sound">${ic(opt.muted?'mute':'sound')}</button><button class="iconbtn" id="full-title" aria-label="Fullscreen">${ic('full')}</button>`;
@@ -11660,7 +11789,7 @@ function changeLook(){
   advance(duration);if(changed183)freshLook183(p);saveTimer=42;wearFeel97(p);
   toast(service?service.label+' · '+money(cost.total):cost.total?'Added to wardrobe · '+money(cost.total):'Look updated','var(--green)')
  },place);
- if(p.q[0])p.q[0].changing=f
+ if(p.q[0])setChange336(p.q[0],f)
 }
 function wardrobeLink(){return tile('shirt','My wardrobe',rack96().look.length+' outfits · '+footwear[p.f.shoes][0]+' · Browse looks',()=>openLook(),'',!!p.ride||!!G.heat||inFacility()||!!p.q.length)}
 V.look=o=>{
@@ -11902,7 +12031,7 @@ function wearFeel97(a){const t=piece97(a);if(!t)return;
 }
 function finish97(f,hip,waist,should,w,wide,preview){
  const b=preview?current()?.arg:null;
- const t=b?.model97===f?b.finish97:preview&&current()?.id==='look'?match96(f,'look'):piece97(faceActors.get(f));
+ const t=b?.model97===f?b.finish97:preview&&current()?.id==='look'?match96(f,'look'):f.try334!==undefined?f.try334:piece97(faceActors.get(f));
  if(!t||t.model!==f.look||!t.trim&&t.condition>42)return;
  const col=f.pal.accent;
  if(t.trim===1)clothBand(hip+.008,hip+.056,.251*wide,.19,.242*wide,.187,col);
@@ -12350,7 +12479,7 @@ deep:`<h2>Tailoring &amp; dye</h2><p>Visit a clothing shop for the workbench, to
 home:`<h2>Satchel backups</h2><p>Backups on the title screen and Save game use the same slots. Choose a full profile or individual parts, then upload the .bag to your in-game drive. Download it from the uploaded file. FruitCloud and Droid Link include separate drive space. Open Cloud → Storage plans to check usage, compare monthly or annual plans and change renewal. Nimbus is a separate weekly plan for cross-platform copies. Expired storage never deletes a file; download or clear space before the next upload. Nimbus Desk keeps a separate folder for the title screen. Each slot, current session, preference set and named profile is a separate .identity inside it. Import the archive or select individual files. Older JSON saves still work. Review destinations before replacing a slot. Get Satchel in your phone store or computer Software to create archives on a device. Copy files between matching platforms through FruitCloud or Droid Link. Use Nimbus for transfers across platforms. These are simulated services in this browser, not online backups. Download a copy before clearing browser data.</p><h2>Workbench</h2><p>Place a workbench at home in Build &amp; Buy. Salvage scrap once per household each day. Turn spare parts into a vehicle repair kit or a bookcase, or recover parts from a kit. Work from your bag and home shelves. New furniture goes into storage, ready to place.</p><h2>On the floor</h2><p>Check the ticket at the diner, bistro or repair shop. Your decisions affect the handoff and bonus. Finish a kitchen ticket with three good decisions to learn that recipe at home. Workplace supplies are separate.</p><h2>Cooking at home</h2><p>Use a stove or fridge and pick three portions. Check Recipes for combinations. Dorm kitchens use your bag instead of the pantry. Choose a technique during prep. Your skill, timing and appliance condition affect the result. Make two servings to eat one and chill the other, or save both. The fridge holds six portions. Watch the use-by dates, especially after an outage.</p><h2>Secondhand goods</h2><p>At Pawn Kings, bring unused jewelry, tools or a spare phone, or arrange pickup from furniture storage. Compare a sale with a seven-day loan. Check your claim slips in Inventory or Calendar. Allow time to finish at the counter before closing. A closed ticket shows any fees you paid. If an unclaimed item is still on the shelf, use the ticket to find its exact tag. Phones are wiped on release. Unclaimed goods go on sale instead of leaving a debt.</p><h2>Meet the neighbors</h2><p>Ask a passerby where they’re headed, or open Talk → Your plans today. Ask for a local favorite to mark a place. Friends and neighbors can remember suggestions and tell you how a visit went. Schedules and autonomy control independent trips. For longer trips, neighbors compare the fare, wait and walk to each stop. Ask someone at a shelter how the bus is running. Transit → Lines shows numbered buses, boarding, traffic holds and seat availability. Choose a bus number to see its next stops, times and connections. Delays can change these estimates.</p><h2>Money and shopping</h2><p>Bank → Budget compares the same basket at four stores. A low catch pushes up fish prices. Drought and storm runoff can raise the price of produce. The nightly estimate includes household size, appliances and climate. New property loans charge interest on what you still owe. An existing fixed-fee loan keeps its signed terms. Pay extra from the Mortgage tab, or sell a non-primary property to settle it. Sale proceeds are net of closing costs.</p><p>Phone → Orders reserves store stock. Pay from savings or bring cash. Pick up at the counter or at home within 24 hours. Move ingredients to your pantry at home. Bank branches and outside ATMs handle cash; the app handles investing. Map → Services finds lawyers, real estate agents and branches. For sale shows property prices.</p><h2>Growing a family</h2><p>Visit Household → Family to make a plan. Family milestones run on a shorter timeline than calendar years. Appointments and preparation are in Health and on the calendar. Family plans are opt-in and separate from private time.</p><h2>Property &amp; storage</h2><p>Open Phone → Property. Buy homes, earn rent or business income, or fit out a vacant building. Moving keeps your furniture, shelves and garage. Use Inventory → Bags at home or beside an owned trunk to change. Dropping the bag elsewhere forfeits it and any supplies beyond pocket capacity. Order bags in person at a clothing store; they arrive at home. Pockets vary by outfit. Transfer supplies on your home shelves or at your vehicle.</p><h2>Build & Buy</h2><p>Enter your primary home and press B. Choose an object and select a free tile. Rotate, recolor, move, store or sell existing furniture. Decorate individual floor tiles and repaint walls. Under Surfaces, change the interior doors, cabinet style, hardware and trim together. Pocket doors open as people approach and close behind them. Keep an open path from the front door. In Layouts, Flex homes includes floor plans for two workstations, a workshop, shared bedrooms and compact living. Mirror a layout or add its flooring and paint before installing. Bath suites have a separate shower and tub or two private bathrooms. Fit a sink against an outside wall in an enclosed bathroom for a working mirror cabinet. Choose Renovate, open Property or install Plumbline on a phone or computer to plan work on each floor. Draw a partition from one cell to another. Fit doors through the wall and check access before ordering. Drawings save with your game. Choose Select to measure distances, see the clear windows and trace routes. In Finish, pick one tile and choose Fill room to stop at partitions and doorways. Keep a service aisle in front of appliances and leave a wall pocket beside sliding doors. Visit that floor to start installation. A crew is required for permanent partitions and utility connections. Upstairs pieces and storage stay with their address.</p><h2>Household</h2><p>Build trust, invite friends over and ask trusted residents to move in. Switch between up to four adults. Each has personal needs, memories, skills and wishes. Household funds and furniture are shared.</p><h2>Relationships</h2><p>Residents have daily schedules, interests, romantic preferences and long-term trust. Learn what they like. Repeating a conversation gets less effective. Dates, commitment, marriage, adoption, compatible family planning and pet care all have lasting consequences.</p><h2>Cooking</h2><p>Unpack groceries and combine ingredients at the stove. Discover special recipes, grow produce and catch fish at the pier.</p>`,
 work:`<h2>The city</h2><p>Explore the city from Liberty Heights and Motor Mile to the waterfront, find public services and discover neighborhood events. Place markers are color-coded by activity. Select a location on the map to travel or start GPS navigation.</p><h2>Waiting for a start</h2><p>Swipe the month or use the arrows in Calendar. Calendars changes which sources this device displays, not the alerts. Search from the selected date, or use the date in Settings to jump. In Reminders (Tasks on Droid), make a list with the folder button. Add subtasks on separate lines. Check the parent to finish this occurrence; Done can reopen it. Use Plan to reserve a time. Planner on a phone or computer finds openings between events, including travel. Set your hours and commute in Planner settings. Use To plan to reserve a shift or a task. This does not clock you in. Calendar sets the alert; Also set as alarm rings on your active phone, including in Focus. Open Pass time from Pause or the Work calendar shortcut. Select any scheduled start to simulate or wait in place, or stop 15, 30 or 60 minutes early for travel. Press B during a live gig to simulate the remaining set. Choose Wait for shift in Work, Wait for class at Westgate, or a future entry in Calendar. The preview checks food, water, energy, hygiene and restroom access. Pack supplies or take care of the listed need. Wait here follows the city clock in the world; move to interrupt. Simulate uses the same resources. Waiting does not include your commute.</p><h2>Documents and jobs</h2><p>Get a free resident ID at City Hall. Take it to the Social Security Office and check Inventory → Documents. Job openings rotate. Interview at the workplace, then bring your documents back to sign a dated offer. You keep your current job until you sign.</p><h2>Driving privileges</h2><p>Palmera uses fictional city rules. Check your license in Documents. Class D covers passenger cars, M adds motorcycles, B commercial vehicles, and P paid passenger trips. Take theory and a road test at North Quay Driving School, then apply at the DMV. At three settled points driving is suspended for two days. Five points require a fresh test and reinstatement. Keep lights on at night or in rain. An officer who sees a flat tire or broken headlamp can pull you over. The first equipment stop for that car carries a warning; repeats within a week can be cited. Use E to signal and look for a clear curb. During a serious pursuit, a marked police roadblock can close a lane. Slow down and stop before the cones. Drive controls → Tires shows pressure and tread by wheel. Use a station air pump or get out near your own parked car for tire work. A leaking tire needs replacement; body repairs do not fix tires. Never park across a curb cut or in someone else’s driveway. Step out at your garage to put a car away.</p><h2>City elections</h2><p>Get a resident ID at City Hall. File for mayor Monday–Thursday, or vote Friday–Sunday. Ask for support through live conversation topics and debate at the clerk’s desk. Winners set policy for the week and allocate city parking grants in City planning.</p><h2>Outdoor recreation</h2><p>Visit Liberty Track to run timed laps or use the fountain. Find your best times in Fitness. Watch a live dance set at Monarch Pavilion from 17:00, weather permitting.</p><h2>Interior cameras</h2><p>Enter a building in INT for a cutaway of the room. Use the camera button or C to cycle through 3P (follow), 1P (eye level), TOP and INT. Drag to look around. Leaving returns to your outdoor perspective.</p><h2>Around town</h2><p>Open Internet → The Daily Palm to see pop-ups. The Calendar, local paper and events in town use the city clock. Show up before the last half hour to help out. Rain can move an event indoors. After Hours lists cookouts, pool parties and chapter nights. Turn off neighborhood events in Simulation to opt out.</p><p>Use the deck at Palm County Aquatics or Canyon Swim Club. Walk into a lane or start a length from the pool desk. Swim left or right to touch each wall. A full crossing counts as one length. Use Swim a length for help, Shift for extra effort or Exit pool to return to the deck. Buy an outfit at the pool before you get in. Changing into swimwear still requires room for your belongings.</p><h2>North campus &amp; home games</h2><p>Use University → Schedule → North campus or open the campus directory. Weekdays, arrive at the business or film studio between 3:15 and 3:45 PM for an hour-long elective. Rent a room, check out a chapter house or take the field. The main campus is across town; allow time for travel.</p><p>Union Stadium hosts eleven-a-side football with four downs and special teams. Play, practice or compete for Westgate. For the public game find GameDay on your phone, watch at the stadium or follow it on your TV. This is a condensed league, not a regulation broadcast.</p><h2>At the county line</h2><p>Search for Varsity Park, Citrus Grove or Canyon Palms. Route 8 has a roadside sign workshop; the northern fairground hosts the home tailgate. Along the new streets, look for porches, cactus gardens, bungalow courts and apartments for sale. At Union Stadium, use the posted game-day clear zone and park in Varsity South. Palmera City is fictional. The U.S.-style road rules, fines and hearings here belong to the game, not a real jurisdiction.</p><h2>Live play</h2><p>GameDay opens at the current game clock. From start, Replay and Simulate are separate choices. The score follows the ball, not the camera. Use V for a close view, T to change speed. When playing, choose a tactic before the bar fills. Watch how the defense adjusts to repeated calls.</p><h2>Traffic circles</h2><p>Look for a green island on the street map. Yield to vehicles already in the circle, drive counterclockwise, and use the first exit for a right turn, the second to continue ahead, or the third to go left. Signed avenues carry through traffic. Local streets have a slower pace and curbside parking.</p><h2>Palmera expressways</h2><p>The expressway is marked in gold on the city map. Take the left lane under a green sign to climb the ramp, or stay right for local addresses. The fast lanes pass above cross streets. Merge before the next exit, slow down and follow the controls at street level. At a roundabout yield to traffic already circulating and keep the island on your left. No parking or walking on the elevated roads.</p><h2>Cross-town routes</h2><p>Follow Founders Pike from Liberty Heights toward Vista Heights or take Bluff Drive northeast from Downtown. These older diagonal streets cut across the block grid. Follow the double yellow line, yield at the white triangles and keep sidewalks clear. Look for the pale gold roads on your map. Use the side streets to park.</p><h2>Palmera traffic code</h2><p><b>At the wheel</b> · Keep right. Stop behind the white line on red or at a stop sign. Wait for people in the crosswalk and traffic already in the intersection. On red, a right turn after a full stop is allowed only where there’s no <b>No Turn on Red</b> sign and the way is clear. At a traffic circle, yield to drivers already circulating.</p><h2>Neighborhood streets</h2><p>Curving residential streets have two lanes, slower turns and short walks between blocks. On a boulevard use the inner lane to continue, or pull right for a turn. Narrow rear lanes provide access to the shops and courtyards. Yield to pedestrians at the ends of the alley.</p>
 <h2>Neighborhoods</h2><p>On the map, open Districts to compare typical home prices, rents, pay and reported activity. Visit Millhaven’s freight businesses or Redwood Cut’s distribution floor to work a short shift. Arrive on foot during business hours. Your choices affect your pay.</p><h2>Professional sports</h2><p>Open Work → Sports or visit WorkBoard on PalmeraNet. For each sport, submit one Westgate varsity result or two local pick-up games on different days. Register for an evaluation scrimmage, check in at the venue and score 55 or better on the scouting report. Readiness, staff decisions, movement, experience and the final result count. A good performance can earn an offer even in a loss.</p><p>Signing replaces a varsity playing spot, not your degree or day job. Choose a guaranteed appearance rate or a smaller fee with a win bonus. Use the calendar to report before each game. A substitute takes over if you miss a call, leave early or reload during a live game. Simulate to complete the game instead. Rehearse between games to build form. Play four times and reach the championship with at least 50 coach trust for a promotion. Club games never alter public fixtures or bets.</p><h2>Cheerleading</h2><p>Check Work → Cheer for notices or search for cheerleading on PalmeraNet. Palmera Pulse recruits at Iron Tide Gym. Enrolled students find Westgate Spirit through the university portal, Student Union and Fieldhouse. Stay in academic good standing. Graduation or withdrawal ends that place on the team, not your record.</p><p>Learn the counts, choose a position and register for a dated audition. Check in inside the correct training hall and accept the coach’s offer after passing. Rehearse to get on the game roster. The calendar tracks check-in windows and missed calls. Read the halftime score and choose your chant before you take the floor. University service earns campus standing, not a wage.</p><p>After the count-in, tap the lit pad as its ring closes or use the four number keys. One motion per cue. Choose Coach pace or Low impact in Squad. Rehearse the group feature first. Leaving a live set ends the booking without pay.</p>
-<h2>On foot</h2><p>Look for Cormorant Point on the east shore and Rail End Dunes on the south shore. An old freight crossing and a trade arcade now host neighborhood markets. Choose Sights in Maps for directions and weekly activities. Set an alert or reserve time in Planner; visit on foot to take part.</p><h2>Río Palma</h2><p>See Palmera Daily for trail conditions. Follow the blue ribbon across the map to the river bridges, marsh and nature reserves. Visit the trail markers on foot, observe seasonal wildlife and restore a bank. Enter from the edge, wade through the shallows or swim with the current to the sea. Swim to bank assists you to dry ground. Walk and drive over the road bridges, or follow the low path underneath. In deep water vehicles stall and require a tow. Use the two-way parkways at Cedar Run and North Laurel. Keep to the posted speed and yield at the striped crossings. Follow the loop on foot and watch the clearings on either side of the road. Running or revving nearby can send deer and foxes into cover. Approach quietly and use Observe to log a sighting. Collect litter near the trail markers to cut runoff into the bay. Parks & rivers → Field book keeps your latest observation for each species, ranger sightings and a record of the five planting sites. In dry daylight you can restore one plot per day. Walk to the bed and finish planting, then return after rain to check new growth. Rain and tree cover affect runoff, downstream visibility and the bay’s fish population.</p><h2>Coastal weather</h2><p>The coast of the Palmera Federation follows a 112-day seasonal cycle. The hour of sunset, ocean temperature and length of daylight change with the season. A fresh front can bring low marine clouds or a passing shower. Check Palmera Daily before heading out.</p><p>Look in Palmera Daily for a 12-hour forecast. Sea mist, changing cloud cover and showers move in over time. Wet pavement takes a while to dry. Rain affects braking, driving assistants, outdoor activities and what you wear. Weather can be turned off in Simulation settings.</p><h2>Home garage</h2><p>At your garage door, retrieve a stored vehicle to start in the driver’s seat. From either floor, use <kbd>G</kbd>, <kbd>F</kbd> or Household → Home → Home garage. Choose Leave in car or Retrieve only. Arrange a timed pickup to bring a parked vehicle home first. The driveway must be clear of other people, cars and obstacles. Park within the markings to store your vehicle again.</p><h2>Light sparring</h2><p>Visit Iron Tide Gym or Westhaven Recreation for supervised, non-injury point rounds. Use Fitness to find a session. Choose a call on each beat, watch both energy bars and time your selection in the gold band. Finishing adds to your activity log. Leaving early keeps time and energy already spent.</p><h2>Quiet movement</h2><p>Tap Sneak or press X on foot for short, soft steps. Sprinting or jumping ends it. Try the returns cart at Palmera Library. B follows the highlighted shelf, or walk there yourself. Quiet work earns a bonus.</p><p>While sneaking, B also shows choices at participating stores and beside adults on foot. Taking property can affect real stock, personal funds, relationships and legal records. You can repay a loss in Fines &amp; reports → Neighborhoods. It does not erase an incident.</p><h2>Getting around a house</h2><p>Choose Floor plans in a property listing or All objects. Each tab shows the furniture on that level. Select a fixture to inspect it. Inside the house, visit its floor to use it. The Restroom shortcut can take you to a working bathroom on a different floor. Walls and doors are grouped under All objects. Use the stairs inside, or press V to go up and E by the landing to go down. Only the main floor is editable. Moving keeps your furniture. In Build & Buy → Layouts, fit the room to the new frontage to preview a change before paying.</p><h2>Living in the hills</h2><p>Look up “mansion” on the map. Citrus Crest and Arroyo Gates each have four estates with gated parking, a furnished upper floor and a backyard pool. Walk around the house to the deck. Unsold houses offer two-hour tours from 10 AM to 6 PM. Use Upstairs or All objects for the stairs; your Build &amp; Buy furniture stays downstairs. Check After Hours for weekend pool parties.</p><h2>Drive-thru</h2><p>Search the map for “drive thru” to find four restaurants. Enter from the direction of the arrows, stop at the gold circle to order, then drive to the green window. You have 30 city minutes to collect. Pay once at pickup, eat there or pack your food. You can also order from the indoor counter. Search “mall” to find the open-air shops at Canyon Walk.</p><h2>Westgate · Union hour</h2><p>Visit the Student Union between classes. Each chapter hosts a different hands-on project. All students can join the table, even without a membership. Three decisions earn points for your house or the host. The Interhouse Cup counts projects, chapter work and varsity games. It closes Sunday night.</p><h2>Lives around you</h2><p>Residents leave through doors and follow sidewalks, waiting at crossings. On longer journeys, people with the fare can hail a nearby working taxi. Ride and walking destinations survive a save. Outside work and classes, people make plans together. Listen for conversations and ask a friend about their day. Their contact card shows what they have shared. Some couples settle down, share an address and choose to adopt. They manage their own money, not yours. Autonomy, social events, schedules, aging and family settings still apply.</p><h2>How people change</h2><p>Life → Mind shows what is on your mind now. In Patterns, compare starting traits to the small shifts caused by repeated experiences. Take a moment to reflect and choose an intention. Familiar people have their own priorities, capacity and plans. Ask how they are, listen, or give space. Interest is not a promise. Personal boundaries take precedence over attraction.</p><h2>Acting &amp; directing at Founders</h2><p>Open Work → Acting or visit Founders Film Set on foot to see the call board. Walk in from 9 AM through 5 PM, or book today or tomorrow. Check in on foot within 15 minutes of your call. Calendar can take you to the map or let you wait. Waiting never moves you to set. You can act in or direct one production per day. The separate screen test still pays once a day.</p><p>Choose three lines on set. The third directs the ending. Pick a line with E or R. Use Space to simulate remaining lines or X to leave without a fee or credit.</p><p>Work → Directing lists today’s open productions. Walk in at Founders, choose a lead and a co-star, then frame each scene before calling the line. V cycles the camera while on standby. The studio pays a bonus for each requested shot you deliver. Completed performances appear under Acting → My performances. The recorded ending carries across screens and into the next episode. Watching never changes a recording.</p><p>Beacon adds new films and series each city week. Look for the next episode date on the season list. Browse past weeks under Films or Series. Each city has its own lineup. Open Beacon TV from a phone, computer or smart TV. Use Episodes for the full season list. My List, likes and Continue watching follow your selected viewer across devices. Profiles & playback also controls the next-episode countdown. During streaming, tap for the controls, use Space to pause, the left and right arrows to replay or advance a line, or drag the timeline. Finish simulates the remaining city time. Leaving saves your place. A series may finish, be renewed or be canceled. These shows are separate from your Founders Film Set roles.</p><h2>Working in Palmera</h2><p>Work → Career shows openings. Experience in a related role counts in interviews. Use <kbd>J</kbd> to check time worked or clock out early. Movement never ends a shift. On the floor you handle three priorities, a paid break and a handoff. Match the priorities in the daily brief for a bonus. Pay &amp; hours shows real pay, performance, team standing and upcoming shifts. Arrange Saturday cover ahead of time, practice with a mentor on site or take leave. Pushing hard is unavailable when exhausted.</p><h2>Outfits &amp; laundry</h2><p>Open Health → Self-care to check cycle days and daily sets. With monthly rhythms on, one daily set covers changes through midnight. You can use sets yourself or keep automatic care on. If supplies run out during your period, clothes can stain. Mercy General offers a free pack when needed. Change into a spare at home or at Spin Cycle. Each outfit keeps its own stains, odor, wear and moisture. Washing yourself does not wash your clothes. Use a sink for stains and delicate pieces, or load a washer and do something else while it runs. Return to unload, air-dry or start a low-heat cycle. Rain can soak clothes on the line. The indoor rack dries faster with good airflow. Check progress in Life → Needs → Outfits &amp; laundry.</p><h2>PalmeraNet</h2><p>Enter a city address such as workboard.job, or search for places, people, posts and cars. Each tab has its own back and forward history. Use the star to keep a page. Save its address in Jotpad, or reopen a group of tabs on the same device. Try transit.state/b3 for live buses, techrow.geek for software and coast.war for a marine report. Saved sites and history are shared with your other devices. All results are local to your simulated city, including in the offline game.</p><h2>Recovery &amp; coverage</h2><p>Health → Body map shows injuries per region. Sleep, care and rehab take city time. Severe accidents may result in a lasting disability. Mercy offers aid and fitting appointments. Open Health → Medical coverage for individual seven-day policies and claims. This fictional system is separate from vehicle insurance.</p><h2>Water &amp; power</h2><p>Open flow.state in PalmeraNet or check your home menu. Palm Current tracks your use, maintenance and bills. Buy a planter and a seed packet to start a crop. Tend it or order watering from Clover Nursery. Power saver lowers the standing charge. Usage still counts when equipment is on.</p><h2>Getting ready</h2><p>Clothes and accessories are set aside automatically during bathing. The camera pixelates private moments during bathing, dressing and bathroom visits, including in mirrors. Only a temporary, opaque base layer is used while washing. It clears when they finish dressing. Choose a quick rinse, a longer wash or a soak. Cool water preserves the hot supply. Warm water recovers while the power is on. The exhaust fan dries the air for 45 city minutes. Wipe down fixtures when residue builds up. This is separate from repairing a broken fixture. Flow records the water as it runs, even if you stop early. Bathroom visits include washing up at a working basin. Use only skips the handwash. A red latch means another resident is using a private bathroom. Wait for the door to clear or choose another room. At a home vanity, choose a light for the mirror, restock the tray with cleanser and balm, or do a complete skincare routine.</p><h2>Mirrors</h2><p>Choose Look in mirror at a wardrobe or vanity. Eyes uses your first-person field of view. Drag to look around. Step sideways with the arrows, use W/S to move closer or farther and Q/E to turn. The reset arrow centers the view. Try Face and Outfit for a closer look. No phone needed. To keep a photo, choose the camera action at the mirror instead.</p><h2>Camera</h2><p>Pause → Player & household holds your inventory, wardrobe, needs and game progress. On the phone, Clock lists upcoming Calendar alerts. Add a one-time alarm, or select weekdays, a sound and a snooze duration. Alarms use city time and stay on the handset you set them on. A charged phone can wake you even in Focus. While watching live TV, V opens the sound mixer. Use M for mute or [ and ] for volume. Each set remembers its mix. Set the date format under Settings → Display. Choose a picture from Photos or Gallery as your wallpaper. Open your phone → Camera. In a car, stop before using it as the driver. The lens closes when you start moving. As a passenger, look out the side window or turn on Trip strip to combine three moments into one picture. The trip continues while the viewfinder is open. Drag the view to aim, tap to meter light or use the arrow keys. Tap the shutter or press Space. Flip to Selfie, choose a pose or invite someone nearby. The other person can decline. With Street life on, handing your phone to a stranger can mean losing it temporarily. You can still access emergency services.</p><p>Try a mirror shot at your wardrobe or vanity. Find a selfie stick, tripod and compact camera in Accessories at Tech Row. Open the thumbnail to see, download or remove photos. Share a saved photo through Loop. No real-world camera or microphone is used.</p><h2>Messages</h2><p>Tap the pen to choose a resident you know. Write a message or use a suggestion. The + opens photos and public map pins. Open a conversation to pin it or silence its alerts. People can be at work, asleep or taking space. Replies arrive as city time passes. Drafts stay on this device.</p><p>On a computer, open Messages and link your active phone to relay personal texts. MacFruit pairs with FruitOS, Chroma and Fernix with DroidOS, and WinBox with either. Only city notices are visible without a live connection. A paired phone must be charged and on your line.</p><h2>Computers</h2><p>Your active phone stays in a pocket. Pack an extra phone from Home shelves to switch on the go. Stored phones are off: their alarms and downloads do not run. Each computer has its own drive and location. New desktops go to Home shelves. In Inventory → My devices → Computers, choose a desk for setup. A desktop and a notebook can share one desk. Select a mounted computer to walk to it. A packed notebook can run on battery from Seat options, even away from a desk. Use Seat options on a bed for full sleep, shorter rests or the next alarm. Pack a notebook to use it away from home. A boxed tower needs a desk, even when carried. Open Files, Internet, Loop or the software store from the desktop. The launcher also lists installed programs. Switch apps in the dock or taskbar. Drag window titles on a large display. Minimize to keep the page open, or maximize for more space. All windows close when you stop using the computer. Change wallpapers and check storage in System. Computers → Hardware opens the parts configurator. Build a Seedworks tower at Circuit Cityworks. Match power, cooler and memory to the parts you choose. A home workbench and mechanical skill save labor. Notebooks charge at home and run from their battery off site. For mobile internet, share a charged phone’s 5G+ plan. Seedworks systems run Fernix Coast. On a WinBox PC, open Settings → Fernix Coast to install it beside WinBox on the same drive. Finish downloads and save edits first. Keep two separate desks open with 1 and 2 on the top panel. Search installed apps under Fernix. Use System Monitor to manage windows, Seed Depot for downloads, or type help in Terminal. Commands affect only this game.</p><h2>Televisions</h2><p>Open a TV from Home actions or the object itself. Choose Watch TV to join the current broadcast. Local ads run between scenes, marked in gold on the timeline. Switching channels rejoins the station in progress. Tap the picture for the remote. Beacon on demand has no ads. Keep watching rolls into the next show, unless you have a time conflict. Tap Up next to stop at the end of one program instead. Five free stations share the city clock: two film channels, two series channels and Daily Palm News. Use CH − and CH + while watching to switch without rewinding. Guide returns to the listings; Finish watches to the next program. Live TV does not change your Beacon subscription, endings or saved positions. Find forecasts and game schedules under Daily Palm. The local sports window carries one complete game at a time. For simultaneous games use a smart TV or stream on GameDay. The original TV and VistaView also run apps, including Beacon, Soundwave and Photos. The tube and basic LED use an antenna only. Select with touch, or use arrows and Enter. Look in Build &amp; Buy for new sets and radios.</p><h2>Phone controls</h2><p>Tap the status bar or swipe down from it for Control Center or Quick settings. Brightness, Wi-Fi, charging limit and accessories belong to this handset. The media slider follows Soundwave, including the car. Muting keeps your place moving. Pause to hold it. Lift the bottom handle to return.</p><h2>Character voices</h2><p>Generated voices start off. Use Settings → Voices to choose your playback channels. Subtitles, lyrics, music projects and game timing are separate. Choose your register, tone and speech in the creator’s Motion page. Visit Mercy General for voice therapy or a change of register. Completed recordings keep the old performance.</p><h2>Music &amp; radio</h2><p>Tap the car radio for stations and saved music, or cycle with R. Install Soundwave on a phone or visit Palm FM. Link the phone to keep your station. Wear headphones or put in AirBuds to keep listening on foot. Exit without them, or take them off, and playback pauses. Tap Resume to use the phone speaker. Calls, work and live conversations pause personal audio. Soundwave returns to the previous station after a performance. Tune to 90.3 for Open Lines. Local bulletins, callers and comedy take turns. Open Transcript for the full exchange. Use Hear hosts or Mute hosts in Soundwave. Pausing holds your place, including through a save. Voices are synthesized for these fictional shows. Other stations have optional DJ links. Set the natural voice on Appearance → Motion at creation. In Roomtone, Vocals follows your own range. Rehearsal, skill, rest and water affect control. Fit key moves the band to a comfortable register. A master keeps the sound of the day you recorded it. Pick Sung lyrics or Scat, edit words from the voice bank and choose your hook harmony. Play a phrase to hear it, or choose Instrumental to perform on keys. Soundwave has a synchronized lyric sheet. Vocal samples are synthesized. Roomtone has eight tracks, a six-clip library and up to 32 bars. Pick a clip, or select a clip on the arrangement to edit every instance of it. Use Bar mutes for one-off breaks. The keys on Piano roll can record to the closest step. In Beats, tap to cycle through hit, accent and rest. The assistant can create a whole song, new notes, a groove or a mix. Undo before leaving the editor. Save up to six projects in Files, and export a stereo WAV of the arrangement. Export is not a record deal: finish a master in a studio before booking shows. Roomtone is on the computer software store and the studio desk. Use the free phone sketchpad to start. Palm FM offers a free first session, then $45 an hour. Rent a rack at a computer or buy an interface in Work → Music → Studio to record without rental fees. An interface and Wave Plus let you record on the move. Recording costs money; it does not pay a wage. Open a master to distribute independently or share streaming income with Daylight. At a gig, walk to the stage mark first. Vocals use a hand mic, while instrumental arrangements are performed on keys. You can still rotate the camera during a set. Rehearse before shows, order merchandise and check Briefs for licensing jobs, including the soundtrack for Second Set. Access your statements in Studio.</p><h2>Life online</h2><p>Press P for Internet, Loop and Beacon TV. Search Palmera’s own network or use the browser on a PC. Everything lives in the save. Loop posts, photos and replies are visible only to simulated residents. Follow a profile, post an update or check Activity later. A story disappears after 24 city hours.</p><p>Orchard Mobile stocks FruitOS and Orchard computers. Find DroidOS handsets at Circuit Cityworks and Byte &amp; Co. Use Devices for cloud settings and cross-device notes. Same-platform setup restores apps and preferences by default, subject to storage. Accessories stay with the original phone.</p><p>Use the TV at home or open Beacon TV on your phone or computer. Some series need Beacon+, paid with game cash. Stop a program and resume on another screen. Visit Founders Film Set to join the cast.</p><h2>Motor parks</h2><p>Find North Quay Motor Park under Sights. Use the paddock, then pull up to the checkered stripe for a manual time trial. At the Founders Film Set, try a screen test before the evening program. Sundown Drive-In seats walk-ins and parked drivers from 18:00. Start the 75-minute short by 22:45 and choose the ending. Try the front row or a lawn seat for a clear view.</p><h2>Palmera Fire &amp; Rescue</h2><p>Use Contacts → Services or Emergency → Fire &amp; Rescue to find Station 4 downtown. Visit the counter to attend a response drill or apply for a paid watch. During a drill, report on the training radio and meet the crew on the blue pad.</p><p>With breakdowns enabled, worn electrical equipment and severe wrecks can start fires. Leave, move clear and report the fire through Emergency. Wait for the all-clear before repairs. Check the alarm from home in the Safety tab.</p><h2>Driver mode</h2><p>Use V → Driver mode or launch it on your phone. Pair while parked or fit a DashPlay cable, then use the car screen to set your destination and control Soundwave. Driving Focus silences Calendar previews, not the receipts. A connected phone does not steer or brake.</p><h2>Driving to a destination</h2><p>In a car, set GPS on the map and choose Focus on the road. Your character follows the route, or can move forward one block or park nearby. Relaxed, City and Posted follow road rules. Relaxed starts and brakes gradually. City balances pace and comfort. Posted follows higher limits and spends attention faster. A comfortable, well-serviced car and practice extend your range. A quiet day, a less crowded route and good weather help. Changing pace or switching assistance applies on Resume without restarting your route. Attention tracks active city minutes and blocks driven, whichever runs out first. At the county line, orange barriers mark the closed road ends. Slow down and tap the orange diamonds in Maps or use Detour map near the site for the next open cross street. The map estimates your parking time from the actual turns, lights and limits. Driver focus depends on blocks traveled, pace, waiting in traffic, grip, your condition and driving skill. Relaxed saves focus per block but takes longer, so hunger and sleep still follow the city clock. Amber shows where you may run out of focus. Open the driving settings during a long trip and choose Pull over to keep your destination and look for a legal place to rest. Intersections, weather, night driving, lost sleep and wear have a cost. Stopped traffic takes less attention. Pushing on past fatigue can cost Fun and increase stress. If a break is due, finish the current leg, then park and use the 30-minute break or spend time off the road before another GPS focus drive. Steering and supervising Auto Drive are not breaks. Obstacles, Auto Drive, and parking controls remain separate. With practice, your character can travel farther without fatigue. The route preview shows the cost. Rush only presses ahead on clear streets and slows down around patrols. Panic ignores signs, lights and speed limits. Both can earn tickets. Physical obstacles, weather and pedestrians still matter. Auto Drive, parking and short maneuvers never use these risky modes. Pick a curb, lot or home driveway. Meter rules still apply.</p><p>Voltra Arc S and Rivora Ridge X have supervised Auto Drive. In suitable conditions the EV follows a mapped road route without the focus penalty. Stay ready to resume driving at a handoff. It cannot steer into a private driveway or choose a stall. The car’s Auto gear is only a transmission setting.</p><p>Speed caps never override street limits. Use [ and ] to adjust your cap. Take the wheel with movement or braking, or select Take over. Neither mode skips time or completes a road test or race.</p><h2>On the road</h2><p>Drive controls include power, your trip meter, wipers in first-person rain and regenerative braking on EVs. Set optional hotkeys in Settings. Watch for 15 mph campus pickup signs. Palmera rules are fictional, not legal advice.</p><h2>Life after class</h2><p>Look for Chapter Row at Northgate on the campus map. Students can tour, study, volunteer or join their chapter at its house or the Student Union. Install After Hours to find local parties and live music. Save a night to the calendar, go to the venue and use Services. Plans are optional. Host friends at home via Household.</p><h2>GameDay</h2><p>Get GameDay from either phone store. Watch live, replay a final, or visit a venue to play. Steer with the movement keys or stick, choose a play, or let your team decide. The camera follows the action. Simulate uses the same rules and takes the rest of the scheduled time. City fixtures are independent of personal and varsity games. Sportsbook is an optional fictional app for characters 21 and over, with play money and a shared casino break.</p><h2>Conversation</h2><p>Talk or answer a greeting without pausing. Pick a reply, change the subject, walk side by side or say goodbye. Use More for relationship milestones and services. You can switch back to conversation menus in Settings.</p><h2>Devices</h2><p>Tap the phone status bar for power, music, accessories and optional subscriptions. Buy a new handset for better specs. You can trade in the one you use or keep each device and its own apps. Open Camera to collect city photos and install Soundwave for music.</p><p>Press P. Use the Fruit Store on FruitPhones, or Play Market on ClonePhone, to get apps. Downloads are free. Each phone has its own library; removing an app keeps your account. Some services also have physical counters and keyboard shortcuts. Devices lists your computers and phones. Find shops under Map → Services → Tech. Use your desktop at a computer desk at home; laptops also work from Inventory.</p><h2>Watching Palmera</h2><p>The eye on the title screen lets you follow a live neighborhood. Drag to orbit, zoom with + and −, or switch locations with the arrow keys. Esc returns to the menu. Your own household is not running in the background.</p><h2>Explore</h2><p>Open Phone → Explore or Map → Sights. Ride the Sunwheel, meet up at the night market or catch a show at the pavilion. Take pictures at landmarks to fill your postcard album. Your friends can suggest them as places to meet, too.</p><h2>Government</h2><p>Phone → Fruit Store or Play Market → Government, or Map → Services → Government. Go inside during office hours and press R. Public jobs have interviews, shift decisions and five ranks. The Commerce Bureau handles city contracts and bonds.</p><h2>Vehicle guide</h2><p>G opens your fleet. Find showrooms and wash bays under Map → Services → Vehicles. At a dealer, inspect the display models or press R for the catalog. Motorcycles, city bikes, skateboards and electric rides are at Switchback. Return to the shop or your home with your ride to fit parts.</p><p>W accelerates. S brakes and, after a stop, reverses in Auto. V opens controls, including a manual gear selector, headlights, signals, riding effort and cruise. B fastens your belt or helmet; K sets or cancels cruise. Brake to disengage. F dismounts. Cycling uses stamina; take breaks and carry water. Electric drives recharge at a station. Road signs are posted in mph.</p><h2>Driving &amp; parking</h2><p>Use the comma and period keys to signal left and right. Stop before crosswalks at red lights and STOP signs. Yield to pedestrians and crossing traffic, and keep right. The speed limiter follows local signs, not traffic lights. Press Y or open Phone → Parking to find spaces and check time. At a lot, stop in the middle aisle and use E for park assist. Steering or braking cancels. Exit with F. Read the curb notice and use a meter when posted. Check parking notices at Parking &amp; Transit, separate from Traffic Court.</p><h2>Traffic stops</h2><p>Obey the posted limit and traffic lights. If signaled, clear the intersection and pull to the right when safe. Use E for assisted parking or R to signal while steering yourself. Wait in the vehicle and follow the prompts. Acknowledging a ticket is not an admission. Review it under Fines &amp; reports to pay or request a hearing. Palmera uses fictional rules, fees, points and compressed time inspired by California traffic procedures.</p><h2>Personal safety</h2><p>Street incidents can involve your own parked or stopped car. You can call for help, respond or let the vehicle go. You keep your inventory. A recovered vehicle can be delivered free from your fleet. Phone → Safety keeps a private journal. Reporting a concern to support is separate from filing a police statement under Fines &amp; reports. Disable street incidents or sensitive stories under Simulation at any time.</p><h2>Reviews &amp; legal advice</h2><p>Check Fines &amp; reports before paying. The first payment accepts a citation. For a moving ticket, attend court in person or file a written challenge at the Justice Center. Parking notices go to Parking &amp; Transit. A lawyer can check your documents, help with a statement and request extra payment time. No retainer changes a finding of fact. An appointed defender is free in custody.</p><p>Vital Records handles family certificates and early years support. Workforce offers coaching, retraining and sick leave. Public Works records court service in person.</p><h2>Harbor Prison</h2><p>Use E for the unit schedule. Study, work, take care of yourself, call a friend or make a release plan. R lets you spend time without choosing a program. Court-ordered community service takes place after release at Public Works.</p><h2>Hands-on shifts</h2><p>Work on the floor to walk between stations and handle situations. Follow the cues with E or R. Simulate finishes the remaining tasks and advances the same hours. Moving away cancels the current session. The diner and freight depot also have two-hour shifts without a career commitment.</p><h2>Careers</h2><p>${Object.keys(careers).length} career tracks each have five ranks. Work during business hours Monday through Friday. Practice required skills, meet people and improve performance for promotions.</p><h2>Driving</h2><p>Vehicles have fuel, condition, upgrades and individual handling. Earn money driving taxis, delivering packages or providing medical transport. Beat your best time at Sunset Circuit.</p><h2>Consequences</h2><p>Taking an unowned vehicle or choosing a risky contract may bring a wanted level. Convictions and missed check-ins hurt your standing. People in custody or inpatient care have their appointments excused. Three strikes end a standard parole run. Community service can remove a strike. You can keep playing after release.</p>`
+<h2>On foot</h2><p>Look for Cormorant Point on the east shore and Rail End Dunes on the south shore. An old freight crossing and a trade arcade now host neighborhood markets. Choose Sights in Maps for directions and weekly activities. Set an alert or reserve time in Planner; visit on foot to take part.</p><h2>Río Palma</h2><p>See Palmera Daily for trail conditions. Follow the blue ribbon across the map to the river bridges, marsh and nature reserves. Visit the trail markers on foot, observe seasonal wildlife and restore a bank. Enter from the edge, wade through the shallows or swim with the current to the sea. Swim to bank assists you to dry ground. Walk and drive over the road bridges, or follow the low path underneath. In deep water vehicles stall and require a tow. Use the two-way parkways at Cedar Run and North Laurel. Keep to the posted speed and yield at the striped crossings. Follow the loop on foot and watch the clearings on either side of the road. Running or revving nearby can send deer and foxes into cover. Approach quietly and use Observe to log a sighting. Collect litter near the trail markers to cut runoff into the bay. Parks & rivers → Field book keeps your latest observation for each species, ranger sightings and a record of the five planting sites. In dry daylight you can restore one plot per day. Walk to the bed and finish planting, then return after rain to check new growth. Rain and tree cover affect runoff, downstream visibility and the bay’s fish population.</p><h2>Coastal weather</h2><p>The coast of the Palmera Federation follows a 112-day seasonal cycle. The hour of sunset, ocean temperature and length of daylight change with the season. A fresh front can bring low marine clouds or a passing shower. Check Palmera Daily before heading out.</p><p>Look in Palmera Daily for a 12-hour forecast. Sea mist, changing cloud cover and showers move in over time. Wet pavement takes a while to dry. Rain affects braking, driving assistants, outdoor activities and what you wear. Weather can be turned off in Simulation settings.</p><h2>Home garage</h2><p>At your garage door, retrieve a stored vehicle to start in the driver’s seat. From either floor, use <kbd>G</kbd>, <kbd>F</kbd> or Household → Home → Home garage. Choose Leave in car or Retrieve only. Arrange a timed pickup to bring a parked vehicle home first. The driveway must be clear of other people, cars and obstacles. Park within the markings to store your vehicle again.</p><h2>Light sparring</h2><p>Visit Iron Tide Gym or Westhaven Recreation for supervised, non-injury point rounds. Use Fitness to find a session. Choose a call on each beat, watch both energy bars and time your selection in the gold band. Finishing adds to your activity log. Leaving early keeps time and energy already spent.</p><h2>Quiet movement</h2><p>Tap Sneak or press X on foot for short, soft steps. Sprinting or jumping ends it. Try the returns cart at Palmera Library. B follows the highlighted shelf, or walk there yourself. Quiet work earns a bonus.</p><p>While sneaking, B also shows choices at participating stores and beside adults on foot. Taking property can affect real stock, personal funds, relationships and legal records. You can repay a loss in Fines &amp; reports → Neighborhoods. It does not erase an incident.</p><h2>Getting around a house</h2><p>Choose Floor plans in a property listing or All objects. Each tab shows the furniture on that level. Select a fixture to inspect it. Inside the house, visit its floor to use it. The Restroom shortcut can take you to a working bathroom on a different floor. Walls and doors are grouped under All objects. Use the stairs inside, or press V to go up and E by the landing to go down. Only the main floor is editable. Moving keeps your furniture. In Build & Buy → Layouts, fit the room to the new frontage to preview a change before paying.</p><h2>Living in the hills</h2><p>Look up “mansion” on the map. Citrus Crest and Arroyo Gates each have four estates with gated parking, a furnished upper floor and a backyard pool. Walk around the house to the deck. Unsold houses offer two-hour tours from 10 AM to 6 PM. Use Upstairs or All objects for the stairs; your Build &amp; Buy furniture stays downstairs. Check After Hours for weekend pool parties.</p><h2>Drive-thru</h2><p>Search the map for “drive thru” to find four restaurants. Enter from the direction of the arrows, stop at the gold circle to order, then drive to the green window. You have 30 city minutes to collect. Pay once at pickup, eat there or pack your food. You can also order from the indoor counter. Search “mall” to find the open-air shops at Canyon Walk.</p><h2>Westgate · Union hour</h2><p>Visit the Student Union between classes. Each chapter hosts a different hands-on project. All students can join the table, even without a membership. Three decisions earn points for your house or the host. The Interhouse Cup counts projects, chapter work and varsity games. It closes Sunday night.</p><h2>Lives around you</h2><p>Residents leave through doors and follow sidewalks, waiting at crossings. On longer journeys, people with the fare can hail a nearby working taxi. Ride and walking destinations survive a save. Outside work and classes, people make plans together. Listen for conversations and ask a friend about their day. Their contact card shows what they have shared. Some couples settle down, share an address and choose to adopt. They manage their own money, not yours. Autonomy, social events, schedules, aging and family settings still apply.</p><h2>How people change</h2><p>Life → Mind shows what is on your mind now. In Patterns, compare starting traits to the small shifts caused by repeated experiences. Take a moment to reflect and choose an intention. Familiar people have their own priorities, capacity and plans. Ask how they are, listen, or give space. Interest is not a promise. Personal boundaries take precedence over attraction.</p><h2>Acting &amp; directing at Founders</h2><p>Open Work → Acting or visit Founders Film Set on foot to see the call board. Walk in from 9 AM through 5 PM, or book today or tomorrow. Check in on foot within 15 minutes of your call. Calendar can take you to the map or let you wait. Waiting never moves you to set. You can act in or direct one production per day. The separate screen test still pays once a day.</p><p>Choose three lines on set. The third directs the ending. Pick a line with E or R. Use Space to simulate remaining lines or X to leave without a fee or credit.</p><p>Work → Directing lists today’s open productions. Walk in at Founders, choose a lead and a co-star, then frame each scene before calling the line. V cycles the camera while on standby. The studio pays a bonus for each requested shot you deliver. Completed performances appear under Acting → My performances. The recorded ending carries across screens and into the next episode. Watching never changes a recording.</p><p>Beacon adds new films and series each city week. Look for the next episode date on the season list. Browse past weeks under Films or Series. Each city has its own lineup. Open Beacon TV from a phone, computer or smart TV. Use Episodes for the full season list. My List, likes and Continue watching follow your selected viewer across devices. Profiles & playback also controls the next-episode countdown. During streaming, tap for the controls, use Space to pause, the left and right arrows to replay or advance a line, or drag the timeline. Finish simulates the remaining city time. Leaving saves your place. A series may finish, be renewed or be canceled. These shows are separate from your Founders Film Set roles.</p><h2>Working in Palmera</h2><p>Work → Career shows openings. Experience in a related role counts in interviews. Use <kbd>J</kbd> to check time worked or clock out early. Movement never ends a shift. On the floor you handle three priorities, a paid break and a handoff. Match the priorities in the daily brief for a bonus. Pay &amp; hours shows real pay, performance, team standing and upcoming shifts. Arrange Saturday cover ahead of time, practice with a mentor on site or take leave. Pushing hard is unavailable when exhausted.</p><h2>Outfits &amp; laundry</h2><p>Open Health → Self-care to check cycle days and daily sets. With monthly rhythms on, one daily set covers changes through midnight. You can use sets yourself or keep automatic care on. If supplies run out during your period, clothes can stain. Mercy General offers a free pack when needed. Change into a spare at home or at Spin Cycle. Each outfit keeps its own stains, odor, wear and moisture. Washing yourself does not wash your clothes. Use a sink for stains and delicate pieces, or load a washer and do something else while it runs. Return to unload, air-dry or start a low-heat cycle. Rain can soak clothes on the line. The indoor rack dries faster with good airflow. Check progress in Life → Needs → Outfits &amp; laundry.</p><h2>PalmeraNet</h2><p>Enter a city address such as workboard.job, or search for places, people, posts and cars. Each tab has its own back and forward history. Use the star to keep a page. Save its address in Jotpad, or reopen a group of tabs on the same device. Try transit.state/b3 for live buses, techrow.geek for software and coast.war for a marine report. Saved sites and history are shared with your other devices. All results are local to your simulated city, including in the offline game.</p><h2>Recovery &amp; coverage</h2><p>Health → Body map shows injuries per region. Sleep, care and rehab take city time. Severe accidents may result in a lasting disability. Mercy offers aid and fitting appointments. Open Health → Medical coverage for individual seven-day policies and claims. This fictional system is separate from vehicle insurance.</p><h2>Water &amp; power</h2><p>Open flow.state in PalmeraNet or check your home menu. Palm Current tracks your use, maintenance and bills. Buy a planter and a seed packet to start a crop. Tend it or order watering from Clover Nursery. Power saver lowers the standing charge. Usage still counts when equipment is on.</p><h2>Getting ready</h2><p>Clothes and accessories are set aside automatically during bathing. The camera pixelates private moments during bathing, dressing and bathroom visits, including in mirrors. The camera filter comes on before clothes come off and fades once you’re dressed. Your clothes can dry while set aside and won’t collect sweat. Lay out a dry outfit for afterward or put your own clothes back on. Changing only shoes or accessories leaves your outfit on. Cancelling keeps the original outfit. Choose a quick rinse, a longer wash or a soak. Cool water preserves the hot supply. Warm water recovers while the power is on. The exhaust fan dries the air for 45 city minutes. Wipe down fixtures when residue builds up. This is separate from repairing a broken fixture. Flow records the water as it runs, even if you stop early. Bathroom visits include washing up at a working basin. Use only skips the handwash. A red latch means another resident is using a private bathroom. Wait for the door to clear or choose another room. At a home vanity, choose a light for the mirror, restock the tray with cleanser and balm, or do a complete skincare routine.</p><h2>Mirrors</h2><p>Choose Look in mirror at a wardrobe or vanity. Eyes uses your first-person field of view. Drag to look around. Step sideways with the arrows, use W/S to move closer or farther and Q/E to turn. The reset arrow centers the view. Try Face and Outfit for a closer look. No phone needed. To keep a photo, choose the camera action at the mirror instead.</p><h2>Camera</h2><p>Pause → Player & household holds your inventory, wardrobe, needs and game progress. On the phone, Clock lists upcoming Calendar alerts. Add a one-time alarm, or select weekdays, a sound and a snooze duration. Alarms use city time and stay on the handset you set them on. A charged phone can wake you even in Focus. While watching live TV, V opens the sound mixer. Use M for mute or [ and ] for volume. Each set remembers its mix. Set the date format under Settings → Display. Choose a picture from Photos or Gallery as your wallpaper. Open your phone → Camera. In a car, stop before using it as the driver. The lens closes when you start moving. As a passenger, look out the side window or turn on Trip strip to combine three moments into one picture. The trip continues while the viewfinder is open. Drag the view to aim, tap to meter light or use the arrow keys. Tap the shutter or press Space. Flip to Selfie, choose a pose or invite someone nearby. The other person can decline. With Street life on, handing your phone to a stranger can mean losing it temporarily. You can still access emergency services.</p><p>Try a mirror shot at your wardrobe or vanity. Find a selfie stick, tripod and compact camera in Accessories at Tech Row. Open the thumbnail to see, download or remove photos. Share a saved photo through Loop. No real-world camera or microphone is used.</p><h2>Messages</h2><p>Tap the pen to choose a resident you know. Write a message or use a suggestion. The + opens photos and public map pins. Open a conversation to pin it or silence its alerts. People can be at work, asleep or taking space. Replies arrive as city time passes. Drafts stay on this device.</p><p>On a computer, open Messages and link your active phone to relay personal texts. MacFruit pairs with FruitOS, Chroma and Fernix with DroidOS, and WinBox with either. Only city notices are visible without a live connection. A paired phone must be charged and on your line.</p><h2>Computers</h2><p>Your active phone stays in a pocket. Pack an extra phone from Home shelves to switch on the go. Stored phones are off: their alarms and downloads do not run. Each computer has its own drive and location. New desktops go to Home shelves. In Inventory → My devices → Computers, choose a desk for setup. A desktop and a notebook can share one desk. Select a mounted computer to walk to it. A packed notebook can run on battery from Seat options, even away from a desk. Use Seat options on a bed for full sleep, shorter rests or the next alarm. Pack a notebook to use it away from home. A boxed tower needs a desk, even when carried. Open Files, Internet, Loop or the software store from the desktop. The launcher also lists installed programs. Switch apps in the dock or taskbar. Drag window titles on a large display. Minimize to keep the page open, or maximize for more space. All windows close when you stop using the computer. Change wallpapers and check storage in System. Computers → Hardware opens the parts configurator. Build a Seedworks tower at Circuit Cityworks. Match power, cooler and memory to the parts you choose. A home workbench and mechanical skill save labor. Notebooks charge at home and run from their battery off site. For mobile internet, share a charged phone’s 5G+ plan. Seedworks systems run Fernix Coast. On a WinBox PC, open Settings → Fernix Coast to install it beside WinBox on the same drive. Finish downloads and save edits first. Keep two separate desks open with 1 and 2 on the top panel. Search installed apps under Fernix. Use System Monitor to manage windows, Seed Depot for downloads, or type help in Terminal. Commands affect only this game.</p><h2>Televisions</h2><p>Open a TV from Home actions or the object itself. Choose Watch TV to join the current broadcast. Local ads run between scenes, marked in gold on the timeline. Switching channels rejoins the station in progress. Tap the picture for the remote. Beacon on demand has no ads. Keep watching rolls into the next show, unless you have a time conflict. Tap Up next to stop at the end of one program instead. Five free stations share the city clock: two film channels, two series channels and Daily Palm News. Use CH − and CH + while watching to switch without rewinding. Guide returns to the listings; Finish watches to the next program. Live TV does not change your Beacon subscription, endings or saved positions. Find forecasts and game schedules under Daily Palm. The local sports window carries one complete game at a time. For simultaneous games use a smart TV or stream on GameDay. The original TV and VistaView also run apps, including Beacon, Soundwave and Photos. The tube and basic LED use an antenna only. Select with touch, or use arrows and Enter. Look in Build &amp; Buy for new sets and radios.</p><h2>Phone controls</h2><p>Tap the status bar or swipe down from it for Control Center or Quick settings. Brightness, Wi-Fi, charging limit and accessories belong to this handset. The media slider follows Soundwave, including the car. Muting keeps your place moving. Pause to hold it. Lift the bottom handle to return.</p><h2>Character voices</h2><p>Generated voices start off. Use Settings → Voices to choose your playback channels. Subtitles, lyrics, music projects and game timing are separate. Choose your register, tone and speech in the creator’s Motion page. Visit Mercy General for voice therapy or a change of register. Completed recordings keep the old performance.</p><h2>Music &amp; radio</h2><p>Tap the car radio for stations and saved music, or cycle with R. Install Soundwave on a phone or visit Palm FM. Link the phone to keep your station. Wear headphones or put in AirBuds to keep listening on foot. Exit without them, or take them off, and playback pauses. Tap Resume to use the phone speaker. Calls, work and live conversations pause personal audio. Soundwave returns to the previous station after a performance. Tune to 90.3 for Open Lines. Local bulletins, callers and comedy take turns. Open Transcript for the full exchange. Use Hear hosts or Mute hosts in Soundwave. Pausing holds your place, including through a save. Voices are synthesized for these fictional shows. Other stations have optional DJ links. Set the natural voice on Appearance → Motion at creation. In Roomtone, Vocals follows your own range. Rehearsal, skill, rest and water affect control. Fit key moves the band to a comfortable register. A master keeps the sound of the day you recorded it. Pick Sung lyrics or Scat, edit words from the voice bank and choose your hook harmony. Play a phrase to hear it, or choose Instrumental to perform on keys. Soundwave has a synchronized lyric sheet. Vocal samples are synthesized. Roomtone has eight tracks, a six-clip library and up to 32 bars. Pick a clip, or select a clip on the arrangement to edit every instance of it. Use Bar mutes for one-off breaks. The keys on Piano roll can record to the closest step. In Beats, tap to cycle through hit, accent and rest. The assistant can create a whole song, new notes, a groove or a mix. Undo before leaving the editor. Save up to six projects in Files, and export a stereo WAV of the arrangement. Export is not a record deal: finish a master in a studio before booking shows. Roomtone is on the computer software store and the studio desk. Use the free phone sketchpad to start. Palm FM offers a free first session, then $45 an hour. Rent a rack at a computer or buy an interface in Work → Music → Studio to record without rental fees. An interface and Wave Plus let you record on the move. Recording costs money; it does not pay a wage. Open a master to distribute independently or share streaming income with Daylight. At a gig, walk to the stage mark first. Vocals use a hand mic, while instrumental arrangements are performed on keys. You can still rotate the camera during a set. Rehearse before shows, order merchandise and check Briefs for licensing jobs, including the soundtrack for Second Set. Access your statements in Studio.</p><h2>Life online</h2><p>Press P for Internet, Loop and Beacon TV. Search Palmera’s own network or use the browser on a PC. Everything lives in the save. Loop posts, photos and replies are visible only to simulated residents. Follow a profile, post an update or check Activity later. A story disappears after 24 city hours.</p><p>Orchard Mobile stocks FruitOS and Orchard computers. Find DroidOS handsets at Circuit Cityworks and Byte &amp; Co. Use Devices for cloud settings and cross-device notes. Same-platform setup restores apps and preferences by default, subject to storage. Accessories stay with the original phone.</p><p>Use the TV at home or open Beacon TV on your phone or computer. Some series need Beacon+, paid with game cash. Stop a program and resume on another screen. Visit Founders Film Set to join the cast.</p><h2>Motor parks</h2><p>Find North Quay Motor Park under Sights. Use the paddock, then pull up to the checkered stripe for a manual time trial. At the Founders Film Set, try a screen test before the evening program. Sundown Drive-In seats walk-ins and parked drivers from 18:00. Start the 75-minute short by 22:45 and choose the ending. Try the front row or a lawn seat for a clear view.</p><h2>Palmera Fire &amp; Rescue</h2><p>Use Contacts → Services or Emergency → Fire &amp; Rescue to find Station 4 downtown. Visit the counter to attend a response drill or apply for a paid watch. During a drill, report on the training radio and meet the crew on the blue pad.</p><p>With breakdowns enabled, worn electrical equipment and severe wrecks can start fires. Leave, move clear and report the fire through Emergency. Wait for the all-clear before repairs. Check the alarm from home in the Safety tab.</p><h2>Driver mode</h2><p>Use V → Driver mode or launch it on your phone. Pair while parked or fit a DashPlay cable, then use the car screen to set your destination and control Soundwave. Driving Focus silences Calendar previews, not the receipts. A connected phone does not steer or brake.</p><h2>Driving to a destination</h2><p>In a car, set GPS on the map and choose Focus on the road. Your character follows the route, or can move forward one block or park nearby. Relaxed, City and Posted follow road rules. Relaxed starts and brakes gradually. City balances pace and comfort. Posted follows higher limits and spends attention faster. A comfortable, well-serviced car and practice extend your range. A quiet day, a less crowded route and good weather help. Changing pace or switching assistance applies on Resume without restarting your route. Attention tracks active city minutes and blocks driven, whichever runs out first. At the county line, orange barriers mark the closed road ends. Slow down and tap the orange diamonds in Maps or use Detour map near the site for the next open cross street. The map estimates your parking time from the actual turns, lights and limits. Driver focus depends on blocks traveled, pace, waiting in traffic, grip, your condition and driving skill. Relaxed saves focus per block but takes longer, so hunger and sleep still follow the city clock. Amber shows where you may run out of focus. Open the driving settings during a long trip and choose Pull over to keep your destination and look for a legal place to rest. Intersections, weather, night driving, lost sleep and wear have a cost. Stopped traffic takes less attention. Pushing on past fatigue can cost Fun and increase stress. If a break is due, finish the current leg, then park and use the 30-minute break or spend time off the road before another GPS focus drive. Steering and supervising Auto Drive are not breaks. Obstacles, Auto Drive, and parking controls remain separate. With practice, your character can travel farther without fatigue. The route preview shows the cost. Rush only presses ahead on clear streets and slows down around patrols. Panic ignores signs, lights and speed limits. Both can earn tickets. Physical obstacles, weather and pedestrians still matter. Auto Drive, parking and short maneuvers never use these risky modes. Pick a curb, lot or home driveway. Meter rules still apply.</p><p>Voltra Arc S and Rivora Ridge X have supervised Auto Drive. In suitable conditions the EV follows a mapped road route without the focus penalty. Stay ready to resume driving at a handoff. It cannot steer into a private driveway or choose a stall. The car’s Auto gear is only a transmission setting.</p><p>Speed caps never override street limits. Use [ and ] to adjust your cap. Take the wheel with movement or braking, or select Take over. Neither mode skips time or completes a road test or race.</p><h2>On the road</h2><p>Drive controls include power, your trip meter, wipers in first-person rain and regenerative braking on EVs. Set optional hotkeys in Settings. Watch for 15 mph campus pickup signs. Palmera rules are fictional, not legal advice.</p><h2>Life after class</h2><p>Look for Chapter Row at Northgate on the campus map. Students can tour, study, volunteer or join their chapter at its house or the Student Union. Install After Hours to find local parties and live music. Save a night to the calendar, go to the venue and use Services. Plans are optional. Host friends at home via Household.</p><h2>GameDay</h2><p>Get GameDay from either phone store. Watch live, replay a final, or visit a venue to play. Steer with the movement keys or stick, choose a play, or let your team decide. The camera follows the action. Simulate uses the same rules and takes the rest of the scheduled time. City fixtures are independent of personal and varsity games. Sportsbook is an optional fictional app for characters 21 and over, with play money and a shared casino break.</p><h2>Conversation</h2><p>Talk or answer a greeting without pausing. Pick a reply, change the subject, walk side by side or say goodbye. Use More for relationship milestones and services. You can switch back to conversation menus in Settings.</p><h2>Devices</h2><p>Tap the phone status bar for power, music, accessories and optional subscriptions. Buy a new handset for better specs. You can trade in the one you use or keep each device and its own apps. Open Camera to collect city photos and install Soundwave for music.</p><p>Press P. Use the Fruit Store on FruitPhones, or Play Market on ClonePhone, to get apps. Downloads are free. Each phone has its own library; removing an app keeps your account. Some services also have physical counters and keyboard shortcuts. Devices lists your computers and phones. Find shops under Map → Services → Tech. Use your desktop at a computer desk at home; laptops also work from Inventory.</p><h2>Watching Palmera</h2><p>The eye on the title screen lets you follow a live neighborhood. Drag to orbit, zoom with + and −, or switch locations with the arrow keys. Esc returns to the menu. Your own household is not running in the background.</p><h2>Explore</h2><p>Open Phone → Explore or Map → Sights. Ride the Sunwheel, meet up at the night market or catch a show at the pavilion. Take pictures at landmarks to fill your postcard album. Your friends can suggest them as places to meet, too.</p><h2>Government</h2><p>Phone → Fruit Store or Play Market → Government, or Map → Services → Government. Go inside during office hours and press R. Public jobs have interviews, shift decisions and five ranks. The Commerce Bureau handles city contracts and bonds.</p><h2>Vehicle guide</h2><p>G opens your fleet. Find showrooms and wash bays under Map → Services → Vehicles. At a dealer, inspect the display models or press R for the catalog. Motorcycles, city bikes, skateboards and electric rides are at Switchback. Return to the shop or your home with your ride to fit parts.</p><p>W accelerates. S brakes and, after a stop, reverses in Auto. V opens controls, including a manual gear selector, headlights, signals, riding effort and cruise. B fastens your belt or helmet; K sets or cancels cruise. Brake to disengage. F dismounts. Cycling uses stamina; take breaks and carry water. Electric drives recharge at a station. Road signs are posted in mph.</p><h2>Driving &amp; parking</h2><p>Use the comma and period keys to signal left and right. Stop before crosswalks at red lights and STOP signs. Yield to pedestrians and crossing traffic, and keep right. The speed limiter follows local signs, not traffic lights. Press Y or open Phone → Parking to find spaces and check time. At a lot, stop in the middle aisle and use E for park assist. Steering or braking cancels. Exit with F. Read the curb notice and use a meter when posted. Check parking notices at Parking &amp; Transit, separate from Traffic Court.</p><h2>Traffic stops</h2><p>Obey the posted limit and traffic lights. If signaled, clear the intersection and pull to the right when safe. Use E for assisted parking or R to signal while steering yourself. Wait in the vehicle and follow the prompts. Acknowledging a ticket is not an admission. Review it under Fines &amp; reports to pay or request a hearing. Palmera uses fictional rules, fees, points and compressed time inspired by California traffic procedures.</p><h2>Personal safety</h2><p>Street incidents can involve your own parked or stopped car. You can call for help, respond or let the vehicle go. You keep your inventory. A recovered vehicle can be delivered free from your fleet. Phone → Safety keeps a private journal. Reporting a concern to support is separate from filing a police statement under Fines &amp; reports. Disable street incidents or sensitive stories under Simulation at any time.</p><h2>Reviews &amp; legal advice</h2><p>Check Fines &amp; reports before paying. The first payment accepts a citation. For a moving ticket, attend court in person or file a written challenge at the Justice Center. Parking notices go to Parking &amp; Transit. A lawyer can check your documents, help with a statement and request extra payment time. No retainer changes a finding of fact. An appointed defender is free in custody.</p><p>Vital Records handles family certificates and early years support. Workforce offers coaching, retraining and sick leave. Public Works records court service in person.</p><h2>Harbor Prison</h2><p>Use E for the unit schedule. Study, work, take care of yourself, call a friend or make a release plan. R lets you spend time without choosing a program. Court-ordered community service takes place after release at Public Works.</p><h2>Hands-on shifts</h2><p>Work on the floor to walk between stations and handle situations. Follow the cues with E or R. Simulate finishes the remaining tasks and advances the same hours. Moving away cancels the current session. The diner and freight depot also have two-hour shifts without a career commitment.</p><h2>Careers</h2><p>${Object.keys(careers).length} career tracks each have five ranks. Work during business hours Monday through Friday. Practice required skills, meet people and improve performance for promotions.</p><h2>Driving</h2><p>Vehicles have fuel, condition, upgrades and individual handling. Earn money driving taxis, delivering packages or providing medical transport. Beat your best time at Sunset Circuit.</p><h2>Consequences</h2><p>Taking an unowned vehicle or choosing a risky contract may bring a wanted level. Convictions and missed check-ins hurt your standing. People in custody or inpatient care have their appointments excused. Three strikes end a standard parole run. Community service can remove a strike. You can keep playing after release.</p>`
 })[tab];
 return panel('City guide','Palmera City · Resident handbook',tabs(titles,tab,v=>{o.tab=v;redraw()})+body,btn('Got it',back,'primary fill'),'','book')
 };
@@ -23091,7 +23220,7 @@ if(tab==='needs'){
 body=`<div class="cols"><div>${Object.entries(NEEDS).map(([k,d])=>bar(d[0],p.need[k])).join('')}</div><div class="stack"><div class="box"><h3>Energy & health</h3>${bar('Health',p.hp)}${bar('Stamina',b.stamina)}${bar('Stress',b.stress,colorNeeds(100-b.stress))}</div>${comfortLink182()}${laundryLink79()}${p.lot?careShortcuts():''}${tile('bag','Use supplies','Food, drinks and personal care',()=>show('bag',{}))}${tile('home','Home interactions','Rest, cook, wash and have fun',()=>p.lot===homeId()?show('objects',{}):openMap(homeId()))}${careLink()}${hobbyLink()}${tile('food','Find a meal','Visit Sunrise Diner',()=>openMap('diner'))}<div class="note">${G.flags.motives?'Needs change with time and activities. Low needs affect mood, health and performance.':'Needs decay is disabled in simulation settings.'}</div></div></div>`
 }
 if(tab==='body'){
-body=`<div class="stats">${stat('Age',f.age)}${stat('Life stage',stageOf(f))}${stat('Rhythm',chronos[f.chrono])}${stat('Metabolism',metabolism[f.metabolism])}</div><hr><div class="cols"><div>${bar('Health',p.hp)}${bar('Readiness',readiness())}${bar('Social energy',b.battery)}${bar('Balanced meals',b.nutrition)}${bar('Exertion',b.load,colorNeeds(100-b.load))}${bar('Fitness',b.fitness)}${trainingLink()}${bar('Strength',armStrength())}${bar('Alertness',streetCondition().awareness,'var(--blue)')}${bar('Swim technique',b.swim,'var(--blue)')}${b.wet>1?bar('Wet clothing',b.wet,'var(--gold)'):''}${bar('Immunity',b.immunity)}${bar('Digestion',b.digestion,'var(--blue)')}${bar('Stress',b.stress,colorNeeds(100-b.stress))}${bar('Sleep debt',b.debt*5,'var(--purple)',b.debt.toFixed(1)+'h')}</div><div class="box">${comfortLink182()}${careLink()}${medicalLink()}<h3>Wellness journal</h3><small>${Math.round(f.height*175)} cm · Lean build ${f.lean} · ${trainingLevels[f.training][0]}</small><p>${esc(healthSummary())}</p>${btn('Personal risk · '+streetRisk().label,()=>show('reports',{tab:'local'}),'small',false,'eye')}<p>${careOf(p)?'Following a treatment plan.':b.ill?'Feeling unwell for another '+b.ill.toFixed(1)+' hours.':'No current illness.'}</p><p>Last night: <b>${b.sleep.toFixed(1)} hours</b><br>Today: <b>${b.todaySleep.toFixed(1)} hours of sleep</b><br>Muscle soreness: ${b.sore.toFixed(1)}h<br>Caffeine: ${b.caffeine.toFixed(1)}h</p>${f.cycle&&!cyclePaused(p)?`<p>Monthly rhythm \u00b7 Day ${cyclePhase(p).day} / 28 \u2014 ${cyclePhase(p).phase}${cyclePhase(p).fertile?' \u00b7 fertile window':''}</p>`:''}<p>${familyPrefs[f.family]} · ${capacities[f.capacity]}</p>${expectingLink()}
+body=`<div class="stats">${stat('Age',f.age)}${stat('Life stage',stageOf(f))}${stat('Rhythm',chronos[f.chrono])}${stat('Metabolism',metabolism[f.metabolism])}</div><hr><div class="cols"><div>${bar('Health',p.hp)}${bar('Readiness',readiness())}${bar('Social energy',b.battery)}${bar('Balanced meals',b.nutrition)}${bar('Exertion',b.load,colorNeeds(100-b.load))}${bar('Fitness',b.fitness)}${trainingLink()}${bar('Strength',armStrength())}${bar('Alertness',streetCondition().awareness,'var(--blue)')}${bar('Swim technique',b.swim,'var(--blue)')}${b.wet>1?bar('Wet clothing',b.wet,'var(--gold)'):''}${bar('Immunity',b.immunity)}${bar('Digestion',b.digestion,'var(--blue)')}${bar('Stress',b.stress,colorNeeds(100-b.stress))}${bar('Sleep debt',b.debt*5,'var(--purple)',b.debt.toFixed(1)+'h')}</div><div class="box">${comfortLink182()}${careLink()}${medicalLink()}<h3>Wellness journal</h3><small>${Math.round(f.height*175)} cm · Lean build ${f.lean} · ${trainingLevels[f.training][0]}</small><p>${esc(healthSummary())}</p>${btn('Personal risk · '+streetRisk().label,()=>show('reports',{tab:'local'}),'small',false,'eye')}<p>${careOf(p)?'Following a treatment plan.':b.ill?'Feeling unwell for another '+b.ill.toFixed(1)+' hours.':'No current illness.'}</p><p>Last night: <b>${b.sleep.toFixed(1)} hours</b><br>Today: <b>${b.todaySleep.toFixed(1)} hours of sleep</b><br>Muscle soreness: ${b.sore.toFixed(1)}h<br>Caffeine: ${b.caffeine.toFixed(1)}h<br>Alcohol: ${alcoholText341(p)}</p>${f.cycle&&!cyclePaused(p)?`<p>Monthly rhythm \u00b7 Day ${cyclePhase(p).day} / 28 \u2014 ${cyclePhase(p).phase}${cyclePhase(p).fertile?' \u00b7 fertile window':''}</p>`:''}<p>${familyPrefs[f.family]} · ${capacities[f.capacity]}</p>${expectingLink()}
 ${btn('Rest & recover · 1h',restHour,'fill',!!G.heat||!!G.rideJob||!!p.ride||!!G.task?.time,'moon')}<div style="height:8px"></div>${groomLink()}${btn('Locate clinic',()=>openMap('clinic'),'fill',false,'pin')}</div></div>`
 }
 if(tab==='skills')body=`<div class="cols"><div>${hobbyLink()}${skillRows()}</div><div class="stack"><div class="note">Practice with objects at home, attend courses at Westgate University, work shifts or learn from residents. Open a skill to see its effects. Levels 3, 6 and 9 improve practice, shift pay and related activities.</div>${tile('book','Westgate University','Practice any skill',()=>openMap('college'))}${tile('job','Career progress','Review promotions and work hours',()=>show('work',{tab:'jobs'}))}<div class="box"><h3>Known recipes</h3>${recipes.map(([n],i)=>`<div class="listrow"><span>${G.recipes.includes(i)?n:'Undiscovered dish'}</span>${G.recipes.includes(i)?tag('Known','good'):tag('?')}</div>`).join('')}</div></div></div>`;
@@ -26990,7 +27119,7 @@ function readPiece183(t){
 }
 const damp183=t=>!!t&&(!!t.busy184||t.damp183>0||t.until>now());
 const soilLevel183=t=>!t?0:cl(Math.max(((t.use||0)-13)/26,((t.odor183||0)-25)/52),0,1);
-function stale183(a){return G?.flags?.motives&&a?.f?soilLevel183(a.linen79?.pieces?.[worn96(a)]):0}
+function stale183(a){return G?.flags?.motives&&a?.f&&!setAside335(a)?soilLevel183(a.linen79?.pieces?.[worn96(a)]):0}
 function closeWear183(a){return a&&!a.ride&&p.lot===a.lot&&dist(a,p)<4.5?stale183(p):0}
 function pieceGuide183(k){const m=layer182(p,k);return `${m.name} · ${m.care}.`}
 function soil183(a,item,h,sleep){
@@ -27436,7 +27565,9 @@ function readLinen79(v){
 }
 const linen79=a=>a.linen79??=readLinen79(),washPiece79=(a,k)=>a?.linen79?.pieces[k];
 function fabricMark79(f,hip,wide,skirt){
- const a=faceActors.get(f);if(!a||a.f.look!==f.look||!washPiece79(a,worn96(a))?.spot)return;
+ const a=faceActors.get(f);if(!a)return;
+ const id=f.try334!==undefined?f.try334?.id:a.f.look===f.look?worn96(a):null;
+ if(id==null||!washPiece79(a,id)?.spot)return;
  const shade=blend(f.pal.pants,'#823533',.74);oval(-.058*wide,hip+.024,skirt?.187:.145,.052*wide,.036,.009,shade,7);oval(-.031*wide,hip+.057,skirt?.182:.145,.029,.029,.008,shade,6)
 }
 function useSet79(a){
@@ -27453,14 +27584,14 @@ function linenClock79(dt,sleep=null){
   const z=recordOf(a),v=linen79(a),item=v.pieces[worn96(a)]??={use:0};
   if(v.day!==G.day){v.day=G.day;v.exposure=0}
   if(G.flags.motives&&!a.ward&&!detained(a)){
-   if(a!==p||!cheats.fresh218)soil183(a,item,dt,sleep===a);else{item.use=0;item.odor183=0}
+   if(a===p&&cheats.fresh218){item.use=0;item.odor183=0}else if(!setAside335(a))soil183(a,item,dt,sleep===a)
   }
   if(!z||!periodToday(a)||z.aidDay===G.day){v.exposure=0;continue}
   if((!v.manual||a.ward||detained(a))&&useSet79(a))continue;
   const [flow,delay]=flow79(cyclePhase(a).day);
   if(z.absence!==G.day){z.absence=G.day;changeNeed({comfort:-5},a);if(a===p)msg('Self-care',z.gear.personal?'Manual care · Use a daily set under Health → Self-care.':'Out of period care sets. Pick up a free pack at Mercy General or order from Supplies.')}
   v.exposure=Math.min(delay,v.exposure+dt);
-  if(v.exposure+1e-6<delay||item.spot)continue;
+  if(v.exposure+1e-6<delay||item.spot||setAside335(a))continue;
   item.spot=true;item.treated=false;v.exposure=0;changeNeed({hygiene:-8,comfort:-7},a);
   if(a===p&&v.alert!==G.day){v.alert=G.day;toast('Outfit stained · check Self-care');msg('Self-care',flow+' flow · Your '+wardrobe[a.f.look][0]+' needs a wash. Change into a spare and pre-treat at a sink or use a deep clean.')}
  }
@@ -27766,7 +27897,7 @@ function change245(o,id){
   if(p!==subject||worn96(p)!==from||!loose245())return;
   putOn245(id);advance(5/60)
  },at);
- if(p.q[0]?.kind==='styleUp')p.q[0].changing=next
+ if(p.q[0]?.kind==='styleUp')setChange336(p.q[0],next)
 }
 V.layers245=o=>{
  const wear=worn96(p),b=rack96(),old=piece97(p,wear),robe=houseSet245(),list=b.look.filter(t=>t.id!==wear&&t!==robe);
@@ -29134,6 +29265,101 @@ if(partyAt(l))toast(partyAt(l).name+' · '+l.n,'var(--gold)');
 function exitLot(vehicle168=null){
 if(!p.lot||inFacility())return;if(onShift159())return show('timeclock159');doorway157();Sound.play('enter221');let l=L[L[p.lot]?.parent67]||L[p.lot];for(const a of guests)if(a.local250)hide250(a);p.lot='';syncPerspective();G.access=null;guests=[];p.q=[];residentSteps.clear();Object.assign(p,vehicle168?.type!=null&&Number.isFinite(vehicle168.x)?coords(vehicle168):freeFoot(l.entry||{x:l.x,z:l.z+(l.v<0?-2:2)}));camYaw=l.v<0?0:PI;p.a=camYaw;camPitch=.205;camZoom=1;walkTarget=null;syncNPCs(true);closeAll()
 }
+// Everything here is evaluated in pose time, including on a paused frame.
+// A folded shirt changes hands at waist height, not on the character mesh.
+function setChange336(q,next){
+ q.changing=next;
+ if(!changed334(p,next))return;
+ const seconds=4.25;
+ if(q.kind==='vanity'){
+  // A salon visit can include rewearing an owned outfit. The cut finishes
+  // in the chair; only the standing change that follows needs the mosaic.
+  const styled={...p.f,pal:{...p.f.pal,hair:next.pal.hair}};
+  for(const k of ['hair','beard','streak','scalp241'])styled[k]=next[k];
+  q.cut336={at:q.total,styled};q.total+=seconds
+ }else if(q.kind==='styleUp')q.total=Math.max(q.total,seconds)
+}
+// A local clock for the two poses, not a second queued action or purchase.
+function segment336(q){
+ const {at,styled}=q.cut336;
+ return q.elapsed<at?{...q,cut336:null,total:at,changing:styled}:
+  {...q,cut336:null,kind:'styleUp',elapsed:q.elapsed-at,total:q.total-at,from336:styled}
+}
+const bagBase336={trail:-.016,pack:.052,mini:.16,roller:.081,sling:.153,duffel:-.19,satchel:-.117,tote:-.13,belt:.018};
+function handoff336(a,m,q){
+ const c=m.cue334,u=m.u,bath=c===layers334.bath,fold=m.stow334;
+ if(!bath){
+  const give=u<.45,lift=give?1-easeBody(portion(u,.19,.45)):easeBody(portion(u,.45,c.on));
+  const carry=give?easeBody(portion(u,c.off,.24))*easeBody(1-portion(u,.346,.45)):
+   easeBody(portion(u,.45,.541))*easeBody(1-portion(u,.644,c.on));
+  m.hand336={lift,carry,reach:m.ease,pal:(give?a.f:q.changing).pal}
+ }else{
+  const t=u<.5?u/c.off:(1-u)/(1-c.on);
+  if(t<1.13)m.hand336={lift:easeBody(1-abs(t-.79)),carry:0,reach:easeBody(Math.min(t,1.13-t)*3)}
+ }
+ if(!fold||bath&&!m.f)return;
+ const kit=a===p?G.carry:bag322(a.f,m.kind),wear=kit?.wear;
+ const b=bath?furnPos(m.f):a,angle=bath?m.f.r*PI/2:a.a;
+ const x=bath?m.f.k==='shower2'?-.751:-.433:.416,z=bath?m.f.k==='shower2'?.787:.719:-.235;
+ // Meet the moving rig at either end of the transfer. In between, these
+ // items stay anchored to the dry floor even while the actor steps away.
+ const moveTo=(v,k,h=1)=>tr(mix(m.x,v.x,k),mix(m.z,v.z,k),m.a+ad(m.a,angle)*k,0,h);
+ if(m.base334){
+  const shoes=bath||u<.45?a.f:q.changing,pair=shoes.pal.shoes;
+  const k=easeBody(Math.min(u-c.off,c.on-u)/.043);
+  moveTo(b,k);
+  for(const s of [-1,1]){
+   const side=mix(.118*s*frameWidth(a.f),x+.092*s,k),depth=mix(-.053,z+.039,k),h=shoes.shoes===3?.145:.085;
+   box(side,.04,depth,.132,.026,.251,tint(pair,.54));
+   tapered(side,.063,depth,.129,h,.237,.11,.161,pair,0,0,.024)
+  }
+ }
+ tr(b.x,b.z,angle);
+ if(bath){
+  box(x,.576,z,.394,.039,.263,'#956446');
+  for(const s of [-1,1])box(x+.139*s,.041,z,.035,.537,.121,'#554441')
+ }
+ // Fold the last outfit under the fresh one. For bathing both copies stay
+ // on the dry side and the clean one is only lifted when getting dressed.
+ const stackZ=bath?z:z-.237;
+ let y=bath?.615:.045;
+ const pile=(shirt,pants,accent,amount)=>{
+  if(amount<.002)return;
+  box(x,y,stackZ,.328,.045*amount,.218,pants);
+  box(x,y+.042*amount,stackZ,.318,.045*amount,.213,shirt);
+  box(x,y+.087*amount,stackZ,.289,.01*amount,.036,accent);y+=.097*amount
+ };
+ const old=a.f.pal,wet=1-(a.bio?.wet||0)*.0037;
+ pile(tint(old.shirt,wet),tint(old.pants,wet),old.accent,fold*(bath?1:easeBody(portion(u,.346,.45))));
+ if(!bath||m.laid334){
+  const colors=bath?m.laid334.colors:colors96(q.changing,'look');
+  pile(...colors,fold*(bath?1:1-easeBody(portion(u,.45,.541))))
+ }
+ if(wear&&wear!=='none'){
+  // Lower the same model and straps instead of deleting the equipped bag.
+  const bottom=bagBase336[wear]??0;
+  const side=['tote','duffel','satchel'].includes(wear),front=wear==='sling'||wear==='belt';
+  const pos=localPoint(a,(bath?.391:-.393)+(side?.293:0),side?.084:front?-.183:.227);
+  const height=a.f.height,hip=mix(.815+m.heel334*.01/height,(.044-bottom)/height,fold);
+  moveTo(pos,fold,height);
+  carriedBag(a.f,mix(frameWidth(a.f),.87,fold),hip,hip+mix(.545,side?.254:.391,fold),0,a===p?null:kit)
+ }
+ tr()
+}
+function foldArms336(m,s,e,h,bob,w){
+ const {lift,carry,reach,pal}=m.hand336;
+ const span=.118+.092*lift,y=.924+.405*lift+bob,z=-.421+.176*lift;
+ const elbow=[s*w*(.301+.065*lift),1.017+bob+.191*lift,-.178+.112*lift];
+ const hand=[s*span,y,z];
+ for(let i=0;i<3;i++){e[i]=mix(e[i],elbow[i],reach);h[i]=mix(h[i],hand[i],reach)}
+ if(s>0&&carry>.01){
+  const drape=(.106+.173*lift)*carry;
+  tapered(0,y-drape,z,2*span+.012,drape,.066,2*span,.054,pal.shirt,0,0,.025);
+  box(0,y-drape+.008,z-.034,span*1.89,.018*carry,.014,pal.accent);
+  for(const side of [-1,1])link([side*span,y,z],[side*span*.963,y-drape,z-.032],.014*carry,tint(pal.shirt,.76),.017*carry,5)
+ }
+ return true
+}
 // Only rooms that are actually partitioned, including a pocket door,
 // can be occupied as a unit. Open plans and public rows share no latch.
 function suite333(f,fs){
@@ -29315,6 +29541,7 @@ function fraction331(v,u){
 }
 function meter331(q,a){
  const v=q.flow331,goal=cl(q.elapsed/q.total,0,1),clock=v.clock&&q.duration>0;
+ const change=clock&&bath123(q.kind)?layers334.bath:null;
  // Split a fast finish at utility changes and midnight. A normal replay
  // can visit the same timestamp twice but cannot pay for it twice.
  while(goal>v.u+1e-8){
@@ -29323,7 +29550,8 @@ function meter331(q,a){
   if(clock){
    let step=Math.min(1/120,24-G.h);
    if(g.mode&&G.flags.rent)for(const t of [g.start,g.end])if(t>now()+.000001)step=Math.min(step,t-now());
-   u=Math.min(goal,v.u+Math.max(.000002,step)/q.duration)
+   u=Math.min(goal,v.u+Math.max(.000002,step)/q.duration);
+   if(change)u=Math.min(u,v.u<change.off?change.off:v.u<change.on?change.on:1)
   }
   const h=(u-v.u)*q.duration,litres=Math.max(0,v.volume*fraction331(v,u)-v.paid);
   if(litres>0){
@@ -29338,8 +29566,12 @@ function meter331(q,a){
     }
    }
   }
-  v.u=u;
-  if(clock&&h>1e-6){advance(h);if(G.over||a.q[0]!==q)return ''}
+  const mid=(v.u+u)*.5;v.u=u;
+  if(clock&&h>1e-6){
+   if(change){v.sample335=mid;try{advance(h)}finally{v.sample335=null}}
+   else advance(h);
+   if(G.over||a.q[0]!==q)return ''
+  }
  }
  return ''
 }
@@ -29362,9 +29594,9 @@ function finish331(q){
 }
 function phase331(q,u){
  const v=q.flow331,c=v?.cycle,deep=q.kind==='shower2';
- if(u<.094)return deep&&u>=.047?'Fill bath':'Set clothes aside';
+ if(u<layers334.bath.off)return deep&&u>=.047?'Fill bath':'Set clothes aside';
  if(u<.187)return deep?'Step into bath':'Step into shower';
- if(u>.921)return 'Get dressed';if(u>.839)return 'Dry off';
+ if(u>=layers334.bath.on)return 'Get dressed';if(u>.839)return 'Dry off';
  if(u>.778)return deep?'Drain & step out':'Turn off shower';
  if(v?.hot&&v.paid>v.warm+1)return 'Water turning cool';
  if(deep)return u<.253?'Fill bath':c?.mode==='salt'?'Mineral soak':'Soak';
@@ -29523,13 +29755,118 @@ function lapMesh315(m,q){
 // A fading material tag, never geometry around the body. This tag is only
 // live during generation of the selected actor's original clothing faces.
 let veil304=0;
+// All cameras sample the action clock. No wardrobe ID, saved actor flag or
+// render-pass counter represents a temporary body. Zone 1 is lap only.
+const layers334={
+ bath:{zone:2,start:.031,off:.103,on:.922,end:.987},
+ change:{zone:2,start:.064,off:.17,on:.707,end:.932},
+ adjust:{zone:1,start:.038,off:.116,on:.878,end:.951}
+};
+const baseAt334=(cue,u)=>u>=cue.off&&u<cue.on;
+function changed334(a,next){
+ // The store doesn't issue the ID for a new size or dye until checkout.
+ // A second physical copy can also have the same cut, fit AND colors.
+ const was=a.f;
+ return next.look!==was.look||(next.copy96??next.look)!==worn96(a)||
+  (next.wear110??targetSize110(next))!==(was.wear110??targetSize110(was))||
+  colorSlots96.look.some(k=>next.pal[k]!==was.pal[k])
+}
+function cue334(q,a){
+ if(bath123(q.kind))return layers334.bath;
+ if(q.kind==='toilet')return layers334.adjust;
+ if(q.kind==='styleUp'&&q.changing&&changed334(a,q.changing))return layers334.change
+}
 function coverage285(q,m,a=p){
- const change=q.kind==='styleUp'&&q.changing&&(q.changing.copy96??q.changing.look)!==worn96(a);
- const span=bath123(q.kind)?[.048,.976,2]:q.kind==='toilet'?[.038,.951,1]:change?[.064,.932,2]:null;
- if(!span)return 0;
- const [begin,end,part]=span;
- m.privacy304=easeBody(Math.min(m.u-begin,end-m.u)/.043);
- return m.privacy304>0?part:0
+ const cue=!m.other&&cue334(q,a),u=m.u;
+ if(q.changing&&!m.other){
+  m.after334=u>=(cue?cue.on:.52);
+  if(!cue&&q.kind==='styleUp'&&q.changing.shoes!==a.f.shoes){
+   m.heel334=heelGain(m.after334?q.changing:a.f)*easeBody(abs(u-.52)/.145)
+  }
+ }
+ if(!cue)return 0;
+ const {zone,start,off,on,end}=cue,fade=.043;
+ // Both switches fall inside the fully pixelated part of the sequence.
+ // The game can skip frames or repeat a pose in a mirror without toggles.
+ m.privacy304=easeBody(Math.min(u-start,end-u)/fade);
+ m.base334=m.privacy304===1&&baseAt334(cue,u)?zone:0;
+ if(zone===2){
+  m.cue334=cue;
+  m.stow334=easeBody(Math.min((u-start)/(off-start),(end-u)/(end-on)));
+  m.heel334=heelGain(m.after334?q.changing:a.f)*(1-m.stow334);
+  // Ease the color of the last/first fabric samples under the filter, not
+  // the opacity of the character. Never draw two overlapping body meshes.
+  if(!m.base334&&m.privacy304===1){
+   const gap=u<off?off-u:u-on,span=u<off?off-start-fade:end-on-fade;
+   m.fold334=easeBody(1-gap/Math.min(span,.067))
+  }
+ }
+ return m.privacy304>0?zone:0
+}
+function dress123(a,f,m,q){
+ const bath=bath123(q.kind),wc=q.kind==='toilet';
+ if(f===a.f||!m.cue334&&!wc&&!q.wash123)return;
+ f.private123=!!(m.stow334||wc||q.wash123);
+ if(wc){f.shoes=a.f.shoes;return adjust245(a,f,m)}
+ if(!m.cue334)return;
+ if(bath&&a===p&&q.extra?.out245!=null&&q.extra.out245!==worn96(a)&&loose245()){
+  const next=piece97(a,q.extra.out245)||q.extra.robe245;
+  if(!blocked245(next)&&(atShelf()||bagLimit(G.carry.wear,{...a.f,look:next.model})>=Math.min(bagLimit(),usedSpace(G.inv))))m.laid334=next
+ }
+ if(m.base334===2){
+  // Fit without garment ease. Preserve the actor, rig, medical supports
+  // and pose; the renderer bypasses the outfit rather than equipping one.
+  f.wear110=null;f.jewel=f.wrist=f.frames=0;f.shades=false;
+  if(f.hair===5)f.hair=4;
+  if(bath)f.makeup=0;
+  return
+ }
+ if(bath){
+  for(const k of ['hair','frames','shades','wrist','jewel','shoes'])f[k]=a.f[k];
+  if(m.laid334&&m.u>=m.cue334.on){
+   f.pal={...f.pal};paintItem96(f,'look',m.laid334)
+  }
+ }
+ // Render wear, stains and tailoring from the incoming copy during the
+ // last pose. The queued completion still owns the only wardrobe write.
+ if(m.u>=m.cue334.on&&changed334(a,f)){
+  f.try334=m.laid334||(a===p&&a.rack96&&match96(f,'look'))||null
+ }
+ if(m.fold334){
+  f.pal={...f.pal};
+  for(const k of colorSlots96.look)f.pal[k]=blend(f.pal[k],f.pal.skin,m.fold334)
+ }
+}
+// Preserve the real top and shoes during a bathroom visit. Trouser folds
+// are anchored at the knees, not simulated by switching into shorts.
+function adjust245(a,f,m){
+ if(m.base334!==1||!seatedVisit(a)||[5,7,9,12,13,19,27,29,36,37,42,44,48,50,55,58,64,75,robe245].includes(f.look))return;
+ const k=easeBody(portion(m.u,.088,.192))*easeBody(portion(1-m.u,.088,.16));
+ f.cuff245={k,c:a.f.pal.pants,short:[15,24,30,31,61,67,70,71,72,73,77].includes(f.look)}
+}
+// A closed, featureless low-poly core. Use the same vertex transform as the
+// joints, including frame width, posture, body depth and the mirror plane.
+// It is emitted ONLY inside the fully tagged part of the privacy pass.
+function core334(hip,w,waist,shoulder,should,skin,whole){
+ let last;
+ const ring=(y,rx,rz)=>{
+  const row=[];
+  for(let j=0;j<10;j++){
+   const a=TAU*(j+.5)/10;
+   row.push(pt(rx*sin(a),y,-rz*cos(a)))
+  }
+  if(last)for(let j=0;j<10;j++){
+   const k=(j+1)%10;quad(last[j],last[k],row[k],row[j],skin,.89+.085*sin((j+1)*TAU/10))
+  }else polygon(row,skin,.84);
+  last=row
+ };
+ ring(hip-.035,.182*w,.113);ring(hip+.046,.221*w,.145);ring(hip+.138,waist,.143);
+ if(whole){
+  bodyFit48.top148=true;
+  ring(hip+.232,mix(waist,shoulder,.37),.145);ring(should-.108,shoulder*.943,.151);
+  ring(should-.008,shoulder,.133);ring(should+.055,.113,.1)
+ }
+ polygon(last,skin)
 }
 // Cell edges belong to the viewport, never the cloth or the 3-D model.
 // The room is opaque except for the clear background. Carry the transient
@@ -29823,34 +30160,18 @@ function bathLabel123(q,u){
 }
 function routineCue123(q,u,v){
  if(ui.length||rate>2||v>=1||q.live)return;
+ if(q.cut336){
+  const prev=u*q.total-q.cut336.at;q=segment336(q);
+  if(q.kind!=='styleUp')return;
+  u=prev/q.total;v=q.elapsed/q.total
+ }
  const crossed=n=>u<n&&v>=n;
- if(bath123(q.kind)&&(crossed(.114)||crossed(.91)))Sound.play('cloth123');
+ const cue=cue334(q,p);if(cue&&(crossed(cue.off)||crossed(cue.on)))Sound.play('cloth123');
  if(q.kind==='toilet'&&crossed(.751))Sound.play('flush123');
  else if(q.flow331?.windows.some(([a,b])=>crossed(a)||crossed(b)))Sound.play('tap123');
  else if(q.wash123&&(crossed(.133)||crossed(.427)))Sound.play('jar123')
 }
-function dress123(a,f,m,q){
- const wc=q.kind==='toilet',bath=bath123(q.kind);
- if(!wc&&!bath&&!q.wash123)return;
- // Only drawStep's render copy is touched. Interruption and fast-forward
- // cannot equip temporary textiles, recolor a purchased outfit or lose gear.
- if(f===a.f)return;
- const u=m.u;f.private123=true;f.pal={...f.pal};
- if(wc)return adjust245(a,f,m);
- if(bath&&u>.915&&q.extra?.out245!=null){
-  const t=piece97(a,q.extra.out245)||q.extra.robe245;
-  if(t&&!damp183(washPiece79(a,t.id)))paintItem96(f,'look',t)
- }
 
- if(!bath)return;
- if(u<.094||u>.923){
-  for(const k of ['hair','frames','shades','wrist','jewel','shoes'])f[k]=a.f[k];
-  return
- }
- f.look=31;f.shoes=5;f.spa123=true;f.wear110=targetSize110(f);f.dry304=u>.796;f.wrist=f.jewel=f.makeup=f.frames=0;f.shades=false;
- const dry=f.dry304,cloth=dry?'#f2d6ae':'#adaeaf';f.pal.shirt=f.pal.pants=cloth;f.pal.accent=dry?'#a86657':'#529397';
- if(a.f.hair===5)f.hair=4
-}
 function wrap123(f,hip,waist,w,should,b,seated){
  const {shirt,accent}=f.pal,trim=tint(shirt,.79);
  if(!seated){const bottom=hip-.358;
@@ -29862,20 +30183,7 @@ function wrap123(f,hip,waist,w,should,b,seated){
  clothBand(waist-.024,waist+.041,.269*w,.213,.264*w,.205,accent);
  box(-.128*w,waist-.152,-.209,.058,.17,.039,accent)
 }
-// Visible outer garments move over an opaque lounge base. Use joint-relative
-// folds so the cuffs follow the actor even on a rotated, seated pose.
-function adjust245(a,f,m){
- const u=m.u;f.shoes=a.f.shoes;
- const k=mix(0,1,easeBody(portion(u,.03,.177))*easeBody(portion(1-u,.03,.155)));
- if(k<.08)return;
- const skirt=[5,7,9,12,13,19,27,29,36,37,42,44,48,50,55,58,64,75,robe245].includes(f.look);
- if(skirt){if(seatedVisit(a)&&k>.45)f.look=7;return}
- const jacket=[0,2,3,6,8,14,20,21,23,25,34,38,43,46,47,49,52,74,76].includes(f.look);
- if(jacket&&k>.24){f.look=1;f.pal.shirt=a.f.pal.accent}
- if(!seatedVisit(a))return;
- const short=[15,24,30,31,61,67,71,73,77].includes(a.f.look);
- f.cuff245={k,c:a.f.pal.pants,short};f.look=15;f.pal.pants='#303647'
-}
+
 function gather245(f,knee,foot,w){
  const {k,c,short}=f.cuff245;
  const around=t=>knee.map((x,i)=>mix(x,foot[i],t));
@@ -29887,26 +30195,7 @@ function gather245(f,knee,foot,w){
  }
 }
 
-function folded245(f,m,bath){
- const t=m.f,b=furnPos(t);tr(b.x,b.z,t.r*PI/2);
- const x=bath?m.f.k==='shower2'?-.751:-.433:.394,z=bath?(m.f.k==='shower2'?.787:.719):.602,y=bath?.615:.036;
- if(bath){
-  box(x,y-.039,z,.394,.039,.263,'#956446');
-  for(const side of [-1,1]){
-   box(x+.139*side,.041,z,.035,y-.078,.121,'#554441');
-   box(x+.094*side,.053,z+.048,.115,.093,.238,f.pal.shoes||'#3d4146')
-  }
- }
- box(x,y,z,.332,.051,.227,f.pal.pants);box(x,y+.048,z,.315,.058,.214,f.pal.shirt);
- box(x,y+.106,z,.285,.012,.038,f.pal.accent);tr()
-}
-function changeLayers245(a,f,m,q){
- const u=m.u;if(u<=.107||u>=.88)return;
- f.pal={...f.pal};f.private123=true;
- if(u>.214&&u<.72){f.look=31;f.spa123=true;f.jewel=f.wrist=0;f.shoes=5;f.pal.pants='#303647';f.pal.shirt='#cad4d1';f.pal.accent='#599895'}
- else if(u<.214)f.look=1;
- if(m.f)folded245(u<.47?q.changing:a.f,m,false)
-}
+
 function robeTrim245(f,y,w,sit){
  const c=f.pal.accent;
  for(const s of [-1,1]){
@@ -29955,7 +30244,7 @@ function momentPose(kind,u,t,f,aim,chair,sit,beat){
  if(kind==='garageWork'){tilt=.24*sit;roll=.044*beat*sit;drop=-.114*sit}
  if(kind==='listenMusic'){roll=.05*beat*sit;tilt=.059*sin(t*3.8)*sit;closed=u>.36&&u<.72}
  if(kind==='viewArt'){tilt=-.072*sit;roll=.041*sin(t*2.4)*sit}
- if(kind==='styleUp')roll=.047*sin(u*PI*4)*sit;
+ if(kind==='styleUp'){roll=.047*sin(u*PI*4)*sit;tilt=.117*easeBody(1-abs(u-.448)/.224)*sit}
  if(kind==='speaking')kind='speak';
  return {kind,tilt,roll,drop,closed}
 }
@@ -30353,8 +30642,9 @@ function stepLabel(q){
  if(q.idle198&&q.elapsed)return q.elapsed<.56?'Taking a seat':'Sitting · '+spanLabel(Math.max(0,now()-(q.sat198??now())));
  if(q.waiting)return q.room333?'Bathroom occupied · Waiting':'Waiting · '+q.label;
  if(!q.elapsed)return (q.station&&!q.annex?'Walking · ':'')+q.label;
+ if(q.cut336)q=segment336(q);
  const v=q.elapsed/q.total;
- if(q.live)return liveLabel(q);if(bath123(q.kind)||q.kind==='toilet'||q.wash123)return bathLabel123(q,v);if(q.kind==='breathe')return sin(v*PI*4)<0?'Breathe out':'Breathe in';if(q.kind==='styleUp')return q.changing&&q.changing.copy96!==worn96(p)?v<.17?'Remove outerwear':v<.41?'Fold clothes':v<.63?'Base layers':v<.86?'Get dressed':'Check the fit':v<.52?'Adjust outfit':'Check the fit';if(q.kind==='ready')return v<.31?'Wash face':v<.64?'Brush teeth':groomName(p.f);
+ if(q.live)return liveLabel(q);if(bath123(q.kind)||q.kind==='toilet'||q.wash123)return bathLabel123(q,v);if(q.kind==='breathe')return sin(v*PI*4)<0?'Breathe out':'Breathe in';if(q.kind==='styleUp')return cue334(q,p)?v<layers334.change.off?'Remove outerwear':v<.45?'Fold clothes':v<.63?'Unfold outfit':v<.86?'Get dressed':'Check the fit':v<.52?'Adjust outfit':'Check the fit';if(q.kind==='ready')return v<.31?'Wash face':v<.64?'Brush teeth':groomName(p.f);
  if(q.kind==='refill')return v<.18?'Open bottle':v<.79?'Fill at tap':'Close and stow';if(q.kind==='photo')return v<.46?'Frame the scene':v<.72?'Take a photo':'Check the shot';if(q.kind==='footRest')return 'Rest your feet';if(q.kind==='face'&&q.station?.k==='sink')return v<.34?'Wet face':v<.53?'Wash face':v<.735?'Rinse':'Pat dry';
  if(q.kind==='clean331')return v<.23?'Wet cloth':v<.669?'Scrub surfaces':v<.808?'Rinse':'Wipe dry';
  if(q.kind==='sink')return v<.24?'Wet hands':v<.56?'Scrub with soap':v<.817?'Rinse hands':'Dry hands';
@@ -30378,9 +30668,10 @@ function renderQueue(){
 const easeBody=x=>{x=cl(x,0,1);return x*x*(3-2*x)};
 const groomName=f=>f.beard?'Comb beard':f.hair<1?'Skin care':f.hair===5?'Adjust cap':[2,3,6,7,12,13,14].includes(f.hair)?'Tidy hair':'Comb hair';
 function routinePoseAt(a,q,other=false){
+ if(q.cut336)q=segment336(q);
  if(!other&&q.floor102)return playPose102(a,q);
  if(!other&&q.live?.stairs67)return stairPose246(a,q);
- const f=q.station,r=f?f.r*PI/2:0,u=q.elapsed/q.total,t=q.elapsed+(q.live?.idle||0),edge=bath123(q.kind)?Math.min(u-.103,.922-u)*7.7:q.seat244&&q.live?.lounge198!=='nap'?1:Math.min(q.elapsed,q.total-q.elapsed),ease=easeBody(edge/.56),sit=easeBody((edge-.24)/.44),beat=sin(t*(q.live?.training?2.2+.68*q.live.effort:5.9));
+ const f=q.station,r=f?f.r*PI/2:0,u=q.elapsed/q.total,t=q.elapsed+(q.live?.idle||0),edge=bath123(q.kind)?Math.min(u-layers334.bath.off,layers334.bath.on-u)*7.7:q.seat244&&q.live?.lounge198!=='nap'?1:Math.min(q.elapsed,q.total-q.elapsed),ease=easeBody(edge/.56),sit=easeBody((edge-.24)/.44),beat=sin(t*(q.live?.training?2.2+.68*q.live.effort:5.9));
  const start=q.annex?{x:0,z:1.02}:a;
  let at=start,y=0,yaw=a.a,kind=livePose(q),tilt=0,roll=0,bend=0,drop=0,move=0,eyesShut=false,sipTime;
  const aim=(x,z,turn=0)=>{if(f){at=fixturePoint(f,x,z);yaw=r+turn}};
@@ -30498,7 +30789,8 @@ function routinePoseAt(a,q,other=false){
  if(f&&(q.changing||kind.startsWith('groom')))at={x:mix(start.x,at.x,.37),z:mix(start.z,at.z,.37)};
  const mid={x:mix(start.x,at.x,ease),z:mix(start.z,at.z,ease)};
  if(ease<.96&&dist(start,at)>.45&&sit<.6)move=Math.max(move,.52*sin(ease*PI));
- return {...mid,cycle330:q.extra?.cycle330,y,a:a.a+ad(a.a,yaw)*ease,drop,bend,tilt,roll,move,eyesShut,kind,u,t,beat,ease,f,other,action:q.live?.plant259?'plant259':q.kind,sipTime,sit}
+ const pose334={...mid,cycle330:q.extra?.cycle330,y,a:a.a+ad(a.a,yaw)*ease,drop,bend,tilt,roll,move,eyesShut,kind,u,t,beat,ease,f,other,action:q.live?.plant259?'plant259':q.kind,sipTime,sit};
+ pose334.cover285=coverage285(q,pose334,a);return pose334
 }
 function bendLeg(m,s,knee,foot,hip){if(riderLeg(m,s,knee,foot))return;
  if(m.action==='shower2'||m.action==='shower'){
@@ -30523,6 +30815,7 @@ function lapFabric(hip,w,c,v){
  box(0,hip-.045,-l*.5,.503*w,.153,l+.02,c);box(0,hip-.057,-l+.005,.506*w,.052,.041,tint(c,.81))
 }
 function routineArm(m,f,act,s,e,h,bob,w){
+ if(m?.hand336)return foldArms336(m,s,e,h,bob,w);
  const t=m?m.t:realTime,b=sin(t*7),c=cos(t*7),side=s*w,y=bob,flow=m?.ease??1;
  let elbow,hand,prop='';
  switch(act){
@@ -30621,15 +30914,14 @@ function fixtureMotion(m){
  tr()
 }
 function drawStep(a,q,other=false){
+ if(q.cut336)q=segment336(q);
  const m=routinePoseAt(a,q,other),washing=bath123(q.kind)||['shower','dry','bath'].includes(m.kind),quiet=washing||['rest','face','vanity','groomFace','groomLeg','groomArm'].includes(m.kind);
  const tieBack=a.f.hair===2&&(washing||['curl','stretch','bike','stir'].includes(m.kind));
- const styl=q.changing&&m.u>.52?q.changing:a.f,relax=quiet||q.kind==='toilet'||q.wash123||['bed','bed2','bike','yoga','exercise','weights','groomLeg','footRest'].includes(q.kind);const f=rememberActor(a,q.live?.custody?{...styl,pal:{...styl.pal}}:relax||tieBack||q.changing?{...styl}:styl);if(relax)f.shoes=5;
+ const styl=m.after334?q.changing:q.from336||a.f,relax=quiet||q.kind==='toilet'||q.wash123||['bed','bed2','bike','yoga','exercise','weights','groomLeg','footRest'].includes(q.kind);const f=rememberActor(a,q.live?.custody?{...styl,pal:{...styl.pal}}:relax||tieBack||q.changing?{...styl}:styl);if(relax&&!(q.kind==='vanity'&&q.changing))f.shoes=5;
  if(q.live?.custody)custodyUniform(f);if(quiet){groomingLook(f,m,q);f.shades=false;f.frames=f.jewel=0;if(f.hair===5&&m.kind!=='vanity')f.hair=4}
  if(tieBack)f.hair=washing?14:7;
- dress123(a,f,m,q);
- m.cover285=coverage285(q,m,a);
- if(!other&&q.kind==='styleUp'&&m.cover285)changeLayers245(a,f,m,q);
- else if(!other&&washing&&bath123(q.kind)&&m.f&&m.u>.094&&m.u<.923)folded245(a.f,m,true);
+ dress123(a,f,m,q);if(m.cue334)handoff336(a,m,q);
+
  humanoid(f,m.x,m.z,m.a,m.t*9,m.move,m.y,1,m.kind,false,m);if(!m.band101&&(!plane122||plane122.f!==m.f))fixtureMotion(m);return true
 }
 function drawPlayerStep(){if(ridingWheel()||drawRunner())return true;const q=p.q[0];return !!(q?.elapsed&&!G.surrender&&caught<=.1&&drawStep(p,q))}
@@ -30653,7 +30945,7 @@ function focusRoutine(){
 
  camera(aim,camYaw-mixIn*turn,mix(close?.36:.79,rest?.905:close?.34:.54,mixIn),mix(d,close?4.5:W<H?6.46:5.82,mixIn)*camZoom,1.78);return true
 }
-// Public sites without a mapped bathroom share this private, fully clothed
+// Public sites without a mapped bathroom share this private, camera-filtered
 // cutaway. It has no map address, and never moves the actor out of the venue.
 function renderWashroom(){
  const skyCtx=sky2;skyCtx.setTransform(1,0,0,1,0,0);skyCtx.fillStyle='#413749';skyCtx.fillRect(0,0,sky.width,sky.height);
@@ -30672,7 +30964,9 @@ function renderWashroom(){
  box(.2,1.44,-1.18,.62,.055,.195,'#c58961');box(.2,.773,-1.057,.482,.716,.051,'#f0cf8f');
  for(const f of washroomFixtures)furniture3(f);
  flat(1.3,.052,.408,1.28,.738,'#446264');flat(1.3,.053,.408,1.19,.657,'#6eaaa1');
- if(camMode!==1)drawStep(p,q);renderMeshes([finishMesh(true)]);develop328()
+ bodyEye108=camMode===1;
+ try{drawStep(p,q)}finally{bodyEye108=false}
+ renderMeshes([finishMesh(true)]);develop328()
 }
 function queueFurn(index,option='use',extra=null,auto=false){
 let fs=roomFurniture(),f=fs[index];if(!f)return;
@@ -41406,6 +41700,121 @@ V.train281=o=>{
  return panel(title,r.name+' · '+deviceTime237(G.h,clock),body,btn('Back',back)+btn(hereNow?'Enter platform':'Map · '+place134(here),()=>hereNow?enterPlatform135(here,r.links.some(v=>v.from===here)?r.key:(r.reverse?id:id+'r')):mapStation280(here),'primary grow',false,hereNow?'rail280':'pin'),'narrow service135','rail280')
 };
 
+// Roadside sobriety checks. They run inside the existing traffic stop, after
+// the documents, and only for the player. Field tests follow the three
+// standard ones used in the USA (eyes, walk and turn, one-leg stand) and
+// their usual pass marks. Limits and suspensions are Palmera's own.
+let roll341=null;
+const chance341=()=>roll341??Math.random();
+function suspect341(s){
+ if(s.dui341)return !s.dui341.done;
+ const v=bac341();if(v<.02&&s.event.kind!=='Weaving')return false;
+ return v>=.05||s.event.kind==='Weaving'||(s.sniff341??=chance341()<.6)
+}
+function ask341(s){
+ s.dui341={clues:null,admitted:false,denied:false,declined:false,done:false};
+ if(s.o)s.o.react='talk';s.event.status='Officer suspects impairment';stopPhase(s,'ask341')
+}
+function field341(s){
+ const v=bac341(),tired=p.need.energy<25?1:0,hurt=needsCrutches(p)||p.bio.injury>20,n=()=>chance341()-.5;
+ const eyes=cl(Math.round((v-.03)/.02+n()*1.6),0,6),walk=cl(Math.round((v-.045)/.02+n()*1.8)+tired,0,8),stand=hurt?null:cl(Math.round((v-.05)/.03+n()*1.4)+tired,0,4);
+ const failed=eyes>=4||walk>=2||stand!==null&&stand>=2;
+ s.dui341.clues={eyes,walk,stand,failed};advance(.12);
+ toast('Eyes '+eyes+'/6 · Walk and turn '+walk+'/8 · '+(stand===null?'One-leg stand not asked (injury)':'One-leg stand '+stand+'/4'),failed?'var(--red)':'var(--green)');
+ stopPhase(s,'breath341')
+}
+function suspend341(days,why){
+ const a=residentCard();a.suspended=Math.max(a.suspended||0,G.day+days);
+ msg('Palmera DMV',p.f.name+' · '+why+'. Your license is suspended until '+short227(a.suspended)+'.');recordCase('DMV',why,'Suspended until '+short227(a.suspended))
+}
+function custody341(s,kind){
+ const o=s.o;flee338(s,kind,2,'Arrest');
+ if(o)o.mount338=false;
+ if(G.heat){G.surrender=true;toast('Officer: “Step out of the vehicle. You are under arrest.”','var(--red)')}
+}
+function sample341(s,refuse){
+ const d=s.dui341,v=bac341(),limit=limit341(),cause=!!d.clues?.failed||s.event.kind==='Weaving'||v>=.1||d.admitted&&v>=.05;
+ d.done=true;
+ if(refuse){
+  suspend341(21,'Breath test refused');
+  if(cause){s.event.dui341='Refused · arrested';return custody341(s,'Driving under the influence')}
+  s.event.dui341='Refused · released';toast('Officer: “Refusal noted. You are free to go once we finish.”','var(--gold)');return reviewStop(s)
+ }
+ const reading=Math.max(0,v+(chance341()-.5)*.008);d.reading=reading;s.event.reading341=+reading.toFixed(3);
+ if(reading>=limit||p.bio.warned341>0&&reading>=.05){
+  suspend341(14,'Driving under the influence · '+reading.toFixed(2));s.event.dui341='Over the limit · arrested';
+  return custody341(s,'Driving under the influence')
+ }
+ if(reading>=.05){
+  p.bio.warned341=6;s.event.dui341='Impaired · warned';
+  toast('Reading '+reading.toFixed(2)+'. “Under the limit, but do not drive again tonight.”','var(--gold)')
+ }else{s.event.dui341='Passed';toast('Reading '+reading.toFixed(2)+'. “Thank you. One moment.”','var(--green)')}
+ reviewStop(s)
+}
+const lines341={
+ ask341:()=>'“Have you had anything to drink today?”',
+ field341:()=>'“I would like you to do some balance and eye tests.”',
+ breath341:s=>s.dui341.clues?'“Blow into the handheld tester, please.”':'“Then I need a breath sample.”'
+};
+const actions341={
+ ask341:s=>[['e','Answer honestly',()=>{s.dui341.admitted=(p.bio.rounds341||0)>0;stopPhase(s,'field341')}],['r','Say no',()=>{s.dui341.denied=true;stopPhase(s,'field341')}],['v','Decline to answer',()=>stopPhase(s,'field341')]],
+ field341:s=>[['e','Take the tests',()=>field341(s)],['r','Decline the tests',()=>{s.dui341.declined=true;stopPhase(s,'breath341')}]],
+ breath341:s=>[['e','Give a sample',()=>sample341(s,false)],['r','Refuse',()=>sample341(s,true)]]
+};
+// Leaving a traffic stop. Until this stage the car was frozen once it had
+// stopped and the door would not open, so a stop could only be obeyed.
+// A driver can now step out or drive away. Either way the officer who made
+// the stop is the first unit of the pursuit, and the bulletin names the
+// driver if documents had already been asked for.
+let ask338={at:-9,what:''};
+function twice338(what,text){
+ if(ask338.what===what&&worldTime-ask338.at<4){ask338={at:-9,what:''};return true}
+ ask338={at:worldTime,what};toast(text,'var(--gold)');return false
+}
+function flee338(s,kind,level,label='Pursuit'){
+ const e=s.event,c=s.driver,u=s.unit,o=s.o,known=!!e.known;
+ // The first offence still stands: its citation is written before the driver is chased for the second.
+ if(!e.resolved){if(s.mine&&e.charge&&!faults296[e.kind])addRoadTicket(s);e.resolved=true;e.status=kind+' · pursuit'}
+ c.indicating=false;u.door=0;
+ const i=streetStops.indexOf(s);if(i>=0)streetStops.splice(i,1);
+ const entry=logDispatch(kind,c,{level,player:p.id,carId:c.id,vehicle:vehicleTag(c),statements:e.statements.map(v=>({...v,person:v.person||known}))});
+ entry.fled338=e.id;queueReport(entry);
+ if(G.heat&&!police.includes(u)){
+  const k=G.cars.indexOf(u);if(k>=0)G.cars.splice(k,1);
+  prepareUnit(u);u.response=false;police.push(u);
+  if(o&&!o.done){Object.assign(o,{react:'',order:0,path:null,motion:0,mount338:!!car()});if(!G.officers.includes(o))G.officers.push(o);u.duty='deployed';u.vacant=true}
+ }
+ else if(!police.includes(u))departUnit(u);   // no bulletin went out (for example the driver is already in custody): the patrol goes back on its beat
+ recordCase(label,kind,e.area);stress(6);hudTimer=0;saveTimer=39;return entry
+}
+// The officer at the window runs back to the patrol car when the driver pulls
+// away, whether or not anyone still has the car in sight.
+function mount338(o,c,dt){
+ if(!o.mount338)return false;
+ const q=freeFoot(sideSpot(c,o.side));
+ if(dist(o,q)>1.2&&(o.run338=(o.run338||0)+dt)<12){walkToward(o,q,dt,5.6,.36);return true}
+ o.done=true;Object.assign(c,{vacant:false,duty:'respond',nav:[],blocked:0,stopTime:0,door:0});return true
+}
+const off338=s=>['x','Drive off',()=>{if(twice338('drive','Driving off now starts a pursuit. Press again to go.'))flee338(s,'Fleeing a traffic stop',3)}];
+// leaveCar asks this first. During the moving part of a stop the door stays shut.
+function held338(){
+ const s=playerStop();if(!s)return false;
+ if(s.phase==='signal'){toast('Finish your stop first.');return true}
+ return !twice338('out','You have not been released. Press again to step out.')
+}
+// Called for the player's stop once the car has stopped. True holds the stop where it is.
+function afoot338(s,dt){
+ const c=s.driver;
+ if(exchange)return true;
+ if(car()===c){s.out338=0;return false}
+ s.out338=(s.out338||0)+dt;
+ if(!s.told338){s.told338=true;toast('Officer: “Stay in the vehicle.”','var(--red)');Sound.play('alert')}
+ if(s.o){s.o.motion=0;s.o.a=angle(s.o,p)}
+ if(car()||p.lot||dist(p,c)>7.5||s.out338>7)flee338(s,'Fleeing a traffic stop',2);
+ return true
+}
+const leave338=s=>[off338(s),['f','Step out',()=>leaveCar(true)]];
+const back338=s=>['f','Get back in',()=>{if(dist(p,s.driver)<5.1)enterCar(s.driver);else toast('Walk back to your vehicle.')}];
 function waitCounter320(a,m){
  // Reopen a pre-320 short waiting-room hold as a pickup, not a second stay.
  m.stay=0;m.ack320=false;m.round202=m.rounded202=0;
@@ -43395,7 +43804,7 @@ function observeDriving(c,dt,mine,sand=false){
  const red=!sand&&!c.deck88&&crossedSignal(c),wrong=!sand&&opposingTraffic(c,dt),limit=localLimit(c),fast=!sand&&abs(c.s)*3.6>limit+2;
  if(!fast)trackLog321.delete(c);
  c.fast=cl((c.fast||0)+dt*(fast?1:-2),0,10);
- const other=observedRule(c,dt,mine,sand);if(!red&&!wrong&&!other&&(!fast||c.fast<1.4)||c.noTicket>worldTime||streetStops.some(s=>s.mine===mine)||G.heat||exchange||G.rideJob||G.accident||inFacility())return;
+ const other=observedRule(c,dt,mine,sand)||weave341(c,dt,mine);if(!red&&!wrong&&!other&&(!fast||c.fast<1.4)||c.noTicket>worldTime||streetStops.some(s=>s.mine===mine)||G.heat||exchange||G.rideJob||G.accident||inFacility())return;
  const reason=red?stopAt(street(c.x),street(c.z))?'Stop sign':'Red light':wrong?'Wrong way':other||'Excess speed';
  const unit=patrolObserver(c,reason);
  if(!track321(c,unit,reason,dt))return;
@@ -43515,20 +43924,23 @@ function finishStop(s){
 }
 function releasePatrol(s){s.driver.indicating=false;s.unit.door=0;departUnit(s.unit);streetStops.splice(streetStops.indexOf(s),1);hudTimer=0;if(s.mine&&s.event.status.endsWith('no citation')&&!s.warning)toast(s.event.status)}
 function stopActions(s){
+ if(s.mine&&s.phase!=='signal'&&car()!==s.driver)return exchange?[]:[back338(s)];
+ if(actions341[s.phase])return [...actions341[s.phase](s),...leave338(s)];
  if(s.phase==='signal'&&s.driver.deck88)return [['e','Stop details',()=>toast('Continue to the next exit. Stop at a safe curb.')]];
  if(s.phase==='signal'&&!s.assist)return [['e','Assisted pull-over',()=>{s.assist=true;resetKeys();s.driver.indicating=true;hudTimer=0}],['r',s.driver.indicating?'Right signal on':'Signal manually',()=>{s.driver.indicating=!s.driver.indicating;hudTimer=0}]];
- if(s.phase==='papers')return [['e','Present documents',()=>showDriverPapers(s)]];
- if(s.phase==='receipt')return [['e',s.warning&&!s.fix?'Accept warning':'Receive citation',()=>recordStop(s)]];
- return []
+ if(s.phase==='papers')return [['e','Present documents',()=>showDriverPapers(s)],...leave338(s)];
+ if(s.phase==='receipt')return [['e',s.warning&&!s.fix?'Accept warning':'Receive citation',()=>recordStop(s)],...leave338(s)];
+ return s.phase==='signal'?[]:leave338(s)
 }
 function stopCaption(s){
- const reason=faults296[s.event.kind]?.[0]||((s.event.kind==='Wipers required')?'Wipers off in rain':s.event.kind==='Lights required'?'Lights off in low visibility':s.event.kind==='Wrong way'?'Driving against traffic':s.event.kind==='Stop sign'?'Did not stop at the sign':s.event.kind==='Red light'?'Crossed on red':s.event.kind==='Crosswalk violation'?'Failure to yield at a crosswalk':s.event.kind==='Missing safety gear'?safetyName(s.driver)+' not secured':speedText(s.speed)+' in a '+speedNumber(s.limit)+' zone'),text={signal:s.assist?pullText296(s):s.delay>12?'Pull over now. Continuing may lead to a pursuit.':'Clear the intersection. Pull to the right and stop safely.',wait:'Stay in the vehicle. The patrol is stopping.',approach:'Stay seated while the officer approaches.',papers:'“'+reason+'. Please show your license, registration and proof of insurance.”',check:'Checking your documents and driving record…',receipt:(s.notice||'')+(s.warning&&!s.fix?'':' Receipt is not an admission.')};
- return [s.o?s.event.reviewer:'Traffic stop · '+reason,text[s.phase],stopActions(s)]
+ const reason=faults296[s.event.kind]?.[0]||(s.event.kind==='Weaving'?'Weaving within the lane':(s.event.kind==='Wipers required')?'Wipers off in rain':s.event.kind==='Lights required'?'Lights off in low visibility':s.event.kind==='Wrong way'?'Driving against traffic':s.event.kind==='Stop sign'?'Did not stop at the sign':s.event.kind==='Red light'?'Crossed on red':s.event.kind==='Crosswalk violation'?'Failure to yield at a crosswalk':s.event.kind==='Missing safety gear'?safetyName(s.driver)+' not secured':speedText(s.speed)+' in a '+speedNumber(s.limit)+' zone'),text={signal:s.assist?pullText296(s):s.delay>12?'Pull over now. Continuing may lead to a pursuit.':'Clear the intersection. Pull to the right and stop safely.',wait:'Stay in the vehicle. The patrol is stopping.',approach:'Stay seated while the officer approaches.',papers:'“'+reason+'. Please show your license, registration and proof of insurance.”',check:'Checking your documents and driving record…',receipt:(s.notice||'')+(s.warning&&!s.fix?'':' Receipt is not an admission.')};
+ return [s.o?s.event.reviewer:'Traffic stop · '+reason,text[s.phase]??lines341[s.phase]?.(s),stopActions(s)]
 }
 function roadsideTick(dt){
  for(const s of [...streetStops]){
   const c=s.driver,u=s.unit,o=s.o;s.age+=dt;s.elapsed+=dt;
   if(u.deck88&&!c.deck88&&s.phase==='signal'&&carLevel88(u)<1.15&&dist(u,c)<18&&abs(ad(u.a,c.a))<.65)delete u.deck88;
+  if(s.mine&&!G.heat&&!G.accident&&s.phase!=='signal'&&s.phase!=='leave'&&(exchange||car()!==c)&&afoot338(s,dt))continue;
   if(!samePlane321(u,c)||u.removed||c.removed||u.hp<=0||s.mine&&(car()!==c||G.heat||G.accident||exchange)||!s.mine&&dist(p,c)>164){
    if(!s.event.resolved){s.event.resolved=true;s.event.status='Stop ended · no citation'}releasePatrol(s);continue
   }
@@ -43541,10 +43953,7 @@ function roadsideTick(dt){
    if(!s.mine)steerAside(s,dt);
    const r=roadFrame(c),still=abs(c.s)<.35;s.quiet=still?(s.quiet||0)+dt:0;
    if(!s.assist&&abs(c.s)>6)s.delay+=dt;
-   if(s.mine&&s.delay>20&&!s.assist){
-    const e=s.event;e.status='Failed to yield · referred';e.resolved=true;
-    const entry=logDispatch('Failure to yield',c,{level:1,player:p.id,carId:c.id,vehicle:vehicleTag(c),statements:e.statements.map(v=>({...v}))});queueReport(entry);releasePatrol(s);continue
-   }
+   if(s.mine&&s.delay>20&&!s.assist){flee338(s,'Failure to yield',2);continue}
    if(s.quiet>.57&&(c.hp<=0||c.fuel<=0||!(s.assist&&s.yielding)&&(r.along>11&&r.offset>4.43||s.wait>.53||s.quiet>4.3))){c.s=0;c.braking=true;c.indicating=false;s.event.status='Vehicle stopped';stopPhase(s,'wait')}
    else if(s.mine&&s.assist&&s.age>19&&r.along>12){s.assist=false;c.indicating=false;s.age=0;toast('Choose a safe stopping place or retry assisted parking.')}
    else if(!s.mine&&s.age>19){c.s=0;stopPhase(s,'wait')}
@@ -43558,7 +43967,7 @@ function roadsideTick(dt){
    if(dist(o,c)>4){s.event.status='Stop interrupted · no citation';s.event.resolved=true;finishStop(s);continue}
    o.motion=0;o.a=angle(o,c);requestPapers(s)
   }else if(s.phase==='papers'&&!s.mine&&s.elapsed>1.6)showDriverPapers(s);
-  else if(s.phase==='check'&&s.elapsed>3.4)reviewStop(s);
+  else if(s.phase==='check'&&s.elapsed>3.4)(s.mine&&suspect341(s)?ask341:reviewStop)(s);
   else if(s.phase==='receipt'&&!s.mine&&s.elapsed>2)recordStop(s)
  }
 }
@@ -46110,6 +46519,7 @@ function obstruction279(b,prev,dt){
   const l=leg134(b),v=shell136(roadSample(l.path,Math.min(l.length,b.metres+.6)));
   c=street252.around(b.x,b.z,11).find(a=>!a.removed&&!a.deck88&&abs(a.s)<.25&&overlap(boundsFor(a),v))
  }
+ if(c&&lightRide(c)){aside340(b,c,prev,dt);return}
  if(!c||c.ai||!unattended162(c))return;
  b.block279=c;b.still279=(prev?.block279===c?prev.still279||0:0)+dt;
  let job=call163(c);
@@ -46628,6 +47038,28 @@ function drawPost296(u){
  facadeType(0,1.222,2.071,'POLICE   STOP',2.92,.342,'#f4fdff',.94);tr()
 }
 survey309();
+// Light rides and coaches. A bicycle, board or scooter in a coach's swept
+// path held the coach for good: nothing tows a light ride and a rider never
+// gave way. A rider now pulls to the kerb after a moment, and an unattended
+// one is lifted clear. The player's own ride under them is never moved.
+function aside340(b,c,prev,dt){
+ b.block279=c;b.still340=(prev?.block279===c?prev.still340||0:0)+dt;
+ if(c===car()){if(b.still340>1.5&&!(c.warn340>worldTime)){c.warn340=worldTime+9;toast('A bus is waiting behind you. Move to the kerb.','var(--gold)')}return}
+ if(b.still340<(c.ai?1.2:2.6))return;
+ const l=leg134(b),trace=track252(l),cs=cos(b.a),sn=sin(b.a),first=Math.sign((c.x-b.x)*cs+(c.z-b.z)*sn)||1;
+ const clear=(x,z)=>{
+  const q=boundsFor(c,x,z,c.a);q.w+=.3;q.l+=.3;
+  for(let k=0;k<trace.length;k++){const t=trace[k];if(l.s[k]<b.metres-7||l.s[k]>b.metres+46||abs(t.x-x)>11||abs(t.z-z)>11)continue;if(overlap(t,q))return false}
+  return !blockedAt(c,x,z,c.a)
+ };
+ for(const side of [first,-first])for(let k=1;k<=16;k++){
+  const x=c.x+cs*side*k*.3,z=c.z+sn*side*k*.3;if(!clear(x,z))continue;
+  c.x=x;c.z=z;c.s=0;c.moved340=worldTime;
+  if(c.ai){c.stopFor=worldTime+3.2;c.driverLine='Go ahead.';c.lineUntil=worldTime+2.4}
+  else if(c.own&&!(c.told340===G.day)){c.told340=G.day;msg('Palmera Transit','Your '+CAR[c.type].n+' was in a bus lane and has been moved to the kerb. No charge.')}
+  return
+ }
+}
 
 function tripCar(){return G.cars.find(c=>c.id===G.rideJob?.carId&&!c.removed)}
 // Keep navigation data out of saves. Reloading reconstructs the route from
@@ -51472,10 +51904,11 @@ function clothBand(y1,y2,rx,rz,tx,tz,col,shift=0,fold=0){
  for(let i=0;i<count;i++)quad(tip(i,0),tip(i+1,0),tip(i+1,1),tip(i,1),col,.88+.11*sin((i+.5)*TAU/count)+(fold&&i%2?.07:0));
 }
 function humanoid(f,x,z,a,phase=0,moving=0,y=0,scale=1,act='',simple=false,pose=null){
- const rain183=act==='preview'||f.spa123?0:cl((faceActors.get(f)?.bio?.wet||0)*.0037,0,.37);
- const skin=f.pal.skin,shirt=rain183?tint(f.pal.shirt,1-rain183):f.pal.shirt,pants=rain183?tint(f.pal.pants,1-rain183*.91):f.pal.pants,hair=f.pal.hair,accent=f.pal.accent||'#ed9a58',shoe=f.pal.shoes||'#252738',fem=f.gender==='woman',wide=frameWidth(f),lk=f.look,has=(...x)=>x.includes(lk);
+ const base334=pose?.privacy304===1&&pose.cover285===pose.base334?pose.base334:0,whole=base334===2;
+ const rain183=act==='preview'||whole||f.try334!==undefined?0:cl((faceActors.get(f)?.bio?.wet||0)*.0037,0,.37);
+ const skin=f.pal.skin,shirt=rain183?tint(f.pal.shirt,1-rain183):f.pal.shirt,pants=rain183?tint(f.pal.pants,1-rain183*.91):f.pal.pants,hair=f.pal.hair,accent=f.pal.accent||'#ed9a58',shoe=f.pal.shoes||'#252738',fem=f.gender==='woman',wide=frameWidth(f),lk=whole?null:f.look,has=(...x)=>x.includes(lk);
  const diving=act==='dive86',riding=act==='surf86';let swim=act==='swim'||diving;if(swim){moving=cl(moving,.12,.69);phase=worldTime*3.3+phase*.22}let time=realTime+(x+z)*.23,preview=act==='preview',seated=act==='seat'||pose?.bend>.025,fallen=act==='down',leap=act==='jump',dance=act==='dance'||act==='stereo'||act==='disco',sprinting=cl((moving-.72)*3.6,0,1);
- const gait=walkProfile(f),demo=preview?current()?.arg?.pose:'',tread=heelGain(f),poseLift=tread/100/f.height*(swim||fallen?0:1);
+ const gait=walkProfile(f),demo=preview?current()?.arg?.pose:'',tread=pose?.heel334??heelGain(f),poseLift=tread/100/f.height*(swim||fallen?0:1);
  if(preview&&demo==='walk'){moving=.72;phase=realTime*7.46*strideTempo(f)}
  if(preview){if(demo==='greet')act='wave';if(demo==='dance')act='dance',dance=true;if(demo==='chat')act='talk';if(demo==='laugh')act='laugh'}
  if(dance){moving=.44+(f.expressive??5)*.026;phase=(preview?realTime:worldTime)*(5.7+(f.personality?.[3]||4)*.21);a+=sin(phase)*(.19+moving*.25)}
@@ -51497,9 +51930,10 @@ function humanoid(f,x,z,a,phase=0,moving=0,y=0,scale=1,act='',simple=false,pose=
  if(!pose&&!swim&&!seated&&!fallen&&!leap&&!dance)leanPose+=form.rest*(1-moving*.68);
  const hip=.815+bob,should=1.36+bob,waist=hip+.14,shoulder=(fem?.247:.273)*wide*frameCut(f,1),waistW=(fem?.183:.219)*wide*frameCut(f,2);
  let dress=has(5,9,12,13,27,36,42,44,48,55,58,78),skirt=dress||has(7,19,29,37,50,64,75),bare=skirt||has(15,24,30,31,61,67,70,71,72,73,77),hem=hip-({5:.29,7:.26,9:.66,12:.33,13:.37,19:.48,27:.57,29:.174,36:.51,37:.31,42:.57,44:.33,48:.69,50:.37,55:.48,58:.386,64:.31,75:.426,78:.383}[lk]||0),suit=has(6,20,21,34,38),light=has(1,5,7,10,12,13,15,16,18,22,24,26,27,28,30,31,33,36,37,39,42,44,45,48,50,53,54,55,57,58,60,61,64,67,69,70,71,73,75),sleeveless=has(9,12,22,24,27,42,48,53,61,67,70,71);
+ if(base334){skirt=false;bare=whole||bare||!!f.cuff245;if(whole)sleeveless=true}
  const mask304=pose?.cover285?level304(pose):0;
  const torsoLean=leanPose+hush*.191;if(hush)leanPose=0;if(pose&&!seated&&act!=='rest')leanPose=0;
- const boot=f.shoes===3,high=boot||f.shoes===2,flatShoe=f.shoes===5,shorts=has(15,24,30,31,61,67,70,71,72,73,77);
+ const boot=f.shoes===3,high=boot||f.shoes===2,flatShoe=f.shoes===5,shorts=!base334&&has(15,24,30,31,61,67,70,71,72,73,77);
  for(let side of [-1,1]){
   let q=side*sw,lift=Math.max(0,side*cos(phase))*moving,footZ=-q*(.32+.06*sprinting)*gait[2]*(1+legBias48(f)*.8)*(1-tread*.023),footY=.118+lift*(.17+.13*sprinting)*(.73+.27*gait[3]),kneeY=.462+bob+lift*.085;
   let x0=side*.118*wide;
@@ -51510,25 +51944,26 @@ function humanoid(f,x,z,a,phase=0,moving=0,y=0,scale=1,act='',simple=false,pose=
   if(riding){knee=[side*.182,.445,-.25-side*.091];foot=[side*.211,.095,-side*.178]}
   if(f.pulse128)feet128(f.pulse128,side,knee,foot);if(sportRig68)runLeg68(side,knee,foot);if(act==='round53'){foot[2]+=side*.138;knee[2]+=side*.064-.052}
   const region120=medical120?.parts?.[side<0?4:5];
-  foot[1]+=poseLift;if(!region120?.loss&&(skirt||shorts)&&!simple&&!swim)limbHair(f,knee,foot,side,true,wide,skirt&&!seated?hem:hip);let thick=(has(17,18,22,25,43,47,51)?1.12:1)*form.leg;
+  foot[1]+=poseLift;if(!region120?.loss&&(skirt||shorts||base334&&bare)&&!simple&&!swim)limbHair(f,knee,foot,side,true,wide,skirt&&!seated?hem:hip);let thick=(!base334&&has(17,18,22,25,43,47,51)?1.12:1)*form.leg;
   if(f.pulse128||!skirt||hem<hip&&hem>knee[1]-.017||seated){
    veil304=mask304;let start=[x0,hip+(seated&&skirt?.012:.072),0];
-   link(start,knee,(bare?.096:.116)*wide*thick,skirt&&seated?(dress?shirt:pants):bare?skin:pants,(bare?.072:.097)*wide*thick,7);
+   if(base334)link(start,knee,.096*wide*thick,skin,.072*wide*thick,7);
+   else link(start,knee,(bare?.096:.116)*wide*thick,skirt&&seated?(dress?shirt:pants):bare?skin:pants,(bare?.072:.097)*wide*thick,7);
    if(f.pulse128&&(shorts||skirt))link(start,knee.map((v,i)=>mix(start[i],v,.67)),.126*wide,pants,.112*wide,7);
    else if(shorts)link(start,[x0,knee[1]+.048,knee[2]],.127*wide,pants,.113*wide,7);
    veil304=0;if(f.cuff245&&!region120?.loss)gather245(f,knee,foot,wide*thick);
-   if(has(15,25))box(x0*1.77,knee[1]+.088,knee[2]*.58,.064,.147,.16,tint(pants,.81));
+   if(!base334&&has(15,25))box(x0*1.77,knee[1]+.088,knee[2]*.58,.064,.147,.16,tint(pants,.81));
   }
   veil304=0;if(region120?.loss){if(!device120(knee,foot,region120,wide,true))continue}
   else if(f.pulse128||!skirt||hem>foot[1]-.05||leap||seated){
    let q0=knee;if(skirt&&!seated&&!f.pulse128&&hem<knee[1]-.025){let v=cl((knee[1]-hem-.018)/(knee[1]-foot[1]),0,1);q0=knee.map((n,i)=>mix(n,foot[i],v))}
    link(q0,foot,(bare?.081:.096)*wide*thick,bare?skin:pants,(bare?.051:.084)*wide,7);
   }
-  if(!simple&&!region120?.loss&&(shorts||skirt&&hem>knee[1])&&!f.pulse128){
+  if(!simple&&!region120?.loss&&(shorts||base334&&bare||skirt&&hem>knee[1])&&!f.pulse128){
    const r=.079*wide*thick;oval(...knee,r,r,r,bare?skin:pants,6)
   }
   if(region120?.pain>28&&!region120.loss&&!simple)brace120(knee,foot,wide,true);
-  if(f.spa123){oval(foot[0],foot[1]-.05,foot[2]-.058,.092*wide,.061,.153,skin,8);continue}
+  if(whole){oval(foot[0],foot[1]-.05,foot[2]-.058,.092*wide,.061,.153,skin,8);continue}
   if(poseLift){heelMesh(f,foot,wide,poseLift,simple);continue}
   if(high)cylinder(foot[0],foot[1]-.07,foot[2],.097*wide,boot?.24:.164,shoe,8,.085*wide);
   tapered(foot[0],foot[1]-.101,foot[2]-.052,.179*wide,flatShoe?.064:.109,.297,.156*wide,.252,shoe,0,0,.018);
@@ -51536,9 +51971,11 @@ function humanoid(f,x,z,a,phase=0,moving=0,y=0,scale=1,act='',simple=false,pose=
   if(!simple&&!flatShoe&&!boot&&f.shoes!==1)box(foot[0],foot[1]+.006,foot[2]-.10,.113,.012,.055,accent);
  }
  leanPose=torsoLean;veil304=mask304;
- if(skirt&&seated)lapFabric(hip,wide,dress?shirt:pants,pose?.bend??1);else if(!skirt)tapered(0,hip-.014,0,.453*wide,.184,.286,waistW*2.12,.295,pants);
+ if(base334)core334(hip,wide,waistW,shoulder,should,skin,whole);
+ else if(skirt&&seated)lapFabric(hip,wide,dress?shirt:pants,pose?.bend??1);else if(!skirt)tapered(0,hip-.014,0,.453*wide,.184,.286,waistW*2.12,.295,pants);
  if(pose?.cover285!==2)veil304=0;
- form.top148=true;const front=-.17,topColor=lk===17?'#e1dbc9':lk===21?pants:lk===22?pants:shirt;
+ form.top148=true;const front=-.17,topColor=whole?skin:lk===17?'#e1dbc9':lk===21?pants:lk===22?pants:shirt;
+ if(!whole){
  let top0=waist-.028;let bodyDepth=fem?.313:.316;
  if(!simple)bodice148(top0,waistW,shoulder,should,bodyDepth,topColor);
  else{
@@ -51559,8 +51996,8 @@ function humanoid(f,x,z,a,phase=0,moving=0,y=0,scale=1,act='',simple=false,pose=
   tapered(0,waist-.005,0,waistW*2.33,.05,.344,waistW*2.25,.34,band);
   if(!simple&&has(2,4,5,6,7,9,13,16,20,21,28))box(0,waist-.002,-.178,.071,.044,.018,'#edbd78');
  }
- if(lk===2){tapered(0,hip-.23,.012,.63*wide,.384,.432,waistW*2.12,.341,shirt);box(0,hip-.19,-.198,.012,.34,.013,tint(shirt,.56))}
- if(has(0,1,3,8,11,14,16,23,25,26,28))tapered(0,hip+.024,0,waistW*2.22,.131,.325,waistW*2.06,.302,shirt);
+ if(!base334&&lk===2){tapered(0,hip-.23,.012,.63*wide,.384,.432,waistW*2.12,.341,shirt);box(0,hip-.19,-.198,.012,.34,.013,tint(shirt,.56))}
+ if(!base334&&has(0,1,3,8,11,14,16,23,25,26,28))tapered(0,hip+.024,0,waistW*2.22,.131,.325,waistW*2.06,.302,shirt);
  if(has(0,2,6,8,14,19,20,21,25,29)){
   stripe148(0,waist+.043,should+.034,has(0,8,14,19,29)?.169:.124,.175,has(14,29)?accent:'#eee1c8');
   for(let side of [-1,1]){let xx=side*.16*wide;
@@ -51572,9 +52009,11 @@ function humanoid(f,x,z,a,phase=0,moving=0,y=0,scale=1,act='',simple=false,pose=
  if(lk===3){box(0,should-.046,.148,.34,.188,.146,tint(shirt,.8));box(0,waist+.032,-.158,.246,.122,.035,tint(shirt,.78));for(let side of [-1,1])box(side*.047,1.195+bob,-.171,.012,.155,.014,accent)}
  if(has(4,6,21)){stripe148(0,should-.296,should+.004,.057,.193,lk===4?accent:'#5b3445');box(0,should-.042,-.194,.063,.058,.019,lk===4?accent:'#5b3445')}
  if(has(1,16,28,10))box(-.13*wide,should-.185,-.16,.116*wide,.116,.018,tint(shirt,.84));
- if(!f.spa123&&!simple&&!seated&&!swim)fabricMark79(f,hip,wide,skirt);
- if(!f.spa123&&!simple&&!swim)finish97(f,hip,waist,should,shoulder,wide,preview);
- if(lk>=74)top148(f,should,waist,waistW,shoulder,wide,simple);else if(lk>=70)swimKit(f,wide,should,hip);else if(lk>=60)hometownKit(f,wide,waist,should,shoulder,hip,hem,seated,simple);else if(lk>=54)seasonClothes(f,wide,waist,should,shoulder,hip,hem,seated,simple);else if(lk>=42)fashionMesh(f,wide,waist,should,shoulder,hip,hem,seated,simple,sw);else if(lk>=33)tailor3(f,wide,hip,waist,should,shoulder,simple||seated&&lk===36);if(!f.spa123&&lk>=30&&lk<=32){for(let s of [-1,1]){link([s*.2,should+.04,-.11],[s*.028,should-.141,-.177],.016,accent,.021,5);if(lk===31||lk===32)link([s*.22,should-.024,-.13],[s*.17,waist+.05,-.091],.023,accent,.018,4)}if(lk===32)box(0,waist,-.173,.028,.367,.016,'#202639')}if(lk===17){box(0,hip-.007,0,.444*wide,.232,.318,pants);box(0,waist,-.153,.31*wide,.305,.044,pants);for(let side of [-1,1])link([side*.138,should+.037,-.076],[side*.112,waist+.228,-.18],.037,pants,.036,4)}
+ if(!base334){
+ if(!simple&&!seated&&!swim)fabricMark79(f,hip,wide,skirt);
+ if(!simple&&!swim)finish97(f,hip,waist,should,shoulder,wide,preview);
+ if(lk>=74)top148(f,should,waist,waistW,shoulder,wide,simple);else if(lk>=70)swimKit(f,wide,should,hip);else if(lk>=60)hometownKit(f,wide,waist,should,shoulder,hip,hem,seated,simple);else if(lk>=54)seasonClothes(f,wide,waist,should,shoulder,hip,hem,seated,simple);else if(lk>=42)fashionMesh(f,wide,waist,should,shoulder,hip,hem,seated,simple,sw);else if(lk>=33)tailor3(f,wide,hip,waist,should,shoulder,simple||seated&&lk===36);if(lk>=30&&lk<=32){for(let s of [-1,1]){link([s*.2,should+.04,-.11],[s*.028,should-.141,-.177],.016,accent,.021,5);if(lk===31||lk===32)link([s*.22,should-.024,-.13],[s*.17,waist+.05,-.091],.023,accent,.018,4)}if(lk===32)box(0,waist,-.173,.028,.367,.016,'#202639')}if(lk===17){box(0,hip-.007,0,.444*wide,.232,.318,pants);box(0,waist,-.153,.31*wide,.305,.044,pants);for(let side of [-1,1])link([side*.138,should+.037,-.076],[side*.112,waist+.228,-.18],.037,pants,.036,4)}
+ }
  if(has(7,9,12,13,18,19,20,22,27,5)){
   polygon([pt(-.112,should+.037,-.153),pt(.112,should+.037,-.153),pt(0,should-(has(9,13)?.156:.056),-.172)],skin);
   if(!simple)for(let side of [-1,1])link([side*.114,should+.032,-.155],[0,should-(has(9,13)?.16:.061),-.172],.012,accent,.013,4);
@@ -51583,10 +52022,11 @@ function humanoid(f,x,z,a,phase=0,moving=0,y=0,scale=1,act='',simple=false,pose=
  if(has(8,10,12,16,18,28))for(let i=0;i<(lk===12?7:4);i++)box(0,should-.064-i*.088,front-(i>4?.041:0),.023,.022,.017,accent);
  if(lk===10&&!simple)for(let i=0;i<4;i++)for(let j=0;j<4;j++)box((j-1.5)*.093,waist+.082+i*.073,-.166,.04,.029,.008,accent);
  if(has(11,23,24,26))for(let i=0;i<(lk===26?5:2);i++)box(0,should-.119-i*.064,0,shoulder*1.96,.034,.33,accent);
+ }
  veil304=0;
  if(!bodyEye108||f.onScreen56){
   cylinder(0,should+.012,0,.093,.133,skin,8,.087);
-  if(!simple&&!f.private123)jewelry148(f,should)
+  if(!simple&&(!f.private123||pose?.action==='toilet'))jewelry148(f,should)
  }
  form.top148=false;
  for(let side of [-1,1]){
@@ -51632,8 +52072,8 @@ function humanoid(f,x,z,a,phase=0,moving=0,y=0,scale=1,act='',simple=false,pose=
   if(!simple){if(bareArms)limbHair(f,elbow,hand,side,false,sleeveWidth,hip);if(side<0&&f.wrist)wristMesh(f,elbow,hand,wide)}
   if(has(0,11,23))link([xx,should-.05,-.078],[elbow[0],elbow[1]+.037,elbow[2]-.077],.014,accent,.013,4);
  }
- form.top148=true;if(f.pulse128)trim128(f,hip,waist,wide,should);if(pose?.cover285===2)veil304=mask304;if(f.dry304||lk===robe245)wrap123(f,hip,waist,wide,should,shoulder,seated||lk===robe245);
- if(lk===robe245&&!simple)robeTrim245(f,waist,wide,seated);
+ form.top148=true;if(f.pulse128)trim128(f,hip,waist,wide,should);if(pose?.cover285===2)veil304=mask304;if(!base334&&lk===robe245)wrap123(f,hip,waist,wide,should,shoulder,seated||lk===robe245);
+ if(!base334&&lk===robe245&&!simple)robeTrim245(f,waist,wide,seated);
  form.top148=true;if(!preview&&!simple)expectingShape(f,waist,wide,topColor);veil304=0;
  if(diving){
   box(0,1.534+bob,-.211,.359,.15,.066,'#213144');box(0,1.556+bob,-.246,.311,.093,.019,'#73bcca',.25);
@@ -51644,7 +52084,7 @@ function humanoid(f,x,z,a,phase=0,moving=0,y=0,scale=1,act='',simple=false,pose=
   }
  }
  const other322=!simple&&!preview&&bag322(f,act);
- if((!pose?.cab275||pose.sill&&pose.sill.t<.23)&&!f.private123&&!pose?.band101&&!riding&&!swim&&!seated&&!fallen&&(other322||preview&&current()?.id==='create'&&(current().arg.tab==='world'||current().arg.kit?.wear&&current().arg.kit.wear!=='auto')||p&&G?.carry&&(f===p.f||f.pal===p.f.pal||preview&&current()?.id==='look')))carriedBag(f,wide,hip,should,sw,other322);
+ if((!pose?.cab275||pose.sill&&pose.sill.t<.23)&&!f.private123&&!pose?.band101&&!riding&&!swim&&!seated&&!fallen&&(other322||preview&&current()?.id==='create'&&(current().arg.tab==='world'||current().arg.kit?.wear&&current().arg.kit.wear!=='auto')||p&&G?.carry&&(f===p.f||f.pal===p.f.pal||patient120===p&&(pose?.cue334||pose?.action==='styleUp')||preview&&current()?.id==='look')))carriedBag(f,wide,hip,should,sw,other322);
 
  bodyFit48=null;if(bodyEye108&&!f.onScreen56){tr();return}let Y=1.59+bob;
  if(pose?.cab275)belt275(pose,Y,wide,x,z,a,y);
@@ -53294,7 +53734,7 @@ function changePerspective(){
 }
 function roomEye(q){
  const m=q?.elapsed?routinePoseAt(p,q):null;
- const y=m?.kind==='rest'?1.08:cl((1.59-.177*lower52)*p.f.height+heelGain(p.f)*.01+(m?(m.y||0)+(m.drop||0)-.14*abs(m.tilt||0):0),.66,2.24);
+ const y=m?.kind==='rest'?1.08:cl((1.59-.177*lower52)*p.f.height+(m?.heel334??heelGain(p.f))*.01+(m?(m.y||0)+(m.drop||0)-.14*abs(m.tilt||0):0),.66,2.24);
  const focus=m&&!calm95.matches&&!q.manualCam&&camHold<=0&&!lookOn()&&opt.cuts145&&q.station;
  if(m&&camHold>0)q.manualCam=true;
  if(m?.kind==='rest'&&m.f?.k==='sofa'&&m.sit>.85){
@@ -53640,6 +54080,66 @@ function nearestResident(r=5){return people().filter(a=>nearby(a,r)&&!a.ride&&!c
 function nearestFurn(){
 if(!p.lot)return null;let fs=roomFurniture();return fs.map((f,i)=>({f,i,d:dist(p,furnPos(f))})).sort((a,b)=>a.d-b.d)[0]
 }
+// Service vehicles. A patrol car or an ambulance could be driven away like any
+// parked car, and was logged as an ordinary "Unowned vehicle" that needed an
+// eyewitness. An officer's car could not be touched at all, and getting into a
+// pursuit unit left on the street put the player in a car the game could no
+// longer find. Emergency vehicles now report themselves.
+const fleetNote342=c=>[{id:'fleet'+c.id,name:'Fleet tracker',call:true,person:false,unit:true,vehicle:true}];
+function taken342(c){
+ if(c.type!==8&&c.type!==11)return changeHeat(1,'Unowned vehicle');
+ c.hot342=true;
+ // An officer who watched it leave from the roadside names the driver; the tracker alone names only the vehicle.
+ const seen=c.seen342?[{id:'unit'+c.id,name:c.seen342,call:true,person:true,unit:true,vehicle:true,radio:c.id}]:[];delete c.seen342;
+ queueReport(logDispatch('Theft of an emergency vehicle',c,{level:3,player:p.id,carId:c.id,vehicle:vehicleTag(c),statements:[...seen,...fleetNote342(c)]}));
+ toast('This vehicle reports its position to dispatch.','var(--red)')
+}
+// A unit that is part of the pursuit becomes an ordinary car in the player's hands.
+// A patrol car working someone else's traffic stop. With its officer at the other driver's window it can be
+// taken; with the officer still inside, the door stays shut like any other occupied patrol car.
+const atStop342=c=>c?.type===8&&streetStops.some(s=>s.unit===c&&!s.mine);
+// Driving it away ends that stop. The other driver goes free; the officer is left on foot, calls it in and gives chase.
+function stopTaken342(c){
+ const s=streetStops.find(v=>v.unit===c&&!v.mine);if(!s)return;
+ streetStops.splice(streetStops.indexOf(s),1);s.driver.indicating=false;s.driver.braking=false;
+ if(!s.event.resolved){s.event.resolved=true;s.event.status='Stop abandoned · patrol car taken'}
+ Object.assign(c,{response:false,reviewId:0,duty:'',nav:null,door:0});
+ if(s.o&&!s.o.down){s.o.order=0;s.o.react='talk';G.officers.push(s.o);c.seen342=driverOf(c).name;toast('Officer: “Hey! Get out of that car!”','var(--red)')}
+ hudTimer=0
+}
+function seize342(c){
+ stopTaken342(c);
+ if(!police.includes(c))return;
+ if(c.post296)release296(c);
+ police=police.filter(v=>v!==c);if(!G.cars.includes(c))G.cars.push(c);
+ Object.assign(c,{pursuit:false,response:false,duty:'',nav:null,blocked:0,stopTime:0,door:0})
+}
+// While a stolen emergency vehicle is driven, dispatch knows where it is.
+function tracker342(){
+ // An officer whose car was taken rides on with the nearest other unit.
+ for(const o of G.officers)if(!o.down&&!police.some(v=>v.id===o.unit)){
+  const u=police.filter(v=>!v.removed).sort((a,b)=>dist(a,o)-dist(b,o))[0];if(u)o.unit=u.id
+ }
+ const c=car();
+ // However the player came to be driving it (door, carjacking), a taken emergency vehicle reports itself once.
+ if(c&&(c.type===8||c.type===11)&&c.stolen&&!c.hot342&&!c.own&&!c.loan&&G.task?.ride!==c.id)taken342(c);
+ if(!c?.hot342)return;
+ if(!G.heat){
+  if(abs(c.s)>2&&!(c.again342>worldTime)){c.again342=worldTime+40;queueReport(logDispatch('Stolen emergency vehicle located',c,{level:3,player:p.id,carId:c.id,vehicle:vehicleTag(c),statements:fleetNote342(c)}))}
+  return
+ }
+ const t=G.local.trail;if(t)Object.assign(t,coords(c),{lot:'',lost:0,deck88:body321(c).deck88||0});
+ G.search=Math.max(G.search,22)
+}
+// An officer is in the car. The door does not open; trying is its own offence.
+function resist342(c){
+ if(c.type===11)return confirmBox('Carjack the ambulance?',driverOf(c).name+' and a paramedic are inside. Forcing an ambulance crew out is a serious felony, and the vehicle reports its own position.',()=>{closeAll();startExchange(c,'jack')},'Carjack');
+ confirmBox('Try to take a patrol car?',driverOf(c).name+' is inside and armed. You will not get the door open, and trying is a felony.',()=>{
+  closeAll();
+  queueReport(logDispatch('Attempted carjacking of a patrol car',c,{level:3,player:p.id,statements:[{id:'unit'+c.id,name:driverOf(c).name,call:true,person:true,unit:true,vehicle:false,radio:c.id}]}));
+  stress(8);toast('Officer: “Step back! Get on the ground!”','var(--red)');Sound.play('alert')
+ },'Try the door')
+}
 function takeWheel275(c,side,driver){
   let q=freeFoot(localPoint(c,side*(CAR[c.type].w*.5+1.84),c.coach175?2.88:-.52));
   walkers.push({...q,pilot:'d'+c.id,arrivedAt:worldTime,witnessKey:'owner'+c.id,f:driver,dir:side,horizontal:true,base:q.z,lo:q.x-25,hi:q.x+25,s:1.8,ph:0,hp:96,a:c.a,stumble:worldTime+.66,flee:worldTime+9,memory:c.coach175?'I reported the bus. Stay away.':'You took my car. Stay away from me.'});markArrival(walkers.at(-1));bindCitizen(walkers.at(-1));c.stolen=true;c.driver=null;changeHeat(2,c.coach175?'Transit hijacking':'Carjacking',{vehicle:c,victim:walkers.at(-1)});recordCase(c.coach175?'Transit hijacking':'Carjacking',driver.name,c.coach175?'City bus withdrawn from service':'Vehicle taken by force');sitIn(c);if(c.coach175)coachNotice175(c)
@@ -53816,25 +54316,26 @@ function moveActor(a,dx,dz,r=.31){
  }
 }
 function sitIn(c){
+ seize342(c);
  if(c.own&&!c.pilot)c.claim=0;
  shot95=boom108=null;runAnim=0;c.door=0;
  ignition(c);delete c.open175;
  endParkAssist();
  c.returnNav=null;c.plan=null;c.turnTo=null;
  delete c.taking88;carCuts143.delete(c);p.ride=c.id;Object.assign(p,{x:c.x,z:c.z,a:c.a});if(camMode===1)camYaw=c.a;camHold=Math.max(camHold,.38);jump=jumpV=0;p.q=[];walkTarget=null;c.ai=false;c.stand=false;c.vacant=true;
- if(!c.own&&!c.stolen&&!c.loan){c.stolen=true;if(G.task?.ride!==c.id)changeHeat(c.type===8?2:1,'Unowned vehicle')}
+ if(!c.own&&!c.stolen&&!c.loan){c.stolen=true;if(G.task?.ride!==c.id)taken342(c)}
  Sound.play('action');toast(!lessonFor(c)&&!qualified(driverClass(c))?driverNotice(c):CAR[c.type].n+(c.own?' · Personal vehicle':c.loan?' · Work vehicle':' · Unowned'));G.help=Math.max(G.help,2);hudTimer=0
 }
 function enterCar(c){
  if(unsafe289(c))return toast('Fire scene · Keep clear until released.');
  if(under126(p))return toast('Follow the riverwalk back up to the road.');
  if(c?.deck88)return toast('That vehicle is on the elevated road.');
- if(isOpenRide(c)&&needsCrutches(p))return toast('Resume riding after your mobility restriction ends.');if(c?.booking||c?.response||c?.pilot||inFacility()){toast('This vehicle is in service.');return}
- if(surf.rescue)return;if(c?.response){toast('This vehicle is in public service.');return}if(exchange||!c||p.lot||p.ride||c.removed||dist(c,p)>5.1&&(!(c.coach175||c.type===18&&c.ai)||dist(p,sideSpot(c,1))>3.6)||abs(c.s)>4)return;
+ if(isOpenRide(c)&&needsCrutches(p))return toast('Resume riding after your mobility restriction ends.');if(c?.booking||c?.response&&!atStop342(c)||c?.pilot||inFacility()){toast('This vehicle is in service.');return}
+ if(surf.rescue)return;if(c?.response&&!atStop342(c)){toast('This vehicle is in public service.');return}if(exchange||!c||p.lot||p.ride||c.removed||dist(c,p)>5.1&&(!(c.coach175||c.type===18&&c.ai)||dist(p,sideSpot(c,1))>3.6)||abs(c.s)>4)return;
  if(G.rideJob){toast('Finish or cancel your booking first.');return}
  if(occupiedCar(c)){
   if(c.type===18)return spare278(c);
-  if([8,11].includes(c.type)){toast('This vehicle is in public service.');return}
+  if([8,11].includes(c.type))return resist342(c);
   confirmBox('Carjack '+CAR[c.type].n+'?',driverOf(c).name+' is still at the wheel. Forcing the driver out is a serious offense.',()=>{closeAll();startExchange(c,'jack')},'Carjack');return
  }
  if(!isOpenRide(c)&&!c.coach175&&!doorSide(c))return toast('Both doors are blocked.');
@@ -53849,7 +54350,7 @@ function leaveCar(voluntary=false){
  if(roadTrip())stopRoadTrip();
  if(lessonFor(car()))return stopLesson(false,'Practice ended');
  if(washJob)return;if(deciding()&&scene.style==='surrenderRide')return respondTarget('give');cruiseOff();
- if(parkAssist||playerStop())return toast('Finish your stop first.');
+ if(parkAssist)return toast('Finish your stop first.');if(held338())return;
  let c=car();if(!c||exchange)return;if(G.rideJob){stopTrip();return}
  if(abs(c.s)>2.4){toast('Stop the vehicle before getting out.');return}
  if(G.heat&&(G.officers.some(o=>!o.emerging&&aware(o,p,'',10))||police.some(b=>!b.vacant&&aware(b,p,'',9))))linkIdentity(c);c.s=0;if(voluntary===true&&!isOpenRide(c)&&c.type!==18)return wheelDoor284(c,false);let s=doorSide(c,c.coach175?1:-1)||1,pt=sideSpot(c,s);return stepOut284(c,pt)
@@ -54005,6 +54506,7 @@ function swept139(c,dx,dz,da){
  c.stuckAt=null;return null
 }
 function drive(c,dt,fw,lr){
+ if(c===car())lr=cl(lr+sway341(),-1,1);
  if(p.q[0]?.live?.movieCar&&movieTick(c,dt,fw,lr))return;
  if(roadTrip()&&guidedDrive(c,dt,fw,lr))return;
  if(washJob){washProgress(c,dt,fw,lr);return}
@@ -54381,6 +54883,40 @@ function walkToward(a,goal,dt,speed,stop=.18){
 
 
 
+// Foot pursuit. Officers used to jog at one speed and could only detain a
+// suspect who stood still, so anyone who kept running was never caught.
+// They now sprint in bursts and try to tackle a suspect who runs.
+let down339=null,roll339=null;
+// A tackle from another session, a finished pursuit or a stale one never holds the player.
+function held339(){if(down339&&(down339.g!==G||!G.heat||worldTime<down339.at||worldTime-down339.at>9))down339=null;return !!down339}
+function chase339(o,d,dt){
+ if(o.lot)return 2.75;
+ const running=runAnim>.55&&!G.surrender&&d>1.6&&d<32;
+ o.wind339??=1;
+ // About ten seconds of sprint, then a jog while the officer gets their breath back.
+ if(running&&o.wind339>.06){o.wind339=Math.max(0,o.wind339-dt/10);return cl(6.95-((o.f.age||30)-25)*.03,5.9,7.1)}
+ o.wind339=Math.min(1,o.wind339+dt/22);return 4.14
+}
+// 0 nothing · 1 officer is busy (lunging or getting up) · 2 suspect is on the ground
+function tackle339(o,d){
+ if(held339()){if(down339.officer===o||d<3){o.motion=0;o.a=angle(o,p)}return down339.officer===o?2:0}
+ if(o.fall339>worldTime){o.motion=0;return 1}
+ if(G.surrender||car()||exchange||o.lot||p.lot||swimming()||d>2.7||d<.35||o.lunge339>worldTime)return 0;
+ if(!(runAnim>.55)||abs(ad(angle(o,p),p.a))>1.95||!footSegment(o,p,o.lot,.22))return 0;
+ o.lunge339=worldTime+3.6;
+ const tired=1-cl(p.bio.stamina,0,100)/100;
+ const chance=cl(.5+(2.7-d)*.16+tired*.32-(runAnim>.85?.2:0)-(trait('athlete')?.08:0)-p.skills.body*.006+p.bio.injury*.004+(needsCrutches(p)?.3:0),.12,.93);
+ o.react='reach';o.a=angle(o,p);
+ if((roll339??Math.random())<chance){takedown339(o);return 2}
+ o.fall339=worldTime+1.7;o.react='stumble';toast('An officer lunges and misses.','var(--gold)');Sound.play('alert');return 1
+}
+function takedown339(o){
+ resetKeys();walkTarget=null;p.q=[];runAnim=0;down339={officer:o,at:worldTime,g:G};
+ p.bio.injury=cl(p.bio.injury+2+Math.random()*3,0,100);stress(9);
+ const e=logDispatch('Resisting arrest',p,{level:1,player:p.id,statements:[{id:'unit'+o.unit,name:o.f.name,call:true,person:true,unit:true,vehicle:false,radio:o.unit}]});
+ e.tackle339=true;queueReport(e);
+ toast('Tackled. “Stop resisting. Hands behind your back.”','var(--red)');Sound.play('alert');hudTimer=0
+}
 function spawnUnit(target,i){
  let curb=streetAccess(target),v=curb.vertical?1:0,s=i%2?-1:1;
  let point={x:cl(curb.x+(1-v)*s*(32+i*8),WORLD_MIN+7,434),z:cl(curb.z+v*s*(32+i*8),WORLD_MIN+7,434)};
@@ -54421,6 +54957,7 @@ function unitTick(c,dt,target){
 function officerTick(o,c,dt,target){
  if(!c||o.down)return false;
  if(o.emerging>0){o.emerging-=dt;let t=cl(1-o.emerging/.91,0,1),q=localPoint(c,o.side*.49,.29);o.x=mix(q.x,o.goal.x,t);o.z=mix(q.z,o.goal.z,t);o.motion=t>.65?.5:0;c.door=cl((1-t)*3,0,1);if(t>=1){Object.assign(o,o.goal);o.path=null}return false}
+ if(mount338(o,c,dt))return false;
  if(c.response)return false;if(!freshContact()){o.order=0;observeRoom(o,target,dt);return false}if(o.lot&&p.lot!==o.lot){let exit=L[o.lot].entry;if(dist(o,door)>1){walkToward(o,door,dt,3.1);return false}o.lot='';Object.assign(o,freeFoot(exit));o.path=null;return false}
  if(!o.lot&&p.lot){if(dist(o,target)>1.5){walkToward(o,target,dt,3.65);return false}o.lot=p.lot;Object.assign(o,door);o.path=null;return false}
  if(swimming()||!o.lot&&!samePlane321(o,p)){o.order=0;o.motion=0;return false}let vehicleNow=car(),speed=abs(vehicleNow?.s||0),d=dist(o,p);
@@ -54437,10 +54974,12 @@ function officerTick(o,c,dt,target){
   o.order+=dt;if(o.order>(G.surrender?1.56:3.75)&&speed<.8){vehicleNow.s=0;startExchange(vehicleNow,'pull',o,s)}return false
  }
  o.order=0;
- if(d>1.27||!footSegment(o,p,o.lot,.22)){walkToward(o,p,dt,o.lot?2.75:4.14,.55);return false}
+ const t339=tackle339(o,d);if(t339)return t339>1;
+ if(d>1.27||!footSegment(o,p,o.lot,.22)){walkToward(o,p,dt,chase339(o,d,dt),.55);return false}
  o.motion=0;o.a=angle(o,p);if(!o.order&&!G.officerOrdered){G.officerOrdered=true;toast(G.surrender?'Officer: “Stay there. We’ll hear you out.”':'Officer: “Please stop. You’re being detained.”')}o.order=1;if(G.local.trail?.outfit&&!G.local.trail.person){o.check=(o.check||0)+dt;if(o.check<1.72)return false;identifyInPerson()}return true
 }
 function pursuit(dt){
+ tracker342();
  if(!G.heat){policeNear=999;return}
  updateSearch();dispatch296(dt);let target=lastReported();policeNear=999;G.officerOrdered=false;
  let deployed=police.filter(c=>!G.officers.some(o=>o.unit===c.id&&o.down)).length;
@@ -54452,7 +54991,7 @@ function pursuit(dt){
   if(o.lot===p.lot&&!o.down&&(o.lot||samePlane321(o,p)))policeNear=Math.min(policeNear,dist(o,p))
  }
  G.officers=G.officers.filter(o=>!o.done);
- if(contact&&freshContact()&&!car()&&!exchange){caught+=dt;if(caught>=(G.surrender?1.16:2.43)){recordCase('Arrest',p.f.name,G.warrant?.kinds.join(', ')||'In custody');respawn('busted');return}}
+ if(contact&&freshContact()&&!car()&&!exchange){caught+=dt;if(caught>=(G.surrender||held339()?1.16:2.43)){recordCase('Arrest',p.f.name,G.warrant?.kinds.join(', ')||'In custody');respawn('busted');return}}
  else caught=0;
  if(!freshContact())policeNear=999;if(policeNear<40||G.surrender)G.search=Math.min(22+G.heat*7,G.search+dt*.13);else G.search-=dt;
  if(G.search<=0&&priority112()){
@@ -54493,7 +55032,7 @@ const onScreen56=!!isBroadcast43()||!!liveMatch()||!!live128();
 worldTime+=dt;G.link134.time+=dt;streetTick136(dt);if(!p.lot&&!watching)woodsTick258(dt);camHold=Math.max(0,camHold-dt);shake=Math.max(0,shake-dt*1.8);saveTimer+=dt;hudTimer-=dt;if(parkAssist&&car()!==parkAssist.c)endParkAssist();moveTransports(dt);if(G.fire289?.call)tick289(dt);if(runs201.size)rescueTick201(dt,false);if(live134()){transitTick135(dt);return}quietTick52(dt);if(inFacility()){facilityTick(dt);return}
 let fw=cl((key.w||key.arrowup?1:0)-(key.s||key.arrowdown?1:0)-joy.y,-1,1),lr=cl((key.d||key.arrowright?1:0)-(key.a||key.arrowleft?1:0)+joy.x,-1,1),c=car();
 if(key.q&&(!enrolled()||!inCampusBounds()))camYaw-=dt*2.15;if(key.z)camYaw+=dt*2.15;
-if(surf.rescue){rescueTick(dt)}else if(surf.ride86&&!p.ride&&!p.lot){rideWave86(dt,lr)}else if(exchange){stepExchange(dt)}else if(G.surrender){if(c)c.s=0;runAnim=0;p.q=[];walkTarget=null}else if(c){if(G.rideJob&&G.rideJob.carId===c.id){}else drive(c,dt,fw,lr);if(lessonFor(c))schoolTick(c,dt);runAnim=0}
+if(surf.rescue){rescueTick(dt)}else if(surf.ride86&&!p.ride&&!p.lot){rideWave86(dt,lr)}else if(exchange){stepExchange(dt)}else if(G.surrender||held339()){if(c)c.s=0;runAnim=0;p.q=[];walkTarget=null}else if(c){if(G.rideJob&&G.rideJob.carId===c.id){}else drive(c,dt,fw,lr);if(lessonFor(c))schoolTick(c,dt);runAnim=0}
 else{
 if(onShift159()){fw=lr=0;walkTarget=null;stride113=null}let move=Math.hypot(fw,lr);
 if(surf.returning){if(move>.12){surf.returning=false;walkTarget=null}else directSwim()}
@@ -54634,7 +55173,7 @@ if(!inFacility()&&!G.accident&&!G.heat&&!deciding()&&!p.q.length)help=quietHelp5
 if(p.armed&&!G.accident&&!G.surrender&&!inFacility())help=modeHint();
 if(c&&atWheel()&&!playerStop()&&!G.accident&&!G.heat)help=roadAdvice(c)||help;
 renderHello();renderStreetCaption();paint147('helpbar',surf.river126&&!surf.rescue&&(W<760||H<540)&&!G.heat?`<b style="color:#99ecd7">${surf.returning?'To bank':under126(p)?'Underpass':swimming()?'Swim':'Wade'}</b> · East ${current126().toFixed(1)} m/s → · ${Math.ceil(p.bio.stamina)}% stamina`:controlHints(help));
-if(touchMode()){const pad=$('touch-buttons'),markup=(playerStop()?[['e','Respond'],[' ','Brake'],['c','Cam'],['escape','Pause']]:inFacility()?[['e',myCall201()?'EMS':'Menu'],['r',myCall201()?'View':'Action'],['c','Cam'],['escape','Pause']]:surf.rescue?[]:$('hud').classList.contains('performing')?[onShift159()?['j','Clock']:[p.lot?'o':'p',p.lot?'Queue':'Phone'],['c','Cam'],['escape','Pause']]:p.armed?[['h','Holster'],['gesture','Gesture'],['5','Kit'],c&&!p.armed?['v','Drive']:['shift',c?'Horn':'Run'],p.lot&&!inFacility()?['l','Life']:[' ',c?'Brake':'Jump'],['c','Cam']]:swimming()&&sub86()?[['r','Up'],['x','Log'],...(surf.kit==='tank'?[['q',surf.aim>5?'Rise':'Dive']]:[['shift','Fast']])]:swimming()?[['e',surf.returning?'Stop':'Shore'],['shift','Fast'],['c','Cam']]:[p.lot&&!inFacility()?['o','Objects']:['f',G.rideJob?G.rideJob.state==='waiting'?'Enter':'Trip':c?'Exit':'Ride'],c&&!G.rideJob?['y','Park']:['v','Talk'],['e','Use'],c&&!p.armed?['v','Drive']:['shift',c?'Horn':'Run'],p.lot&&!inFacility()?['l','Life']:[' ',c?'Brake':'Jump'],['c','Cam']]).map(([k,n])=>`<button data-touch="${k}" class="${k==='e'?'main':''}">${n}</button>`).join('');
+if(touchMode()){const pad=$('touch-buttons'),markup=(playerStop()?[['e','Respond'],[' ','Brake'],['r','Option 2'],['v','Option 3'],['x','Drive off'],['f','Door'],['c','Cam'],['escape','Pause']]:inFacility()?[['e',myCall201()?'EMS':'Menu'],['r',myCall201()?'View':'Action'],['c','Cam'],['escape','Pause']]:surf.rescue?[]:$('hud').classList.contains('performing')?[onShift159()?['j','Clock']:[p.lot?'o':'p',p.lot?'Queue':'Phone'],['c','Cam'],['escape','Pause']]:p.armed?[['h','Holster'],['gesture','Gesture'],['5','Kit'],c&&!p.armed?['v','Drive']:['shift',c?'Horn':'Run'],p.lot&&!inFacility()?['l','Life']:[' ',c?'Brake':'Jump'],['c','Cam']]:swimming()&&sub86()?[['r','Up'],['x','Log'],...(surf.kit==='tank'?[['q',surf.aim>5?'Rise':'Dive']]:[['shift','Fast']])]:swimming()?[['e',surf.returning?'Stop':'Shore'],['shift','Fast'],['c','Cam']]:[p.lot&&!inFacility()?['o','Objects']:['f',G.rideJob?G.rideJob.state==='waiting'?'Enter':'Trip':c?'Exit':'Ride'],c&&!G.rideJob?['y','Park']:['v','Talk'],['e','Use'],c&&!p.armed?['v','Drive']:['shift',c?'Horn':'Run'],p.lot&&!inFacility()?['l','Life']:[' ',c?'Brake':'Jump'],['c','Cam']]).map(([k,n])=>`<button data-touch="${k}" class="${k==='e'?'main':''}">${n}</button>`).join('');
 if(pad.lastMarkup!==markup){pad.innerHTML=markup;pad.lastMarkup=markup}}
 cue286();mapDraw($('radar'));hudTimer=.08
 }
