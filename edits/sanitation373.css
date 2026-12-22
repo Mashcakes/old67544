@@ -1,0 +1,16 @@
+#panel .route373{display:flex;align-items:center;gap:9px;color:#eafff1;background:linear-gradient(115deg,#164438,#236859);padding:17px;border-radius:14px;justify-content:space-between;line-height:1.35;overflow:hidden}
+#panel .route373 small{display:block;color:#a4e8c7;font-size:10px;font-weight:720;letter-spacing:.066em}
+#panel .route373 strong{display:block;font-size:19px;line-height:1.15;letter-spacing:-.03em;margin:6px 0}
+#panel .route373 span{color:#eee;font-size:12px}
+#panel .route373 svg{min-width:55px;max-width:26%}
+#panel .bins373{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 12px}
+#panel .bins373 section{background:#232d38;border-radius:9px;padding:11px 6px;text-align:center;border:1px solid #ffffff10;display:grid;gap:5px;font-size:12px;min-width:0}
+#panel .bins373 section small{font-size:11px;color:#b9cadb}
+#panel .bins373 i{display:block;margin:auto;width:18px;height:17px;clip-path:polygon(0 18%,20% 18%,31% 0,69% 0,80% 18%,100% 18%,100% 31%,0 31%,0 40%,94% 40%,82% 100%,18% 100%,6% 40%,0 40%)}
+#panel .links372 button{font-size:clamp(10px,2.85vw,12px);overflow-wrap:normal;padding-inline:0}
+#panel .links372 button:first-child{flex:.86}
+#panel .links372 button:nth-child(2){flex:1.28}
+#panel .links372 button:nth-child(3){flex:1.17}
+#panel .links372+.route373{margin-top:3px}
+#panel .site84-flow .route373+.box>.btn{display:flex;width:100%;justify-content:center;margin-top:9px}
+#panel .site84-flow .route373+.box>small{display:block;margin:7px 0 0;text-align:center}

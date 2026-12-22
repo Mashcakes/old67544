@@ -11,5 +11,15 @@ Nothing in this folder is deployed. One file is read by the build: the original 
 | `4 - BetaFE 0.1A 2 (stages to 340)/` | Build 2: the standalone file as shipped, and its `palmera.html` |
 | `5 - BetaFE 0.1A 3 (stages to 341)/` | Build 3: the standalone file as shipped, and its `palmera.html` |
 | `6 - BetaFE 0.1A 4 (stages to 342)/` | Build 4: the standalone file as shipped, and its `palmera.html` |
+| `7 - BetaFE 0.1A 5 (stages to 343)/` | Build 5: the original `BetaFE 0.1A 5.html`, matching `palmera.html` and `ABOUT THIS BUILD.txt` |
+| `8 - BetaFE 0.1A 6 (stages to 354)/` | Build 6: `BetaFE 0.1A 6.html`, its hosted source and its unchanged release note |
+| `9 - Beta AE 0.1A 7 (stages to 360)/` | Build 7: `Beta AE 0.1A 7.html`, its hosted source and its unchanged release note |
+| `10 - Beta AE 0.1A 8 (stages to 366)/` | Build 8: `Beta AE 0.1A 8.html`, its hosted source and its unchanged release note |
+| `11 - Beta AE 0.1A 9 (stages to 370)/` | Build 9: `Beta AE 0.1A 9.html`, its hosted source and its unchanged release note |
+| `12 - Beta AE 0.1A 10 (stages to 374)/` | Build 10: `Beta AE 0.1A 10.html`, its hosted source and its unchanged release note |
+| `13 - Beta AE 0.1A 11 (stages to 379)/` | Build 11: `Beta AE 0.1A 11.html`, its hosted source and its unchanged release note |
+| `14 - Beta AE 0.1A 12 (stages to 386)/` | Build 12: `Beta AE 0.1A 12.html`, its hosted source and its unchanged release note |
+| `15 - Beta AE 0.1A 13 (stages to 392)/` | Build 13: `Beta AE 0.1A 13.html`, its hosted source and its release note |
+| `16 - Beta AE 0.1A 14 (stages to 399)/` | Build 14: `Beta AE 0.1A 14.html`, its hosted source and its unchanged release note |
 
-When a newer build replaces the latest one, move the old latest here as `7 - …`. Steps are in `Memory/BUILDS.md`.
+This checkout has `pre build 0.1a/` and folders 7–16. Rows 1–6 are the earlier environment’s retained records. The next archive folder will be `17 - …`. Steps are in `Memory/BUILDS.md`.

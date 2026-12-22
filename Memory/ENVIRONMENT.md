@@ -2,6 +2,98 @@
 
 Commands and install steps are in the root `README.md`. This page is the map, the reasons, and the proof.
 
+## Active checkout · build 16
+
+**[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 16` · 387 numbered scripts in 1,533 edit files. No new dependencies. Folder 16 preserves build 14. No build 15 files recovered.
+
+| File | SHA-256 | Bytes |
+| --- | --- | ---: |
+| `palmera.html` | `176a7bf63da8f996a1abdf5142a85b5389488d94f899a659b859447bb7362626` | 6,204,878 |
+| `dist/out-on-parole.html` and `Latest Build (standalone)/Beta AE 0.1A 16.html` | `7f0a13a16eb93bb19f225786e17a79778a5328833a77a35355043092cd53d462` | 21,246,131 |
+
+## Previous checkout · build 14
+
+**[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 14` · 381 numbered scripts in 1,520 edit files. No new dependencies. Folder 15 preserves build 13.
+
+| File | SHA-256 | Bytes |
+| --- | --- | ---: |
+| `palmera.html` | `4caef71a4a9ed5730a4bc3a161dc3c8f4b240a2341db53100651cdce762ab67a` | 6,168,784 |
+| `dist/out-on-parole.html` and `Latest Build (standalone)/Beta AE 0.1A 14.html` | `0d09730fd64134d5f9e8667078e0a46b44ef00f6a540ea1368d416bdb2eb7da9` | 21,210,037 |
+
+## Previous checkout · build 13
+
+**[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 13` · 374 numbered scripts in 1,495 edit files. No new dependencies. Folder 14 preserves build 12.
+
+| File | SHA-256 | Bytes |
+| --- | --- | ---: |
+| `palmera.html` | `49adee109ee5919f1dabbb54a83d996768dab8e1e12e43428e5f25ec1a2588d9` | 6,050,966 |
+| `dist/out-on-parole.html` and `Latest Build (standalone)/Beta AE 0.1A 13.html` | `18844f18499d965f0d4b6606d8a750c728640ebde145ec7f3052fedbf15e389a` | 21,092,219 |
+
+## Previous checkout · build 12
+
+**[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 12` · 368 numbered scripts in 1,471 edit files. No new dependencies. Folder 13 preserves build 11.
+
+| File | SHA-256 | Bytes |
+| --- | --- | ---: |
+| `palmera.html` | `985250ca9593f0c1b44b32cf79c65923359f5eb74e44de5b9fbf5bb1f2e092d9` | 5,994,164 |
+| `dist/out-on-parole.html` and `Latest Build (standalone)/Beta AE 0.1A 12.html` | `4f9b1d08c073371fd15bdebd2030cb397b15f0863f3373c505b4ad3553c7ac9d` | 21,035,417 |
+
+## Previous checkout · build 11
+
+**[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 11` · 361 numbered scripts in 1,451 edit files. No new dependencies. Folder 12 preserves build 10.
+
+| File | SHA-256 | Bytes |
+| --- | --- | ---: |
+| `palmera.html` | `e4f6f88ab3e130cb74f4a8d060adc5c2b6ca4b637be62a5195513b1457e77aed` | 5,944,361 |
+| `dist/out-on-parole.html` and `Latest Build (standalone)/Beta AE 0.1A 11.html` | `9231ed65c85b4fbd1ffcd88be8d694b501945b82207fc4cb6b6ab51d5600b33d` | 20,985,614 |
+
+## Previous checkout · build 10
+
+**[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 10` · 356 numbered scripts in 1,430 edit files. No new dependencies. Folder 11 preserves build 9.
+
+| File | SHA-256 | Bytes |
+| --- | --- | ---: |
+| `palmera.html` | `27c1c7b5e695ee33162a6b714840fe533f127589e9992a84727569f7d4b156bd` | 5,873,242 |
+| `dist/out-on-parole.html` and `Latest Build (standalone)/Beta AE 0.1A 10.html` | `42e76e338a489cda601f61193cf95f7e2eb01b6ddac4df7e21184ba40ba4870b` | 20,914,495 |
+
+## Previous checkout · build 9
+
+**[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 9` · 352 numbered scripts in 1,412 edit files. No new tools or dependencies. Folder 10 preserves build 8.
+
+| File | SHA-256 | Bytes |
+| --- | --- | ---: |
+| `palmera.html` | `412d552ce6969e45d7e6c6bf8cbbb1bbf77ba65c5829798885afe4c0f39a18d8` | 5,797,282 |
+| `dist/out-on-parole.html` and `Latest Build (standalone)/Beta AE 0.1A 9.html` | `b1f402028dae8d7d7bebe436e9db27e53981c85f8a0eef5b74725095f91e2d02` | 20,838,535 |
+
+## Previous checkout · build 8
+
+**[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 8` · 348 numbered scripts in 1,395 edit files. Same build chain, public filename and dependencies. Folder 9 preserves build 7 with its original note.
+
+| File | SHA-256 | Bytes |
+| --- | --- | ---: |
+| `palmera.html` | `9b2df26f39e3ecb39cb796169ca37e230ea384a98df2d97eff4558d2fccd7d04` | 5,748,045 |
+| `dist/out-on-parole.html` and `Latest Build (standalone)/Beta AE 0.1A 8.html` | `3d2e62fbaad4a9a470e83ba7001d977111b49ffbb17109b418635317a2d0816a` | 20,789,298 |
+
+## Previous checkout · build 7
+
+**[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 7`, 342 numbered scripts in 1,374 edit files. The existing build chain and public filename are unchanged. The label now uses a space between `stage` and `fixed`. Archive folder 8 contains build 6; the paths in its original record below are historical.
+
+| File | SHA-256 | Bytes |
+| --- | --- | ---: |
+| `palmera.html` | `207fcd71d6d818353c9137226de45d710faf6f35c6b0d4e66806960c61433eeb` | 5,619,620 |
+| `dist/out-on-parole.html` and `Latest Build (standalone)/Beta AE 0.1A 7.html` | `e651467ea99aa7d5cd364aea73db9c08aca923fbdb235eabfaca52e52c4f3b6e` | 20,660,873 |
+
+## Previous checkout · build 6
+
+**[VERIFIED 2026-12-19]** Base `2a71a32`, numbered parts directly in `edits/`. `npm run env:check -- --full` passed, with 336 numbered scripts and 1,355 files in `edits/`. Current hashes replace the build-5 expectations below; the original map and older environment details are kept for provenance. There is no separate `Repo Archive/` here. `npm run bump` was not supplied; increment `build` once in `edits/version337.json` for the next release.
+
+| File | SHA-256 | Bytes |
+| --- | --- | ---: |
+| `palmera.html` | `c250704493d78b96390a94193672e589d0e03bf8afb58e5c026ec6db56163573` | 5,521,243 |
+| `dist/out-on-parole.html` and `Latest Build (standalone)/BetaFE 0.1A 6.html` | `9d52cc93ae56e1d4dd75afb256c7a037fe99404cdb924b5b782c738af7efb1d7` | 20,562,496 |
+
+**[RECORDED]** The following sections describe the earlier setup. For the commands below substitute the build 6 filename, use the current hash table above and see `HANDOFF.md` for the tests actually run.
+
 ## Map of the workspace
 
 **[VERIFIED 2026-12-21]** by listing the folders and reading the scripts that use them.

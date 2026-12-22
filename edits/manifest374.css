@@ -1,0 +1,13 @@
+#panel .manifest374>small:first-child{font-size:10px;letter-spacing:.09em;font-weight:740;color:var(--teal352);margin-bottom:3px}
+#panel .manifest374 .lane374{position:relative;border-radius:11px;padding:11px 12px 11px 37px;background:var(--foam352);margin:9px 0;font-size:13px}
+#panel .lane374:before{content:'';position:absolute;top:19px;bottom:19px;left:18px;width:2px;background:var(--teal352)}
+#panel .lane374>b,#panel .lane374>div{display:block;position:relative;line-height:17px}
+#panel .lane374>div{margin-bottom:13px}
+#panel .lane374>b:before,#panel .lane374>div:before{content:'';position:absolute;width:10px;height:10px;border-radius:11px;left:-23px;background:var(--teal352);bottom:4px}
+#panel .lane374>div:before{top:3px;border:2px solid var(--teal352);background:var(--paper305)}
+#panel .dock374{border-radius:13px;background:repeating-linear-gradient(125deg,#fff0 0 12px,#ffffff06 12px 23px),linear-gradient(110deg,#163437,#205965);padding:17px;color:#fff6dc}
+#panel .dock374 p{margin:4px 0 0;font-size:14px;line-height:1.44;color:#deebed}
+#panel .dock374 small{font-weight:650;color:#fcd28a}
+#panel .dock374 h2{margin:4px 0;font-size:20px}
+#panel .content:has(.dock374) .listrow small{display:block;line-height:1.35;margin-top:4px}
+#panel .content:has(.dock374) .listrow button{flex-shrink:0}

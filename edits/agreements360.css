@@ -1,0 +1,17 @@
+#panel .page352 .cabinet360{display:flex;align-items:center;position:relative;min-height:118px;padding:17px;isolation:isolate;overflow:hidden;border-radius:var(--rad352);background:linear-gradient(118deg,#512b1b,#97501c 68%,#a36430);color:#fff}
+#panel .page352 .cabinet360 h2{font-size:26px;font-weight:720;color:white;letter-spacing:-.055em;margin:8px 0 3px}
+#panel .page352 .cabinet360 small{color:#ffdc9d;letter-spacing:.1em;font-size:10px;font-weight:700}
+#panel .page352 .cabinet360 p{font-size:12px;margin:0;color:#ffe7bf}
+#panel .cabinet360 div{max-width:65%}
+#panel .cabinet360 svg{position:absolute;width:44%;max-width:166px;right:2px;bottom:-1px;z-index:-1}
+#panel .terms360 .block352.copies360{padding-block:0;overflow:hidden}
+#panel .page352 .copies360 .listing353{padding-block:13px}
+#panel .page352 .copies360 .listing353[hidden],#panel .page352 .copies360[hidden]{display:none}
+#panel .page352 .copies360 .open360{color:var(--teal352);font-weight:610}
+#panel .page352 .file360 h3{margin-top:8px;font-size:21px;line-height:1.14}
+#panel .page352 .file360>.signature359{text-align:left}
+#panel .terms360 .block352 .cmd352+.cmd352{margin-top:8px}
+#panel .page352 .file360 small{overflow-wrap:anywhere}
+#panel .terms360 .search317{margin:0}
+#panel .terms360 #nothing317{text-align:center;padding:24px 0}
+@media(max-width:365px){#panel .terms360 .page352{padding-inline:9px}#panel .terms360 .block352{padding-inline:13px}#panel .terms360 .listing353>i{display:none}}

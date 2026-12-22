@@ -1,0 +1,15 @@
+#desktop83 .startmenu83{grid-template-rows:auto minmax(0,1fr) auto;max-height:calc(100% - 77px);overflow:hidden;padding:15px 16px 12px;gap:11px}
+#desktop83 .startmenu83>div{overflow:auto;overscroll-behavior:contain;align-content:start;scrollbar-width:thin;scrollbar-color:#ffffff52 transparent;min-height:0}
+#desktop83 .startmenu83:has(p:not([hidden]))>div{display:none}
+#desktop83 .startmenu83 p:not([hidden]){padding:15px 7px;font-size:13px;color:#dde4f6}
+#desktop83 .startmenu83 footer{padding-top:10px;gap:8px;min-width:0}
+#desktop83 .startmenu83 footer b,#desktop83 .startmenu83 footer span{color:#d6e2f4;font-weight:540;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#desktop83 .apps370 label{display:flex;align-items:center;gap:8px;background:#080f2138;color:#dbe7ff;border:1px solid #bed0fa46;border-radius:22px;padding:8px 12px}
+#desktop83.fruit83 .apps370 label{border-radius:10px;background:#e0e4f218}
+#desktop83 .apps370 label:focus-within{border-color:#9dccff;box-shadow:0 0 0 2px #74bcff36}
+#desktop83 .apps370 input{color:white;border:none;box-shadow:none;background:none;outline:none;padding:0;width:100%;font-size:13px;line-height:1.32}
+#desktop83 .apps370 input::placeholder{color:#bdcbe7}
+#desktop83 .apps370 [hidden]{display:none!important}
+#desktop83 .shut370{display:inline-flex;align-items:center;flex:none;gap:6px;color:#f6faff;background:#ebf3ff14;padding:8px 10px;border:1px solid #fff2;border-radius:9px;font-size:12px;font-weight:590}
+#desktop83 .shut370:is(:hover,:focus-visible){background:#e6edff2d;outline-color:#89c0ff}
+@media(max-height:555px),(max-width:470px){#desktop83 .startmenu83{max-height:calc(100% - 57px);padding:10px;gap:7px}#desktop83 .startmenu83 footer{padding-top:7px}#desktop83 .startmenu83 footer span{opacity:.8;font-size:11px}}

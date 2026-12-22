@@ -1,0 +1,23 @@
+#panel.setup379 .compare-grid{gap:10px;margin-bottom:10px}
+#panel.setup379 .swap-model{padding:11px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;justify-content:flex-start;min-width:0}
+#panel.setup379 .swap-model:last-child{background:linear-gradient(160deg,color-mix(in srgb,var(--tone) 19%,transparent),#ffffff04);border:1px solid color-mix(in srgb,var(--tone) 26%,transparent)}
+#panel.setup379 .swap-model .machine{margin:-6px auto 3px;scale:.82;flex:none}
+#panel.setup379 .swap-model b{font-size:13px;line-height:1.2}
+#panel.setup379 h3{font-size:13px;margin:17px 0 7px;letter-spacing:.01em;line-height:1.35}
+#panel.setup379 .content p,#panel.setup379 .why379{display:block;font-size:12px;line-height:1.45;color:#c4c6d2;margin:8px 0 12px}
+#panel.setup379 .source379{width:100%;display:flex;gap:11px;text-align:left;align-items:center;background:#292e3c;border:1px solid #ffffff12;border-radius:14px;padding:13px 12px;color:white;line-height:1.3;font-size:14px;min-width:0}
+#panel.setup379 button.source379{cursor:pointer;border-color:#ffffff23}
+#panel.setup379 button.source379:hover{background:#333949}
+#panel.setup379 .source379 i{background:#fff;color:#5ebaff;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;flex:none}
+#panel.setup379 .source379 i.droid379{border-radius:50%}
+#panel.setup379 .source379 i.nimbus379{background:#7550cb}
+#panel.setup379 .source379 i.empty379{background:#314664}
+#panel.setup379 .source379>svg{flex:none;color:var(--orange)}
+#panel.setup379 .source379 span{display:block;min-width:0;flex:1;overflow-wrap:anywhere}
+#panel.setup379 :is(.source379,.loss379) small{display:block;margin-top:3px;font-size:11.5px;line-height:1.4;color:#c7cfdf}
+#panel.setup379 .choices379{display:grid;gap:8px}
+#panel.setup379 .loss379{border-radius:14px;padding:12px;color:#ffc295;font-size:13px;background:#fe8b3411;border:1px solid #fe8b3440}
+#panel.setup379 .loss379 button{margin-top:10px}
+#panel.setup379 .total379{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+#panel.setup379 .total379 b{color:var(--orange);font-size:18px}
+@media(max-width:360px){#panel.setup379 .foot .btn{padding-inline:9px;font-size:13px}#panel.setup379 .source379{padding-inline:9px;gap:8px}}

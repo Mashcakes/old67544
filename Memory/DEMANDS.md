@@ -61,8 +61,8 @@ Feature-by-feature "preserve and check" lists (stages 22–53) are long; they li
 **[RECORDED]** from the request of 2026-12-21, quoted in `PROMPTS.md`.
 
 1. The title screen shows, bottom right: `Version <Current Version><Fixed Value> <current version number> <current build number>`. The first was `Version BetaFE 0.1A 2`.
-2. `FE` stays fixed until the owner says otherwise.
-3. The build number goes up with every build. In this workspace: `npm run bump` before each build that is shipped.
+2. `FE` stayed fixed through build 6. **[RECORDED]** Build 7: “Change the fixed value next to Beta from FE to AE, with a space so it reads 'Beta AE'.” Keep the two components separate and include the space in all displayed labels.
+3. The build number goes up with every shipped build. The historical `npm run bump` alias is absent here; increment `build` in `edits/version337.json` once per release.
 
 ## G. Standing decisions from the older prompt history
 

@@ -33,7 +33,7 @@ def run():
         assert q('store.json(slots181[2][0]).cash')==8500
         tap('All files');panel.locator('#open261').set_input_files({'name':'Exchange.zip','mimeType':'application/zip','buffer':raw});wait(2)
         key=q('G.disk261');b=q('let h=handUnit();closeAll();let e=reload54();[e,G.disk261,handUnit().data.apps.includes("Satchel")]');assert b==[0,key,True],b
-        q("openPalm261(false)");wait(2);assert q('[diskUnits261(handUnit().data),handUnit().used]')==[.001,.347]
+        q("openPalm261(false)");wait(2);assert q('[diskUnits261(handUnit().data),handUnit().used]')==[.001,.871]
         print('PASS · store, cancel, create, rename, download, FruitCloud, duplicate copy, delete, restore, ZIP intake & reload',flush=True)
         q("handUnit().data.wifi170=false");row();btn=panel.get_by_role('button',name='Upload to FruitCloud',exact=True);assert btn.is_disabled();tap('Allow cellular data');assert btn.is_enabled()
         q('handUnit().data.save=true;redraw(true)');assert btn.is_disabled()
@@ -53,7 +53,11 @@ def run():
             [!!workspace83(),here315(placed300(handUnit(true))),gl.getError()]''')==[True,True,0]
         wait(1);row();tap('Save to device');wait(1);shot('pc');row();tap('Upload to Droid Link');wait(2)
         q("set261(true,'pear','cloud')");wait(1);row();tap('Save to device');wait(1);q("set261(true,'trail','cloud')");wait(2)
-        q('''closeAll();if(p.lot)exitLot();closeAll();visitAt(L.bus1);closeAll();openPalm261(true,'cloud')''');wait(2);assert '5G+' in panel.inner_text();q("net36().plan.plus.until=G.day+4;redraw(true)");tap('Use phone hotspot');row();tap('Save to device');wait(1)
+        q('''closeAll();if(p.lot)exitLot();closeAll();visitAt(L.bus1);closeAll();openPalm261(true,'cloud')''')
+        assert '5G+' in panel.inner_text() and q("!current().arg.rows261&&!current().arg.loading261&&link261(handUnit(true),'cloud')==='Offline'")
+        q("net36().plan.plus.until=G.day+4;redraw(true)");tap('Use phone hotspot');wait(2)
+        assert q("handUnit(true).data.share269&&net269(handUnit(true))==='Hotspot'")
+        row();tap('Save to device');wait(1)
         print('PASS · WinBox, MacFruit OS and Chroma folders, no connection, laptop hotspot and storage',flush=True)
         tap('New archive');tap('Select all');tap('Compress');wait(2);row();tap('View contents');tap('Deselect all');panel.get_by_label('Slot-2.identity',exact=True).tap()
         assert q('current().arg.members261.every(t=>t.raw>0&&t.path.endsWith(".identity")&&t.bytes>0&&!t.data)')

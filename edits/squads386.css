@@ -1,0 +1,21 @@
+#panel .register386,#panel .list386{margin:12px 0;border-radius:12px;padding:12px 14px;border:1px solid #92abc534;color:#ecf1f6;background:#242e3e;text-align:left}
+#panel .register386{background:linear-gradient(123deg,#29394e,#192331);container-type:inline-size}
+#panel .register386 header{display:flex;align-items:center;gap:12px;margin:1px 0 9px}
+#panel .register386 small{color:#adc5e0;font-size:10px;letter-spacing:.08em;font-weight:700;line-height:1.4}
+#panel .register386 strong{display:block;font-size:17px;letter-spacing:-.02em;line-height:1.26}
+#panel .register386 p{font-size:12.5px;line-height:1.45;margin:9px 0 1px;color:#ccdae7}
+#panel .register386 [role=group]{display:flex;gap:3px;background:#101927;border-radius:9px;padding:3px;margin-top:10px}
+#panel .register386 button{border:0;border-radius:6px;color:#c2d0e1;background:none;flex:1;min-width:0;cursor:pointer;font-size:13px;font-weight:640;min-height:35px;padding:3px}
+#panel .register386 button:hover{color:white;background:#32445c}
+#panel .register386 button[aria-pressed=true]{background:#f6a25c;color:#1c2130}
+#panel .register386 .list386{margin:9px 0 0;padding:0;background:none;border:0;border-radius:0;border-top:1px solid #ffffff20;padding-top:10px}
+#panel .list386 summary{cursor:pointer;font-weight:650;font-size:13px;line-height:1.48;color:#d7e7fc}
+#panel .list386 summary svg{vertical-align:-3px;margin:0 4px 0 1px}
+#panel .list386>div{display:grid;gap:13px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:9px}
+#panel .side386{min-width:0}
+#panel .side386 strong{display:block;color:#ffa861;font-size:14px;padding:6px 0;overflow-wrap:anywhere}
+#panel .side386:last-child strong{color:#9ed5ff}
+#panel .side386>div{display:flex;gap:7px;align-items:baseline;padding:6px 0;border-top:1px solid #adc1de1d;font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+#panel .side386>div span{color:#91a5be;font-size:10px;font-variant-numeric:tabular-nums;flex:none}
+#panel .side386>div small{display:block;color:#b6c4db;font-size:11px;font-weight:400;letter-spacing:0}
+@media(max-width:355px){#panel .side386>div span{display:none}#panel .list386>div{gap:7px}#panel .register386 button{font-size:12px}}

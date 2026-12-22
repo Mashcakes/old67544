@@ -5,7 +5,161 @@ Status of everything in this file: **[RECORDED]**. It is the project's own notes
 Find a pass without reading this file: `Memory/log/INDEX.md`. Stage ledger: `Memory/log/STAGES.md`.
 
 <!-- verbatim below this line -->
-### Current pass · Project download in the debug menu; patrol cars at traffic stops
+### Current pass · Build 16 · Live sports and spectator seating
+
+**[VERIFIED 2026-12-19]** Recovered build 14 plus stages 408–413. The earlier turn's 400–407 are not in this assembly. `out-on-parole.html`: 21,246,131 bytes. Chromium: `leagueChecks.py`, `sportsChecks369.py`, `motionChecks368.py` (114,360 samples on the final run) and direct desktop/touch checks. **[INFERRED]** 85% of these six spectator stages, not whole-game completion. Staff rules are fictional Palmera venue policies.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 408 · Live clock | 95% | Walking, sprinting and stopping tracked three seconds of match time over three seconds of simulation in all six sports. Checked kickoff, late joins, game-speed controls and title feeds. | Stress overlapping scheduled travel. |
+| 409 · Aisles and spectator access | 90% | Venue and GameDay links, row diagram, pin, arrivals and perimeter walks. Tested six venues with no phone power. | Crowded or obstructed routes. |
+| 410 · View from the row | 90% | Seat camera, pan, zoom, follow, row change, cheering, clean view, stand up and confirm skip. Tested touch and desktop, including 320 px portrait and short landscape. | Sightlines behind moving crowds. |
+| 411 · Guest services and security | 75% | Venue-specific posts, directions, field warnings and walk-outs. Checked first and repeat entry, saved exclusion and staff calling dispatch for a separate witnessed incident. No automatic arrest for crossing a line. | Simultaneous intrusions and staff handoffs. |
+| 412 · Gates and signs | 80% | Court, rink, park and stadium signs on existing structures, step picking and gate identification. Tested four Westgate pitch exits. | More obstructed-angle and lighting checks. |
+| 413 · Open seating | 80% | Sit between games, rest, optionally wait, keep the row at kickoff, return to a walkable aisle after reload. Tested six live transitions and both waiting paths. | Off-hours catch and retrieval continuity. |
+
+**Exact next step · 414.** At Liberty Ballpark 15 city minutes before first pitch, follow an informal throw from the front bench. Remove the receiver mid-flight, turn away and back, then compare contact, resting position and pickup against the same interval from the top row before changing the ball solver.
+
+### Previous pass · Build 14 · City Hall and phone charging
+
+**[VERIFIED 2026-12-19]** Chromium sessions used the existing simulation. **[INFERRED]** Estimates below are scoped to this request only, averaging 80%. These are fictional game services; nothing goes to a real agency.
+
+| Stage | Est. | Implemented / observed | Remaining |
+| --- | --- | --- | --- |
+| 393 | 85% | City Hall on handset and computer, browser and counter. Directory, appointment, Calendar, change/cancel and in-person check-in exercised. | Simultaneous household bookings and queue priority. |
+| 394 | 80% | Service map tied to station catchments, addresses and closures. Charging location and district outage paths exercised. | Check simultaneous meter work and feeder damage. |
+| 395 | 75% | 311 receipt, assignment and completion times, notes, photos, sanitation and utility links. Observed timed lighting messages. | Physical street crews and repairs aren't modeled by the receipt. |
+| 396 | 80% | Non-emergency intake, matching witnessed incidents, safety blocks, terminal help phone, reload and separate residents’ reports tested. | Check household notice privacy outside the portal. |
+| 397 | 90% | 456 adapter/limit scenarios across 19 phones. Finite pack, sleep, outage, ignition, save and old daily-use import tested. | More simultaneous loads and thermal tests. |
+| 398 | 80% | Tested all ten public counters, wall cutoff, unplug, spare handset, pack refill, computer and notebook transfer with 20% reserve. | Old download check expects the removed instant top-up. See PLAN. |
+| 399 | 70% | Inspected native battery graph, selected four-hour range, automatic charging toggle, reload, noon/midnight minute carry and charging-only cloud backup. | Midnight date rollover and both OS layouts under long labels. |
+
+### Previous pass · Build 13 · Larger streets, driving, farming and housing
+
+**[VERIFIED 2026-12-19]** `npm run env:check -- --full` reproduced the assembled HTML and matched the 21,092,219-byte portable file. Tests below used the game in Chromium. **[INFERRED]** Estimates average 80% for these six stages only.
+
+| Stage | Est. | Checked | Remaining |
+| --- | ---: | --- | --- |
+| 387 · Save survey | 85% | Grand bend, paid bay, pins, room coordinates, 16 expressway directions, ride, crash and rescue, two reloads | More active deliveries and legacy saves |
+| 388 · Corridors | 75% | 132 m blocks, 1,322 road links, 284 avenue links, 96,506 samples, entrances, parking, border and farm route | Wider rural network, traffic at merges and crossings |
+| 389 · Driver projection | 90% | Parked pairing, turn card, Maps, heading lock, power, cable, reload and touch controls on both OS families | Longer routes, interrupted calls and mixed navigation modes |
+| 390 · Growers | 75% | Walk to all three beds, cancel, sow, irrigate, compost, weather, crop loss, inventory, dock limit and one paid sale | Larger farming and distribution simulation |
+| 391 · Upstairs | 85% | 432 upper floors, 420 proposals across 34 plan/window combinations, undo, cost, canceled work, desk, sticky, sleeping monitor and storage after reload | Further custom drawings and household occupancy |
+| 392 · Garage | 70% | Fixed rear pads, occupied bays, shared lock, charging interlock, cabinet transfers, fitting, workbench use, finish and address persistence | No unrestricted placement in vehicle paths; more equipment and service workflows |
+
+**Next:** `Memory/PLAN.md` → 393. Existing patrol and collision regressions passed on the larger map. The remainder of the broad request is not complete.
+
+### Current pass · Build 12 · Interiors, patrols, collisions and teams
+
+**[VERIFIED 2026-12-19]** Version Beta AE 0.1A 12. `npm run env:check -- --full` matched all 368 numbered edits, hosted source and the 21,035,417-byte standalone. Folder 13 preserves build 11. **[INFERRED]** 60% average of these eight areas, not test coverage. The city and procedures are fictional, not a statement of law.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 380 · Placement | 75% | `interiorChecks383.py` inspected 1,054 rooms and 25,771 public-side pieces, including 207 waiting units and 71 workbenches. Placement, paths, controls, blocked worktop and use of seats passed. | Player remodels, upper floors, exterior props and garages need separate surveys. |
+| 381 · Restrooms | 75% | Same survey: 577 new partitioned rooms. Diner latch, handwashing, reload and interrupted water service tested. | Full outdoor buildings and concurrent queues; not a code-compliance check. |
+| 382 · Nightlife | 75% | Walkable dance pads, visitor turns, staff exclusion and a six-minute player song tested at the club. | Couples, door congestion and all variants. |
+| 383 · Movement | 65% | Distance-based stride, stationary feet, turns and short avoidance steps. Foot contact and guest displacement checked. | Stairs, other poses, streaming and all offscreen handoffs not exhaustively verified. |
+| 384 · Patrol | 70% | `patrolChecks384.py`: existing units with civilian traffic off, no creation when disabled, assignments and foot return across reload, investigation and station transport. Controlled 34 m / 147 m / 147 m rain runs: 3.55 / 10.75 / 12.85 simulation seconds. | Blocked paths, multiple concurrent calls and long-range continuity. Other services are separate systems. |
+| 385 · Impacts | 65% | `collisionChecks385.py`: mass, momentum, belt, frontal airbag, partial versus full repairs, statements, parked contact note, ambulance and reload. Insurance and utility tests also passed. | Constrained vehicle axes, one latest incident, not a full deformation or multi-party model. |
+| 386 · Teams and introductions | 55% | Women’s, men’s and open programs, rosters, player-selected pronouns and teammate conversation options. Touch probe: joined Open basketball, inspected roster, simulated a varsity game and reloaded. `sportsChecks369.py` passed all six sports, training, broadcasts and contracts. | Broader roster and dialogue branch tests, midseason transfers and nonleague events. |
+| 387 · Map scale baseline only | 0% | Separate runtime comparison of 114.7 m and 132 m blocks, sampled lanes and entrance clearance. **No map enlargement in this release.** | Migrate existing positions first; then align borders, city, rural plots, lane guidance, junctions and stops. |
+
+**Next:** `Memory/PLAN.md` → 387. Protect old saves before changing any geometry.
+
+### Current pass · Build 11 · Cloud accounts and phone setup
+
+**[VERIFIED 2026-12-19]** Version Beta AE 0.1A 11. **[INFERRED]** 85% of the five equally weighted cloud stages, not whole-game completion or test coverage. No remote provider or real-world billing. See `release-11.md` for package verification.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 375 · Platform backups | 95% | `platformChecks375.py`: 19 handsets × 19 sources × two providers. Same-family restores only, no computer installs, wrong provider, expired lists or untyped legacy lists. Stored native profiles survive migration. | Additional historical saves; a legacy list without OS provenance requires a fresh backup. |
+| 376 · Native account apps | 90% | `cloudChecks376.py`: 140 layout checks, data permission, canceled and interrupted uploads, charging/Wi-Fi night backup once through reload, selection and preferences. `deviceChecks.py` covered queue reservations and battery holds. | More suspended-window and real touch-device tests. |
+| 377 · Drive and storage plans | 85% | `driveChecks377.py`, `vaultChecks.py`, `profileChecks.py`: search, list/grid, paid terms, lapse, offline notebook, hotspot, duplicate file, quota abort and reviewed .bag restores. | Whole-game export still uses the game’s profile chooser. Browser storage is not a server. |
+| 378 · Photos and notes | 80% | `syncChecks378.py` and `exchangeChecks.py`: shutter, local and synced capacity, favorites, wallpaper, shared print only, deletion, distinct Air device notes, clips, desktop and Jotpad. | Pawn lifecycle, simultaneous edits and near-limit saves. Older photos without device metadata use the saved active handset. |
+| 379 · Tech counter | 75% | `platformChecks375.py` and `deviceChecks.py replace` passed after the counter edit. Touch probes checked default new setup across platforms, compatible choices, same-OS queue, keep, local note warning, cancel and confirmed trade-in. | Interrupt a selected older restore during service. The choice list was inspected; not every choice was purchased. |
+
+**Exact next focus: 380.** `PLAN.md` → Byte & Co. Road G setup with a C12 backup, service interruption, stale source and renewal boundary. Earlier city and interiors backlog retained.
+
+### Previous pass · Build 10 · Debug tools, public works and local supply
+
+**[VERIFIED 2026-12-19]** Version Beta AE 0.1A 10. **[INFERRED]** About 44% of the current request (equal weight for the four areas below and the three unimplemented areas). Estimates are not game completion or test coverage. Prices and charges are fictional game values.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 371 · Debug directory | 75% | `consoleChecks371.py`: 22 sections on keyboard and touch. Bounds, single-number undo, biology, license status, registration, lease inventory, batteries, outage controls and session reset after reload. | Audit missing subsystems; not every editor action or saved-state combination was tested. |
+| 372 · Utility districts | 80% | `worksChecks372.py`: 12 yards, intercom and confirmed vandalism, collision review, interrupted laundry, one prepaid order through a repair, browser reporting and restoration. Gate inspection no longer exposes network demand. | Overlapping scheduled and emergency repairs, interrupted shifts, additional outage districts. |
+| 373 · Sanitation | 80% | `sanitationChecks373.py`: 280 cart placements, kitchen waste, sorting, collection calendar, holiday delays, extra stop and refund, overflow and compost voucher redemption. | Test address changes during collection and extend business refuse handling. No citywide fleet simulation claimed. |
+| 374 · Freight and prices | 75% | `freightChecks374.py`, `deskChecks352.py`, `retailChecks357.py`: 254 distances, 11 supply lines, 37 grocery stops, dock shifts, till reservations, one refund, rain and outage delays, 23:59 hot-food vs water cancellation after reloads, seven-day settlement and hot-weather shopper choice. | Wholesale trips use route distances and timed manifests, not physical trucks. Compare competing orders and the interrupted NPC purchase case. |
+
+**Next focus: 375.** The connected dashboard and in-play radar were compared on desktop and portrait/landscape touch. The radar still uses the ordinary circle. Driver projection, road widening and rural/farm expansion are outstanding, with reproductions in `PLAN.md`. No work on those features after the deployment cutoff.
+
+### Previous pass · Build 9 · Patient services, sport and object placement
+
+**367–370 assembled · estimated 56% of this request** (not whole-game completion). **[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 9`. The staged estimates below are **[INFERRED]**, including the two unimplemented areas as zero. The request and release paths are recorded in `Memory/PROMPTS.md` and `Memory/BUILDS.md`.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 367 · Mercy Health | 85% | General care before electives. Rehabilitation, counseling, plastic surgery, skin and speech share one specialist list. `mercyChecks367.py` passed phone and PC appointments, calendar, duplicate guard, reception, preview, history, missed visit and battery tests. | Concurrent household reservations, interruptions and full recovery cycles. |
+| 368 · Ball and player motion | 80% | World-space release and reception, field orientation, grounded snaps, pitch transitions and park possession. `motionChecks368.py` checked 114,360 field samples across six sports plus a departing pedestrian. | More play-boundary checks under manual control and slow rendering. Samples do not prove every animation. |
+| 369 · GameDay and careers | 85% | Shared fixtures, coaches, officials, captions and opt-in commentary, varsity divisions and Premier contracts. `sportsChecks369.py` covered schedule, charge interruption, drill and Fitness log, 8,316 calls, standings and contract closure. | Full natural seasons and simultaneous broadcast comparisons. Promotions tested with supplied scores, not a full season played by hand. |
+| 370 · Street geometry and desktop power | 86% | `streetChecks370.py` checked 562 sign bounds including 453 retail plates, 24 rendering samples, four park benches and collision, desktop search and shutdown, reload, four OS families and two devices on one desk. | More low-light sight lines, cutaways and device handoffs. |
+
+**[VERIFIED 2026-12-19] Survey only, not shipped features:** 201 multi-floor parcels with 272 upper levels. No initial grid/path failures; 64 levels reported no clear panes. Observed the current upstairs editor and shared two-bay garage. No new layouts, purchase logic or garage tools were added before the deployment cutoff.
+
+**Exact next step · 371.** Reproduce the 0/9 clear windows in the `addr931Up` family plan, compare its mirror, and check a reversible alternate against room access, workstation identity, stock and the Plumbline invoice after reload. Garage clearances follow as 372. See `PLAN.md` for scope and test controls.
+
+### Previous pass · Build 8 · Maps, reading and neighborhood stores
+
+**361–366 assembled · estimated 84% of these stages** (not whole-game completion). **[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 8` · `palmera.html` 5,748,045 bytes, `out-on-parole.html` 20,789,298 bytes. See `Memory/PROMPTS.md` → Build 8. Estimates are **[INFERRED]**. Names, prices, city policies and sample transactions are fictional. Calendar and arithmetic facts are calculated locally. No external service is needed for the simulation.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 361 · Maps on handsets and computers | 88% | Device appearance, history controls, address expansion, open-now and category filters, visible-area search, place sheets and desktop windows. `mapChecks362.py` tested Fruit and Droid, 320px, private address lookup, battery and desktop resume. Separate keyboard and two-touch pinch probes. | Real hardware, long interrupted searches, account changes and fully offline desktop journeys. |
+| 362 · Directions and handoff | 82% | Road, sidewalk and scheduled transit comparisons, route steps, closing and shift warnings, walking GPS, Messages drafts, notes and paired desktop transfer. Map checks included 44 sampled routes, departure handoff, unsent draft, cancel/link/send and saved walking preference. | Actual connections and late transfers, curved road instruction grouping, ETA calibration. A preview is not a ticket or completed trip. |
+| 363 · Weekly editions and circulation | 84% | Ten seeded three-page editions per game week: six story structures plus four worked guides. `readingChecks364.py` sampled 800 generated editions for structure, variety and answers, checked a title after reload, cap, overdue and cross-branch return, waitlist, early claim refusal, renewal guard and automatic digital return. | More plot structures and factual subjects. Samples are variations, not 800 independently authored works. Two readers sharing devices. |
+| 364 · Leafline reading experience | 86% | Cover plates, personal recommendations, catalog, samples, settings, bookmarks, notes, ratings, comprehension, timed pages and 15-minute reading activity. Checked Jotpad, streak, charge, once-only reward, purchase cancellation, bag space, desktop window, long-range calendar and malformed saves. | Interruptions across closing time or expiry, seated route contention and broader readability testing. |
+| 365 · Storefronts and merchandise | 88% | `branchChecks365.py` and `retailChecks357.py`: 448 distinct branch names across 85 banners, 97 former aliases, 32 generated grocers under 12 banners and eight formats, 18 additional products, illustrated packs, unit prices and carrying volume. Checked 241 modified rooms, 38 layout/mirror pairs and 299 station routes, alias to QuickCart and 320px store purchase through reload. | Crowded-room tests, more local departments and equipment; older addresses and landmark identities retained. |
+| 366 · Errands and receiving | 76% | Local purchase budgets, stock substitutions and misses, shopping and reading conversations, branch trucks, weather delays and counter allocation. Browser probes: repeated arrival charged once, shopper and book memory survived reload, hot stock cleared at midnight, depleted shelf replenished at the scheduled time, Express pickup modifier survived a future plan change and reload. | Automate the multi-day combined case below; do not assume earlier traffic issue 356b is fixed. Audit heat conditions and repeat names. No simulation of a physical freight fleet. |
+
+**Exact next step · 366b.** At a 24-hour convenience branch set water and hot-case stock to one each. Reserve both at 23:59, save, cross midnight and cancel twice before the displayed truck. Verify one refund, water back once, no hot food until receiving, then compare the same balances after another reload. Repeat in rain with a scheduled shopper, recording substitutes and next-day demand.
+
+### Previous pass · Build 7 · Beta AE, deliveries, local shopping, insurance and contracts
+
+**355–360 assembled · estimated 80% of these stages** (not whole-game completion). **[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 7` is in both the 5,619,620-byte `palmera.html` and 20,660,873-byte `out-on-parole.html`. Prior artifacts remain unchanged in folder 8. Exact request in `Memory/PROMPTS.md` → Build 7. The six estimates are **[INFERRED]** and the remaining column is deliberately open.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 355 · Walking and crossings | 78% | Separate commute and ambient reservations, cap displaced steps, use displacement for footfalls and pass near pedestrians. `trafficChecks356.py` exercised crossing handover and 150 sidewalk sweeps. | Dense door queues and off-screen obstructions across schedule changes. |
+| 356 · QuickCart driver | 72% | Named courier takes a bag from the shop, uses the road guide and signals, unloads at the curb, walks to the entrance and returns. ETA, quiet drop, reload, cancellation and cash/shelf handoff. Seed 108 passed the street sequence. One random run did not reach history in the time budget. | A seed sweep 101–112 delivered 11 orders; 104 stopped at a pedestrian and canceled. The isolated guide loop did not continuously tick walkers. Reproduce with the full city loop before assigning cause. |
+| 357 · Branches and grocery economy | 85% | `retailChecks357.py`: 448 distinct named branches, 32 generated grocers, eight formats, three layouts, 24 new items, 60 QuickCart sources. Tested exterior/interior rendering, member prices, actual purchase, consumption, NPC stock, closing and rain effects, ID and prepaid delivery after reload. | Shared curb queues, depletion across closing, store-specific supplier lead times. |
+| 358 · Harbor Mutual | 85% | `coverageChecks358.py` passed: coverage at loss, collision, home appliance fire, equipment failure, paid-use exclusion, medical cap, receipt, late review, limit, renewal, lapse, cancellation and single payment across reloads. | Compare simultaneous claims, partial repair invoices, long-running policy histories and transfers. No liability or real-world insurer integration. |
+| 359 · Insurance on devices | 84% | `insuranceChecks359.py` passed mobile signing, proof, claim settlement, contacts, scheduled callback, low battery, alternate OS at 320px, desktop minimize/resume/maximize and seven in-game web pages. | Longer offline sessions, missed callbacks and handoffs between two PCs. |
+| 360 · Agreements | 76% | Signed copies for insurance and related work, driving, property, counter, membership, supplier and network transactions. Opened the empty archive, populated it with three contracts, and read a counter copy with signer, OS, costs and dates. Existing job, Vylo, counter and property checks passed. | Test expiry, amended copies, search, copying, signer privacy and service cancellation across multiple devices. No backfilled signatures. |
+
+**Scope and calibration.** These are fictional 2026 Palmera businesses and compressed game terms, not US legal requirements, named real providers or live prices. Health plan concepts follow HealthCare.gov’s overview of premiums, deductibles, coinsurance and out-of-pocket maximums. Numbers, deadlines, exemptions and eligibility are game tuning. Existing IDs, keys, saves and the public filename remain in use. The earlier 352b cross-ledger test remains queued.
+
+**Exact next step · 356b.** Reproduce `trafficChecks356.py` on seeds 104 and 108 with the market order and reload after 270 steps. Compare `trafficTick` alone against `simulate` with walking and traffic enabled. Record crossing owner, `g.notice`, position, waiting time and retry count near Granite Street. Require finite steps, no pedestrian overlap, and one delivery or exactly one refund. Do not equate cancellation with successful delivery.
+
+### Previous pass · Build 6 · dressing, work, business and property
+
+**349–354 built · estimated 82% of these six stages** (unweighted, not whole-game completion). **[VERIFIED 2026-12-19]** `npm run assemble`, `npm run build`, `npm run env:check -- --full` and `filmChecks.py --release` passed. The release tests covered hosted and offline downloads, continuing a save, visits, billing and replay. `Version BetaFE 0.1A 6` · `out-on-parole.html` 20,562,496 bytes · `palmera.html` 5,521,243 bytes. This is a new entry on the supplied build-5 history; dates in earlier records are retained as received. See `Memory/PROMPTS.md` → Build 6 for the exact request.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 349 · Base model and private change | 82% | Adults may fold the current outfit at a private home, keep the camera mosaic and dress again. Folded clothing no longer gives warmth or collects wear. Visitors, trust, optional observer bias, pronouns, job restrictions and a witnessed outdoor warning affect play. `cityChecks349.py`: private change, mask, visitor, inventory and reload, four identity settings, officer visibility break, ten-minute grace and one civil fine. | Moving mirrors, software rendering, interruption by care, longer weather and multi-resident cases. No claim that Palmera’s $75 rule is national law. |
+| 350 · Neighborhood jobs | 82% | Nine additional ladders: salon support, dispatch, fulfillment, retail, shelter, motel, laundry, bodega and banking. Workpad, role-based questions, floor stations, handoff, resident shifts and pay. `localChecks350.py`: 53 career entries, real salon hiring and missing-document guard, interrupted shift restore, all nine four-hour shifts graded, named resident attendance, promotion, once-only pay and autonomous payroll. | More ticket variants, shift swaps and holidays, compare resident arrivals and time missed. Salon support does not give a stylist credential. |
+| 351 · Vylo partners | 80% | Passenger, meal and parcel offers with demand, car and driver checks, two curbs, ticket verification, itinerary, visible passenger, earnings, mileage, fees, ratings and tips. `partnerChecks351.py` passed on desktop and touch: expiry, wrong ticket, moving car, GPS, reload, damage, delay, cancellation and malformed import. | Test real driving through rush traffic; the harness positioned cars at the curbs. Recheck blocked pickups, mid-trip loss of service, long weeks and year rollover. |
+| 352 · Operating a counter | 80% | One prepaid seven-day lease or directly managed owned shops. Demand responds to weather, events, price, quality and reputation. Real off-duty workers or agency cover, owner handoff, repairs, ads, inventory, payroll and books. `deskChecks352.py`: 254 candidate sites across 11 sectors, salon approval, labor by ID, locked shift, pickup, seven closes, cash conservation after buyback and expenses, holds, passive payout handback and malformed data. | Pickup accounting and driving were tested separately. Combine them next. Shift capacity is booked at opening; individual walk-in purchases, ongoing employment contracts and staff turnover remain ideas. |
+| 353 · Properties on phone and computer | 85% | Shared portfolio, mortgage, rent, value, purchase, sale and conversion paths; business desk, saved places, Jotpad and budget filtering. `propertyChecks353.py`: saved and sorted listings, cancel and sign actual financing, rent and reload, disabled battery, app removal, narrow alternate OS, PC minimize, resume, maximize and Workpad. Also opened Build & Buy and a listing note. | Compare units, sell converted lots with loans, repeat on a disconnected notebook and with simultaneous device changes. |
+| 354 · Saved and property map layers | 83% | City address favorites, editable labels, four lists, separate bounded dropped pins, owner and counter views and handoff to Properties or Vylo. Chromium touch and desktop: saved personal pin, reload, delete via Properties, address lookup, restricted entry, GPS, label in Vylo, salon search and lease review, malformed and duplicate filtering. | Automate the browser sequence below in a permanent map test; check full lists (500 addresses, 32 pins), transit, campus departure and older devices. |
+
+**Reproduce 354 / earlier 311b.** In a fresh free life, Maps → Saved → Save here → name `Workshop`, list Work. Reload, open Properties → Saved → Workshop and remove it. City search `165 Liberty Ave` returned the private `addr64`; save as `Home visit`, list Errands. Set GPS from that list: target equals the entrance and remains the same after reload. Vylo → Saved shows the label. Maps → Properties → Counter leases → search `salon`: 21 of 254 sites, first opens Business desk. Invalid coordinates and repeated points dropped, unknown IDs discarded, labels limited to 32 characters. No address or access rights created.
+
+**Calibration and limits.** [VERIFIED 2026-12-19] The IRS standard mileage table lists 72.5¢ per business mile January–June and 76¢ July–December 2026 (`https://www.irs.gov/tax-professionals/standard-mileage-rates`). Earnings uses this only as a reference, not as cash or a tax assessment. Future years hold the second rate as game tuning. Permits, wages, staffing burden, city law, civil consequences, simulated bank underwriting and app policies are Palmera mechanics, not a claim about every US jurisdiction. No whole-game regression or physical-device certification is implied.
+
+**Exact next step · 352b.** Use a leased salon in the working seed and accept a parcel sourced there. Save just before collection, collect once, save again, then deliver after midnight. Reopen both saves separately. Assert one stock unit consumed, one $6 pickup margin on the collection day, one driver receipt on completion, no repeated shift wages or closing payout. Run again canceling before collection: no merchant order or pay. Only then repeat on day seven with inventory buyback.
+
+### Previous pass · Project download in the debug menu; patrol cars at traffic stops
 
 **343 built and deployed · estimated 85% of this stage; 342 raised from 55% to 70%** (not whole-game completion). About **22% of the police, vehicles and theft request** is done. `npm run assemble`, script parsing and `npm run build` passed with the existing chunk-size warning. `projectChecks.py` (new, 26 checks), `pursuitChecks.py` (now 68 checks), `witnessChecks.py` and `filmChecks.py --release` passed on this build, the last on both hosted and standalone. `garageChecks.py` and `dispatchChecks.py` were not rerun. Standalone: `out-on-parole.html`, 20,450,331 bytes, labelled `Version BetaFE 0.1A 5`. Feature work stopped here to ship.
 

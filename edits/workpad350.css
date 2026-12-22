@@ -1,0 +1,8 @@
+#panel .local350{border-radius:14px;width:100%;display:flex;align-items:center;gap:12px;padding:13px 15px;margin:8px 0 15px;background:linear-gradient(112deg,#503122,#31242b);border:1px solid #ec956d40;text-align:left;color:#ffe9da}
+#panel .local350:hover,#panel .local350[aria-pressed=true]{border-color:#ff9348a8}
+#panel .local350 span:first-child{display:grid;place-items:center;width:35px;height:35px;border-radius:10px;background:#f78b43;color:#332012;flex-shrink:0}
+#panel .local350 span:nth-child(2){display:grid;gap:3px;flex:1;min-width:0}#panel .local350 small{font-size:12px;color:#e3c7b7;line-height:1.4}
+#panel .role350{margin:12px 0 16px;border:1px solid #b9c8e52e;border-radius:13px;padding:14px;background:#12182778;overflow-wrap:anywhere}
+#panel .role350>div,#panel .role350 details div{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+#panel .role350 p{margin:8px 0;font-size:13px;line-height:1.48}#panel .role350 summary{font-size:13px;cursor:pointer;color:#ffc79a;font-weight:650;padding:6px 0}#panel .role350 details b{white-space:nowrap;font-variant-numeric:tabular-nums}
+#panel .role350 details div{font-size:13px;border-top:1px solid #b9c8e51a;padding:7px 0}#panel .role350 small{opacity:.77}

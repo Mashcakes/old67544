@@ -1,0 +1,42 @@
+#panel.vylo106 .top106 .driverLink351{background:#c1fe78;color:#15302a}
+#panel.partner351 .pad351{background:#f1f4ef;padding:15px 17px 20px}
+#panel .rating351 span,#panel .pad351 nav,#panel .pad351 .actions351,#panel .pad351 .car351,#panel .pad351 header,#panel .pad351 .row351{display:flex;gap:8px;align-items:center}
+#panel .rating351{margin-left:auto}#panel .rating351 span{font-size:12px;font-weight:700;color:#cefe9b}
+#panel .pad351 .row351{justify-content:space-between;font-size:13px;line-height:1.38;margin:7px 0}
+#panel .pad351 .row351>span:last-child{text-align:right;font-size:12px}
+#panel .pad351 nav{border-radius:26px;background:#dfe5dd;padding:3px;gap:3px;margin-bottom:17px}
+#panel .pad351 .do351{color:var(--ink106);background:#e9f0e9;font:inherit;font-weight:720;font-size:13px;border-radius:11px;min-height:40px;padding:8px 13px;letter-spacing:-.018em;flex:1;line-height:1.25}
+#panel .pad351 article>.do351{width:100%;margin-top:7px}
+#panel .pad351 nav .do351{min-height:33px;border-radius:22px;background:transparent}
+#panel .pad351 nav .chosen351{background:white;box-shadow:0 2px 4px #263f2921}
+#panel .pad351 .primary351{color:#fff;background:#12654f}
+#panel .pad351 .do351:hover:not(:disabled){background:#c1fe78;color:#172d24}
+#panel .pad351 h1{font-size:24px;margin:0 0 4px}#panel .pad351 h2{font:760 16px/1.34 City,system-ui,sans-serif;letter-spacing:-.036em;margin:0}
+#panel .pad351 .demand351{padding:1px 2px 3px;font-size:13px;color:#48655d}
+#panel .pad351 .demand351 span:before{display:inline-block;content:'';width:8px;height:8px;background:#1b9b6a;border-radius:100%;margin:0 6px 1px 0}
+#panel .pad351 .demand351 b{margin-left:9px;color:#105e4b}
+#panel .pad351 .car351{margin:11px 0 20px;padding:8px 12px 8px 6px;gap:13px;background:#fff;border:1px solid #dce4df;border-radius:16px;line-height:1.3}
+#panel .pad351 .car351 svg{width:65px;height:38px;flex:none}
+#panel .pad351 .car351 div{display:grid;flex:1;gap:3px;font-size:14px}
+#panel .pad351 .car351 button{flex:0 0 auto;min-height:30px;padding:7px;font-size:12px}
+#panel .pad351 article,#panel .pad351 .money351{padding:15px 16px;background:#fff;border:1px solid #dee6df;border-radius:16px;margin:0 0 12px;box-shadow:0 1px 3px #16382f06}
+#panel .pad351 article header{margin:0 0 12px;font-size:15px;color:#176852;min-height:24px;line-height:1.2}
+#panel .pad351 article strong{margin-left:auto;font-size:22px;color:var(--ink106);font-variant-numeric:tabular-nums}
+#panel .pad351 article p{margin:6px 0 9px}
+#panel .pad351 .point351{display:flex;align-items:flex-start;gap:11px;font-size:14px;line-height:1.32;margin:4px 0 11px}
+#panel .pad351 .point351 div{display:grid;gap:1px}
+#panel .pad351 .point351 i{display:block;position:relative;border:2px solid #187661;width:10px;height:10px;border-radius:50%;margin:4px 1px 0;flex:none}
+#panel .pad351 .point351 i:after{position:absolute;left:2px;top:13px;content:'';height:26px;border-left:2px dotted #87a99e}
+#panel .pad351 .point351+.point351 i{border-radius:2px;border-color:#1d2c23}
+#panel .pad351 .point351+.point351 i:after{display:none}
+#panel .pad351 article .row351{border-top:1px solid #dfebe3;padding-top:9px;color:#3d584e;font-size:12px}
+#panel .pad351 summary{margin:4px 0;font-size:12px;cursor:pointer;color:#196047;font-weight:660}
+#panel .pad351 .issue351{color:#894c18;margin:9px 0 0}
+#panel .pad351 .money351,#panel .pad351 .now351{background:linear-gradient(118deg,#142622,#184e43);color:#f4fff6;padding:18px}
+#panel .pad351 :is(.money351,.now351) h1{margin:8px 0 13px;color:#c1fe78;font-size:24px;letter-spacing:-.034em}
+#panel .pad351 .money351 h1{font-size:35px}
+#panel .pad351 :is(.money351,.now351) :is(.row351,p,small){color:#dcf3e7;border-color:#f9ffef33}
+#panel .pad351 .money351 .row351:last-child{border-top:1px solid #e6fff02e;padding-top:12px;margin-top:12px}
+#panel .pad351>h2{margin-bottom:9px}#panel .pad351 .actions351+.actions351{margin-top:8px}
+@media(max-width:450px){#panel.vylo106.trip-picker .top106 time{display:none}#panel.vylo106.trip-picker .top106 .brand106{margin-right:auto}}
+@media(max-width:360px){#panel.vylo106.trip-picker .top106{padding:9px;gap:4px}#panel.vylo106.trip-picker .top106 .history106{padding:8px 7px}#panel.vylo106.trip-picker .brand106 svg{display:none}#panel.partner351 .pad351{padding:10px}#panel .pad351 article{padding:12px}}

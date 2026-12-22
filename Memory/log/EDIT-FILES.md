@@ -2,7 +2,7 @@
 
 # Numbered edit scripts · in assembly order
 
-330 scripts. `edits/assemble.py` runs them in this order. “Slots” is how many different original-HTML line numbers the script addresses; “parts” is how many other files in `edits/` it pulls in with `part()`. The note is the script’s own first comment, if it has one.
+387 scripts. `edits/assemble.py` runs them in this order. “Slots” is how many different original-HTML line numbers the script addresses; “parts” is how many other files in `edits/` it pulls in with `part()`. The note is the script’s own first comment, if it has one.
 
 | # | Script | Bytes | Slots | Parts | First comment in the script |
 | ---: | --- | ---: | ---: | ---: | --- |
@@ -329,12 +329,69 @@
 | 332 | `332-bath-controls.py` | 3,428 | 9 | 2 | Use the same Build, wardrobe and repair callbacks as the other appliances. Only plumbed fixtures use the mixer and cleaning controls. |
 | 333 | `333-shared-bath.py` | 6,570 | 9 | 2 | A closed bathroom is a room, not several unrelated stations. Claims live on the existing action and expire on cancel, interrupted trips and reload. |
 | 334 | `334-336-recovered.py` | 29,814 | 8 | 0 | RECOVERED, not the author's original scripts. Stages 334-336 were built into "Latest Build (standalone)/asstra beta a4-1.html" but their numbered edi… |
-| 337 | `337-version.py` | 687 | 2 | 1 | Version label on the title screen, bottom right: Version <Current Version><Fixed Value> <current version number> <current build number> The four part… |
+| 337 | `337-version.py` | 594 | 2 | 1 | Version label on the title screen, bottom right: Version <Current Version> <Fixed Value> <current version number> <current build number> The four par… |
 | 338 | `338-flight.py` | 2,331 | 4 | 1 | Leaving a traffic stop: step out, drive off, or refuse to pull over. |
 | 339 | `339-tackle.py` | 738 | 2 | 1 | Foot pursuit: officers sprint in bursts and tackle a suspect who keeps running. |
 | 340 | `340-kerbside.py` | 283 | 1 | 1 | Buses held by bicycles, boards and scooters. |
 | 341 | `341-sobriety.py` | 2,293 | 8 | 2 | Alcohol, impairment, and sobriety checks inside the traffic stop. |
 | 342 | `342-service.py` | 1,576 | 4 | 1 | Service vehicles: taking a patrol car or an ambulance, parked, in a pursuit, or with an officer inside. |
 | 343 | `343-project.py` | 784 | 1 | 1 | Project download: a section in the debug menu that saves the loose-file build environment and the Memory notes as one zip. |
+| 349 | `349-dressing.py` | 3,803 | 17 | 2 | Persistent wardrobe choice. Leave the numbered models and physical copies unchanged. |
+| 350 | `350-neighborhood-work.py` | 4,928 | 12 | 2 | Local hires use the existing interview, payroll, calendar and four-part floor engine. |
+| 351 | `351-vylo-work.py` | 3,413 | 22 | 2 | One assignment. No second vehicle simulation, clock, save slot or payroll path. |
+| 352 | `352-business.py` | 5,033 | 11 | 3 | A staffed counter is a separate operating agreement, not another deed or a second source of passive income. Leave old owners on their existing terms. |
+| 353 | `353-properties.py` | 2,030 | 8 | 2 | OpenDoor becomes the Properties app. Use its stable store key for existing installs, backup/restore, purchases and home screen pins. Only seed NEW ph… |
+| 354 | `354-map-places.py` | 6,253 | 10 | 3 | Save named city stops in the original trip book. Dropped pins store coordinates, never new entries in L. A pin is not a key, a deed, an address or a… |
+| 355 | `355-foot-traffic.py` | 4,015 | 3 | 1 | Never hand a commuter's {axis,go} reservation to the ambient crossing routine, which expects an end, a curb, direction and a street number. Keep cros… |
+| 356 | `356-quickcart-routes.py` | 4,174 | 7 | 1 | Live courier orders share the service fleet, clock and road guide. The order owns the job, never the menu. Save the driver position, not the road gra… |
+| 357 | `357-main-street.py` | 4,539 | 16 | 2 | A branch is still the same address and shop type. Attach retail metadata before cataloguing titles. Leave named landmarks and all original keys intac… |
+| 358 | `358-harbor.py` | 4,664 | 12 | 1 | Insurance is part of the current city, not a second clock, wallet, or save. |
+| 359 | `359-insurance-app.py` | 4,348 | 11 | 2 | Insurance lives on the phone, the existing desktop and the simulated web. Use the built-in store, OS status, native window manager and search history. |
+| 360 | `360-agreements.py` | 6,481 | 12 | 2 | The existing transaction owns authorization and payment. Record its signed terms only on success; a page view, canceled dialog or reload signs nothin… |
+| 361 | `361-city-maps.py` | 7,446 | 16 | 2 | Keep the survey, place IDs, transit/parcel layers, game camera and minimap. The sheet belongs to the device; saved places still belong to the trip bo… |
+| 362 | `362-directions.py` | 3,622 | 8 | 2 | Use the game's actual road, sidewalk and timetable data. Never advance time or buy a ticket on a preview. A shared stop is a draft, not an outgoing m… |
+| 363 | `363-serials.py` | 555 | 4 | 2 | Leafline. An issue is tied to the city's simulation week, not the system date. Only shelf records are saved. Editions don't consume the world's RNG s… |
+| 364 | `364-reading-room.py` | 2,776 | 9 | 3 | Same card at the branch, by a bookcase, on the phone or in a desktop window. Keep the existing 30-minute action, studies, returns errand and keyboard… |
+| 365 | `365-neighborhoods.py` | 3,469 | 13 | 2 | Keep every address and the former names. Branch metadata, merchandise and floor plans are derived before deeds are catalogued, never from the active… |
+| 366 | `366-market-days.py` | 4,763 | 8 | 1 | Advance store deliveries on the same clock as local errands and QuickCart. Carried retail stock is distinct from the supply kits bought by an operato… |
+| 367 | `367-mercy.py` | 3,810 | 13 | 2 | One patient record. Route care before electives, from the counter, phone or desktop. |
+| 368 | `368-possession.py` | 5,717 | 2 | 1 | Correct the actual field sample, not the camera or the outcome. All viewers share it. |
+| 369 | `369-gameday.py` | 8,859 | 7 | 3 | One competition clock. Public cameras, the TV and replays observe the same play; the player's league and coach affect only personal appearances. |
+| 370 | `370-street-and-power.py` | 5,019 | 9 | 3 | Use the same local axes for fixtures and collision, and only one fascia per storefront. |
+| 371 | `371-city-console.py` | 4,005 | 3 | 2 | Keep the existing in-game gate and Project page. Session switches never go into a save. Numeric edits go through the same capped editor as player cas… |
+| 372 | `372-public-works.py` | 7,049 | 18 | 3 | The street has a locked gate, a service tag and an intercom, not a live portal. Keep the household meter and scheduled work. District incidents use c… |
+| 373 | `373-sanitation.py` | 3,789 | 18 | 2 | Households use their actual address, shared meter, clock, bank and calendar. Gate access never implies a device. Sorting is a task, not a web transac… |
+| 374 | `374-supply.py` | 6,430 | 13 | 3 | Shipping reservations are not inventory. The till pays once, the dock releases once, and only receiving puts the cases on the counter. |
+| 375 | `375-platform-backups.py` | 2,858 | 2 | 2 | A device backup is not an installer. Keep the two account stores and the shared Satchel volume separate, even when two stores use the same app ID. |
+| 376 | `376-native-cloud.py` | 2,786 | 4 | 3 | Launch the existing accounts from the built-in Cloud icon, device settings, subscription and desktop. Use the same surface as Messages and Calendar. |
+| 377 | `377-cloud-drive.py` | 6,829 | 4 | 2 | Keep the existing IndexedDB paths, quota transaction, reviewed .bag import and title-screen locker. Give the in-world services the host device's wind… |
+| 378 | `378-account-sync.py` | 7,987 | 8 | 3 | Keep one ordered JPEG pool so old print233 references still resolve. Never use the physical pool as the device's picker, capacity, or deletion index. |
+| 379 | `379-setup.py` | 1,231 | 4 | 2 | Hardware service still runs at the existing counter. Keep the requested backup by identity, not the account's latest pointer at the end of a shift. |
+| 380 | `380-public-fixtures.py` | 2,695 | 9 | 1 | Public seating and tool stations used to share the workbench SKU. Do not rewrite owned inventory, a selected house kit, desktop IDs or repair jobs. |
+| 381 | `381-restrooms.py` | 3,862 | 14 | 1 | Use the actual plumbing and privacy queue on public visits. No new registries, no edits to the player's inventory and no renumbering of the original… |
+| 382 | `382-club.py` | 2,406 | 10 | 1 | One floor classification for manual collision, flood, camera and errands. |
+| 383 | `383-footing.py` | 3,667 | 11 | 1 | Cadence follows actual travel, not a clock. Carry the same phase through turns, curb yields, crossings, indoor approaches and pedestrian avoidance. |
+| 384 | `384-dispatch.py` | 9,725 | 15 | 2 | Never mint an officer or cruiser in response to an incident. Civilian traffic density, pooled patrols, and units assigned to a call are distinct. |
+| 385 | `385-road-incidents.py` | 4,603 | 12 | 2 | Keep high-speed impacts distinct from a glancing contact. The player, witnesses, claims and driver record all refer to the original collision. |
+| 386 | `386-squads.py` | 6,314 | 5 | 2 | Competition brackets are independent of the six-game Westgate rank, skill, ratings, transactions and identity presentation. Keep older mixed teams. |
+| 387 | `387-survey.py` | 972 | 5 | 1 | Build 12 and earlier use a different stationing distance. A file may be previewed many times before being imported; never rewrite that file in place. |
+| 388 | `388-corridors.py` | 5,136 | 9 | 2 | 18 x 18 cells, same indices, same coastline. More room within and between blocks, including the two county edges. Do not enlarge people or buildings. |
+| 389 | `389-projection.py` | 2,759 | 7 | 2 | Driver mode reuses the mounted phone, original pin, vector paths and the dashboard. No second navigation authority and no automatic driving input. |
+| 390 | `390-growers.py` | 3,284 | 13 | 3 | Orchard Hill: the co-op plots are on unused ground behind the existing stand. Cases travel through the same inventory, vehicles and receiving dock as… |
+| 391 | `391-upstairs.py` | 3,826 | 10 | 2 | The upper drawing is an operation on the existing quote. It never edits G.room, never reassigns the household floor, and doesn't manufacture stock. |
+| 392 | `392-garage-fit.py` | 4,230 | 9 | 2 | These are the existing two rear cabinets. No free placement over swept vehicle paths, doors or charge leads. A garage belongs to a deed, not a car. |
+| 393 | `393-city-hall.py` | 3,465 | 8 | 2 | City Hall is the existing Government package. The counter remains authoritative for physical visits; the website, the counter and both launchers shar… |
+| 394 | `394-service-map.py` | 1,859 | 7 | 2 | Reuse the Atlas's streets and Palm Current's actual stations, including the distinction between feeder damage and work on one home's meter. |
+| 395 | `395-requests.py` | 3,701 | 6 | 2 | The map, Palm Current, and the 311 desk file against the same work order. The portal is not permission to operate a public yard or to start an outage. |
+| 396 | `396-safety.py` | 6,168 | 8 | 2 | Police intake is not a finding of guilt. Only a real logged incident can receive a game statement. Do not publish names, photos or the written accoun… |
+| 397 | `397-battery.py` | 3,212 | 5 | 1 | One energy balance per handset. The mains snapshot precedes tickGrid114, which clears finished outages. Music and calls now share the same load. |
+| 398 | `398-ports.py` | 4,174 | 10 | 3 | Attended charging uses the ordinary walk, station reservation, activity queue and time conflict guard. An unplugged cable is not an ongoing task. |
+| 399 | `399-battery-settings.py` | 2,572 | 5 | 2 | Native battery controls read the same per-device counter as the charger. Normalize once, before separating hours from minutes (e.g. 11.999999999). |
+| 408 | `408-live-clock.py` | 3,286 | 4 | 0 | The same public fixture supplies the street, the seat and the live broadcast. Only explicit time-consuming activities and scheduled journeys own othe… |
+| 409 | `409-bleachers.py` | 4,239 | 12 | 2 | A gate can grant access to the venue feed without changing club or athlete eligibility. |
+| 410 | `410-seat-view.py` | 3,353 | 7 | 2 | Reserve the aisle seats before baking the crowd, without moving any other fan. |
+| 411 | `411-stewards.py` | 1,875 | 5 | 1 | — |
+| 412 | `412-seat-access.py` | 1,122 | 5 | 1 | Build the wayfinding into the existing, static seating banks. No changes to the footprint, path grid, RNG sequence, or home/away crowd counts. |
+| 413 | `413-open-seats.py` | 2,305 | 13 | 1 | An open seat is a place to sit, not just a shortcut to a broadcast. Reuse the city's existing outdoor draw, court occupants and clock, and promote th… |
 
-Other files in `edits/` (parts pulled in by the scripts, check scripts, images): 661 `.js`, 178 `.css`, 69 `.jpg`, 67 `.py`, 16 `.png`, 6 `.json`, 2 `.html`, 1 `.glsl`.
+Other files in `edits/` (parts pulled in by the scripts, check scripts, images): 732 `.js`, 216 `.css`, 104 `.py`, 69 `.jpg`, 16 `.png`, 6 `.json`, 2 `.html`, 1 `.glsl`.

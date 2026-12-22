@@ -1,0 +1,7 @@
+#panel .baseRow349,#panel .dress349 header{display:flex;align-items:center;gap:13px;text-align:left;padding:13px 15px;margin:9px 0;width:100%;background:linear-gradient(110deg,#28435a77,#2b344452);border:1px solid #b3d7ff24;border-radius:14px;color:inherit}
+#panel .baseRow349:hover{background-color:#485f7d42;border-color:#8cc8e59c}
+#panel .baseRow349 span+span,#panel .dress349 header span{display:grid;gap:3px;flex:1;min-width:0;overflow-wrap:anywhere}
+#panel .baseRow349 small,#panel .dress349 small{font-size:12px;line-height:1.36;color:#b6c4d6}
+#panel .cover349{display:block;width:34px;height:34px;flex:0 0 auto;border-radius:9px;background:conic-gradient(#96cee0 25%,#397587 0 50%,#a9dfd2 0 75%,#61959d 0) 0 0/17px 17px;box-shadow:inset 0 0 0 1px #fff2;transform:rotate(-4deg)}
+#panel .dress349 h3{margin:.5em 0}#panel .dress349 header b{font-size:17px}
+#panel .dress349 p{font-size:14px;line-height:1.5;margin:10px 0}#panel .dress349 .box{margin:14px 0 20px}

@@ -1,0 +1,24 @@
+#panel .gate372{padding:18px;border-radius:13px;display:flex;align-items:center;gap:12px;justify-content:space-between;margin:2px 0 14px;background:repeating-linear-gradient(130deg,transparent 0 14px,#ffffff06 14px 24px),linear-gradient(120deg,#21383e,#35594f);color:#ffcf70;border-bottom:4px solid currentColor}
+#panel .gate372.water372{background:linear-gradient(120deg,#1d3447,#196677);color:#a3eaff}
+#panel .gate372 small,#panel .line372 small{font-weight:700;font-size:11px;letter-spacing:.08em}
+#panel .gate372 strong{display:block;font-size:20px;line-height:1.18;color:white;margin-top:6px;letter-spacing:-.55px}
+#panel .line372{border-left:3px solid #63d8bd;margin-bottom:14px}
+#panel .site84-flow .links372{display:flex;gap:3px;align-items:center;background:#0d1922;border-radius:12px;padding:4px;margin-bottom:4px}
+#panel .links372 button{min-width:0;border:0;background:transparent;border-radius:9px;color:#b4c4cc;padding:10px 1px;flex:1;font:620 12px/1.2 City,system-ui,sans-serif}
+#panel .links372 button[aria-pressed=true]{color:#052b27;background:#80e1c7}
+#panel .links372 button:focus-visible,#panel .links372 button:hover{outline:1px solid #55c7ae}
+#panel .site84-flow .sum372{background:linear-gradient(115deg,#194541,#163744);border-radius:11px;padding:15px;color:#a2fae4}
+#panel .sum372 div{display:flex;gap:9px;align-items:center}
+#panel .site84-flow .sum372 p{font-size:12px;line-height:1.4;margin:6px 0 0;color:#d2e6ef}
+#panel .site84-flow .row372{border-radius:11px;background:#172330;border:1px solid #a0c7dd21;color:#f6fcff}
+#panel .row372 summary{cursor:pointer;display:flex;align-items:center;gap:11px;list-style:none;padding:12px;font-size:13px}
+#panel .row372 summary::-webkit-details-marker{display:none}
+#panel .row372 summary i{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;background:#23453f;color:#94f2d7}
+#panel .row372 summary i.water372{background:#21425b;color:#8bcfff}
+#panel .row372 summary i.alert372{background:#4b3929;color:#ffbc77}
+#panel .row372 summary small{display:block;color:#b3c2d5;margin-top:3px;font-size:11px;word-break:normal}
+#panel .row372 summary>svg{margin-left:auto;flex-shrink:0}
+#panel .row372[open] summary>svg{transform:rotate(90deg)}
+#panel .row372>div{padding:0 12px 12px}
+#panel .flow114 .incident372{border-color:#ffc17766;background:#392e29;margin-bottom:12px}
+#panel .flow114 .incident372 p{margin-top:4px;margin-bottom:9px}

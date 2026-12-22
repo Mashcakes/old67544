@@ -82,7 +82,21 @@ Run from this folder. `edits/assemble.py` and `portable.mjs` use relative paths.
 
 After editing anything under `edits/`: `npm run release`. After editing only `public/` assets or `scripts/`: `npm run build`, or `npm run standalone` if you only want the single file.
 
-## State on 2026-12-21
+## Current release · Version Beta AE 0.1A 16
+
+**[VERIFIED 2026-12-19]** Stages 408–413. `dist/out-on-parole.html` and `Latest Build (standalone)/Beta AE 0.1A 16.html` are the same offline file (21,246,131 bytes). Live sports now support spectator seating and venue staff. See `Memory/HANDOFF.md` for the new play paths, and `Memory/PLAN.md` for the next check.
+
+## Previous release · Version Beta AE 0.1A 7
+
+**[Verified 2026-12-19]** Stages 355–360. `dist/out-on-parole.html` and `Latest Build (standalone)/Beta AE 0.1A 7.html` are the same offline file (20,660,873 bytes). See `Memory/HANDOFF.md` for checks and the remaining traffic case. The original build 6 paths below are historical; its source, standalone and note are in `Older Builds/8 - BetaFE 0.1A 6 (stages to 354)/`.
+
+## Previous release · Version BetaFE 0.1A 6
+
+**[Verified 2026-12-19]** Stages 349–354, based on `2a71a32`. Play the same game in the hosted window or `dist/out-on-parole.html`. Its reference copy is `Latest Build (standalone)/BetaFE 0.1A 6.html` (20,562,496 bytes). See `Memory/HANDOFF.md` for each play path and regression check. `npm run env:check -- --full` confirmed the source, pack and unpack match. The previous edition is in `Older Builds/7 - BetaFE 0.1A 5 (stages to 343)/`. Folders 1–6 and `Repo Archive/` in the earlier history are not present in this checkout.
+
+The `bump` alias described above is not in this package. Increment the `build` integer in `edits/version337.json` once for a new release instead. `npm run memory` rebuilds the log indexes; run `python3 -B Memory/tools/requests.py` separately for the older asks.
+
+## Prior state on 2026-12-21 (retained as supplied)
 
 - The current build is **Version BetaFE 0.1A 5**, stages to 343. `npm run assemble` reproduces the committed `palmera.html` byte for byte (5,409,078 bytes).
 - Edits 1–333 alone reproduce the earlier `palmera.html` kept in `Older Builds/2 - previous build (stages to 333)/`.

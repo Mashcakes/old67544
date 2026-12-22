@@ -51,7 +51,7 @@ build = builds[0]
 
 # 2. correspondence, in a scratch folder
 want = json.loads((ROOT / 'edits/version337.json').read_text())
-label = f"Version {want['stage']}{want['fixed']} {want['number']} {want['build']}"
+label = f"Version {want['stage']} {want['fixed']} {want['number']} {want['build']}"
 with tempfile.TemporaryDirectory() as t:
     t = Path(t)
     os.symlink(ROOT / 'palmera.html', t / 'palmera.html'); os.symlink(ROOT / 'public', t / 'public'); (t / 'dist').mkdir()

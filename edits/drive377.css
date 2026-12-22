@@ -1,0 +1,79 @@
+/* Native file browser and storage sheets; the launcher remains independent. */
+#panel .suite376 .decision377{padding:20px;gap:16px}
+#panel .suite376 .decision377 h2{margin:0;font:inherit;font-weight:650;font-size:21px;letter-spacing:-.03em;line-height:1.22;color:inherit;text-transform:none}
+#panel .suite376 .decision377 p{color:var(--mut376);font-size:14px}
+#panel .suite376 :is(.palm261,.account293){--ink293:var(--tint376);--tint261:var(--tint376);--soft261:var(--soft376);color:var(--ink305);background:none;width:100%;font:inherit;margin:0;min-width:0}
+#panel .suite376 :is(.palm261,.account293) .btn{display:inline-flex;align-items:center;justify-content:center;line-height:1.22;gap:6px;min-height:36px;height:auto;text-transform:none;font:inherit;font-size:13px;letter-spacing:0;font-weight:600;box-shadow:none;background:var(--soft376);color:var(--tint376);padding:9px 12px;border:0;border-radius:11px;white-space:normal}
+#panel .droidUI376 :is(.palm261,.account293) .btn{border-radius:28px}
+#panel .suite376 :is(.palm261,.account293) .btn.primary{background:var(--action376);color:var(--on376,#fff)}
+#panel .suite376 .palm261 .btn.bad{background:none;color:var(--error376)}
+#panel .suite376 :is(.palm261,.account293) .btn:disabled{opacity:.56}
+#panel .suite376 .palm261 .btn.small{font-size:12px;padding:8px 7px}
+#panel .suite376 :is(.palm261,.account293) :is(.usage293 strong,.tier293>div,.bill293 b,.pick260 b){color:var(--ink305)}
+#panel .suite376 :is(.usage293,.tier293) :is(header,footer){flex-wrap:wrap}
+#panel .suite376 :is(.usage293,.tier293,.bill293) :is(header strong,span,svg){color:var(--tint376)}
+#panel .suite376 :is(.palm261,.account293) small,#panel .suite376 :is(.account293 p,.account293 .bill293,.palm261 .input261 span){color:var(--mut376);font-size:12px;line-height:1.38}
+#panel .suite376 :is(.tier293,.cloudBridge293,.summary261,.files377,.renew293,.palm261 .empty261,.sendBox277 .out277){background:var(--tile376);border:0;border-radius:var(--rad376)}
+#panel .suite376 .usage293,#panel .suite376 .tier293.active293,#panel .suite376 .palm261 .disk261{background:linear-gradient(125deg,color-mix(in srgb,var(--soft376) 65%,var(--tile376)),var(--tile376));border:none;border-radius:var(--rad376)}
+#panel .suite376 .account293 .tier293{padding:14px 16px;margin:10px 0}
+#panel .suite376 .tier293.active293{box-shadow:inset 0 0 0 1.5px var(--tint376)}
+#panel .suite376 .account293 :is(.renew293,.cloudBridge293){margin:12px 0}
+#panel .suite376 .account293 .renew293{padding:12px;flex-wrap:wrap}
+#panel .suite376 .account293 .cloudBridge293>small{margin:0;padding:0 14px 12px}
+#panel .suite376 .account293 .bill293,#panel .suite376 .usage293 footer{border-color:var(--edge305)}
+#panel .suite376 .account293 h3{padding:7px 0 10px;font-weight:650}
+#panel .suite376 .account293 .usage293 svg circle:first-child{stroke:var(--edge305)}
+#panel .suite376 .account293 .tabs,#panel .suite376 .palm261>nav{display:flex;gap:3px;align-items:stretch;flex-wrap:nowrap;background:var(--edge305);border:0;border-radius:11px;padding:3px;margin:0 0 14px;min-width:0;overflow:visible}
+#panel .suite376 .account293 .tabs{margin-top:14px}
+#panel .suite376 .account293 .tabs .btn,#panel .suite376 .palm261>nav button{flex:1;min-width:0;min-height:34px;line-height:1.23;padding:6px 3px;font-size:12px;white-space:normal;border:0;border-radius:9px;color:var(--mut376);font-weight:550;text-align:center;background:none}
+#panel .suite376 .account293 .tabs .btn:last-child{flex:1.9}
+#panel .suite376 .palm261>nav button:nth-child(2){flex:1.25}
+#panel .suite376 .account293 .tabs .btn.selected,#panel .suite376 .palm261>nav button[aria-pressed=true]{background:var(--tile376);color:var(--ink305);font-weight:650;box-shadow:0 1px 4px #0002}
+#panel .suite376.droidUI376 :is(.account293 .tabs,.palm261>nav){background:none;border-bottom:1px solid var(--edge305);padding:0;border-radius:0}
+#panel .suite376.droidUI376 .account293 .tabs .btn.selected,#panel .suite376.droidUI376 .palm261>nav button[aria-pressed=true]{color:var(--tint376);border-radius:0;background:none;box-shadow:0 3px 0 var(--tint376)}
+#panel .suite376 .palm261 :is(.disk261,.summary261){padding:15px;margin:6px 0}
+#panel .suite376 .palm261 :is(.notice261,.empty261,aside,.input261 input,.pick260){background:var(--tile376);color:var(--ink305);border:0;border-radius:12px}
+#panel .suite376 .palm261 :is(.error261,aside){color:var(--warn376);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--warn376) 30%,transparent)}
+#panel .suite376 .palm261 :is(.meter,progress){background:var(--edge305);accent-color:var(--tint376)}
+#panel .suite376 .palm261 .refresh261{font-size:13px;color:var(--tint376);font-weight:570}
+#panel .suite376 .palm261 .note261{font-size:11px;line-height:1.4;margin:14px 3px}
+#panel .suite376 .palm261 .input261 input{border:1px solid var(--edge305);background:var(--tile376);padding:10px 9px;color:inherit}
+#panel .suite376 .palm261 .input261 span{margin:12px 0 3px}
+#panel .suite376 .palm261 .choices260{padding:0 2px;margin:10px 0;max-height:none;overflow:visible}
+#panel .suite376 .directory377>header{display:flex;align-items:center;gap:6px;min-width:0;margin-bottom:10px}
+#panel .suite376 .directory377 :is(header label,header select,.key305){display:flex;align-items:center;gap:6px;min-height:36px;min-width:0;margin:0;line-height:1.22;padding:6px 9px;border:1px solid var(--edge305);border-radius:12px;color:var(--tint376);font-size:12px;background:var(--tile376)}
+#panel .suite376 .directory377 header label{flex:1;color:var(--mut376)}
+#panel .suite376 .directory377 :is(input,select){outline-offset:1px;min-width:0;flex:1;font:inherit;font-size:13px;color:var(--ink305);background:none;border-radius:0;box-shadow:none;line-height:1.4;width:auto;height:auto;margin:0;border:none;padding:0}
+#panel .suite376 .directory377 header select{flex:none;font-weight:560;padding-inline:5px;width:83px}
+#panel .suite376 .directory377 .key305{flex:0 0 36px;color:var(--tint376);padding:7px;justify-content:center}
+#panel .suite376 .directory377 input::placeholder{color:var(--mut376)}
+#panel .suite376 .files377{display:grid;overflow:hidden}
+#panel .suite376 .files377.grid377{grid-template-columns:repeat(auto-fit,minmax(min(122px,100%),1fr));gap:7px;background:none;border-radius:0}
+#panel .suite376 .files377 .row261{display:flex;align-items:center;text-align:left;padding:12px 11px;gap:10px;min-width:0;overflow-wrap:anywhere;width:100%;min-height:56px;border-top:1px solid var(--edge305)}
+#panel .suite376 .files377 .row261:first-child{border-top:0}
+#panel .suite376 .files377 .row261[hidden]{display:none}
+#panel .suite376 .files377 .row261 .mark260{width:33px;flex:none;height:auto}
+#panel .suite376 .files377 .row261 b{font-size:13px}
+#panel .suite376 .files377 .row261 small{font-size:11px}
+#panel .suite376 .files377.grid377 .row261{flex-direction:column;align-items:center;text-align:center;gap:7px;border:0;background:var(--tile376);border-radius:var(--rad376);padding:12px 7px}
+#panel .suite376 .files377.grid377 .row261 svg:last-child{display:none}
+#panel .suite376 .directory377>p{color:var(--mut376);font-size:13px;padding:10px}
+#panel .suite376 .net269{background:var(--tile376);color:var(--ink305);border-radius:var(--rad376)}
+#panel .suite376 :is(.net269,.cloud268) .btn{color:var(--tint376);background:var(--soft376);border:0}
+@container app305 (min-width:560px){
+ #panel .suite376 .account293{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #panel .suite376 .account293>:not(.tier293){grid-column:1/-1}
+ #panel .suite376 .account293 :is(.tier293,.usage293,.tabs,.renew293,.cloudBridge293){margin:0}
+ #panel .suite376 .account293 .tier293{display:flex;flex-direction:column;padding:13px;margin:0}
+ #panel .suite376 .tier293>div{font-size:12px;line-height:1.24;flex-wrap:wrap}
+ #panel .suite376 .tier293 footer{margin-top:auto}
+ #panel .suite376 .tier293 b{font-size:14px}
+ #panel .suite376 .tier293 strong{font-size:12px}
+ #panel .suite376 .tier293 .btn{width:100%}
+}
+@container app305 (max-width:305px){
+ #panel .suite376 .directory377 header label{padding-inline:6px;gap:2px}
+ #panel .suite376 .directory377 header label svg{display:none}
+ #panel .suite376 .palm261>nav button{font-size:11.5px}
+ #panel .suite376 .account293 .tabs .btn{font-size:11.5px}
+}

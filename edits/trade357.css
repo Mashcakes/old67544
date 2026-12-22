@@ -1,0 +1,5 @@
+#panel .daily357{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;background:var(--shop357);color:white;padding:14px 15px;margin:12px 0;border-radius:15px;font-size:13px;line-height:1.38;text-align:left}
+#panel .daily357 b,#panel .daily357 small,#panel .daily357 span{display:block;color:#fff;line-height:1.4;white-space:normal}
+#panel .daily357 b{font-size:16px;margin:4px 0;letter-spacing:-.025em}#panel .daily357 span{font-size:12px;color:#fff6dd}#panel .daily357 small{font-weight:650;letter-spacing:.035em;font-size:10px;text-transform:uppercase;color:#ffefc4}
+#panel .daily357 strong{background:#ffeb9b;color:#2a2417;border-radius:5px 5px 5px 12px;font-size:20px;padding:6px 10px;transform:rotate(-4deg);font-weight:850}
+#panel .daily357 button{display:block;grid-column:1/-1;width:100%;padding:10px;border:none;font-size:13px;cursor:pointer;border-radius:9px;background:#fff;color:var(--shop357);font-weight:720}#panel .daily357 .recent357{grid-column:1/-1;padding-top:7px;border-top:1px solid #ffffff3d;text-transform:none}

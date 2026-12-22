@@ -2,7 +2,93 @@
 
 What to do next, in order. Update it at the end of every session. The full list of every next step ever written down is generated in `log/NEXT-STEPS.md`; this page is the short, current view.
 
-## 1. The current request: police, vehicles, theft, furnishings
+## Release cutoff · build 16 · spectator experience
+
+**[INFERRED]** 85% of 408–413. Stable movement timing, row selection, open benches, live viewing, signs and venue staff are in this pass. The archived build 14 is the prior recoverable baseline. Do not mark 400–407 complete; their requested scope is retained in `PROMPTS.md`.
+
+**414 first · interrupted pickup throw.** Use Liberty Ballpark at 18:15 on day 1 with clear weather. Compare the same throw walking versus sitting, at 1× and after leaving an accelerated feed. Have the intended receiver leave. Measure the ball path and actual player contact at 30/60 Hz, including looking away and changing row. A miss should land, settle, and require a player to reach it. Keep live score, replay seed and kickoff unchanged. Follow with Westside, basketball and soccer.
+
+**Follow-ups:** Test a blocked exit, two intrusions, weather, a household switch during a warning and a ride arriving during a game. Keep guest services distinct from police. Carry forward the download case below, needs HUD, traffic stops in the title town, vehicle handling and controls, injury-aware animation, witness memory, recovery and accessible mobility. These are open checks, not release claims.
+
+## Release cutoff · build 14
+
+**[INFERRED]** 80% of the bounded City Hall and handset work (393–399). This is not a complete replica of any real utility or jurisdiction. All reports, appointments and power use are simulated inside Palmera.
+
+**400 first · low-power download continuity.** Run `python3 -B edits/deviceChecks.py phone`. The old test looks for Charge to resume at less than 1% after reload. That phone now opens the charging sheet directly. Check the store at exactly 1% separately, then the dead-phone path during a home outage. Use ten minutes of SnapPack power, reopen the store and verify the three original downloads, reserved space, search focus, actual pack draw and reload. Do not bring back the instant daily refill.
+
+**Still open:** isolate city notification text by resident as well as report records, verify browser draft recovery after a full shutdown, overlapping meter and feeder work, physical proof of street repairs, and the date of a battery session ending at midnight. Then resume the earlier collision comparison and remaining backlog below.
+
+## Release cutoff · build 13
+
+**[VERIFIED 2026-12-19]** 387–392 shipped together. **[INFERRED]** 80% of these six stages, not a whole-game estimate. No work beyond 392 in this release.
+
+**Next free stage: 393.** Reproduce the existing `collisionChecks385.py` impact with a second vehicle contacting the opposite corner. Compare both cars’ panel, tire and airbag state, driver aid, patrol routing, statements, damage claim count and reload before touching physics. Deformation, more vehicle parts and multi-party incidents remain open.
+
+Carry forward the interrupted cloud setup, app handoffs, specialist and debug coverage, sports catches and commentary, competing restroom queues, dance pose and partner movement, simultaneous police calls, country routes, transit and offscreen delivery continuity. No new claims of real-world law or medical accuracy.
+
+## Previous focus · build 12, city simulation
+
+**[INFERRED]** 60% across eight equally weighted areas, not whole-game completion. The numbers in earlier plans are historical. See `log/stages-299-onward.md` for evidence and limitations.
+
+1. **387 first · saved coordinates before widening.** Make a build 12 save at the Grand Blvd bend with an owned parked car, an address pin, a custom waypoint and a second resident inside `addr931`. Use the existing 114.7 m survey and compare the isolated 132 m trial with `road(9)` held at 424.3. Preserve road-relative lateral offset and address IDs, never scale room coordinates. Verify two consecutive reloads, both expressway directions, active rides, delivery and EMS destinations before changing the live grid or boundaries.
+2. **Street and rural survey.** Check lane seams, markings, stop bars, turn paths and crosswalks against collision and GPS at Grand, a crescent, a diagonal, the county line and an SR 26 merge. Reserve space for real working farms outside parks. Keep the parked driver projection test below.
+3. **Follow-ups to 380–386.** Check furnished upstairs and garage moves, outdoor bathroom buildings, competing queues, dance partners and stairs. Repeat patrol dispatch through gridlock, unreachable interiors and simultaneous calls. Test multi-vehicle collisions, EMS handoff, athletic transfers and conversational memory. The interrupted phone setup case remains open.
+
+## Previous focus · build 11, cloud and device handoff
+
+**[INFERRED]** 85% of this bounded request. Stages 375–379 are in the latest log. The proposed numbers under previous builds are historical, not available edit numbers.
+
+1. **380 first · interrupted setup.** Save a Cyami C12 Droid Link backup and a different Play Market list. Switch to the FruitPhone SE, visit Byte & Co. and select the Road G. Confirm that setup defaults to new. Explicitly pick the C12 copy, interrupt service before payment, reload, then repeat with a replaced copy and an expired Nimbus plan. Check cash, original local files, device ownership and queues before retrying. Successful purchases should charge once and queue only eligible downloads.
+2. **Cloud follow-ups.** Compare old wallpaper and print references across trade-in, pawn and redemption. Recheck simultaneous edits in minimized windows, mobile data permission after reconnect and a near-full browser save. Keep whole-game backups distinct from phone restores. Review the generic profile chooser reached from Drive and the camera roll’s return path.
+3. **Carried scope.** Driver projection, road geometry, rural supply, upper floors and garages remain open. Their reproduction steps below still apply. No change to those systems in this pass.
+
+## Previous focus · build 10, debug tools and city operations
+
+**[RECORDED]** Scope in `PROMPTS.md`, evidence in `log/stages-299-onward.md`. **[INFERRED]** 44% of this request: four partially completed areas, three surveyed only. The deployment cutoff ends this build at 374. The older 371/372 interior proposals below are backlog labels, not available edit numbers.
+
+1. **375 first · driver minimap.** Reproduce at the wheel of the owned car outside Parole Office. Pair the FruitPhone while parked, set GPS to Orchard Farm Stand and resume. `glass287` shows the route in the app but `radar` is still circular in play. Reuse `linked287`, `course286`, `localLimit` and the existing pin for a heading-up projection. Test the first right turn, free camera, driving without a pin, low charge, disconnect, reload and DroidOS. Compare 375×812, 812×375 and desktop; keep touch controls clear and never engage steering just by pairing.
+2. **376 · road geometry.** Start at the Grand Blvd turn on that route. Compare road, sidewalk, collision, lane guide, crossing and GPS positions in both directions. Check a crescent, a diagonal and an SR 26 merge before widening corridors. Preserve address IDs and parked saves.
+3. **377 · rural supply.** Survey the strip behind Orchard Farm Stand and the northern boundary. Test an accessible planting and harvest cycle, weather, irrigation failures and a single sale into Cannery Freight without counting the same cases twice.
+4. **371b–374b.** Inventory remaining systems without a safe debug editor. Test overlapping district repairs, moved-house collection, cold-room shortages and two counters competing for the last supplier kits. Keep the 366b shopper comparison and 356b moving pedestrian case open.
+
+## Previous focus · build 9, care, sports, objects and interiors
+
+**[RECORDED]** Request in `PROMPTS.md`. **[INFERRED]** 56% of this bounded pass: four implemented stages, two surveyed only. The prior backlog remains below.
+
+1. **371 first · upstairs.** Reproduce on `addr931` → stairs → 2F → B. The baseline is 0/9 clear windows, with passable entry. Compare the reflected plan. Test one reversible, daylight-preserving drawing with a desk, attached device and a paper note. Verify stock, cost, access and device identity before and after undo, handover and reload. Use the existing floor-specific Plumbline ledger.
+2. **372 · garage.** Survey one-, two- and three-car bays with and without an EV. Test storage and workbench placement outside car, door, charging and walking clearances; distinguish shared parking from owner alterations. Verify moves and resale.
+3. **367b–370b.** Compare competing family appointments and care in progress, interrupted practice and season changes, simultaneous TV and field commentary at a scoring boundary and street views on slower devices. No change to opt-in voice defaults.
+
+## Previous focus · build 8, Maps, Books and local commerce
+
+**[RECORDED]** The requested changes are quoted in `PROMPTS.md`. **[INFERRED]** 84% of stages 361–366, not whole-game completion. The current log has separate estimates and evidence for each stage.
+
+1. **366b first:** at a 24-hour grocer reserve the last water and one hot-case item at 23:59, reload past midnight and cancel before the posted truck. Check one refund and one shelf-stable return, no hot-food restock until receiving. Repeat with a scheduled shopper, then a rain delay. Compare two reloads against an uninterrupted run.
+2. **361b / 362b:** walk a previewed trip with an actual transfer. Compare scheduled and actual arrival, signal delays, street-scale times and accelerated city time. Check duplicate turn instructions on curved approaches and the unpaired/offline desktop. Retain 356b for a moving pedestrian control.
+3. **363b / 364b:** two readers on one handset at the end of a loan. Interrupt a page just before midnight, check both accounts, bookmarks and bag weight. Ideas: more independent plot structures and different book-club reactions to the same ending.
+4. **365b / 366c:** stress-test checkout queues and relief staff in mirrored rooms. Compare new-world name collisions without changing existing residents, IDs or saved contacts. Confirm heat-dependent choices use actual simulated temperature.
+
+## Previous focus · build 7, street deliveries, commerce, insurance and agreements
+
+**[RECORDED]** Build 7 wording in `PROMPTS.md`. **[INFERRED]** About 80% of the bounded stages 355–360, not the whole game. The latest log table separates tested behavior from remaining work.
+
+1. **356b:** replay the pedestrian stop on seed 104 against seed 108, recording crossing ownership, road block reason, retries and order balance. Use moving walkers and the live tracker as well as the isolated road guide. Do not route through a pedestrian to make a test pass.
+2. **355b / 357b:** two deliveries at one curb during a rain rush; compare warehouse and corner-store replenishment after daily closing. Retain 352b below for merchant-side reconciliation.
+3. **358b / 359b / 360b:** reconcile simultaneous receipts against one remaining limit. Compare an offline copy, a changed renewal and a subsequent lapse through household and device switches. Longer term ideas: competing quotes and a service estimate before repair, without changing previously signed terms.
+
+## Previous focus · build 6, city work and ownership
+
+**[RECORDED]** Scope and wording: `PROMPTS.md` → Build 6. **[INFERRED]** 82% of this bounded pass, not of the whole game. See the first table in `log/stages-299-onward.md` for evidence and remaining cases. `HANDOFF.md` maps each entry point to a check.
+
+1. **352b first:** a leased salon parcel over midnight, with an interrupted pickup, a reload after collection, and a no-collection comparison. Reconcile the two ledgers independently.
+2. **351b:** actually drive both legs with traffic, a blocked curb and low battery. Compare offered, elapsed and late minutes; confirm abandoning and reloading cannot pay twice.
+3. **350b / 352c:** compare scheduled vs. arrived support staff through a holiday and illness. Try advance cover requests and track the cost of relief before promising hiring or dismissal controls.
+4. **349b:** test moving mirrors, first person, multiple household members and emergency interruptions. Keep the mosaic mandatory, rules consistent across identities, and optional bias separate from legal and work outcomes.
+5. **353b / 354b:** check the same locations on two devices, at the saved-stop limits, after leaving campus and after selling a converted shell. Consider a side-by-side mortgage comparison. The queued 311b query returned the correct private entrance in this pass; do not conflate that with permission to enter.
+
+**[RECORDED]** The following queue stays intact. The owner redirected work to jobs, businesses, dressing and property; 344–348 keep their original reservations.
+
+## 1. Prior request: police, vehicles, theft, furnishings
 
 **[RECORDED]** The request is quoted in `PROMPTS.md`. It is worked as stages 337 onward. Estimates are per stage; about **22% of the whole request** is done. Detail for each row is in the top entry of `log/stages-299-onward.md`.
 

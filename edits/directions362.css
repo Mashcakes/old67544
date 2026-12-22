@@ -1,0 +1,23 @@
+#panel .itinerary362{padding:11px;border-radius:var(--corn361);background:var(--navbg160);border:1px solid var(--edge160);margin:6px 0 12px;font-size:12px;color:var(--ink361);line-height:1.42}
+#panel .itinerary362>nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 11px}
+#panel .itinerary362>nav button{display:flex;gap:3px;justify-content:center;align-items:center;flex-wrap:wrap;background:var(--navrow160);border:1px solid transparent;color:var(--muted);border-radius:11px;min-height:55px;padding:7px 2px 6px;line-height:1.19;letter-spacing:-.02em;font-size:11.7px}
+#panel .itinerary362>nav b{flex-basis:100%;font-size:12px;line-height:1.28;font-weight:680}
+#panel .itinerary362>nav button:disabled{opacity:.55}
+#panel .itinerary362>nav [aria-pressed=true]{background:var(--chip160);border-color:var(--tone160);color:var(--tone160)}
+#panel .itinerary362>.between b{font-size:14px;letter-spacing:-.32px}
+#panel .mapcols .itinerary362 p,#panel .mapcols .relay362{font-size:12px;font-weight:510;line-height:1.46;margin:4px 0;color:var(--muted)}
+#panel .mapcols .itinerary362 .warning362{color:#f5c860}
+#panel .day361 .mapcols .itinerary362 .warning362,#panel.day361 .mapcols .itinerary362 .warning362{color:#a03c0b}
+#panel .itinerary362 summary{color:var(--tone160);font-weight:660;padding:9px 0 1px;cursor:pointer;font-size:12.5px}
+#panel .itinerary362 ol{padding:0 0 1px 7px;margin:10px 0 4px}
+#panel .itinerary362 li{display:grid;gap:1px;position:relative;padding:0 0 10px 15px;border-left:1px solid var(--edge160);list-style:none}
+#panel .itinerary362 li>span{line-height:1.36;color:var(--muted)}
+#panel .itinerary362 li:before{content:'';position:absolute;left:-4px;top:5px;background:var(--tone160);border-radius:50%;width:7px;height:7px}
+#panel .atlas361.day361 .bar354 .btn.selected,#panel.atlas361.day361 .bar354 .btn.selected{color:#fff;background:var(--active361);border-color:transparent}
+#panel .atlas361 .sheet160 .intro354 b,#panel.atlas361 .sheet160 .intro354 b{color:var(--ink361)}
+#panel .pc361 .head h1{white-space:nowrap}
+#panel .pc361 .head .status160{overflow:hidden;text-overflow:ellipsis}
+#panel .pc361 .body160{min-width:0}
+#panel .pc361 .mapcols .today160{display:block}
+#panel .pc361 .sheet160 .selected-dest .flex{flex-wrap:wrap}
+@media(max-width:370px){#panel .itinerary362>nav button svg{display:none}#panel .mapcols .itinerary362{padding:8px}}

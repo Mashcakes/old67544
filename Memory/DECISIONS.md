@@ -4,6 +4,36 @@ Why things are the way they are. Newest first. Add an entry whenever you choose 
 
 Each entry: **Decision** · **Why** · **Rejected** · **Evidence** · **Revisit if**.
 
+## Build 16 · spectator continuity
+
+**[VERIFIED 2026-12-19]** Derive street and seat play from the same fixture, not a separate replay on sitting down. Jogging must not switch to the accelerated city clock. Keep the physical save position in the aisle and the camera on the chosen row. Staff can guide spectators and report witnessed incidents but are not officers. Six-venue movement, pregame and seating probes are recorded in the 408–413 log. Recheck if travel clocks or venue footprints change.
+
+## Build 11 · phone stores and shared storage
+
+**[VERIFIED 2026-12-19]** Nimbus can share an archive, not a phone installation. Store the source model, OS and provider, recheck the selected copy on restore, and ask the destination store for fresh downloads. Do not infer a legacy list’s platform from the currently held phone. Keep local notes, camera originals and physical accessories with their devices. See the 375–379 log for evidence and the remaining trade-in cases.
+
+## Build 9 · shared records and physical devices
+
+**[VERIFIED 2026-12-19]** A specialist consultation is not authorization for a procedure. Health, reception and Calendar use one appointment. GameDay, the venue and broadcasts use the same match clock; training feeds the Fitness log and the pro offer creates an Agreements record. Desktop illumination follows the device and its actual use, not desk condition alone. Regression evidence and follow-ups are in the 367–370 log.
+
+## Build 8 · where records belong
+
+**[VERIFIED 2026-12-19]** Map appearance and recent places belong to a device, but favorites use the existing trip book. Sharing prepares a draft rather than sending on behalf of the player. Editions regenerate from the city seed and issue; save the reader’s progress, not another copy of the prose. The same retail stock serves local errands and orders; the operator’s service kits remain a distinct ledger. See the 361–366 log for checks and the remaining midnight reconciliation.
+
+## Build 7 · on-street orders and signed terms
+
+**[VERIFIED 2026-12-19]** A QuickCart order owns its courier state; the driver borrows the existing vehicle guide and sidewalk network. Fast-forward uses the earlier city clock instead of running a second checkout. The seeded street test passed on 108, not every seed. Revisit blocked crossings before changing the retry budget.
+
+**[VERIFIED 2026-12-19]** Keep insurance declarations, incidents, paid receipts and settlement distinct. A later policy cannot backdate a loss. The Agreements viewer reads copies recorded by successful activities rather than charging again or inventing signatures for old saves. Health need and work context inform the UI, not a biological risk surcharge. Recheck personal versus household copies on device changes.
+
+## Build 6 · shared records rather than parallel simulations
+
+**[VERIFIED 2026-12-19]** The wardrobe reserves the existing outfit; the camera applies the mosaic. No extra inventory item and no uncensored toggle. Existing pronouns and optional observer behavior affect dialogue; neither gender nor presentation sets the fine or wage. `cityChecks349.py` checked restoration, visibility and equivalent enforcement. Revisit moving mirrors and interruptions, not gender-based fines.
+
+**[VERIFIED 2026-12-19]** A counter lease is not a deed. An owned shop in direct operation substitutes its payout for passive income. Opening reserves labor and supplies; reading a forecast does not post a sale. The worker is tracked by permanent walker ID because generated names repeat. `deskChecks352.py` reconciled the seven-day balance. Revisit the live driver-to-merchant boundary in 352b.
+
+**[VERIFIED 2026-12-19]** Properties retains the `Property` install key so a removed app stays removed. Named addresses keep the trip book’s IDs; custom coordinates never enter the city address table. This preserves Vylo favorites without granting keys to a private building. `propertyChecks353.py` and the recorded 354 browser run cover the transitions.
+
 ## 2026-12-21 · Build 5: stage 343 and 342b
 
 ### D28 · A patrol car at a stop can be taken only while its officer is out of it

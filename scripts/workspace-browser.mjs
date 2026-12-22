@@ -86,7 +86,7 @@ export function page(root, mode) {
   const built = mode === 'built', all = sections(root)
   const href = rel => built && rel.startsWith('dist/') ? '/' + encode(rel.slice(5)) : '/workspace/files/' + encode(rel)
   let label = ''
-  try { const v = JSON.parse(fs.readFileSync(path.join(root, 'edits/version337.json'), 'utf8')); label = `Version ${v.stage}${v.fixed} ${v.number} ${v.build}` } catch {}
+  try { const v = JSON.parse(fs.readFileSync(path.join(root, 'edits/version337.json'), 'utf8')); label = `Version ${v.stage} ${v.fixed} ${v.number} ${v.build}` } catch {}
   const standalone = all[0].groups[0].files.find(f => f.rel.endsWith('.html'))
   const shaStandalone = standalone ? sha(path.join(root, standalone.rel)) : ''
   const shaDist = sha(path.join(root, 'dist/out-on-parole.html')), shaPalmera = sha(path.join(root, 'palmera.html'))

@@ -4,53 +4,83 @@
 
 Copied word for word from the log. **Status is not tracked here.** An item may have been done by a later pass; the upper entries usually say which older ones stay queued. Check the pass it names before acting.
 
+### Exact next step · 414
+From: Current pass · Build 16 · Live sports and spectator seating · [stages-299-onward.md:8](stages-299-onward.md)
+
+**Exact next step · 414.** At Liberty Ballpark 15 city minutes before first pitch, follow an informal throw from the front bench. Remove the receiver mid-flight, turn away and back, then compare contact, resting position and pickup against the same interval from the top row before changing the ball solver.
+
+### Exact next focus: 380
+From: Current pass · Build 11 · Cloud accounts and phone setup · [stages-299-onward.md:69](stages-299-onward.md)
+
+**Exact next focus: 380.** `PLAN.md` → Byte & Co. Road G setup with a C12 backup, service interruption, stale source and renewal boundary. Earlier city and interiors backlog retained.
+
+### Exact next step · 371
+From: Previous pass · Build 9 · Patient services, sport and object placement · [stages-299-onward.md:96](stages-299-onward.md)
+
+**Exact next step · 371.** Reproduce the 0/9 clear windows in the `addr931Up` family plan, compare its mirror, and check a reversible alternate against room access, workstation identity, stock and the Plumbline invoice after reload. Garage clearances follow as 372. See `PLAN.md` for scope and test controls.
+
+### Exact next step · 366b
+From: Previous pass · Build 8 · Maps, reading and neighborhood stores · [stages-299-onward.md:111](stages-299-onward.md)
+
+**Exact next step · 366b.** At a 24-hour convenience branch set water and hot-case stock to one each. Reserve both at 23:59, save, cross midnight and cancel twice before the displayed truck. Verify one refund, water back once, no hot food until receiving, then compare the same balances after another reload. Repeat in rain with a scheduled shopper, recording substitutes and next-day demand.
+
+### Exact next step · 356b
+From: Previous pass · Build 7 · Beta AE, deliveries, local shopping, insurance and contracts · [stages-299-onward.md:126](stages-299-onward.md)
+
+**Exact next step · 356b.** Reproduce `trafficChecks356.py` on seeds 104 and 108 with the market order and reload after 270 steps. Compare `trafficTick` alone against `simulate` with walking and traffic enabled. Record crossing owner, `g.notice`, position, waiting time and retry count near Granite Street. Require finite steps, no pedestrian overlap, and one delivery or exactly one refund. Do not equate cancellation with successful delivery.
+
+### Exact next step · 352b
+From: Previous pass · Build 6 · dressing, work, business and property · [stages-299-onward.md:143](stages-299-onward.md)
+
+**Exact next step · 352b.** Use a leased salon in the working seed and accept a parcel sourced there. Save just before collection, collect once, save again, then deliver after midnight. Reopen both saves separately. Assert one stock unit consumed, one $6 pickup margin on the collection day, one driver receipt on completion, no repeated shift wages or closing payout. Run again canceling before collection: no merchant order or pay. Only then repeat on day seven with inventory buyback.
+
 ### Exact next step · 342c
-From: Current pass · Project download in the debug menu; patrol cars at traffic stops · [stages-299-onward.md:8](stages-299-onward.md)
+From: Previous pass · Project download in the debug menu; patrol cars at traffic stops · [stages-299-onward.md:162](stages-299-onward.md)
 
 **Exact next step · 342c.** The player's own traffic stop: after stepping out (338), the officer's car is standing with its door open and is still refused. Allow it, as flight plus theft of an emergency vehicle in one event, and check what `afoot338` and `flee338` do when the unit they refer to is the car the player is now in. Then the ambulance on a call. Before either, rerun `pursuitChecks.py bus` ten times and find why the bicycle check sometimes fails. After 342: 344, starting with NPC drivers who run from a stop.
 
 ### Exact next step · 342b
-From: Previous pass · Taking patrol cars and ambulances · [stages-299-onward.md:22](stages-299-onward.md)
+From: Previous pass · Taking patrol cars and ambulances · [stages-299-onward.md:176](stages-299-onward.md)
 
 **Exact next step · 342b.** Open the `response` case next, because it is the commonest: a patrol car standing at an NPC's traffic stop while its officer is at the other driver's window. Check first what `roadsideTick` does when that unit disappears from under it (the stop should end and the officer should react, not freeze). Then the ambulance with crew, as a carjacking with its own charge, and decide with the owner whether fire engines and tow trucks should become real vehicles. After 342: 343, starting with NPC drivers who run from a stop.
 
 ### Exact next step · 342a
-From: Previous pass · Alcohol, impairment and roadside sobriety checks · [stages-299-onward.md:34](stages-299-onward.md)
+From: Previous pass · Alcohol, impairment and roadside sobriety checks · [stages-299-onward.md:188](stages-299-onward.md)
 
 **Exact next step · 342a.** Before changing anything, list what `enterCar` does today for each service vehicle, in a check: a parked patrol car with its officer inside; a pursuit unit left empty while its officer is on foot; an ambulance; a tow truck; a fire engine; a taxi with its driver; a coach. For each record whether the door opens, what is said, and what the patrol and dispatch code then does with a unit the player is sitting in. Then open them one kind at a time, starting with the empty pursuit unit, with a charge and a response for each, and make sure the unit's own driving code lets go of a vehicle the player holds. After 342: 343, starting with NPC drivers who run from a stop.
 
 ### Exact next step · 341a
-From: Previous pass · Police stops, foot pursuit, buses and the version label · [stages-299-onward.md:46](stages-299-onward.md)
+From: Previous pass · Police stops, foot pursuit, buses and the version label · [stages-299-onward.md:200](stages-299-onward.md)
 
 **Exact next step · 341a.** Add the impairment model before any roadside test, because there is nothing to test yet. In a new `edits/341-*.py`: give each person a blood-alcohol value in `bio` that rises with a served drink and falls at a fixed hourly rate with the city clock, including across sleep, time skips and reload. Find where drinks are served today (`drinkHere`, the juice bar, club and party code) and add alcoholic choices only for age 21 and over. Show the value in Health. Test: two drinks, value at 0, 1 and 3 hours, reload in between, a second household member unaffected. Only then add the roadside sequence to `reviewStop`. After 341: 342, starting from the three flags in `enterCar`.
 
 ### Exact next step · not recorded for 334–336
-From: Previous pass · Stages 334–336 · recovered from the latest build, notes incomplete · [stages-299-onward.md:66](stages-299-onward.md)
+From: Previous pass · Stages 334–336 · recovered from the latest build, notes incomplete · [stages-299-onward.md:220](stages-299-onward.md)
 
 **Exact next step · not recorded for 334–336.** The last written next step is 333b, under the previous pass below. Assembly from the original HTML now reproduces the current `palmera.html`, so the numbered edits can be extended again. Before new feature work, write down what was actually checked for 334–336.
 
 ### Exact next step · 333b
-From: Previous pass · Camera privacy and shared bathrooms · [stages-299-onward.md:83](stages-299-onward.md)
+From: Previous pass · Camera privacy and shared bathrooms · [stages-299-onward.md:237](stages-299-onward.md)
 
 **Exact next step · 333b.** Install Willow share via Build & Buy, not by replacing `G.room.fs` in isolation. Starting from the entrance, send Nia to one toilet and the player to the opposite shower. Repeat after mirroring the plan. Confirm independent latches, reachable paths, one wash per flush, exact water deltas and no stale reservation after cancel or reload. Then revisit 328 mirror coverage and the outstanding 327b invitation checks.
 
 ### Exact next step · 327b
-From: Previous pass · Resident routines, patrol visibility, the bay and Meetups · [stages-299-onward.md:98](stages-299-onward.md)
+From: Previous pass · Resident routines, patrol visibility, the bay and Meetups · [stages-299-onward.md:252](stages-299-onward.md)
 
 **Exact next step · 327b.** On a 375 × 812 phone, open Meetups from Pause, invite a known available friend to a free venue, then inspect `G.plans`, Messages and `dailySlots` for one accepted invitation. Set a linked alarm, delay by an hour, reload, then cancel. Check that only the new time appears and that no obsolete alarm rings. Repeat on a linked WinBox and a low-battery Droid. Follow with the 321 ramp-end sweep and 323 interruption cases; retain the older 306/307 and Loop checks.
 
 ### Exact next step · 319b
-From: Previous pass · City limits, reach, staffed response and device apps · [stages-299-onward.md:115](stages-299-onward.md)
+From: Previous pass · City limits, reach, staffed response and device apps · [stages-299-onward.md:269](stages-299-onward.md)
 
 **Exact next step · 319b.** Start a non-household resident with an outpatient prescription. Record `pack220`, `filled220`, `progress`, `chart319.rx`, `debt` and `receipts` before readiness, reload, then cross the ready time both normally and by skipping. Verify pickup occurs once without a ward stay, no charge to the player, one correctly itemized bill and normal recovery afterward. Then revisit 315b: in `vaultChecks.py` wait for the Harbor approach to complete, assert `here315(placed300(handUnit(true)))` before checking the archive window, and separately cancel midway to prove no remote access. Keep the earlier 306/307 and Loop cases queued.
 
 ### Exact next step · 311b
-From: Previous pass · Linked reminders, Planner and the Palmera street survey · [stages-299-onward.md:132](stages-299-onward.md)
+From: Previous pass · Linked reminders, Planner and the Palmera street survey · [stages-299-onward.md:286](stages-299-onward.md)
 
 **Exact next step · 311b.** At 365 × 797 search City and All addresses for `165 Liberty Ave` (`addr64`). Compare the public address and front-door coordinates without granting entry. Verify the result, route preview, GPS and reload against the moved parcel. Then finish the 306/307 household and power cases above. The 305b receipt and avatar edits are present; keep the three meetup replies and Loop work queued.
 
 ### Exact next step · 305b
-From: Previous pass · Quiet defaults, physical devices, homes, privacy and Messages · [stages-299-onward.md:147](stages-299-onward.md)
+From: Previous pass · Quiet defaults, physical devices, homes, privacy and Messages · [stages-299-onward.md:301](stages-299-onward.md)
 
 **Exact next step · 305b.** Reproduce the inbox at 321 px, 390 px and in WinBox. Scope the legacy avatar rule to the avatar, then restore the follow-up write path with owner/peer IDs without scheduling a second reply. Exercise all three meetup replies, a saved muted thread and one post-shift response. Require readable rows and one receipt per send after reload. Then 306: connect the existing Loop feed to device chrome, connectivity and public-post sharing; do not forward friends-only or expired stories. Keep 292b / 272b queued below.
 

@@ -1,0 +1,28 @@
+# The upper drawing is an operation on the existing quote. It never edits
+# G.room, never reassigns the household floor, and doesn't manufacture stock.
+after(1978,part('upstairs391.js'))
+edit(286,'</style>',part('upstairs391.css')+'\n</style>')
+edit(1978,"case 'run':case 'move':return validCell262(a)&&b<4;", "case 'layout391':return n<choices391.length&&(a===0||a===1)&&b===0;\n  case 'run':case 'move':return validCell262(a)&&b<4;")
+edit(1978," if(action==='coat')", " if(action==='layout391')return arrange391(plan,n,a);\n if(action==='coat')")
+edit(1978,'function survey262(id){','function survey262(id){\n if(L[id]?.level246)desks300(id);')
+edit(1978,'[id]={fs,stock,wall:int(v.wall','[id]={fs,stock,layout391:int(v.layout391,-1,-1,choices391.length-1),wall:int(v.wall')
+edit(1978,'room={fs,stock,wall:plan.wall,tiles:plan.tiles};','room={fs,stock,wall:plan.wall,tiles:plan.tiles};\n   if(id!==homeId())room.layout391=plan.layout391??G.property.fitted262?.[id]?.layout391;')
+edit(1978,'floor===1?homeLot().n:site.short','floor===1?homeLot().n:name391(site)')
+edit(1965,'garage?g.name:n?r.short:', 'garage?g.name:n?name391(r):')
+edit(1496,"else if(primary)body+=tile('build',p.lot===l.id?'Build & Buy':'Your primary home',p.lot===l.id?'Furnish and decorate':'Go home to build and decorate',()=>p.lot===l.id?openBuild():openMap(l.id))", "else if(primary)body+=tile('build',residing246(p.lot)?'Build & Buy':'Your primary home',residing246(p.lot)?'Furnish and decorate':'Go home to build and decorate',()=>residing246(p.lot)?openBuild():openMap(l.id))")
+edit(1978,'delete publicRooms[id]\n   }','delete publicRooms[id];docks391(id,room)\n   }')
+edit(1978,'function reset262(o){','function reset262(o){delete o.layout391;delete o.reflect391;')
+edit(1978,"${o.before?'disabled':''} ${action(()=>onTile262", "${o.before||o.layout391!=null?'disabled':''} ${action(()=>onTile262")
+edit(1978," if(o.tool==='inspect'){", " if(L[base.id].level246&&o.ruler263==null&&o.moving==null)html=chooser391(o,state)+html;\n if(o.tool==='inspect'){")
+edit(1978,' const {sheet,quote:q,access}=state,m=o.metric262,open=o.view===\'quote\';'," if(site.level246&&o.layout391!=null)return preview391(o,state,head);\n const {sheet,quote:q,access}=state,m=o.metric262,open=o.view==='quote';")
+edit(1978,"V.plumb262=o=>panel('Plumbline','Home design · '+money(G.cash)+' available'", "V.plumb262=o=>panel(L[o.floor262]?.level246?'Build & Buy':'Plumbline','Home design · '+money(G.cash)+' available'")
+# A slender floor lamp or pot doesn't mean the entire opening is bricked up.
+# Use the same test in both the floor plan and the 3D walls.
+edit(2453,"if(f.k==='rug'||['bed2'", "if(!f.prop&&['lamp','plant'].includes(f.k)||f.k==='rug'||['bed2'")
+edit(1964,"+(L[p.lot].parent67?btn('Floor plans'", "+(L[p.lot].parent67&&residing246(p.lot)?btn('Build & Buy',openBuild,'primary',false,'build'):L[p.lot].parent67?btn('Floor plans'")
+edit(2999,"['b','Renovate',openBuild]", "['b','Build & Buy',openBuild]")
+edit(2125,"if(p.lot===homeId())add('build','Build & Buy'", "if(residing246(p.lot))add('build','Build & Buy'")
+edit(1837,"p.lot===homeId()?tile('build','Build & Buy'", "residing246(p.lot)?tile('build','Build & Buy'")
+edit(1965,"btn('Renovate '+(n+1)+'F'", "btn('Build & Buy · '+(n+1)+'F'")
+edit(1978,"const service=inspection263(plan,danger);if(!why)why=service;", "const service=inspection263(plan,danger);if(!why)why=service;\n if(!why)why=front391(plan,danger);")
+edit(1546,'<h2>05 · Make it your own</h2>', '<h2>05 · Make it your own</h2><p>Upstairs, use Build &amp; Buy on the floor you want to change. Compare layouts or draw your own. Undo reverses a whole layout. Handover happens only after you review and finish the work order on that floor. A moved desk keeps its computer. Storing the desk moves the computer to your device shelf.</p>')

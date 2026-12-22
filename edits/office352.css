@@ -1,0 +1,54 @@
+#panel .surface305:is(.office352,.prop353){--teal352:#006557;--foam352:#dff3ec;--rad352:17px;--mut352:color-mix(in srgb,var(--sub305) 73%,var(--ink305));--field352:var(--pale305);background:var(--pale305);color:var(--ink305);font-size:14px;line-height:1.38;letter-spacing:-.016em;overflow-wrap:anywhere}
+#panel .droid305 .surface305:is(.office352,.prop353),#panel.droid305 .surface305:is(.office352,.prop353){--rad352:23px;--teal352:#135c61;--foam352:#d4f4ec}
+#panel .dark305 .surface305:is(.office352,.prop353),#panel.dark305 .surface305:is(.office352,.prop353){--teal352:#83e2cc;--foam352:#163b38}
+#panel .surface305:is(.office352,.prop353) .nav317{border-bottom:1px solid var(--edge305);padding-top:4px}
+#panel .page352{padding:14px 13px 19px;max-width:860px;min-width:0;margin:auto;display:grid;gap:11px;align-items:start}
+#panel .page352 small{display:block;color:var(--mut352);font-size:11.5px;font-weight:500;line-height:1.4;letter-spacing:0}
+#panel .page352 :is(h2,h3,h4){margin:0;color:inherit;text-transform:none;font:750 17px/1.22 City,system-ui,sans-serif;letter-spacing:-.037em}
+#panel .page352 h4{font-size:13px;font-weight:670;margin-top:15px}
+#panel .page352 p{color:var(--mut352);font-size:13px;line-height:1.48;letter-spacing:-.008em;margin:8px 0 12px}
+#panel .page352 p:last-child{margin-bottom:0}
+#panel .page352 .warn352{color:var(--red317);font-weight:590}
+#panel .page352 b{color:inherit;font-size:inherit;font-weight:680;letter-spacing:-.021em}
+#panel .page352 .band352{isolation:isolate;overflow:hidden;position:relative;min-height:132px;display:grid;align-items:center;background:linear-gradient(117deg,#123940 0%,#136155 64%,#62aa91);color:#fff;padding:19px 16px;border-radius:var(--rad352);border:none;box-shadow:0 2px 5px #0c251c13}
+#panel .page352 .band352>div:first-child{max-width:72%;z-index:2}
+#panel .page352 .band352>svg{position:absolute;width:43%;max-width:178px;height:auto;bottom:0;right:-4%;z-index:-1}
+#panel .page352 .band352 small{color:#b4ebdc;font-weight:640}
+#panel .page352 .band352 h2{font-size:23px;line-height:1.11;letter-spacing:-.046em;text-wrap:balance;margin:6px 0 8px;color:white}
+#panel .page352 .band352 p{margin:0;font-size:12px;line-height:1.35;color:#ebfff7;text-wrap:balance}
+#panel .page352 .block352{background:var(--paper305);padding:16px;border-radius:var(--rad352);min-width:0;border:1px solid var(--edge305);box-shadow:0 1px 3px #1a263509}
+#panel .page352 .sep352{padding-top:9px;margin:11px 0 2px;border-top:1px solid var(--rule317)}
+#panel .page352 :is(.between352,.line352,.member352){display:flex;justify-content:space-between;align-items:center;gap:7px;width:100%;min-width:0}
+#panel .page352 .line352{font-size:13px;padding:4px 0;line-height:1.3;color:var(--mut352)}
+#panel .page352 .line352 b{margin-left:auto;text-align:right;color:var(--ink305);font-variant-numeric:tabular-nums}
+#panel .page352 .flag352{font-size:11px;border-radius:12px;background:var(--foam352);color:var(--teal352);padding:4px 8px;text-align:center;font-weight:650}
+#panel .page352 h3+.line352{margin-top:10px}
+#panel .page352 .stats352{display:flex;gap:6px;margin:15px 0 10px}
+#panel .stats352>div{text-align:center;padding:11px 3px;border-radius:11px;background:var(--field352);flex:1;min-width:0}
+#panel .page352 .stats352 b{font-size:21px;line-height:1.15;letter-spacing:-.052em}
+#panel .page352 .stats352 small{font-size:10.7px;margin-top:3px}
+#panel .page352 .member352{margin-top:12px;font-size:13px;font-weight:650}
+#panel .page352 .member352 i{display:grid;place-items:center;background:var(--foam352);color:var(--teal352);border-radius:50%;width:34px;height:34px;font-style:normal}
+#panel .page352 .member352 span{flex:1}
+#panel .page352 .cmd352{width:100%;font:650 13px/1.28 City,system-ui,sans-serif;text-align:center;min-height:39px;padding:10px;display:flex;gap:6px;align-items:center;justify-content:center;border-radius:12px;border:none;background:var(--foam352);color:var(--teal352);letter-spacing:-.015em}
+#panel .page352 .primary352{background:#066a5a;color:white}
+#panel .page352 .negative352{background:var(--pale305);color:var(--red317)}
+#panel .page352 .commands352{display:flex;gap:6px;align-items:stretch;margin-top:10px;flex-wrap:wrap}
+#panel .page352 .commands352 .cmd352{flex:1 0 114px;font-size:12px;padding:9px 7px}
+#panel .page352 .line352+.cmd352{margin-top:8px}
+#panel .page352 .choices352{padding:4px;margin:6px 0 11px;display:flex;gap:2px;align-items:center;background:var(--pale305);border-radius:13px}
+#panel .page352 .choices352 button{min-height:33px;flex:1;color:var(--mut352);border:0;border-radius:10px;font:600 12.5px/1 City,system-ui,sans-serif;padding:8px 2px;min-width:0;text-align:center}
+#panel .page352 .choices352 button[aria-pressed=true]{background:var(--paper305);color:var(--teal352);box-shadow:0 1px 5px #121a2321}
+#panel .page352 button:is(:hover,:focus-visible):not(:disabled){filter:brightness(.93);outline-offset:-2px}
+#panel .page352 button:disabled{cursor:not-allowed;opacity:.46}
+#panel .page352 .block352 details{padding:12px 1px;border-bottom:1px solid var(--edge305);font-size:13px}
+#panel .page352 .block352 details summary{cursor:pointer;font-weight:630}
+#panel .page352 summary b{float:right;color:var(--teal352)}
+#panel .foot352{display:flex;flex:none;gap:1px;align-items:stretch;justify-content:center;border-top:1px solid var(--edge305);background:var(--paper305);padding:3px 5px 0}
+#panel .foot352 button{color:var(--mut352);padding:7px 4px;display:grid;justify-items:center;gap:3px;flex:1;max-width:190px;min-height:46px;font-size:11px;line-height:1.13;font-weight:580;letter-spacing:-.005em;border-radius:13px}
+#panel .foot352 button[aria-pressed=true]{color:var(--teal352);font-weight:740}
+#panel .foot352 button:is(:hover,:focus-visible){background:var(--foam352)}
+#panel .foot352 button[aria-pressed=true] svg{stroke-width:2.45}
+#panel .page352 [hidden]{display:none!important}
+@container app305 (min-width:620px){#panel .office352 .page352{padding:20px;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}#panel .page352 .band352{grid-column:1/-1;padding:24px;min-height:142px}#panel .page352 .band352 h2{font-size:28px}#panel .page352 .band352>svg{right:13px;max-width:205px}#panel .page352 .block352{padding:21px}}
+@container app305 (max-width:310px){#panel .page352{padding:9px}#panel .page352 .block352{padding:12px}#panel .page352 .band352 h2{font-size:20px}#panel .page352 .band352>svg{width:36%}#panel .page352 .commands352 .cmd352{font-size:11.5px}}

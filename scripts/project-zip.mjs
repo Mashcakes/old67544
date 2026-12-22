@@ -66,7 +66,7 @@ groups.find(g => g.name === 'Older Builds/').list.push(...['Older Builds/README.
 let label = 'unknown', stage = 0
 try {
   const v = JSON.parse(fs.readFileSync(path.join(root, 'edits/version337.json'), 'utf8'))
-  label = `Version ${v.stage}${v.fixed} ${v.number} ${v.build}`
+  label = `Version ${v.stage} ${v.fixed} ${v.number} ${v.build}`
   stage = Math.max(...fs.readdirSync(path.join(root, 'edits')).filter(n => /^\d+-.*\.py$/.test(n)).map(n => parseInt(n)))
 } catch {}
 

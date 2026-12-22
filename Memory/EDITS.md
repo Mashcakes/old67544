@@ -1,6 +1,22 @@
 # The numbered-edit system
 
-How the game is changed. Read this before writing an edit. A table of all 323 scripts is generated in `log/EDIT-FILES.md`.
+How the game is changed. Read this before writing an edit. A table of all scripts is generated in `log/EDIT-FILES.md`.
+
+**[VERIFIED 2026-12-19] Build 16 override.** 387 scripts through 413. Reserve 400–407 for the rolled-back pass. Next unused number **414**.
+
+**[VERIFIED 2026-12-19] Build 13 override.** 374 scripts through 392. Next unused number **393**. Earlier suggested numbers are historical.
+
+**[VERIFIED 2026-12-19] Build 12 override.** 368 scripts through 386. Next unused number **387**, saved-coordinate migration. Earlier suggested numbers are historical.
+
+**[VERIFIED 2026-12-19] Build 11 override.** 361 scripts through 379. Next unused number **380**. See `PLAN.md` for the phone setup follow-up.
+
+**[VERIFIED 2026-12-19] Build 10 override.** 356 scripts through 374. Next unused number **375**, driver minimap. Earlier suggested numbers are historical.
+
+**[VERIFIED 2026-12-19] Build 9 override.** 352 scripts through 370. Next unused number **371**. See `PLAN.md` for the upper-floor baseline.
+
+**[VERIFIED 2026-12-19] Build 8 override.** 348 scripts through 366. Next unused number **367**. Use the existing assembly, device frames, circulation records and retail stock. Older next numbers below are historical.
+
+**[VERIFIED 2026-12-19] Build 7 override.** 342 scripts through 360. Next unused number **361**. 344–348 remain reserved. `edits/version337.json` has `Beta` and `AE` in separate fields. The assembly and package tools insert the space. Previous counts and next numbers below are historical.
 
 ## How assembly works
 
@@ -40,6 +56,8 @@ Consequences worth remembering:
 - **[VERIFIED 2026-12-21]** Stage numbers are not continuous. No script carries 92, 93, 115–118, 125, 137, 138, 176–179, 187, 188, 195, 205 or 247, and 335 and 336 exist only inside the recovered script. A missing number is normal.
 
 ## Adding a stage
+
+**[VERIFIED 2026-12-19] Build 6 override.** Highest numbered edit 354, 336 scripts total. 344–348 are reserved by the earlier plan. Next unused number **355**; follow-ups to existing stages can keep their numbers. Use the corresponding new number in the example below. The former bump command is absent from this checkout; change only the build integer in `edits/version337.json` once per release.
 
 1. Decide the next free number. **[VERIFIED 2026-12-21]** The highest in use is 343, so the next is **344**.
 2. Create `edits/343-<topic>.py`. Put new code in `edits/<topic>343.js` or `.css` and bring it in with `before(n, part('<topic>343.js'))` or `after(...)`. Stages 337–342 are recent examples; 341 shows a new item, a saved body value and a hook in the hourly body step, and 342 a saved car flag.

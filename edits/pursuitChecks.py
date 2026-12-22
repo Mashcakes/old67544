@@ -24,7 +24,7 @@ def title():
   r=pg.evaluate("""()=>{const b=id=>{const r=document.getElementById(id).getBoundingClientRect();return[Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom)]};const v=b('version337'),t=b('tools');
    return {text:document.getElementById('version337').textContent,box:v,tools:t,overlap:!(v[2]<=t[0]||v[0]>=t[2]||v[3]<=t[1]||v[1]>=t[3]),w:innerWidth,h:innerHeight}}""")
   print('title',size,json.dumps(r),flush=True)
-  v=json.load(open('edits/version337.json'));ok=r['text']==f"Version {v['stage']}{v['fixed']} {v['number']} {v['build']}" and not r['overlap'] and r['w']-r['box'][2]<=14 and r['h']-r['box'][3]<=8 and r['box'][0]>r['w']*.45
+  v=json.load(open('edits/version337.json'));ok=r['text']==f"Version {v['stage']} {v['fixed']} {v['number']} {v['build']}" and not r['overlap'] and r['w']-r['box'][2]<=14 and r['h']-r['box'][3]<=8 and r['box'][0]>r['w']*.45
   if not ok:errors.append('title '+str(size)+' '+json.dumps(r))
   if size[0]==1280:snap(pg,'title337',300,True)
   pg.click('text=New Game');pg.wait_for_timeout(500)

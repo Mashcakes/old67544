@@ -29,7 +29,7 @@ Standing tail only differs by one character from prompt 1.
 | Enter the house from the garage | 212 Home garage 80% | 80% | code present (15) | Sweep crowded bays, different home types, interrupted maintenance and charging during an outage. |
 | Music controls pause and play as they would in real life | 211 Soundwave and conversations 55% | 55% | code present (38) | Confirmed a basic draft’s time display and saved cursor lag playback; muting currently stops the transport. Verify seeking, repeat conversations and per-person memory before adding more variations. |
 | Reflections were facing the wrong way; fix point of view and field of view | 213 Mirrors and sightlines 70% | 70% | — | Check off-center eye lines against a marked object, portrait crops, heels and moving NPCs; compare with the software path. |
-| Food-order clone app more realistic | 214 QuickCart 45% | 45% | code present (13) | Check the comparison basket handoff, simultaneous couriers, relocation, pickup near closing and order prompts without an installed app. Device-wide UI work remains. |
+| Food-order clone app more realistic | 214 QuickCart 45% | 45% | code present (20) | Check the comparison basket handoff, simultaneous couriers, relocation, pickup near closing and order prompts without an installed app. Device-wide UI work remains. |
 | Apps, operating systems and devices look like real-life clones, with variety | 225 Device controls 75%, 230 Device software 75%, 238 Device UI 80%, 270 Fernix Coast 65% | 65% | code present (4) | Check very short landscape labels, depleted devices, desktop handoffs, screen readers and repeated drawer gestures. |
 | Field of view for player and NPCs | 213 Mirrors and sightlines 70% | 70% | — | Check off-center eye lines against a marked object, portrait crops, heels and moving NPCs; compare with the software path. |
 
@@ -38,12 +38,12 @@ Standing tail only differs by one character from prompt 1.
 | Asked | Stages (latest estimate in the log) | Lowest | In the build | What the log still lists as open |
 | --- | --- | ---: | --- | --- |
 | Garage size, cars and interior match the house and its garage doors | 216 Home garages 80% | 80% | — | Test moving between different capacities with a full garage, off-site transfers and interrupted EV charging. Check first-person views and obscured labels at all door positions. |
-| Focus driving fatigue realistic for city scale and skill; mode changes apply on Resume | 215 Driving, actions and playback 75%, 229 Driver focus 85%, 234 Route and attention 75%, 313 Driver focus 85% | 75% | code present (3) | Verify rest and repeated short trips, controller movement and interruptions. Check music vocal switches in the concert film. The old viewer-override assertion in `filmChecks.take()` failed; see next step. |
+| Focus driving fatigue realistic for city scale and skill; mode changes apply on Resume | 215 Driving, actions and playback 75%, 229 Driver focus 85%, 234 Route and attention 75%, 313 Driver focus 85% | 75% | code present (4) | Verify rest and repeated short trips, controller movement and interruptions. Check music vocal switches in the concert film. The old viewer-override assertion in `filmChecks.take()` failed; see next step. |
 | Laundry cheats in the debug menu | 218 Laundry 75% | 75% | code present (2) | Compare detergent use, lint and remaining times across models, check cheats during an active load and after reload. The separate `lensChecks.py` assertion expects a pause-menu debug link intentionally removed in stage 157; Shift+… |
 | Laundry depth: machines, detergents, fabrics, dry times | 218 Laundry 75% | 75% | — | Compare detergent use, lint and remaining times across models, check cheats during an active load and after reload. The separate `lensChecks.py` assertion expects a pause-menu debug link intentionally removed in stage 157; Shift+… |
 | Build and buy mode inside and outside; fix cupboards, porches, sidewalks, lawns | 217 Build, exteriors and lighting 65% | 65% | — | Investigate intermittent Mercy frontage spacing (0.74 m on an earlier run). Sweep porch, sidewalk and lawn seams and narrow-screen editing. Test outages and occupant lighting. |
 | Light switches | 217 Build, exteriors and lighting 65% | 65% | — | Investigate intermittent Mercy frontage spacing (0.74 m on an earlier run). Sweep porch, sidewalk and lawn seams and narrow-screen editing. Test outages and occupant lighting. |
-| Call emergency services by phone; work out who is responsible for crimes and accidents, for player and NPCs | 219 Emergency and case apps 55% | 55% | code present (4) | Check uninstall/reinstall on both systems, release from supervision, duplicate calls, bystander reports and disputed impacts in both vehicle update orders. |
+| Call emergency services by phone; work out who is responsible for crimes and accidents, for player and NPCs | 219 Emergency and case apps 55% | 55% | code present (7) | Check uninstall/reinstall on both systems, release from supervision, duplicate calls, bystander reports and disputed impacts in both vehicle update orders. |
 | Turning music or Roomtone voices off also turns them off in films and TV | 215 Driving, actions and playback 75%, 222 Beacon playback 90% | 75% | — | Verify rest and repeated short trips, controller movement and interruptions. Check music vocal switches in the concert film. The old viewer-override assertion in `filmChecks.take()` failed; see next step. |
 | No director controls when watching; only in the directing job | 215 Driving, actions and playback 75%, 224 Directing at Founders 75% | 75% | code present (3) | Verify rest and repeated short trips, controller movement and interruptions. Check music vocal switches in the concert film. The old viewer-override assertion in `filmChecks.take()` failed; see next step. |
 | Visual bugs and camera angles in play, menus and scenes | 223 Location continuity 80%, 276 Camera coverage 75% | 75% | — | Projection is not an occlusion test. Inspect shoulder coverage, captions, unusual hair and software rendering. |
@@ -57,7 +57,7 @@ Standing tail only differs by one character from prompt 1.
 | Asked | Stages (latest estimate in the log) | Lowest | In the build | What the log still lists as open |
 | --- | --- | ---: | --- | --- |
 | Calendar shows month and day, not day numbers | 227 Calendar 85% | 85% | — | Exercise the new alert → Messages → occurrence link, edited reminders and Pass time with a real overlapping shift. Long-range city appointments still use the existing schedule horizon. |
-| Post-it notes and items on fridges and desks | 228 Jotpad 80%, 233 Boards and moves 90%, 267 Physical notes 80% | 80% | code present (62) | Check print limits on large saves, the reverse Calendar → Jotpad link, and physical slot order at the narrowest widths. |
+| Post-it notes and items on fridges and desks | 228 Jotpad 80%, 233 Boards and moves 90%, 267 Physical notes 80% | 80% | code present (75) | Check print limits on large saves, the reverse Calendar → Jotpad link, and physical slot order at the narrowest widths. |
 | More app, program, OS and game clones | 230 Device software 75%, 231 Playbay 65%, 236 Playbay 85% | 65% | code present (23) | Test a suspended transfer through device replacement, storage pressure, battery depletion and cloud restoration. |
 | Focus driving fatigue times and distances limited realistically | 229 Driver focus 85%, 234 Route and attention 75% | 75% | — | Measure extreme clock speeds on mixed routes. The separate passenger test intermittently stalled after pickup in two runs; a diagnostic rerun reached the curb. Do not count that suite as a clean pass. |
 
@@ -101,7 +101,7 @@ No new asks. Work recorded for it: the pass for stages 232–236.
 
 | Asked | Stages (latest estimate in the log) | Lowest | In the build | What the log still lists as open |
 | --- | --- | ---: | --- | --- |
-| Smaller, tested save system: a clone zip format with its own extension, `.identity` parts inside, old formats still importable | 260 Saves and backups 90%, 261 Device archives 90%, 265 Satchel 95% | 90% | code present (16) | This is a short retention check, not proof of no leaks. Repeat with long-running households and the offline file on a low-memory device. |
+| Smaller, tested save system: a clone zip format with its own extension, `.identity` parts inside, old formats still importable | 260 Saves and backups 90%, 261 Device archives 90%, 265 Satchel 95% | 90% | code present (24) | This is a short retention check, not proof of no leaks. Repeat with long-running households and the offline file on a low-memory device. |
 | Floor planning, architecture, construction and demolition as apps and services | 262 Plumbline 80%, 263 Survey and construction 70%, 264 Connected floors 70% | 70% | code present (23) | Exercise stale quotes, interrupted orders and storage capacity during a move. |
 
 ## Prompt 10 · stages 266–270
@@ -110,13 +110,13 @@ No new asks. Work recorded for it: the pass for stages 232–236.
 | --- | --- | ---: | --- | --- |
 | Notes: access, upload, stickies on objects | 267 Physical notes 80%, 268 Jotpad exchange 85% | 80% | — | Interrupt after pickup on the stairs, then test a move with papers on stored upper-floor furniture. |
 | Desktop depth: a Linux clone, modular PCs, laptops, browser, games | 269 Hardware & notebooks 70%, 270 Fernix Coast 65% | 65% | code present (29) | Recheck workbench wear, interruption and partial power loss at handover. Compare sealed and upgradeable models. |
-| Website endings changed from .pcity to clone domains (.cap .job .hub .ass .state .uni .war .fax .geek) | 266 City web 85% | 85% | code present (24) | Check five occupied tabs, an unsaved form and an offline reconnect. |
+| Website endings changed from .pcity to clone domains (.cap .job .hub .ass .state .uni .war .fax .geek) | 266 City web 85% | 85% | code present (29) | Check five occupied tabs, an unsaved form and an offline reconnect. |
 
 ## Prompt 11 · stages 265–265
 
 | Asked | Stages (latest estimate in the log) | Lowest | In the build | What the log still lists as open |
 | --- | --- | ---: | --- | --- |
-| PalmZip renamed to something of this universe, such as a .bag file | 265 Satchel 95% | 95% | code present (52) | Check an interrupted old app download and duplicate legacy filenames in two tabs. Cloud storage is simulated in this browser. |
+| PalmZip renamed to something of this universe, such as a .bag file | 265 Satchel 95% | 95% | code present (53) | Check an interrupted old app download and duplicate legacy filenames in two tabs. Cloud storage is simulated in this browser. |
 
 ## Prompt 12 · stages 271–276
 
@@ -135,9 +135,9 @@ No new asks. Work recorded for it: the pass for stages 232–236.
 | The character walks to the car door to get in and out | 284 Doors and appearance 80% | 80% | — | Bound the intermittent pickup and test both obstructed doors, bulky hair and the lowest roof. |
 | Mosaic for unclothed actions improved | 285 Privacy 85% | 85% | — | Compare close mirror views, seated poses and rotated fixtures on every body frame. |
 | Character model changing before entering a ride fixed | 284 Doors and appearance 80% | 80% | — | Bound the intermittent pickup and test both obstructed doors, bulky hair and the lowest roof. |
-| Driver-mode clone (phone in the dashboard) | 287 Driver mode 80% | 80% | code present (6) | Check phone loss, charging and reconnection while guidance is active. Arrival times remain estimates. |
+| Driver-mode clone (phone in the dashboard) | 287 Driver mode 80% | 80% | code present (3) | Check phone loss, charging and reconnection while guidance is active. Arrival times remain estimates. |
 | Road line, markers and waypoint overlay back as settings, off by default | 286 GPS 85% | 85% | — | Check ramps, parallel roads and walking the final stretch from a parking bay. |
-| Fire, fire department, emergency contacts and jobs | 288 Station 4 80%, 289 Response 70% | 70% | code present (9) | The paid watch covers station decisions, not operating a live engine. Exercise missed shifts and interrupted handoffs. |
+| Fire, fire department, emergency contacts and jobs | 288 Station 4 80%, 289 Response 70% | 70% | code present (11) | The paid watch covers station decisions, not operating a live engine. Exercise missed shifts and interrupted handoffs. |
 | Damage and destruction of things in the world | 290 Damage 70% | 70% | — | Compare opposite impact normals on two moving cars, saved side damage and overlap with the existing tow service. Structural collapse is not modeled. |
 
 ## Prompt 14 · stages 277–321
@@ -145,7 +145,7 @@ No new asks. Work recorded for it: the pass for stages 232–236.
 | Asked | Stages (latest estimate in the log) | Lowest | In the build | What the log still lists as open |
 | --- | --- | ---: | --- | --- |
 | Reminders and alarms, recurring or not, like the real apps | 291 Reminders & Tasks 90%, 292 Clock 85%, 306 Calendar → Clock 85%, 307 Recurrence 80% | 80% | — | Recheck upcoming alerts across household swaps and changed shifts (272b). |
-| Cloud storage plans, pricing and limits like the real ones | 293 Storage plans 85%, 277 Cloud drives 90% | 85% | code present (20) | Exercise failed renewal with an over-limit drive across two tabs. Storage is browser-local. |
+| Cloud storage plans, pricing and limits like the real ones | 293 Storage plans 85%, 277 Cloud drives 90% | 85% | code present (34) | Exercise failed renewal with an over-limit drive across two tabs. Storage is browser-local. |
 | Live TV volume and dialogue controls | 294 Live TV 85% | 85% | — | Listen for level jumps across an ad, a news changeover and a return to Soundwave. |
 | Wheels and tyres; wheels that stopped turning | 295 Wheels & tires 80% | 80% | — | Check uneven wear under prolonged rain and repeated rotations. |
 | Police systems, traffic stops, road blocks | 296 Patrol 75%, 321 Police sight 80%, 338 Leaving a traffic stop (continued) 85%, 339 Foot pursuit and tackles 60%, 341 Alcohol, impairment and sobriety checks 70%, 342 Service vehicles (continued) 70% | 60% | — | Verify repeat offenses, crowded curbs and diverted traffic under several seeds. |

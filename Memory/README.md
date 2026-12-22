@@ -4,6 +4,26 @@ This folder is the project's memory: what the game is meant to be, what the owne
 
 **You do not need to read the log.** Read `HANDOFF.md`, then only what your task needs.
 
+**[VERIFIED 2026-12-19] Build 16.** Stages 408–413: continuous live sports, spectator seats, venue signs and staff. `PLAN.md` starts with 414. The missing 400–407 work is not included.
+
+**[VERIFIED 2026-12-19] Build 14.** Stages 393–399: City Hall, city.state, service maps, reports and device charging. `HANDOFF.md` gives play paths and `PLAN.md` the exact battery regression to resume at 400.
+
+**[VERIFIED 2026-12-19] Build 13.** Stages 387–392: map and saves, driver projection, growing produce, upstairs and garage fittings. See `HANDOFF.md` for checks and `PLAN.md` for the cutoff.
+
+**[VERIFIED 2026-12-19] Build 12.** Stages 380–386: room fixtures, visitors, movement, dispatch, collisions and sports. Start with `HANDOFF.md`; `PLAN.md` has the unshipped map survey and next test at 387.
+
+**[VERIFIED 2026-12-19] Build 11.** Cloud, file sharing and device setup: see `HANDOFF.md` → 375–379. The next free stage is 380; `PLAN.md` has the interrupted handoff test.
+
+**[VERIFIED 2026-12-19] Build 10.** Debug, utility districts, sanitation and freight: see `HANDOFF.md` → 371–374. The next free stage is 375. Follow `PLAN.md` for the driver minimap baseline and outstanding geography work.
+
+**[VERIFIED 2026-12-19] Build 9.** Health, sports, street fixtures and desktop power: `HANDOFF.md` → 367–370. Build & Buy work remains open under 371 and 372 in `PLAN.md`.
+
+**[VERIFIED 2026-12-19] Build 8.** Maps, Books, storefronts and local errands are at the top of `HANDOFF.md`. Follow 366b in `PLAN.md` for the first remaining test. Prior entries below retain their original scope.
+
+**[VERIFIED 2026-12-19] Build 7.** The current paths and regression evidence are at the top of `HANDOFF.md`. For the partial street test see 356b in `PLAN.md` and the 355–360 log entry. The indexing commands in the build 6 note still apply.
+
+**[VERIFIED 2026-12-19] Build 6 navigation.** The top of `HANDOFF.md` pairs each new request area with its in-game route and test. The first 349–354 table in `log/stages-299-onward.md` separates checked behavior and untested scenarios. Prior handoff text follows the current one intact. Historical records retain their original dates; follow build number and pass order rather than sorting by date. For this checkout run `npm run memory` **and then** `python3 -B Memory/tools/requests.py`: the index command here generates four indexes, not the older 82-ask ledger. `PROMPTS.md` is the original wording, not a completion claim.
+
 ## What to read, by purpose
 
 | You want to… | Read | Length |

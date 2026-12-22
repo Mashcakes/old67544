@@ -1,0 +1,44 @@
+#panel.debug-tools.console371{width:min(956px,96vw);background:#121821;border:1px solid #435160;--ch371:#ffb17a;color:#f4f6f8;--muted:#adbdce;--gold:#ffba89}
+#panel.console371 .head,#panel.console371 .foot{background:#171e29;border-color:#ffffff16;z-index:3}
+#panel.console371 .head h1{font-size:25px}
+#panel.console371 .head p{color:#b8c6d6}
+#panel.console371 .content{padding:0}
+#panel.console371 .split371{display:grid;grid-template-columns:206px minmax(0,1fr);isolation:isolate}
+#panel.console371 aside{min-width:0;background:#151d28;border-right:1px solid #ffffff10;padding:13px 9px 14px;position:sticky;top:81px;align-self:start}
+#panel.console371 aside nav{display:flex;flex-direction:column;gap:2px;max-height:calc(94dvh - 222px);min-height:130px;overflow:auto;scrollbar-color:#606b7c transparent;scrollbar-width:thin;position:relative}
+#panel.console371 .seek371{display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:10px;border:1px solid #a5bfd32e;background:#0d131b;color:#9dabbb;margin:0 1px 10px}
+#panel.console371 .seek371:focus-within{border-color:var(--ch371)}
+#panel.console371 .seek371 input{background:none;border:0;color:white;font-size:13px;padding:11px 1px;min-width:0;width:100%;outline:none}
+#panel.console371 .seek371 input::placeholder{color:#a5b3c5}
+#panel.console371 aside nav button,#panel.console371 .return371{background:transparent;border:1px solid transparent;min-height:35px;display:flex;align-items:center;gap:11px;text-align:left;color:#cbd5e3;font-weight:575;font-size:13px;border-radius:8px;padding:8px 9px}
+#panel.console371 aside nav button svg:last-child{margin-left:auto;opacity:0}
+#panel.console371 aside nav button:is(:hover,:focus-visible){background:#ffffff0c;color:white}
+#panel.console371 aside nav button[aria-pressed=true]{background:#66382269;border-color:#f1a3734f;color:#ffb17a}
+#panel.console371 aside nav button[aria-pressed=true] svg:last-child{opacity:1}
+#panel.console371 [hidden],#panel.console371 .return371{display:none!important}
+#panel.console371 .main371{padding:21px 22px;min-width:0;min-height:min(64vh,545px)}
+#panel.console371 .main371>header{display:flex;align-items:center;gap:11px;margin:0 0 18px}
+#panel.console371 .mark371{border-radius:11px;display:grid;place-items:center;width:40px;height:40px;color:#ffb887;background:#503123}
+#panel.console371 .main371>header strong{font:750 20px/1.2 City,system-ui,sans-serif;letter-spacing:-.7px}
+#panel.console371 .main371>header small{display:block;font-size:12px;margin-top:2px;color:var(--muted)}
+#panel.console371 .main371>header button{margin-left:auto;color:#83e4c5;background:#173332;border:1px solid #31514f;border-radius:16px;font-size:11px;font-weight:690;padding:6px 9px;white-space:nowrap}
+#panel.console371 .main371>.field{margin-bottom:12px}
+#panel.console371 .group371,#panel.console371 .debug-split .box{background:#1c2431;border:1px solid #35404d;border-radius:13px;padding:16px;margin:0 0 12px;min-width:0}
+#panel.console371 .group371 h3,#panel.console371 .debug-split h3{margin:0 0 10px;color:#d7e0ef;font-size:12px;letter-spacing:.09em}
+#panel.console371 .group371 p,#panel.console371 .hint371{font:470 12.5px/1.52 City,system-ui,sans-serif;color:#b7c5d6;margin:0 0 11px}
+#panel.console371 .group371>:last-child{margin-bottom:0}
+#panel.console371 .field,#panel.console371 select{min-width:0;max-width:100%;width:100%;text-overflow:ellipsis}
+#panel.console371 .editor-grid input{width:100%;min-width:0;background:#101722;border:1px solid #3b4757;border-radius:8px;font-weight:625;min-height:36px}
+#panel.console371 .editor-grid input:focus{outline:2px solid #ffac74;outline-offset:1px}
+#panel.console371 .field span,#panel.console371 .editor-grid span{color:#c1cedd;font-size:12px;line-height:1.27}
+#panel.console371 .editor-grid{grid-template-columns:repeat(auto-fit,minmax(127px,1fr))}
+#panel.console371 .actions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+#panel.console371 .actions .btn{min-height:34px}
+#panel.console371 .listrow{min-height:40px;font-size:13px}
+#panel.console371 .listrow input[type=checkbox]{appearance:none;width:33px;height:20px;padding:0;flex:none;border-radius:20px;cursor:pointer;border:none;background:#4b5869;transition:background .12s}
+#panel.console371 .listrow input[type=checkbox]::before{content:'';display:block;background:#f7f9ff;border-radius:50%;width:14px;height:14px;margin:3px;transition:transform .12s}
+#panel.console371 .listrow input:checked{background:#15876c}
+#panel.console371 .listrow input:checked::before{transform:translateX(13px)}
+#panel.console371 .foot small{max-width:47%;line-height:1.4}
+@media(min-width:761px){#panel.console371 .split371{min-height:min(850px,calc(94dvh - 154px))}#panel.console371 .debug-split{grid-template-columns:minmax(0,1.18fr) minmax(230px,1fr);gap:18px}#panel.console371 .editor-grid{grid-template-columns:repeat(auto-fit,minmax(min(127px,44%),1fr))}}
+@media(max-width:760px){#panel.console371 .split371{display:block}#panel.console371 aside{display:none}#panel.console371 .chooser371 aside{display:block;position:static;padding:13px 12px}#panel.console371 .chooser371 .main371{display:none}#panel.console371 .return371{display:flex!important;padding:5px 0;margin-bottom:9px;color:var(--ch371)}#panel.console371 aside nav{max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#panel.console371 aside nav button{min-height:44px;background:#222c39;gap:7px;padding:7px;font-size:12px}#panel.console371 aside nav button svg:last-child{display:none}#panel.console371 .main371{padding:9px 13px 14px}#panel.console371 .debug-split{display:block}#panel.console371 .main371>header{gap:8px;margin-bottom:13px}#panel.console371 .main371>header strong{font-size:17px}#panel.console371 .main371>header button{padding:4px 7px}#panel.console371 .mark371{width:34px;height:34px;flex-shrink:0}#panel.console371 .main371>header small{font-size:11px}#panel.console371 .group371{padding:12px}#panel.console371 .editor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#panel.console371 .foot{padding:10px 11px}#panel.console371 .foot small{display:none}#panel.console371 .foot>div{width:100%;justify-content:space-between;gap:4px}#panel.console371 .foot .btn{padding-inline:8px;font-size:12px}#panel.console371 .head h1{font-size:22px}#panel.console371 .head p{font-size:11px}#panel.console371 .head{padding:13px}#panel.console371 .cheat-quick{grid-template-columns:repeat(2,minmax(0,1fr))}#panel.console371 .cheat-quick button{padding:8px 7px;font-size:12px}}
