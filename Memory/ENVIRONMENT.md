@@ -2,7 +2,61 @@
 
 Commands and install steps are in the root `README.md`. This page is the map, the reasons, and the proof.
 
-## Active checkout · build 16
+## Active checkout · build 22
+
+**[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 22` · 435 numbered scripts in 1,640 edit files. No new dependencies. Folder 22 preserves build 21.
+
+| File | SHA-256 | Bytes |
+| --- | --- | ---: |
+| `palmera.html` | `5f1f165ef869d4f2090574f7b59d4518eae7a56afce95b479edb0c60c4a27808` | 6,465,670 |
+| `dist/out-on-parole.html` and `Latest Build (standalone)/Beta AE 0.1A 22.html` | `784478684f013d1b8ceafcbcc4fdbf5fb604bc9d587f149b44d13f20f97a39f5` | 21,506,923 |
+
+## Previous checkout · build 21
+
+**[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 21` · 424 numbered scripts in 1,619 edit files. No new dependencies. Folder 21 preserves build 20.
+
+| File | SHA-256 | Bytes |
+| --- | --- | ---: |
+| `palmera.html` | `ed9f5b9679c074a9d4868d3b626f65435e2d65b8d1ce48aa67ae022a8a70925a` | 6,435,884 |
+| `dist/out-on-parole.html` and `Latest Build (standalone)/Beta AE 0.1A 21.html` | `802d19db7394db737791e7d57c0786a4125d5477bf62637e4c871fd893a38b99` | 21,477,137 |
+
+## Previous checkout · build 20
+
+**[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 20` · 416 numbered scripts in 1,601 edit files. No new dependencies. Folder 20 preserves build 19.
+
+| File | SHA-256 | Bytes |
+| --- | --- | ---: |
+| `palmera.html` | `fc71943bf817f4cfc2e0f53aae460e7c2167ae8cd06cf4d986aaf75fc0725bba` | 6,401,729 |
+| `dist/out-on-parole.html` and `Latest Build (standalone)/Beta AE 0.1A 20.html` | `24fa5ecf8a2d8bf5a6828aa622a826b10724eb018ffa588e4e4b2e5ec0f18cec` | 21,442,982 |
+
+## Previous checkout · build 19
+
+**[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 19` · 406 numbered scripts in 1,577 edit files. No new dependencies. Folder 19 preserves build 18.
+
+| File | SHA-256 | Bytes |
+| --- | --- | ---: |
+| `palmera.html` | `4f9023176e7a0e053eb2f6f3d210c410cf666c0cee77d484463e5f07d42c3c68` | 6,340,344 |
+| `dist/out-on-parole.html` and `Latest Build (standalone)/Beta AE 0.1A 19.html` | `21cc36ec332c715dff1295af117b5b7df8b7a44243de575d0a2796c412246a9c` | 21,381,597 |
+
+## Previous checkout · build 18
+
+**[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 18` · 398 numbered scripts in 1,559 edit files. No new dependencies. Folder 18 preserves build 17.
+
+| File | SHA-256 | Bytes |
+| --- | --- | ---: |
+| `palmera.html` | `69de25810bd31c0bde945d98ed782af2095a3e8d440c3efb1fd2488810338fb6` | 6,307,191 |
+| `dist/out-on-parole.html` and `Latest Build (standalone)/Beta AE 0.1A 18.html` | `e35297b4a4b6a4627d27a98ad808947472f4e9f97d980686c840bd574e3b97fd` | 21,348,444 |
+
+## Previous checkout · build 17
+
+**[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 17` · 393 numbered scripts in 1,549 edit files. No new dependencies. Folder 17 preserves build 16.
+
+| File | SHA-256 | Bytes |
+| --- | --- | ---: |
+| `palmera.html` | `f417ad3d5e1d5b53a9c0176372c5eabe0cce447a7f17daa1d30b25444d90051b` | 6,295,158 |
+| `dist/out-on-parole.html` and `Latest Build (standalone)/Beta AE 0.1A 17.html` | `6d80005c1111d5036167a2478012ac643125e7e22950b4d7394b71e42cb65108` | 21,336,411 |
+
+## Previous checkout · build 16
 
 **[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 16` · 387 numbered scripts in 1,533 edit files. No new dependencies. Folder 16 preserves build 14. No build 15 files recovered.
 

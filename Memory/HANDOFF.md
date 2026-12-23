@@ -1,4 +1,79 @@
-# Handoff · Beta AE 0.1A 16 · 408–413
+# Handoff · Beta AE 0.1A 22 · 451–461
+
+**[VERIFIED 2026-12-19]** Build 21 is in archive folder 22. No new dependencies. See `log/release-22.md` for the checks and a failed resident trip.
+
+- **Camera roll → Photo sync:** an upload frees the phone slot on success. With no connection or no cloud space, the original stays on the phone. **Keep on phone** and **Remove download** change offline availability without deleting the original. The library is part of the game save.
+- **Vylo:** choose a rear seat before boarding. City cabs use the back seat. The boarding pose, seat view and phone camera share the passenger position. Seated hair now uses the detailed style at close range.
+- **Settings → Audio & voices → Tire noise:** lower rolling, spray and skid sounds without muting the engine. Foot contacts use the walking phase and footwear. Surf follows the coast; sink sounds follow the water flow.
+
+**[INFERRED]** 79% of these stages. **462 next:** reproduce the unfinished resident cab ride after reload. Player fare checks passed separately.
+
+---
+
+## Preserved handoff · Beta AE 0.1A 21 · 443–450
+
+**[VERIFIED 2026-12-19]** Build 20 is preserved in folder 21. The hosted and offline game still share the simulation, save keys and controls. No new dependencies. Test evidence and limitations: `log/release-21.md`.
+
+- **In play:** the HUD shows Hunger, Hydration, Energy, Hygiene, Bladder, Social, Fun, Comfort and Environment, plus Health, Stamina, Stress and equipped Armor. The values come from the current resident. High stress is bad; high hunger and bladder readings mean well fed and comfortable.
+- **Needs:** tap the heading to swap labels and compact icons. Tap or hover over an individual meter to read how the resident feels, without opening Life. Low needs change color, critical ones also get a striped track. On wider displays arrows mark recent changes. No extra needs timer or resource consumption.
+- **Settings → Play & HUD → Compact needs HUD** stores the display choice. **Controls → Shortcuts** offers an unassigned toggle. On a narrow room view, **City map** is next to the clock controls, leaving the furniture accessible.
+- The previous inspection follow-up was completed at **450**. At narrow widths the turntable now reserves space for its arrows.
+
+**[INFERRED]** 86% of this eight-stage pass. **451 next:** check the Fairmount Park nameplate and vehicle labels against the new instrument, starting at 390 × 844. See `PLAN.md`.
+
+---
+
+## Preserved handoff · Beta AE 0.1A 20 · 433–442
+
+**[VERIFIED 2026-12-19]** Folder 20 preserves build 19. The hosted game and offline `out-on-parole.html` share the same source. Controls, save slots and dependencies are unchanged. See `log/release-20.md` for tested scenarios and limits.
+
+- **Vehicles → Body & suspension:** rotate the actual model or choose a side. Inspect panels, lamps, mounts and tires. Stand by a parked owned vehicle to refit a section or align a mount. Body work does not fix a leaking tire. Tessa handles full collision service.
+- **Settings → Audio & voices:** Vehicles & roads controls the player's engine, tires, cabin and impacts. City & rooms controls passing traffic, local sirens, appliances and weather.
+- **Title → On patrol:** the Mercy receiving curb checks now cover two simultaneous crews and a cleared obstruction.
+
+**[INFERRED]** 81% for this bounded pass. **443 next:** verify narrow-screen inspection framing; see `PLAN.md`.
+
+---
+
+## Preserved handoff · Beta AE 0.1A 19 · 425–432
+
+**[VERIFIED 2026-12-19]** Continued the single available patrol test from build 18, preserved in archive folder 19. The same game still runs on the site and in `out-on-parole.html`. No new dependencies, save slots or controls. See `log/release-19.md` and `log/stages-299-onward.md`.
+
+- **Title → On patrol → eye:** follow the current unit. With speech bubbles enabled, the small radio display shows its area and action. Nothing forces a crash or a particular verdict.
+- **At an incident:** callers, patrols, evidence and passengers stay with their cases across camera changes. If a car fails, responders can hand over on foot. Intake and the later hearing are separate.
+- **Mercy EMS:** look for bystanders clearing space, a walk from a blocked curb, stretcher handling and the return trip. The title town is not a saved household.
+
+**[INFERRED]** 81% of this bounded pass. **433 next:** two crews at a blocked receiving curb; see `PLAN.md` for the comparison.
+
+---
+
+## Preserved handoff · Beta AE 0.1A 18 · 420–424
+
+**[VERIFIED 2026-12-19]** Continued build 17, archived in folder 18. The hosted game and `out-on-parole.html` still use one assembly. No new dependencies, controls or save slots. See `log/release-18.md` and `log/stages-299-onward.md`.
+
+- **Loop → Activity / Saved posts:** changing residents or withdrawing access now affects queued reactions, badges and previews. Messages resolves shared links against the current audience.
+- **Messages → Palmera 311:** open the reference to view the current request. Personal mail, specialist reminders and appointment history stay with the intended resident. **Calendar → Add event** offers household sharing; other members can read it but not edit it. Family reminders are shared.
+- **Sit here before a game:** missed throws fall and roll. Look for sideline retrievals and returns on the court and soccer pitch. An absent receiver cannot take the ball away during a broadcast.
+- **Title → On patrol:** active calls continue through sports cuts. Witnesses, units and custody trips are assigned by incident, not by camera. The title town is separate from saved households.
+
+**[INFERRED]** About 85% of this bounded pass. Next free stage **425**: verify replacement patrol under contention, as described in `PLAN.md`.
+
+---
+
+## Preserved handoff · Beta AE 0.1A 17 · 414–419
+
+**[VERIFIED 2026-12-19]** The hosted game and `out-on-parole.html` still share `palmera.html`. Build 16 is preserved in folder 17. No new dependencies. See `log/release-17.md` and `log/stages-299-onward.md` for checks and limits.
+
+- **Loop → City buzz** shows event posts with their sources. Use Search, Profile → Privacy, Saved posts, Activity or the composer. Replies and visibility depend on the resident and post. A private outing requires trust with both participants.
+- **Phone store → Blockline**, desktop Applications or **Internet → Blockline** opens district conversations. Check Prices for current specials and tap a shop for its map. These are local simulated accounts, not connected to an external service.
+- **Liberty Ballpark → Sit here** before play to follow loose pickup balls. During a game, watch the handoff into the next possession. The same sequence plays in GameDay and title feeds.
+- **Title → On patrol** can follow actual dispatches. A witness call, investigation, transport and hearing are separate. No incident is guaranteed or forced to play on camera.
+
+**[INFERRED]** About 80% of these six stages. Next free edit **420**, cross-household privacy regression in `PLAN.md`.
+
+---
+
+## Preserved handoff · Beta AE 0.1A 16 · 408–413
 
 **[VERIFIED 2026-12-19]** The restored source ended at 399. Archive folder 16 holds build 14, not the rolled-back work numbered 400–407. The current public file is still `out-on-parole.html`. See `log/stages-299-onward.md` for test results and limits.
 

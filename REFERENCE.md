@@ -8,19 +8,19 @@ The hosted version and `out-on-parole.html` use the same `palmera.html` simulati
 
 ## What is in this folder
 
-**[VERIFIED 2026-12-19] Version Beta AE 0.1A 16** · stages 408–413. Live sports timing, benches, bleachers, seat cameras and event staff. See `Memory/HANDOFF.md`, `Memory/PLAN.md`, `Memory/log/stages-299-onward.md` and `Memory/PROMPTS.md`. Folders 7–16 preserve builds 5–14. Edits 344–348 and 400–407 are reserved. Next: 414.
+**[VERIFIED 2026-12-19] Version Beta AE 0.1A 22** · stages 451–461. Photo uploads release device slots, cab bookings use the back seat, and tire noise has a separate control. See `Memory/HANDOFF.md`, `Memory/PLAN.md`, `Memory/log/release-22.md`, `Memory/log/stages-299-onward.md` and `Memory/PROMPTS.md`. Folders 7–22 preserve builds 5–14 and 16–21. Edits 344–348 and 400–407 stay reserved. **[INFERRED]** 79% of this pass, not of the whole game. Next: 462, trace the resident cab that did not finish after reload.
 
 | Part | Where |
 | --- | --- |
-| Loose files: numbered edits and their parts | `edits/` (1,533 files including 387 numbered scripts) |
-| The assembled, unmerged HTML of the current build | `palmera.html` (6,204,878 bytes) |
+| Loose files: numbered edits and their parts | `edits/` (1,640 files including 435 numbered scripts) |
+| The assembled, unmerged HTML of the current build | `palmera.html` (6,465,670 bytes) |
 | Assets that get merged into the standalone | `public/` |
 | Build scripts | `scripts/assemble.py`, `scripts/portable.mjs`, `edits/assemble.py` |
 | Hosted page and tool configuration | `src/`, `index.html`, `package.json`, `package-lock.json`, `vite.config.ts`, `tsconfig*.json`, `eslint.config.js`, `vercel.json` |
 | Build output | `dist/` (written by `npm run build`; its `out-on-parole.html` is the standalone) |
 | All of this as one download | in the game: debug menu, Project (made by `scripts/project-zip.mjs`) |
 | All of this, browsable in the preview window | the page at `/workspace/` (made by `scripts/workspace-browser.mjs`) |
-| The compiled standalone HTML of the same build | `Latest Build (standalone)/Beta AE 0.1A 16.html` (21,246,131 bytes) |
+| The compiled standalone HTML of the same build | `Latest Build (standalone)/Beta AE 0.1A 22.html` (21,506,923 bytes) |
 | The original HTML the edits are applied to | `Older Builds/pre build 0.1a/1797255460527_aml1ovxpi.html`. An old build; it stays there, not in this folder |
 | Every file above with its size and SHA-256 | `ENVIRONMENT-MANIFEST.tsv` |
 

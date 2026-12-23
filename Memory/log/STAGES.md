@@ -6,120 +6,168 @@ One row per time a stage appears in a pass table. A stage can appear twice when 
 
 | Stage | Title | Est. as recorded | Logged in |
 | ---: | --- | --- | --- |
-| 413 | Open seating | 80% | [stages-299-onward.md:8](stages-299-onward.md) |
-| 412 | Gates and signs | 80% | [stages-299-onward.md:8](stages-299-onward.md) |
-| 411 | Guest services and security | 75% | [stages-299-onward.md:8](stages-299-onward.md) |
-| 410 | View from the row | 90% | [stages-299-onward.md:8](stages-299-onward.md) |
-| 409 | Aisles and spectator access | 90% | [stages-299-onward.md:8](stages-299-onward.md) |
-| 408 | Live clock | 95% | [stages-299-onward.md:8](stages-299-onward.md) |
-| 399 | (title not recorded) | 70% | [stages-299-onward.md:23](stages-299-onward.md) |
-| 398 | (title not recorded) | 80% | [stages-299-onward.md:23](stages-299-onward.md) |
-| 397 | (title not recorded) | 90% | [stages-299-onward.md:23](stages-299-onward.md) |
-| 396 | (title not recorded) | 80% | [stages-299-onward.md:23](stages-299-onward.md) |
-| 395 | (title not recorded) | 75% | [stages-299-onward.md:23](stages-299-onward.md) |
-| 394 | (title not recorded) | 80% | [stages-299-onward.md:23](stages-299-onward.md) |
-| 393 | (title not recorded) | 85% | [stages-299-onward.md:23](stages-299-onward.md) |
-| 392 | Garage | 70% | [stages-299-onward.md:37](stages-299-onward.md) |
-| 391 | Upstairs | 85% | [stages-299-onward.md:37](stages-299-onward.md) |
-| 390 | Growers | 75% | [stages-299-onward.md:37](stages-299-onward.md) |
-| 389 | Driver projection | 90% | [stages-299-onward.md:37](stages-299-onward.md) |
-| 388 | Corridors | 75% | [stages-299-onward.md:37](stages-299-onward.md) |
-| 387 | Save survey | 85% | [stages-299-onward.md:37](stages-299-onward.md) |
-| 387 | Map scale baseline only | 0% | [stages-299-onward.md:52](stages-299-onward.md) |
-| 386 | Teams and introductions | 55% | [stages-299-onward.md:52](stages-299-onward.md) |
-| 385 | Impacts | 65% | [stages-299-onward.md:52](stages-299-onward.md) |
-| 384 | Patrol | 70% | [stages-299-onward.md:52](stages-299-onward.md) |
-| 383 | Movement | 65% | [stages-299-onward.md:52](stages-299-onward.md) |
-| 382 | Nightlife | 75% | [stages-299-onward.md:52](stages-299-onward.md) |
-| 381 | Restrooms | 75% | [stages-299-onward.md:52](stages-299-onward.md) |
-| 380 | Placement | 75% | [stages-299-onward.md:52](stages-299-onward.md) |
-| 379 | Tech counter | 75% | [stages-299-onward.md:69](stages-299-onward.md) |
-| 378 | Photos and notes | 80% | [stages-299-onward.md:69](stages-299-onward.md) |
-| 377 | Drive and storage plans | 85% | [stages-299-onward.md:69](stages-299-onward.md) |
-| 376 | Native account apps | 90% | [stages-299-onward.md:69](stages-299-onward.md) |
-| 375 | Platform backups | 95% | [stages-299-onward.md:69](stages-299-onward.md) |
-| 374 | Freight and prices | 75% | [stages-299-onward.md:83](stages-299-onward.md) |
-| 373 | Sanitation | 80% | [stages-299-onward.md:83](stages-299-onward.md) |
-| 372 | Utility districts | 80% | [stages-299-onward.md:83](stages-299-onward.md) |
-| 371 | Debug directory | 75% | [stages-299-onward.md:83](stages-299-onward.md) |
-| 370 | Street geometry and desktop power | 86% | [stages-299-onward.md:96](stages-299-onward.md) |
-| 369 | GameDay and careers | 85% | [stages-299-onward.md:96](stages-299-onward.md) |
-| 368 | Ball and player motion | 80% | [stages-299-onward.md:96](stages-299-onward.md) |
-| 367 | Mercy Health | 85% | [stages-299-onward.md:96](stages-299-onward.md) |
-| 366 | Errands and receiving | 76% | [stages-299-onward.md:111](stages-299-onward.md) |
-| 365 | Storefronts and merchandise | 88% | [stages-299-onward.md:111](stages-299-onward.md) |
-| 364 | Leafline reading experience | 86% | [stages-299-onward.md:111](stages-299-onward.md) |
-| 363 | Weekly editions and circulation | 84% | [stages-299-onward.md:111](stages-299-onward.md) |
-| 362 | Directions and handoff | 82% | [stages-299-onward.md:111](stages-299-onward.md) |
-| 361 | Maps on handsets and computers | 88% | [stages-299-onward.md:111](stages-299-onward.md) |
-| 360 | Agreements | 76% | [stages-299-onward.md:126](stages-299-onward.md) |
-| 359 | Insurance on devices | 84% | [stages-299-onward.md:126](stages-299-onward.md) |
-| 358 | Harbor Mutual | 85% | [stages-299-onward.md:126](stages-299-onward.md) |
-| 357 | Branches and grocery economy | 85% | [stages-299-onward.md:126](stages-299-onward.md) |
-| 356 | QuickCart driver | 72% | [stages-299-onward.md:126](stages-299-onward.md) |
-| 355 | Walking and crossings | 78% | [stages-299-onward.md:126](stages-299-onward.md) |
-| 354 | Saved and property map layers | 83% | [stages-299-onward.md:143](stages-299-onward.md) |
-| 353 | Properties on phone and computer | 85% | [stages-299-onward.md:143](stages-299-onward.md) |
-| 352 | Operating a counter | 80% | [stages-299-onward.md:143](stages-299-onward.md) |
-| 351 | Vylo partners | 80% | [stages-299-onward.md:143](stages-299-onward.md) |
-| 350 | Neighborhood jobs | 82% | [stages-299-onward.md:143](stages-299-onward.md) |
-| 349 | Base model and private change | 82% | [stages-299-onward.md:143](stages-299-onward.md) |
-| 347 | Furniture and appliances | 0% | [stages-299-onward.md:200](stages-299-onward.md) |
-| 346 | Locks, alarms, break-ins | 0% | [stages-299-onward.md:200](stages-299-onward.md) |
-| 345 | Vehicle damage, parts, mass | 0% | [stages-299-onward.md:200](stages-299-onward.md) |
-| 344 | More crimes, drugs and dangers | 0% | [stages-299-onward.md:200](stages-299-onward.md) |
-| 343 | Project download | 85% | [stages-299-onward.md:162](stages-299-onward.md) |
-| 343 | Wanted level, warrants, investigations, dispatch | 0% | [stages-299-onward.md:200](stages-299-onward.md) |
-| 342 | Service vehicles (continued) | 70% | [stages-299-onward.md:162](stages-299-onward.md) |
-| 342 | Service vehicles | 55% | [stages-299-onward.md:176](stages-299-onward.md) |
-| 342 | Service vehicles | 0% | [stages-299-onward.md:188](stages-299-onward.md) |
-| 342 | Service vehicles | 0% | [stages-299-onward.md:200](stages-299-onward.md) |
-| 341 | Alcohol, impairment and sobriety checks | 70% | [stages-299-onward.md:188](stages-299-onward.md) |
-| 341 | Sobriety checks and DUI | 0% | [stages-299-onward.md:200](stages-299-onward.md) |
-| 340 | Buses and light rides (note) | 65% | [stages-299-onward.md:162](stages-299-onward.md) |
-| 340 | Buses and light rides | 65% | [stages-299-onward.md:200](stages-299-onward.md) |
-| 339 | Foot pursuit and tackles | 60% | [stages-299-onward.md:200](stages-299-onward.md) |
-| 338 | Leaving a traffic stop (continued) | 85% | [stages-299-onward.md:188](stages-299-onward.md) |
-| 338 | Leaving a traffic stop | 80% | [stages-299-onward.md:200](stages-299-onward.md) |
-| 337 | Version label | 100% | [stages-299-onward.md:200](stages-299-onward.md) |
-| 336 | (title not recorded) | not recorded | [stages-299-onward.md:220](stages-299-onward.md) |
-| 335 | (title not recorded) | not recorded | [stages-299-onward.md:220](stages-299-onward.md) |
-| 334 | (title not recorded) | not recorded | [stages-299-onward.md:220](stages-299-onward.md) |
-| 333 | Shared use | 70% | [stages-299-onward.md:237](stages-299-onward.md) |
-| 332 | Controls | 80% | [stages-299-onward.md:237](stages-299-onward.md) |
-| 331 | Water | 80% | [stages-299-onward.md:237](stages-299-onward.md) |
-| 330 | Fixtures | 80% | [stages-299-onward.md:237](stages-299-onward.md) |
-| 329 | Layouts | 85% | [stages-299-onward.md:237](stages-299-onward.md) |
-| 328 | Camera privacy | 85% | [stages-299-onward.md:237](stages-299-onward.md) |
-| 327 | Meetups | 65% | [stages-299-onward.md:252](stages-299-onward.md) |
-| 326 | Inland boundary | 80% | [stages-299-onward.md:252](stages-299-onward.md) |
-| 325 | Bay response | 85% | [stages-299-onward.md:252](stages-299-onward.md) |
-| 324 | Coastal shelf | 85% | [stages-299-onward.md:252](stages-299-onward.md) |
-| 323 | Object routines | 70% | [stages-299-onward.md:252](stages-299-onward.md) |
-| 322 | Resident belongings | 75% | [stages-299-onward.md:252](stages-299-onward.md) |
-| 321 | Police sight | 80% | [stages-299-onward.md:252](stages-299-onward.md) |
-| 320 | Outpatient care / 319b | 80% | [stages-299-onward.md:252](stages-299-onward.md) |
-| 319 | Care records | 65% | [stages-299-onward.md:269](stages-299-onward.md) |
-| 318 | Reminders / Tasks | 80% | [stages-299-onward.md:269](stages-299-onward.md) |
-| 317 | Calendar | 85% | [stages-299-onward.md:269](stages-299-onward.md) |
-| 316 | EMS | 85% | [stages-299-onward.md:269](stages-299-onward.md) |
-| 315 | Furniture and devices | 80% | [stages-299-onward.md:269](stages-299-onward.md) |
-| 314 | Indoor movement | 80% | [stages-299-onward.md:269](stages-299-onward.md) |
-| 313 | Driver focus | 85% | [stages-299-onward.md:269](stages-299-onward.md) |
-| 312 | City limits / 311b | 80% | [stages-299-onward.md:269](stages-299-onward.md) |
-| 311 | Maps | 70% | [stages-299-onward.md:286](stages-299-onward.md) |
-| 310 | Geography | 80% | [stages-299-onward.md:286](stages-299-onward.md) |
-| 309 | Streets | 85% | [stages-299-onward.md:286](stages-299-onward.md) |
-| 308 | Planner | 80% | [stages-299-onward.md:286](stages-299-onward.md) |
-| 307 | Recurrence | 80% | [stages-299-onward.md:286](stages-299-onward.md) |
-| 306 | Calendar → Clock | 85% | [stages-299-onward.md:286](stages-299-onward.md) |
-| 305 | Messages | 45% | [stages-299-onward.md:301](stages-299-onward.md) |
-| 304 | Privacy | 80% | [stages-299-onward.md:301](stages-299-onward.md) |
-| 303 | Interior finishes | 85% | [stages-299-onward.md:301](stages-299-onward.md) |
-| 302 | Layouts | 85% | [stages-299-onward.md:301](stages-299-onward.md) |
-| 301 | Spare phones | 85% | [stages-299-onward.md:301](stages-299-onward.md) |
-| 300 | Workstations | 85% | [stages-299-onward.md:301](stages-299-onward.md) |
-| 299 | Quiet defaults | 95% | [stages-299-onward.md:301](stages-299-onward.md) |
+| 461 | Cabin sources | 75% | [stages-299-onward.md:8](stages-299-onward.md) |
+| 460 | Tire mix | 80% | [stages-299-onward.md:8](stages-299-onward.md) |
+| 459 | Water sources | 80% | [stages-299-onward.md:8](stages-299-onward.md) |
+| 458 | Foot contacts | 80% | [stages-299-onward.md:8](stages-299-onward.md) |
+| 457 | Curb wait | 50% | [stages-299-onward.md:8](stages-299-onward.md) |
+| 456 | Seated appearance | 70% | [stages-299-onward.md:8](stages-299-onward.md) |
+| 455 | Passenger view | 80% | [stages-299-onward.md:8](stages-299-onward.md) |
+| 454 | Back seats | 85% | [stages-299-onward.md:8](stages-299-onward.md) |
+| 453 | Photo library | 90% | [stages-299-onward.md:8](stages-299-onward.md) |
+| 452 | Photo slots | 95% | [stages-299-onward.md:8](stages-299-onward.md) |
+| 451 | World labels | 80% | [stages-299-onward.md:8](stages-299-onward.md) |
+| 450 | Inspection framing | 90% | [stages-299-onward.md:28](stages-299-onward.md) |
+| 449 | Room tap clearance | 80% | [stages-299-onward.md:28](stages-299-onward.md) |
+| 448 | Room instruments | 90% | [stages-299-onward.md:28](stages-299-onward.md) |
+| 447 | Activity HUD | 80% | [stages-299-onward.md:28](stages-299-onward.md) |
+| 446 | Meter glance | 85% | [stages-299-onward.md:28](stages-299-onward.md) |
+| 445 | Display fit | 85% | [stages-299-onward.md:28](stages-299-onward.md) |
+| 444 | Need signals | 85% | [stages-299-onward.md:28](stages-299-onward.md) |
+| 443 | Live needs | 95% | [stages-299-onward.md:28](stages-299-onward.md) |
+| 442 | Room ambience | 70% | [stages-299-onward.md:45](stages-299-onward.md) |
+| 441 | Passing traffic | 80% | [stages-299-onward.md:45](stages-299-onward.md) |
+| 440 | Mechanical cues | 75% | [stages-299-onward.md:45](stages-299-onward.md) |
+| 439 | Vehicle audio | 80% | [stages-299-onward.md:45](stages-299-onward.md) |
+| 438 | Liners and tire contact | 85% | [stages-299-onward.md:45](stages-299-onward.md) |
+| 437 | Body & suspension | 85% | [stages-299-onward.md:45](stages-299-onward.md) |
+| 436 | Panel flex | 75% | [stages-299-onward.md:45](stages-299-onward.md) |
+| 435 | Impact location | 85% | [stages-299-onward.md:45](stages-299-onward.md) |
+| 434 | Wheel clearance | 90% | [stages-299-onward.md:45](stages-299-onward.md) |
+| 433 | Mercy receiving curb | 85% | [stages-299-onward.md:45](stages-299-onward.md) |
+| 432 | Crew handoff | 75% | [stages-299-onward.md:64](stages-299-onward.md) |
+| 431 | Ambulance access | 75% | [stages-299-onward.md:64](stages-299-onward.md) |
+| 430 | On patrol view | 85% | [stages-299-onward.md:64](stages-299-onward.md) |
+| 429 | Witness and care continuity | 80% | [stages-299-onward.md:64](stages-299-onward.md) |
+| 428 | Cruiser doors | 80% | [stages-299-onward.md:64](stages-299-onward.md) |
+| 427 | Central Station intake | 85% | [stages-299-onward.md:64](stages-299-onward.md) |
+| 426 | Custody relief | 80% | [stages-299-onward.md:64](stages-299-onward.md) |
+| 425 | Dispatch queue | 90% | [stages-299-onward.md:64](stages-299-onward.md) |
+| 424 | Addressed receipts | 85% | [stages-299-onward.md:81](stages-299-onward.md) |
+| 423 | On patrol | 85% | [stages-299-onward.md:81](stages-299-onward.md) |
+| 422 | Pickup handoff | 85% | [stages-299-onward.md:81](stages-299-onward.md) |
+| 421 | Personal lines | 85% | [stages-299-onward.md:81](stages-299-onward.md) |
+| 420 | Audience at delivery | 90% | [stages-299-onward.md:81](stages-299-onward.md) |
+| 419 | Blockline | 80% | [stages-299-onward.md:95](stages-299-onward.md) |
+| 418 | Loop | 85% | [stages-299-onward.md:95](stages-299-onward.md) |
+| 417 | Resident sources and audiences | 80% | [stages-299-onward.md:95](stages-299-onward.md) |
+| 416 | Title-town traffic | 80% | [stages-299-onward.md:95](stages-299-onward.md) |
+| 415 | Dead balls and restarts | 80% | [stages-299-onward.md:95](stages-299-onward.md) |
+| 414 | Pickup ball ownership | 85% | [stages-299-onward.md:95](stages-299-onward.md) |
+| 413 | Open seating | 80% | [stages-299-onward.md:110](stages-299-onward.md) |
+| 412 | Gates and signs | 80% | [stages-299-onward.md:110](stages-299-onward.md) |
+| 411 | Guest services and security | 75% | [stages-299-onward.md:110](stages-299-onward.md) |
+| 410 | View from the row | 90% | [stages-299-onward.md:110](stages-299-onward.md) |
+| 409 | Aisles and spectator access | 90% | [stages-299-onward.md:110](stages-299-onward.md) |
+| 408 | Live clock | 95% | [stages-299-onward.md:110](stages-299-onward.md) |
+| 399 | (title not recorded) | 70% | [stages-299-onward.md:125](stages-299-onward.md) |
+| 398 | (title not recorded) | 80% | [stages-299-onward.md:125](stages-299-onward.md) |
+| 397 | (title not recorded) | 90% | [stages-299-onward.md:125](stages-299-onward.md) |
+| 396 | (title not recorded) | 80% | [stages-299-onward.md:125](stages-299-onward.md) |
+| 395 | (title not recorded) | 75% | [stages-299-onward.md:125](stages-299-onward.md) |
+| 394 | (title not recorded) | 80% | [stages-299-onward.md:125](stages-299-onward.md) |
+| 393 | (title not recorded) | 85% | [stages-299-onward.md:125](stages-299-onward.md) |
+| 392 | Garage | 70% | [stages-299-onward.md:139](stages-299-onward.md) |
+| 391 | Upstairs | 85% | [stages-299-onward.md:139](stages-299-onward.md) |
+| 390 | Growers | 75% | [stages-299-onward.md:139](stages-299-onward.md) |
+| 389 | Driver projection | 90% | [stages-299-onward.md:139](stages-299-onward.md) |
+| 388 | Corridors | 75% | [stages-299-onward.md:139](stages-299-onward.md) |
+| 387 | Save survey | 85% | [stages-299-onward.md:139](stages-299-onward.md) |
+| 387 | Map scale baseline only | 0% | [stages-299-onward.md:154](stages-299-onward.md) |
+| 386 | Teams and introductions | 55% | [stages-299-onward.md:154](stages-299-onward.md) |
+| 385 | Impacts | 65% | [stages-299-onward.md:154](stages-299-onward.md) |
+| 384 | Patrol | 70% | [stages-299-onward.md:154](stages-299-onward.md) |
+| 383 | Movement | 65% | [stages-299-onward.md:154](stages-299-onward.md) |
+| 382 | Nightlife | 75% | [stages-299-onward.md:154](stages-299-onward.md) |
+| 381 | Restrooms | 75% | [stages-299-onward.md:154](stages-299-onward.md) |
+| 380 | Placement | 75% | [stages-299-onward.md:154](stages-299-onward.md) |
+| 379 | Tech counter | 75% | [stages-299-onward.md:171](stages-299-onward.md) |
+| 378 | Photos and notes | 80% | [stages-299-onward.md:171](stages-299-onward.md) |
+| 377 | Drive and storage plans | 85% | [stages-299-onward.md:171](stages-299-onward.md) |
+| 376 | Native account apps | 90% | [stages-299-onward.md:171](stages-299-onward.md) |
+| 375 | Platform backups | 95% | [stages-299-onward.md:171](stages-299-onward.md) |
+| 374 | Freight and prices | 75% | [stages-299-onward.md:185](stages-299-onward.md) |
+| 373 | Sanitation | 80% | [stages-299-onward.md:185](stages-299-onward.md) |
+| 372 | Utility districts | 80% | [stages-299-onward.md:185](stages-299-onward.md) |
+| 371 | Debug directory | 75% | [stages-299-onward.md:185](stages-299-onward.md) |
+| 370 | Street geometry and desktop power | 86% | [stages-299-onward.md:198](stages-299-onward.md) |
+| 369 | GameDay and careers | 85% | [stages-299-onward.md:198](stages-299-onward.md) |
+| 368 | Ball and player motion | 80% | [stages-299-onward.md:198](stages-299-onward.md) |
+| 367 | Mercy Health | 85% | [stages-299-onward.md:198](stages-299-onward.md) |
+| 366 | Errands and receiving | 76% | [stages-299-onward.md:213](stages-299-onward.md) |
+| 365 | Storefronts and merchandise | 88% | [stages-299-onward.md:213](stages-299-onward.md) |
+| 364 | Leafline reading experience | 86% | [stages-299-onward.md:213](stages-299-onward.md) |
+| 363 | Weekly editions and circulation | 84% | [stages-299-onward.md:213](stages-299-onward.md) |
+| 362 | Directions and handoff | 82% | [stages-299-onward.md:213](stages-299-onward.md) |
+| 361 | Maps on handsets and computers | 88% | [stages-299-onward.md:213](stages-299-onward.md) |
+| 360 | Agreements | 76% | [stages-299-onward.md:228](stages-299-onward.md) |
+| 359 | Insurance on devices | 84% | [stages-299-onward.md:228](stages-299-onward.md) |
+| 358 | Harbor Mutual | 85% | [stages-299-onward.md:228](stages-299-onward.md) |
+| 357 | Branches and grocery economy | 85% | [stages-299-onward.md:228](stages-299-onward.md) |
+| 356 | QuickCart driver | 72% | [stages-299-onward.md:228](stages-299-onward.md) |
+| 355 | Walking and crossings | 78% | [stages-299-onward.md:228](stages-299-onward.md) |
+| 354 | Saved and property map layers | 83% | [stages-299-onward.md:245](stages-299-onward.md) |
+| 353 | Properties on phone and computer | 85% | [stages-299-onward.md:245](stages-299-onward.md) |
+| 352 | Operating a counter | 80% | [stages-299-onward.md:245](stages-299-onward.md) |
+| 351 | Vylo partners | 80% | [stages-299-onward.md:245](stages-299-onward.md) |
+| 350 | Neighborhood jobs | 82% | [stages-299-onward.md:245](stages-299-onward.md) |
+| 349 | Base model and private change | 82% | [stages-299-onward.md:245](stages-299-onward.md) |
+| 347 | Furniture and appliances | 0% | [stages-299-onward.md:302](stages-299-onward.md) |
+| 346 | Locks, alarms, break-ins | 0% | [stages-299-onward.md:302](stages-299-onward.md) |
+| 345 | Vehicle damage, parts, mass | 0% | [stages-299-onward.md:302](stages-299-onward.md) |
+| 344 | More crimes, drugs and dangers | 0% | [stages-299-onward.md:302](stages-299-onward.md) |
+| 343 | Project download | 85% | [stages-299-onward.md:264](stages-299-onward.md) |
+| 343 | Wanted level, warrants, investigations, dispatch | 0% | [stages-299-onward.md:302](stages-299-onward.md) |
+| 342 | Service vehicles (continued) | 70% | [stages-299-onward.md:264](stages-299-onward.md) |
+| 342 | Service vehicles | 55% | [stages-299-onward.md:278](stages-299-onward.md) |
+| 342 | Service vehicles | 0% | [stages-299-onward.md:290](stages-299-onward.md) |
+| 342 | Service vehicles | 0% | [stages-299-onward.md:302](stages-299-onward.md) |
+| 341 | Alcohol, impairment and sobriety checks | 70% | [stages-299-onward.md:290](stages-299-onward.md) |
+| 341 | Sobriety checks and DUI | 0% | [stages-299-onward.md:302](stages-299-onward.md) |
+| 340 | Buses and light rides (note) | 65% | [stages-299-onward.md:264](stages-299-onward.md) |
+| 340 | Buses and light rides | 65% | [stages-299-onward.md:302](stages-299-onward.md) |
+| 339 | Foot pursuit and tackles | 60% | [stages-299-onward.md:302](stages-299-onward.md) |
+| 338 | Leaving a traffic stop (continued) | 85% | [stages-299-onward.md:290](stages-299-onward.md) |
+| 338 | Leaving a traffic stop | 80% | [stages-299-onward.md:302](stages-299-onward.md) |
+| 337 | Version label | 100% | [stages-299-onward.md:302](stages-299-onward.md) |
+| 336 | (title not recorded) | not recorded | [stages-299-onward.md:322](stages-299-onward.md) |
+| 335 | (title not recorded) | not recorded | [stages-299-onward.md:322](stages-299-onward.md) |
+| 334 | (title not recorded) | not recorded | [stages-299-onward.md:322](stages-299-onward.md) |
+| 333 | Shared use | 70% | [stages-299-onward.md:339](stages-299-onward.md) |
+| 332 | Controls | 80% | [stages-299-onward.md:339](stages-299-onward.md) |
+| 331 | Water | 80% | [stages-299-onward.md:339](stages-299-onward.md) |
+| 330 | Fixtures | 80% | [stages-299-onward.md:339](stages-299-onward.md) |
+| 329 | Layouts | 85% | [stages-299-onward.md:339](stages-299-onward.md) |
+| 328 | Camera privacy | 85% | [stages-299-onward.md:339](stages-299-onward.md) |
+| 327 | Meetups | 65% | [stages-299-onward.md:354](stages-299-onward.md) |
+| 326 | Inland boundary | 80% | [stages-299-onward.md:354](stages-299-onward.md) |
+| 325 | Bay response | 85% | [stages-299-onward.md:354](stages-299-onward.md) |
+| 324 | Coastal shelf | 85% | [stages-299-onward.md:354](stages-299-onward.md) |
+| 323 | Object routines | 70% | [stages-299-onward.md:354](stages-299-onward.md) |
+| 322 | Resident belongings | 75% | [stages-299-onward.md:354](stages-299-onward.md) |
+| 321 | Police sight | 80% | [stages-299-onward.md:354](stages-299-onward.md) |
+| 320 | Outpatient care / 319b | 80% | [stages-299-onward.md:354](stages-299-onward.md) |
+| 319 | Care records | 65% | [stages-299-onward.md:371](stages-299-onward.md) |
+| 318 | Reminders / Tasks | 80% | [stages-299-onward.md:371](stages-299-onward.md) |
+| 317 | Calendar | 85% | [stages-299-onward.md:371](stages-299-onward.md) |
+| 316 | EMS | 85% | [stages-299-onward.md:371](stages-299-onward.md) |
+| 315 | Furniture and devices | 80% | [stages-299-onward.md:371](stages-299-onward.md) |
+| 314 | Indoor movement | 80% | [stages-299-onward.md:371](stages-299-onward.md) |
+| 313 | Driver focus | 85% | [stages-299-onward.md:371](stages-299-onward.md) |
+| 312 | City limits / 311b | 80% | [stages-299-onward.md:371](stages-299-onward.md) |
+| 311 | Maps | 70% | [stages-299-onward.md:388](stages-299-onward.md) |
+| 310 | Geography | 80% | [stages-299-onward.md:388](stages-299-onward.md) |
+| 309 | Streets | 85% | [stages-299-onward.md:388](stages-299-onward.md) |
+| 308 | Planner | 80% | [stages-299-onward.md:388](stages-299-onward.md) |
+| 307 | Recurrence | 80% | [stages-299-onward.md:388](stages-299-onward.md) |
+| 306 | Calendar → Clock | 85% | [stages-299-onward.md:388](stages-299-onward.md) |
+| 305 | Messages | 45% | [stages-299-onward.md:403](stages-299-onward.md) |
+| 304 | Privacy | 80% | [stages-299-onward.md:403](stages-299-onward.md) |
+| 303 | Interior finishes | 85% | [stages-299-onward.md:403](stages-299-onward.md) |
+| 302 | Layouts | 85% | [stages-299-onward.md:403](stages-299-onward.md) |
+| 301 | Spare phones | 85% | [stages-299-onward.md:403](stages-299-onward.md) |
+| 300 | Workstations | 85% | [stages-299-onward.md:403](stages-299-onward.md) |
+| 299 | Quiet defaults | 95% | [stages-299-onward.md:403](stages-299-onward.md) |
 | 298 | Celebrations | 65% | [stages-254-298.md:8](stages-254-298.md) |
 | 297 | Holidays | 90% | [stages-254-298.md:8](stages-254-298.md) |
 | 296 | Patrol | 75% | [stages-254-298.md:8](stages-254-298.md) |

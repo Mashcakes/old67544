@@ -4,6 +4,30 @@ Why things are the way they are. Newest first. Add an entry whenever you choose 
 
 Each entry: **Decision** · **Why** · **Rejected** · **Evidence** · **Revisit if**.
 
+## Build 22 · separate local copies from hosted originals
+
+Count unsynced originals and explicit offline copies against the handset, and hosted photos against the account. Do not remove the image from the save to free a local slot: that would also break linked posts. A failed upload keeps its original. See `log/release-22.md` for partial transfers and reload checks. Revisit if storage moves outside the game save.
+
+## Build 21 · persistent needs instead of rotating warnings
+
+Keep every daily need visible in a fixed order, even in compact mode. The heading reports urgency without moving the bars. A rotating pair would still make the player wait to see other values; a second clock would drift from My Life. Changes use current resident data, with trend history reset on switches. `log/release-21.md` records the room interaction and layout checks. Revisit the placement if world labels lose their tap targets.
+
+## Build 20 · shared axle geometry and local damage
+
+Keep collision footprints stable for routes and older saves. Instead of shrinking wheels to hide clipping, use the swept steering envelope to cut the openings. Persist localized panel and mount damage, not transient springs or audio nodes. Use a limited number of audible traffic sources rather than one voice per moving vehicle. See `log/release-20.md` for the clearance and sound checks. Revisit if impact deformation must also alter the collision footprint.
+
+## Build 19 · follow the incident, not the camera
+
+**[VERIFIED 2026-12-19]** A camera change is not an officer arriving, a patient reaching Mercy or a hearing. The title town now uses a shared queue, real responders and a separate elapsed clock. A replacement continues the existing case. At an obstructed curb, require a reachable walk instead of advancing on timeout. `radioChecks425.py` covers two reports, two trips and two distinct outcomes. Revisit access when two crews need the same curb. Keep temporary scene objects out of saved households.
+
+## Build 18 · who owns a message
+
+**[VERIFIED 2026-12-19]** The current handset user is not necessarily the recipient when time advances. Keep reactions tied to a post and both people, and service messages tied to the case or patient's ID. Resolve links on use. A legacy ticket with a matching reference can be restored to its owner; an ambiguous personal notice on a multi-resident save remains unassigned, not broadcast to everyone. Public bulletins and explicitly shared events are different. See `cityChecks424.py`. Revisit if legacy imports acquire recipient metadata.
+
+## Build 17 · what a resident can know
+
+**[VERIFIED 2026-12-19]** A public report lets residents discuss what the paper reported, not claim they saw it. Use recorded observers for eyewitness copy, real results for score cards and attendees for show recaps. Recheck audiences on delivery and resolve reposts through the original ID rather than copying their contents. The title camera is not a witness; on-scene evidence can lead to a citation or booking, not an automatic conviction. See `cityChecks419.py` and the 414–419 log. Revisit if audience controls or the witness ledger change.
+
 ## Build 16 · spectator continuity
 
 **[VERIFIED 2026-12-19]** Derive street and seat play from the same fixture, not a separate replay on sitting down. Jogging must not switch to the accelerated city clock. Keep the physical save position in the aisle and the camera on the chosen row. Staff can guide spectators and report witnessed incidents but are not officers. Six-venue movement, pregame and seating probes are recorded in the 408–413 log. Recheck if travel clocks or venue footprints change.

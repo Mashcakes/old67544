@@ -1,0 +1,43 @@
+#hud #status .loc>span{overflow:hidden;text-overflow:ellipsis}
+#hud #status .loc>svg{flex:none}
+#hud #rate [data-cam]{display:flex;align-items:center;justify-content:center;gap:3px;line-height:1;padding-inline:4px}
+#hud #map448{display:none}
+@media(max-width:710px) and (orientation:portrait),(max-width:710px) and (min-height:556px){
+ #hud #rate{width:187px;gap:2px}
+ #hud #rate button{flex:1;min-width:0;padding-inline:1px}
+ #hud #rate [data-cam]{flex:1.58;padding-inline:1px}
+ #hud.room448:not(.linked389) #radar-wrap #radar-btn{position:fixed;top:108px;left:calc(var(--gap) + 194px);height:30px;width:clamp(88px,calc(100vw - 218px),116px);aspect-ratio:auto;border-radius:9px;border:1px solid #ffffff26;box-shadow:0 4px 19px #08041033;background:#131625eb}
+ #hud.room448 #map448{display:flex;align-items:center;justify-content:center;gap:6px;color:#e9edf5;font-weight:650;font-size:11px}
+ #hud.room448 #map448 svg{color:var(--orange)}
+ #hud.room448 #radar{display:none}
+ #hud.room448 #state443{margin-bottom:0}
+ #hud.room448 #quick+#helpbar{top:233px;padding-block:5px}
+}
+@media(max-width:710px) and (max-height:625px) and (orientation:portrait){
+ #hud.room448:not(.linked389) #radar-wrap #radar-btn{top:100px}
+ #hud.room448 #quick+#helpbar{top:224px}
+}
+@media(max-width:364px) and (orientation:portrait){
+ #hud #status{width:calc(100vw - 163px);max-width:164px}
+ #hud #status .clock{gap:4px}
+ #hud #status .loc{font-size:12px;gap:4px}
+ #hud #tr .loadout52{gap:4px}
+}
+/* Retain the same order as landscape for rooms with little free wall
+   above the furniture. Use real tap targets, not click-through meters. */
+@media(min-height:696px) and (max-height:931px) and (max-width:710px){
+ #hud.room448 #radar-wrap #state443 #gauges443{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto;grid-auto-flow:row;gap:6px 4px}
+ #hud.room448 #radar-wrap #state443 #gauges443 .level443{justify-items:center;grid-template-columns:minmax(0,1fr);gap:2px}
+ #hud.room448 #state443 #gauges443 .level443 svg,#hud.room448 #state443 #gauges443 .level443 .long443,#hud.room448 #state443 #gauges443 .level443 b:before{display:none}
+ #hud.room448 #state443 #gauges443 .level443 .short443{display:block;font-size:9.3px;letter-spacing:-.02em}
+ #hud.room448 #state443 #gauges443 .rail443{height:3px;width:100%}
+ #hud.room448 #radar-wrap.small443 #state443 #gauges443 .level443 svg{display:block;width:11px;height:11px}
+ #hud.room448 #radar-wrap.small443 #state443 #gauges443 .level443 .short443{display:none}
+ #hud.room448 #state443 #needs443{padding:0 5px 6px}
+ #hud.room448 #state443 #vitals{padding-block:5px}
+}
+@media(max-height:555px) and (orientation:landscape){
+ #hud #rate{gap:2px}
+ #hud #rate [data-cam]{gap:2px;font-size:9.5px;letter-spacing:-.04em}
+ #hud #rate [data-cam] svg{width:12px}
+}

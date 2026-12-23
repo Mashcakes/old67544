@@ -1,0 +1,22 @@
+#panel .storage453{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(108px,100%),1fr));padding:14px;gap:11px 17px;border-radius:15px;color:var(--ink305);background:var(--tile376);font-variant-numeric:tabular-nums}
+#panel .storage453>div{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:6px;font-size:12px}
+#panel .storage453>div>svg{color:var(--tint376,#81c6ff)}
+#panel .storage453>div:first-child>svg{color:#18ac7a}
+#panel .storage453>div>b{letter-spacing:-.02em;white-space:nowrap;font-weight:610}
+#panel .storage453>div>span{font-size:11px;white-space:nowrap}
+#panel .storage453>div>i{grid-column:1/-1;height:5px;border-radius:4px;background:#7d879735;overflow:hidden}
+#panel .storage453 em{display:block;height:100%;border-radius:4px;background:var(--tint376,#81c6ff)}
+#panel .storage453>div:first-child em{background:#18ac7a}
+#panel .storage453>div em.full453{background:#ec9243}
+#panel .storage453 footer{display:flex;grid-column:1/-1;justify-content:space-between;gap:4px;color:var(--mut376);font-size:11.5px;line-height:1.4;align-items:center}
+#panel .storage453 footer button{display:flex;justify-content:center;align-items:center;gap:4px;color:#ffb077;font-weight:650;font-size:12px;white-space:nowrap;min-height:32px;padding:4px}
+#panel .roll453,#panel .photo453{color:inherit;background:#ffffff0d;--mut376:#d0cfdb;margin:0 0 14px;gap:9px 13px;padding:12px;border:1px solid #ffffff12}
+#panel .photo453{border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#panel .photo453 span{display:flex;gap:5px;align-items:center;font-size:13px}
+#panel .photo453 small{color:var(--mut376);line-height:1.4;font-size:12px}
+#panel .photo453 button{color:#f7bf95}
+#panel .roll121 button{position:relative}
+#panel :is(.grid378,.gallery238,.roll121) .badge453{position:absolute;left:5px;top:5px;width:21px;height:21px;background:#111926b8;display:grid;place-items:center;border-radius:50%;color:white;pointer-events:none}
+#panel .suite376 .grid378 .badge453 svg{position:static;fill:none;filter:none}
+#panel .native238 .hint453{font-size:12px;display:block;margin:0 0 10px;color:inherit;opacity:.72}
+@media(max-width:370px){#panel .storage453{padding:10px;column-gap:10px}#panel .storage453>div{gap:4px;font-size:11px}#panel .storage453>div>svg{width:13px}}

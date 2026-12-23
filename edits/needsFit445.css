@@ -1,0 +1,184 @@
+/* Measure the instrument itself, not a presumed phone model. In the car
+   its width may be set by either phone OS, not the circular map. */
+@container readout443 (max-width:279px){
+ #hud #state443 :is(#needs443,#vitals){--size443:11px;--icon443:14px;--pad443:11px}
+ #hud #gauges443{gap:8px 14px}
+ #hud #size443{min-height:27px}
+ #hud #radar-wrap #vitals{padding-block:9px;gap:10px}
+ #hud #vitals .level443{gap:4px}
+ #hud #needs443{padding-bottom:11px}
+}
+@container readout443 (max-width:265px){
+ #hud #gauges443{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 13px}
+ #hud #gauges443 :is([data-need=room],[data-need=water]) .long443{display:none}
+ #hud #gauges443 :is([data-need=room],[data-need=water]) .short443{display:block}
+ #hud #sense443{font-size:10px}
+}
+@container readout443 (max-width:225px){
+ #hud #state443 :is(#needs443,#vitals){--size443:10.6px;--icon443:13px;--pad443:10px}
+ #hud #gauges443{gap:7px 11px}
+ #hud #gauges443 .level443{column-gap:3px}
+ #hud #gauges443 :is([data-need=comfort],[data-need=bladder],[data-need=hygiene]) .long443{display:none}
+ #hud #gauges443 :is([data-need=comfort],[data-need=bladder],[data-need=hygiene]) .short443{display:block}
+ #hud #vitals:has([data-need=armor]:not([hidden])) .level443{grid-template-columns:var(--icon443) minmax(0,1fr);gap:2px}
+ #hud #vitals:has([data-need=armor]:not([hidden])) .rail443{grid-area:2/1/3/-1;height:3px}
+ #hud #vitals:has([data-need=armor]:not([hidden])) b{grid-column:2}
+ #hud #size443{min-height:25px;gap:4px}
+ #hud #size443 b{font-size:9.5px}
+ #hud #gauges443 .level443 b:before{left:-7px}
+}
+@container readout443 (max-width:198px){
+ #hud #state443 :is(#needs443,#vitals){--pad443:8px;--size443:10.5px;--icon443:12px}
+ #hud #radar-wrap #vitals{padding-block:7px;gap:6px}
+ #hud #needs443{padding-bottom:9px}
+ #hud #gauges443{gap:7px 10px}
+ #hud #sense443{font-size:9.5px}
+ #hud #gauges443 .level443{grid-template-columns:minmax(0,1fr) auto;gap:2px}
+ #hud #gauges443 .level443>svg,#hud #gauges443 .level443 b:before{display:none}
+ #hud #gauges443 .rail443{height:3px}
+}
+@container readout443 (min-width:170px) and (max-width:198px){
+ #hud #gauges443 :is([data-need=comfort],[data-need=bladder],[data-need=hygiene]) .long443{display:block}
+ #hud #gauges443 :is([data-need=comfort],[data-need=bladder],[data-need=hygiene]) .short443{display:none}
+}
+@container readout443 (max-width:161px){
+ #hud #state443 :is(#needs443,#vitals){--pad443:6px;--size443:10px;--icon443:11px}
+ #hud #radar-wrap #vitals{gap:5px}
+ #hud #radar-wrap #vitals .level443 b{font-size:9.4px}
+ #hud #gauges443{gap:6px 8px}
+ #hud #size443 b{font-size:9px}
+ #hud #sense443{font-size:9px;letter-spacing:-.02em}
+}
+/* Compact mode never hides a value. No sorting or horizontal scrolling. */
+#hud #radar-wrap.small443 #gauges443{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto;grid-auto-flow:row;gap:9px 7px}
+#hud #radar-wrap.small443 #gauges443 .level443{grid-template-columns:auto auto;justify-content:space-between;align-content:start;gap:3px 1px}
+#hud #radar-wrap.small443 #gauges443 .level443 :is(.short443,.long443),#hud #radar-wrap.small443 .level443 b:before{display:none}
+#hud #radar-wrap.small443 #gauges443 .level443 svg{display:block}
+@container readout443 (max-width:283px){
+ #hud #radar-wrap.small443 #gauges443{gap:6px}
+ #hud #radar-wrap.small443 #gauges443 .level443{grid-template-columns:minmax(0,1fr);justify-items:center}
+ #hud #radar-wrap.small443 #gauges443 .rail443{width:100%;height:3px}
+}
+@container readout443 (max-width:181px){
+ #hud #radar-wrap.small443 #state443 #gauges443{column-gap:3px}
+ #hud #radar-wrap.small443 #state443 #needs443{padding-inline:5px}
+ #hud #radar-wrap.small443 #state443 #gauges443 b{font-size:9.5px;letter-spacing:-.025em}
+ #hud #radar-wrap.small443 #state443 #gauges443 b small{font-size:.74em}
+}
+/* Short desktops and tablets need space for the actual turn display, not
+   only the unpaired map. The stick always keeps its original clearance. */
+@media(min-width:711px) and (max-height:786px){
+ .touching #hud.linked389 #radar-wrap{--area389:87px;--top389:42px;--trip389:23px}
+ .touching #hud #state443{margin-top:6px}
+ .touching #hud #radar-wrap #vitals{padding-block:7px}
+ .touching #hud #size443{min-height:23px}
+ .touching #hud #gauges443{row-gap:5px}
+ .touching #hud #gauges443 .level443{row-gap:2px}
+}
+@media(min-width:711px) and (max-height:710px){
+ #hud.linked389 #radar-wrap{--area389:102px;--top389:46px;--trip389:22px}
+ #hud #state443{margin-top:6px}
+ #hud #gauges443{row-gap:6px}
+ #hud #radar-wrap #vitals{padding-block:8px}
+ #hud #size443{min-height:25px}
+}
+@media(min-width:711px) and (max-height:632px){
+ #hud:not(.linked389) #radar-btn{width:min(100%,140px)}
+ #hud.linked389 #radar-wrap{--area389:76px;--top389:40px;--trip389:21px}
+ #hud #radar-wrap #gauges443 .level443{row-gap:2px}
+ #hud #radar-wrap #vitals{padding-block:6px}
+ #hud #radar-wrap #needs443{padding-bottom:8px}
+}
+/* Portrait: put the readout above the map instead of across the player.
+   Guidance stays in the other column rather than on top of the vitals. */
+@media(max-width:710px) and (orientation:portrait),(max-width:710px) and (min-height:556px){
+ #hud #radar-wrap,.touching #hud #radar-wrap{bottom:auto;top:144px;width:96px;--wide443:clamp(148px,46vw,196px)}
+ #hud.linked389 #radar-wrap,.touching #hud.linked389 #radar-wrap{width:var(--wide443);top:144px}
+ #hud #state443{order:-1;margin:0 0 7px}
+ #hud #shortcuts .iconbtn{transition-property:background,color,filter,border-color}
+ #hud #quick{top:143px;bottom:auto;max-width:calc(56vw - 26px)}
+ #hud #quick+#helpbar,.touching #hud #quick+#helpbar{left:auto;right:var(--gap);transform:none;top:239px;width:min(43vw,195px);padding:7px 9px;line-height:1.3;font-size:10.5px}
+ #hud #quick:has(#speed:not([hidden]))+#helpbar,.touching #hud #quick:has(#speed:not([hidden]))+#helpbar{top:335px}
+ #hud #nav{bottom:var(--gap)}.touching #hud #nav{bottom:141px}
+ #hud #mood small,#hud #radio{display:none}
+}
+@media(max-width:355px) and (orientation:portrait){
+ #hud #shortcuts{gap:4px}#hud #shortcuts .iconbtn{width:33px;height:33px}
+ #hud #quick{max-width:45vw}
+}
+@media(max-width:710px) and (max-height:695px) and (orientation:portrait),(max-width:710px) and (min-height:556px) and (max-height:695px){
+ #hud #radar-wrap #radar-btn{width:80px}
+ #hud.linked389 #radar-wrap,.touching #hud.linked389 #radar-wrap{--area389:clamp(46px,calc(100dvh - 550px),70px);--top389:34px;--trip389:18px}
+ #hud.linked389 #radar-wrap #radar-btn{width:100%}
+ #hud #nav .prompt{min-height:27px;padding:4px 6px}
+ #hud #quick:has(#speed:not([hidden]))+#helpbar{visibility:hidden}
+}
+@media(max-width:710px) and (max-height:625px) and (orientation:portrait){
+ #hud #status{padding-block:6px}#hud #status .clock{margin:3px 0 4px}
+ #hud #rate{top:100px}
+ #hud #radar-wrap,.touching #hud #radar-wrap,#hud.linked389 #radar-wrap,.touching #hud.linked389 #radar-wrap{top:135px}
+ #hud #quick,#hud.linked389 #quick{top:135px}
+ #hud #state443{margin-bottom:5px}
+ #hud #nav .prompt{font-size:10px}
+}
+/* If the available height is very short, use two rows of five with the
+   same order as the desktop columns. Short labels remain the default. */
+@media(max-height:555px),(max-height:695px) and (max-width:710px),(max-height:695px) and (pointer:coarse){
+ #hud #radar-wrap #state443 #gauges443{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto;grid-auto-flow:row;gap:5px 4px}
+ #hud #radar-wrap #state443 #gauges443 .level443{justify-items:center;grid-template-columns:minmax(0,1fr);gap:1px}
+ #hud #state443 #gauges443 .level443 svg,#hud #state443 #gauges443 .level443 .long443,#hud #state443 #gauges443 .level443 b:before{display:none}
+ #hud #state443 #gauges443 .level443 .short443{display:block;font-size:9.3px;letter-spacing:-.02em}
+ #hud #state443 #gauges443 .rail443{height:3px;width:100%}
+ #hud #radar-wrap.small443 #state443 #gauges443 .level443 svg{display:block;width:11px;height:11px}
+ #hud #radar-wrap.small443 #state443 #gauges443 .level443 .short443{display:none}
+ #hud #state443 #size443{min-height:24px}
+ #hud #state443 #needs443{padding:0 6px 6px}
+ #hud #state443 #vitals{padding-block:6px}
+}
+@media(max-width:374px) and (max-height:695px) and (orientation:portrait){
+ #hud #radar-wrap #state443 #gauges443{column-gap:2px;row-gap:4px}
+ #hud #radar-wrap #state443 #needs443{padding:0 4px 5px}
+ #hud #state443 #gauges443 .level443 .short443{font-size:9px;letter-spacing:-.036em}
+ #hud #state443 #gauges443 .level443 b{font-size:9.2px;letter-spacing:-.025em}
+ #hud #radar-wrap.small443 #state443 #gauges443 .level443 svg{width:10px;height:10px}
+}
+@media(min-width:711px) and (max-height:695px){
+ .touching #hud.linked389 #radar-wrap{--area389:clamp(36px,calc(100dvh - 520px),94px);--top389:35px;--trip389:19px}
+ .touching #hud:not(.linked389) #radar-wrap #radar-btn{max-width:clamp(84px,calc(100dvh - 470px),116px)}
+ .touching #hud #vitals .level443{--icon443:12px;--size443:10px}
+}
+@media(max-height:555px) and (orientation:landscape){
+ #hud #status{padding-block:6px}#hud #status .clock{margin-bottom:5px}
+ #hud #radar-wrap,#hud.linked389 #radar-wrap,.touching #hud.linked389 #radar-wrap{filter:none;top:auto;bottom:var(--gap);--area389:68px;--top389:35px;--trip389:19px}
+ .touching #hud.linked389 #radar-wrap{left:125px;width:clamp(104px,calc(29vw - 133px),165px);--area389:59px;--top389:36px;--trip389:20px}
+ #hud #radar-wrap #state443{position:fixed;top:128px;left:var(--gap);width:180px;margin:0;border-radius:9px}
+ #hud #radar-wrap #vitals{padding:5px 7px;gap:7px}
+ #hud #radar-wrap #vitals .level443{grid-template-columns:11px minmax(0,1fr) auto;gap:2px;--icon443:11px}
+ #hud #radar-wrap #vitals .level443 b{grid-column:3;font-size:9.5px}
+ #hud #radar-wrap #vitals .level443 .rail443{grid-area:1/2/2/3;height:4px}
+ #hud #radar-wrap #size443{min-height:20px}
+ #hud #size443 b,#hud #sense443{font-size:9.5px}
+ #hud #quick+#helpbar,.touching #hud #quick:has(#speed:not([hidden]))+#helpbar{top:var(--gap);width:min(37vw,calc(100vw - 394px))}
+ .touching #hud #nav,#hud #nav{bottom:var(--gap)}
+ .touching #hud #nav{left:228px;transform:none;max-width:calc(100vw - 401px)}
+ .touching #hud.linked389 #nav{left:clamp(238px,29vw,298px)}
+ .touching #hud #nav .prompt{padding:4px 5px;gap:4px;min-height:29px;font-size:10px}
+ #hud #nav #prompts{gap:4px}
+}
+@media(max-width:710px) and (max-height:555px) and (orientation:landscape){
+ body:not(.touching) #hud #nav{width:calc(100vw - 395px)}
+ .touching #hud #nav{left:211px;width:calc(100vw - 379px);max-width:none}
+}
+@media(max-height:374px) and (orientation:landscape){
+ #hud #status{padding-block:4px}
+ #hud #status .clock{margin:2px 0 3px}
+ #hud #status .meter{margin-top:3px;height:4px}
+ #hud #rate{top:79px;padding-block:2px}
+ #hud #radar-wrap #state443{top:108px}
+ #hud #radar-wrap #state443 #gauges443{row-gap:3px}
+ #hud #radar-wrap #vitals{padding-block:3px}
+ #hud #radar-wrap #size443{min-height:18px}
+ #hud #radar-wrap #needs443{padding-bottom:4px}
+ #hud #radar-wrap,#hud.linked389 #radar-wrap,.touching #hud.linked389 #radar-wrap{--area389:45px;--top389:32px;--trip389:18px}
+ .touching #stick{bottom:max(11px,env(safe-area-inset-bottom))}
+}

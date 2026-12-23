@@ -2,6 +2,54 @@
 
 What to do next, in order. Update it at the end of every session. The full list of every next step ever written down is generated in `log/NEXT-STEPS.md`; this page is the short, current view.
 
+## Release cutoff · build 22 · 451–461
+
+**[VERIFIED 2026-12-19]** See `log/release-22.md` for the completed player cab, cloud photo, sound and label checks. **[INFERRED]** 79% of the eleven stages. The resident trip failed separately; it is not included among the passes.
+
+**462 first · resident cab after reload.** Run `python3 -B edits/passengerChecks.py --sweep`. In `local()` use seed 464432, Kai at Palmera Library and cab 2 bound for the studio. Compare identical intervals before and after `reload54()`. At the first divergent step record `guide71.at`, lane clearance, blocking vehicle or walker, coach time and the signal phase. Confirm physical arrival and a rear-door exit within 56 m, no remaining hire, one private fare and unchanged player funds. Do not bypass obstacles or treat a timeout as arrival.
+
+**Then:** compare the passenger's head and hair visually through the first moving frames on a slope; check same-family spare phones with offline copies after a reset; compare the tire mix on headphones and speakers in rain and at idle. Check the earlier HUD cases separately. Keep the existing stage reservations.
+
+## Release cutoff · build 21 · 443–450
+
+**[VERIFIED 2026-12-19]** The nine needs and all three Energy & health readings are on the ordinary HUD. Tested real changes from a snack, sink, bathroom, handwashing and sleep, plus household switching, touch, keyboard, navigation and the inspection follow-up. **[INFERRED]** 86% for this pass. See `log/release-21.md` for limits.
+
+**451 first · visible world labels.** Use `open_city(True)` in `edits/cityChecks349.py`, enable needs, body rhythms, tips and bubbles, then `visitAt(L.park);closeAll();frame54(0)`. At 390 × 844 compare the projected Fairmount Park label with `#state443` and the shortcut buttons. Repeat at 320 × 568, after tapping Needs, and at the starting Civic Center car. A label partly behind an instrument must not leave a disconnected clickable fragment. Check both the drawn label and its hit area; preserve the exit, active calls and GPS. Don't force a layout read per marker.
+
+**Follow-ups:** Try a long interrupted shift and a resident change while a warning is showing. Compare a full-screen match, broadcast and transit arrival with the first ordinary HUD frame afterward. Try large text and reduced motion on physical phones. Recheck the older coach, open-ride, sound, hospital, device and sports items separately, not as part of the HUD percentage.
+
+## Release cutoff · build 20 · 433–442
+
+**[VERIFIED 2026-12-19]** The two-crew Mercy check passed. `log/release-20.md` separates the vehicle and repair regressions from the direct audio measurements. **[INFERRED]** 81% for this scope, not a global score.
+
+**443 first · mobile inspection framing.** Use the `service()` fixture in `edits/chassisChecks438.py` at 375 × 812 and 320 × 568. Compare the visible studio bounds to the full front wheels, plate and both arrows through all four tabs and rotation, before and after repair. Check the Camara and taller Rescue 350. A fitting panel does not prove its canvas is uncropped.
+
+Then extend clearance tests to service bodies, coach and open rides; compare successive offset impacts and saved tire wear on grades. Repeat the mix checks with vehicle and city sliders isolated, multiple sirens and real headphone listening. Keep prior household, device, sport and responder checks open.
+
+## Release cutoff · build 19 · 425–432
+
+**[VERIFIED 2026-12-19]** The one-patrol test now covers two callers, failed dispatch, replacement officers, separate trips to Central and two case outcomes. Follow-up checks reached Mercy using two different approaches. See `log/release-19.md` for the distinction between automated checks and direct probes.
+
+**433 first · two crews at Mercy.** Reuse `reel_page()` in `edits/radioChecks425.py`. Start both calls, block the final curb before the first arrival, then compare On patrol and a basketball cut at 30 and 60 Hz. Measure vehicle and cot positions, pedestrian clearance, crew identity, chart arrival and one visit per patient. Remove the obstruction while one crew is still waiting. Verify a real route resumes, not a jump to intake.
+
+**Still open:** repeated relief failures, crowded station bays and the older pickup, device and household checks below. Reassess completion against each test before changing the estimate. Keep the reserved numbers unused.
+
+## Release cutoff · build 18 · 420–424
+
+**[VERIFIED 2026-12-19]** Completed the 420 audience regression, scoped city and personal notices, and checked missed specialist visits across residents. Checked sideline returns on the court and pitch, interrupted accelerated viewing at Westside, two concurrent title calls with separate patrols and a cut away during dispatch. See `log/release-18.md`.
+
+**425 first · one available patrol.** Reuse the controlled title collision in `edits/cityChecks419.py` on two streets. With one cruiser assigned, take it out of service before officer contact. Cut to basketball, free another cruiser, return to On patrol and follow each case. Check that the queued call does not borrow an occupied cruiser, caller or statement. No custody without contact or duplicate hearing after the cut.
+
+**Still open:** Pickup at obstructed corners, long plays and walking off at full time, expired posts on older devices, shared saves with missing recipient metadata, and the unrelated regressions below. Preserve the reserved stages.
+
+## Release cutoff · build 17 · 414–419
+
+**[VERIFIED 2026-12-19]** The Liberty missed-catch check from 414 now runs at 30/60 Hz in `edits/cityChecks419.py`. Loop, Blockline, sports restarts and title-town response are covered in `log/stages-299-onward.md`.
+
+**420 first · audience at delivery.** Queue a reply to a friends-only post with two playable residents. Switch active member, revoke the recipient's trust before delivery, then save and reload. Check for stale badges, text previews, public search results and access through a saved link. Compare a still-authorized reader on desktop and phone.
+
+**Still open:** Other pickup venues after accelerated watching, long plays and postgame departures, two overlapping title incidents, and the existing unrelated regressions below. The rolled-back stages remain reserved.
+
 ## Release cutoff · build 16 · spectator experience
 
 **[INFERRED]** 85% of 408–413. Stable movement timing, row selection, open benches, live viewing, signs and venue staff are in this pass. The archived build 14 is the prior recoverable baseline. Do not mark 400–407 complete; their requested scope is retained in `PROMPTS.md`.

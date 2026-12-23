@@ -10,6 +10,8 @@ Facts in that paragraph: the title and single-file form are **[VERIFIED 2026-12-
 
 ## The pillars
 
+**[INFERRED] Build 21 · everyday awareness.** A player should notice thirst, fatigue or discomfort while doing something else. Keep comparable readings in familiar positions and let the same meal, rest or conversation change the HUD and My Life. Use the menu for deeper explanations and choices, not to discover whether a basic need is low. See the owner's wording in `PROMPTS.md`.
+
 ### 1. A believable American city
 
 > Make the world feel more directly USA based.

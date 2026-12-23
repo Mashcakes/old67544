@@ -97,6 +97,7 @@ Feature-by-feature "preserve and check" lists (stages 22–53) are long; they li
 **[RECORDED]** as the shape of every pass in the log, and asked for again on 2026-12-21.
 
 - What was done, per stage, with an estimate that is "not whole-game completion".
+- Reassess estimates against the checks and unresolved cases every build. Build 19, `PROMPTS.md`: “don't always trust your own progress estimates and recalculate each with build.”
 - Exactly what was tested, and what was not.
 - What remains.
 - One exact next step, concrete enough to start from.

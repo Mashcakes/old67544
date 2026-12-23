@@ -2,7 +2,7 @@
 
 # Numbered edit scripts · in assembly order
 
-387 scripts. `edits/assemble.py` runs them in this order. “Slots” is how many different original-HTML line numbers the script addresses; “parts” is how many other files in `edits/` it pulls in with `part()`. The note is the script’s own first comment, if it has one.
+435 scripts. `edits/assemble.py` runs them in this order. “Slots” is how many different original-HTML line numbers the script addresses; “parts” is how many other files in `edits/` it pulls in with `part()`. The note is the script’s own first comment, if it has one.
 
 | # | Script | Bytes | Slots | Parts | First comment in the script |
 | ---: | --- | ---: | ---: | ---: | --- |
@@ -393,5 +393,53 @@
 | 411 | `411-stewards.py` | 1,875 | 5 | 1 | — |
 | 412 | `412-seat-access.py` | 1,122 | 5 | 1 | Build the wayfinding into the existing, static seating banks. No changes to the footprint, path grid, RNG sequence, or home/away crowd counts. |
 | 413 | `413-open-seats.py` | 2,305 | 13 | 1 | An open seat is a place to sit, not just a shortcut to a broadcast. Reuse the city's existing outdoor draw, court occupants and clock, and promote th… |
+| 414 | `414-park-balls.py` | 1,229 | 3 | 1 | Pick-up play must advance even when the camera looks into the stands. |
+| 415 | `415-restarts.py` | 3,524 | 1 | 1 | All timings are local to a recorded possession. Scrubbing a replay runs exactly the same restart as standing beside the field. No scoring RNG here. |
+| 416 | `416-title-traffic.py` | 3,941 | 12 | 1 | This conversation was anchored on a through lane with the two actors in the path of the northbound traffic. Put all six on the promenade instead. |
+| 417 | `417-social-sources.py` | 3,423 | 4 | 2 | Keep Loop's public ids, old copy, photos, profile lists and scheduled replies. Only social data lives in the web save; the wire, lineups and docket s… |
+| 418 | `418-loop.py` | 1,869 | 3 | 2 | Reuse the phone/desktop shell, mail relay, shared clock and saved accounts. Browser cards and notifications resolve the live post rather than copying… |
+| 419 | `419-blockline.py` | 2,868 | 4 | 2 | A district board, not another chronological Loop tab. Install through the existing marketplace or use the Rover site without installing anything. |
+| 420 | `420-live-audiences.py` | 4,486 | 1 | 1 | A pending reaction is intent, not permission and not a copy of the post. Keep the old profile/post ids, viewer lists and pre-417 notice read state. |
+| 421 | `421-personal-lines.py` | 5,840 | 12 | 1 | Service tickets and personal mail belong to an account, not to the active device. Keep household-wide utilities, shared purchases and bulletins intac… |
+| 422 | `422-pickup-handoff.py` | 4,827 | 3 | 1 | The throw belongs to the park, not the character's next commute. Reuse the existing park clocks, rosters, field dimensions and physical collision gri… |
+| 423 | `423-on-patrol.py` | 2,824 | 1 | 1 | A broadcast cut is not a cut in a witness call, an ambulance run, or custody. Keep the independent title-town clock moving during active work. |
+| 424 | `424-private-receipts.py` | 2,343 | 6 | 0 | A clock advance can belong to a different playable resident than the patient. Use the appointment's existing file and inbox; never transfer it at han… |
+| 425 | `425-radio-queue.py` | 2,438 | 6 | 1 | One dispatcher in the disposable title town, not a private retry timer for every car. Use the same beat filters, weather and street graph as patrol38… |
+| 426 | `426-custody-relief.py` | 2,715 | 4 | 1 | Relief after the officer has stepped out, or while delivering someone to Central. These are title-town objects; never serialize scene references. |
+| 427 | `427-station-arrival.py` | 1,405 | 3 | 1 | Keep the short-trip code for ordinary saved play. A live title-town cruiser needs a curb, doors, a walk to intake and an officer returning. |
+| 428 | `428-patrol-doors.py` | 3,732 | 6 | 1 | A police sedan has a back seat. Move its rear skin, crest, handle and window as a unit, not the mirror and the front passenger door. The normal entry… |
+| 429 | `429-scene-care.py` | 1,885 | 3 | 1 | The broadcast changes the sun and fixture clock, never the patient's elapsed hours. Continue treatment even when the pitch is the only view. |
+| 430 | `430-patrol-feed.py` | 3,049 | 3 | 2 | The ordinary menu stays clear. The optional spectator shows the followed unit's current radio status, filtered through the speech-bubbles setting. |
+| 431 | `431-ambulance-access.py` | 2,010 | 2 | 1 | In title town a sports cut must not turn off traffic at the scene. The old NPC timeout advanced from the back of a queue straight into the curb bay.… |
+| 432 | `432-crew-handoff.py` | 2,397 | 2 | 1 | Stage the foot approach on the same tick as the arrival, not on the first render. This is only for a real response in the disposable town. |
+| 433 | `433-receiving-curb.py` | 1,204 | 1 | 1 | The final few centimetres used to advance all at once, so at 60 Hz stretcher speed at the curb was higher than walking speed at 30 Hz. |
+| 434 | `434-wheel-clearance.py` | 2,975 | 9 | 2 | The shell and the wheels share a measured model, including tiny dealer cars. Axles do not change just because the camera crosses a detail cutoff. |
+| 435 | `435-contact-patches.py` | 5,083 | 10 | 1 | Contacts are measured once at the actual swept position. Each vehicle reads the same patch in its own reference frame, not the other's heading. |
+| 436 | `436-panel-flex.py` | 2,292 | 3 | 1 | Keep the rigid contact shell for the broad phase. Partition the visible skin locally. Deform attached parts in closed coordinates, before a door swin… |
+| 437 | `437-body-shop.py` | 1,727 | 6 | 2 | One inspection from the road, Vehicles, the collision record and Tessa. The turntable borrows the film darkroom, not a second world or car save. |
+| 438 | `438-fender-liners.py` | 942 | 3 | 0 | The dash undertray is rigid, below the glass and ahead of the seats. Scallop its underside at full lock as well, not the instruments or people. |
+| 439 | `439-powertrain.py` | 1,772 | 11 | 2 | One listening position. No synthesis until the existing gesture unlocks Sound. Keep the monitor, TV mix, device outputs and speech bus separate. |
+| 440 | `440-vehicle-foley.py` | 2,867 | 6 | 1 | Transients come from controls, physical contact, and the work step that actually ran. Never start a second crash just because both cars lost HP. |
+| 441 | `441-traffic-sound.py` | 1,067 | 5 | 1 | No free-floating siren from the wanted level or a foot officer. The original listener API is retained for saved rides, radio and film tests. |
+| 442 | `442-room-tone.py` | 1,680 | 3 | 1 | Reuse the verified listener. Air moving through an open home window, windshield rain and the sound of a powered appliance should not follow someone t… |
+| 443 | `443-live-needs.py` | 785 | 4 | 2 | Same resident and scales as My Life. The original vitals stay with the minimap. Keep the live meters mounted rather than rebuilding the HUD on ticks. |
+| 444 | `444-need-signals.py` | 1,316 | 7 | 1 | Display preferences are not simulation flags. Reuse the same urgent physical thresholds as the existing feelings system; no extra drain. |
+| 445 | `445-needs-fit.py` | 204 | 1 | 1 | View-specific presentation only. Changing viewport, camera or projected navigation never writes the player's preferred size or changes a need. |
+| 446 | `446-need-glance.py` | 1,288 | 6 | 2 | Explain the icons, especially the two opposite-direction scales. These are descriptions of current values, never a second set of motives. |
+| 447 | `447-active-hud.py` | 199 | 1 | 1 | Make space for the needs readout during in-world activity captions, short conversations and notices. Preserve dedicated screens and sheets. |
+| 448 | `448-room-instruments.py` | 710 | 4 | 1 | A seated player must still be able to tap the TV. On a narrow room view, dock the original Map control on the time row, above the cutaway. |
+| 449 | `449-clear-room-taps.py` | 1,864 | 4 | 1 | The phone's room HUD now occupies more wall than the old two-meter strip. Use the same resting view on both sides of a routine camera cut. The world,… |
+| 450 | `450-bay-clearance.py` | 902 | 2 | 0 | Carry-over from 437: leave room for the real rotation controls. Canvas width alone doesn't tell us what remains visible after object-fit: cover. |
+| 451 | `451-ride-labels.py` | 889 | 6 | 1 | One instrument mask per HUD refresh. Cull the painted tag and its expanded touch target together. The actual curb, ground pick and F prompt never mov… |
+| 452 | `452-photo-storage.py` | 3,579 | 2 | 0 | A data URL lives once in the save, independently of whether the original is on a phone, hosted, or also marked for offline use. Keep print indices. |
+| 453 | `453-photos-library.py` | 3,011 | 3 | 2 | All three views use the same counters, sync rules and deletion guard. |
+| 454 | `454-cab-seating.py` | 5,361 | 11 | 2 | A booking remembers a place, not an extra copy of the passenger. The driver's seat stays -1 in the rig. Only the passenger anchor moves rows. |
+| 455 | `455-seat-view.py` | 4,517 | 7 | 1 | Use the same hip position for the door, on-board camera and phone. Keep dash fixtures at the front of the vehicle, independent of the viewer. |
+| 456 | `456-seated-continuity.py` | 3,622 | 6 | 0 | Keep the cut, dye, part and accessories when crossing the sill. Previously the cheap seated crown stopped at exactly .170, coplanar with the scalp. O… |
+| 457 | `457-curb-wait.py` | 1,397 | 2 | 0 | The rear door target is not a safe place to wait while the cab swings in. Stand back on the sidewalk; take the last step only after halt61. |
+| 458 | `458-sole-contact.py` | 4,826 | 12 | 1 | The stance phase in humanoid starts at ±π/2. Do not estimate a stride with cycle383(f,m,1): the 0.85 cap per simulation step made that look like one… |
+| 459 | `459-local-water.py` | 2,511 | 3 | 1 | Give water a location. The old listener used the same mono generator for every room, rain, rail and surf. Its address check started a block inland. K… |
+| 460 | `460-tire-mix.py` | 3,209 | 6 | 0 | The brake light was acting like a skid detector. Use slip and measured deceleration; a steady approach to a light is not a locked wheel. |
+| 461 | `461-cabin-sources.py` | 3,628 | 2 | 1 | A seat is a listener, not an emitter. Keep the exhaust behind the rear axle and the engine ahead of the dash as the listener looks around. |
 
-Other files in `edits/` (parts pulled in by the scripts, check scripts, images): 732 `.js`, 216 `.css`, 104 `.py`, 69 `.jpg`, 16 `.png`, 6 `.json`, 2 `.html`, 1 `.glsl`.
+Other files in `edits/` (parts pulled in by the scripts, check scripts, images): 772 `.js`, 228 `.css`, 111 `.py`, 69 `.jpg`, 16 `.png`, 6 `.json`, 2 `.html`, 1 `.glsl`.

@@ -1,0 +1,25 @@
+@media(max-width:710px) and (orientation:portrait){
+ #hud #status .loc{font-size:12px;gap:4px}
+ #hud #status .loc>svg{width:13px}
+ #hud.room448 #radar-wrap #size443{min-height:23px}
+}
+@media(max-width:710px) and (max-height:789px) and (orientation:portrait){
+ #hud.room448 #quick+#helpbar{font-size:10px;line-height:1.12;padding:4px;top:231px}
+ #hud.room448 #radar-wrap #size443{min-height:20px}
+ #hud.room448 #radar-wrap #vitals{padding-block:3px}
+ #hud.room448 #radar-wrap #needs443{padding-bottom:4px}
+}
+@media(max-width:710px) and (max-height:625px) and (orientation:portrait){
+ #hud.room448 #quick+#helpbar{top:220px}
+}
+@media(max-height:365px) and (max-width:658px) and (orientation:landscape){
+ #hud.room448 #radar-wrap #state443{width:158px}
+ #hud.room448 #radar-wrap #state443 #gauges443{column-gap:2px}
+ #hud.room448 #radar-wrap #state443 #needs443{padding-inline:4px}
+ #hud.room448 #status{width:166px}
+ #hud.room448 #status .loc{font-size:12px}
+ #hud.room448 #quick{bottom:auto;top:110px}
+}
+@media(max-height:365px) and (max-width:585px) and (orientation:landscape){
+ #hud.room448 #nav .prompt{padding-inline:3px;gap:3px;font-size:9.5px}
+}

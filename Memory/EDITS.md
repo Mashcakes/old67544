@@ -2,6 +2,18 @@
 
 How the game is changed. Read this before writing an edit. A table of all scripts is generated in `log/EDIT-FILES.md`.
 
+**[VERIFIED 2026-12-19] Build 22 override.** 435 scripts through 461. Next unused number **462**. Keep 344–348 and 400–407 reserved.
+
+**[VERIFIED 2026-12-19] Build 21 override.** 424 scripts through 450. Next unused number **451**. Keep 344–348 and 400–407 reserved.
+
+**[VERIFIED 2026-12-19] Build 20 override.** 416 scripts through 442. Next unused number **443**. Keep 344–348 and 400–407 reserved.
+
+**[VERIFIED 2026-12-19] Build 19 override.** 406 scripts through 432. Next unused number **433**. Keep 344–348 and 400–407 reserved.
+
+**[VERIFIED 2026-12-19] Build 18 override.** 398 scripts through 424. The next unused number is **425**. Keep 344–348 and 400–407 reserved.
+
+**[VERIFIED 2026-12-19] Build 17 override.** 393 scripts through 419. The next unused number is **420**. Earlier reservations remain in place.
+
 **[VERIFIED 2026-12-19] Build 16 override.** 387 scripts through 413. Reserve 400–407 for the rolled-back pass. Next unused number **414**.
 
 **[VERIFIED 2026-12-19] Build 13 override.** 374 scripts through 392. Next unused number **393**. Earlier suggested numbers are historical.

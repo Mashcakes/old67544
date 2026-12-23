@@ -5,7 +5,109 @@ Status of everything in this file: **[RECORDED]**. It is the project's own notes
 Find a pass without reading this file: `Memory/log/INDEX.md`. Stage ledger: `Memory/log/STAGES.md`.
 
 <!-- verbatim below this line -->
-### Current pass · Build 16 · Live sports and spectator seating
+### Current pass · Build 22 · Phone storage, cab seats and local sound
+
+**[VERIFIED 2026-12-19]** Stages 451–461 continue build 21. See `release-22.md` for evidence and the incomplete resident trip. **[INFERRED]** 79% for this pass (865 / 11, rounded). Estimates reflect tested scenarios, not code volume or whole-game completion.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 451 · World labels | 80% | Screened marker rectangles against both needs layouts and navigation. | Dense labels and physical taps. |
+| 452 · Photo slots | 95% | Successful upload frees a local slot. Full cloud, offline, partial sync and reload checked. | Spare-phone migration. |
+| 453 · Photo library | 90% | Separate counts and offline copy controls tested on both phone families. | Cross-device resets. |
+| 454 · Back seats | 85% | Seat choice, curbside boarding, player dispatch and fares. | Obstructed rear doors. |
+| 455 · Passenger view | 80% | Shared seat position for cabin and phone, tested camera and hail paths. | Steep approaches. |
+| 456 · Seated appearance | 70% | Detailed nearby hair, headroom and seated motion. | Passenger cut visibility at all angles and transitions. |
+| 457 · Curb wait | 50% | Resident waits outside the turn path and boards. | Resident ride did not finish after reload. |
+| 458 · Foot contacts | 80% | Phase-driven positional contacts, footwear and bare feet. | Crowds, assistive devices and rapid direction changes. |
+| 459 · Water sources | 80% | Separate coast, river and fixture signals; timed sink check. | More interiors and transit transfers. |
+| 460 · Tire mix | 80% | Dedicated slider and slip-sensitive tire levels. | Wet stops on physical speakers. |
+| 461 · Cabin sources | 75% | Directional engine, exhaust and accessory cues; audio routing checks. | Listening tests across vehicle classes. |
+
+**Next: 462** · trace Kai's cab after reload using `passengerChecks.py` as described in `../PLAN.md`.
+
+### Previous pass · Build 21 · Needs during play
+
+**[VERIFIED 2026-12-19]** Stages 443–450 continued build 20. See `release-21.md`. **[INFERRED]** 86% for this pass only (690 / 8, rounded). Recalculated from the eight estimates below. Repeated checks of state and rendered geometry carry more confidence than a single successful scene. Neither this average nor the viewport count is a whole-game completion estimate.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 443 · Live needs | 95% | All nine NEEDS entries plus stress and existing vitals. Compared percentages with Life and checked an offline new game. | Outlier save imports and larger text. |
+| 444 · Need signals | 85% | Low, very low, urgent, multiple emergencies, change indicators and optional shortcut. Real snack, water, sleep and bathroom checks. | Long shifts, fast-forward and simultaneous critical health. |
+| 445 · Display fit | 85% | Both layouts tested over 72 viewport sizes, including driving with phone navigation. | Physical notches and browser zoom. |
+| 446 · Meter glance | 85% | Tap or hover for the full name and feeling. Switching residents cleared previous trends; checked reload and toggle persistence. | Screen-reader and controller trials. |
+| 447 · Activity HUD | 80% | Checked dialogue, shift captions and an incoming greeting against the instrument. | Long multi-choice conversations and dedicated-view exits. |
+| 448 · Room instruments | 90% | Moved narrow indoor map access beside clock controls. Checked Map, seated TV, live viewing and resumed activities. | Crowded shared housing. |
+| 449 · Room tap clearance | 80% | Checked projection and fridge taps on short and tall phones. Fixed the stress label at 568 × 320 and 640 × 360. | Other floor plans, hand-rotated views and floating labels. |
+| 450 · Inspection framing | 90% | Prior plan item: measured Camara and Rescue 350 pixels against both arrows and the canvas at 18 angles on two phone sizes, before and after repair. | Wider fleet and non-WebGL rendering. |
+
+**Exact next step · 451.** At Fairmount Park, reproduce a world nameplate partly behind Needs at 390 × 844. Compare both layouts and 320 × 568. Keep drawn text, arrow and tap area together without moving an essential exit or GPS cue. See `../PLAN.md`.
+
+### Previous pass · Build 20 · Wheel clearance, impact repair and sound
+
+**[VERIFIED 2026-12-19]** 433–442 built on 432. Standalone size: 21,442,982 bytes. See `release-20.md` for the test evidence and limits. **[INFERRED]** 81% of these ten stages only, recalculated as 810 / 10. Reproducible multi-model tests carry more confidence than individual samples. Audio measurements do not establish perceptual quality.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 433 · Mercy receiving curb | 85% | Two ambulances waited for access, resumed and delivered separate patients. Checked 30 and 60 Hz, chart identity, cot clearance and admissions. | Repeat both feeds at both rates with sustained pedestrian traffic. |
+| 434 · Wheel clearance | 90% | Body openings and running gear share axle geometry. Tested inside steering angle, forward and reverse roll, and 42 enclosed models. | Dedicated coach, emergency variants and open rides. |
+| 435 · Impact location | 85% | One contact patch informs both vehicles. Confirmed opposite corners, correct lamps, distinct second strikes, tire and mount damage, reload and old panel data. | Multi-car pileups and glancing scrapes. |
+| 436 · Panel flex | 75% | Damped shell over rigid vehicle bounds. Sampled elastic response, settling, persistent creases and damaged bumper geometry. | Severe sequential folds, not structural collapse. |
+| 437 · Body & suspension | 85% | Rotating vehicle inspection, itemized panel and alignment work. Tested cancellation, costs, full workshop service and separate leaking tire on desktop and touch. | Check narrow screen framing and interrupted repair jobs. |
+| 438 · Liners and tire contact | 85% | Checked cabin underside clearance, flat contact, display scale, distant model and doors across 336 body configurations. | Continuous full steering sweep on uneven terrain. |
+| 439 · Vehicle audio | 80% | Engine load, transmission, tire grip, weather and cabin mix. All 50 model inputs finite; measured drive and pause output. | Long-drive and low-end device listening tests. |
+| 440 · Mechanical cues | 75% | Belt, ignition, gear, horn, impact, lens and airbag cues observed in a controlled drive. | Meter simultaneous strikes, work tools and individual wiper cycles. |
+| 441 · Passing traffic | 80% | Two moving emitters and one response siren. Verified approach, departure, stereo reversal and pursuit end. | Dense junctions, tunnels and occlusion around corners. |
+| 442 · Room ambience | 70% | Powered fan, open window, rain and room reflections. Metered a home outage and visited eight interiors. | Speaker and earbud comparisons, longer room transitions. |
+
+**Exact next step · 443.** At 375 × 812 and 320 × 568, open Vehicles → Body & suspension for a damaged Toyoda Camara. Check the front tires, plate, rotate buttons and full model at each angle before and after refitting. Repeat with the Forde Rescue 350. Keep this separate from actual tire/body intersection tests.
+
+### Previous pass · Build 19 · From the roadside to Central Station and Mercy
+
+**[VERIFIED 2026-12-19]** 425–432 built on 424. Offline file: 21,381,597 bytes. Continued the one-patrol regression in the separate title town. Checks and boundaries: `release-19.md`. **[INFERRED]** 81% of this response sequence, not of the game. Recalculated as the rounded mean of the eight estimates below. Repeatable end-to-end checks count more than a controlled example; one working route is not evidence for every street.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 425 · Dispatch queue | 90% | Prioritize urgency, wait and available travel time. In the two-street test a disabled unit stayed put, two callers stayed distinct and relief crossed a basketball cut. | Long queues and simultaneous priority ties. |
+| 426 · Custody relief | 80% | Require corroboration and officer contact. Tested driver-only report without penalty, failed boarding with on-foot supervision and a fuel loss in transit. The new car carried the same person and case. | Repeat failures during one handoff and inaccessible doors. |
+| 427 · Central Station intake | 85% | Two trips used separate curb stops. Both officers and passengers walked to intake before booking. Checked one dismissal and one conviction, with repeated updates and no duplicate charges. | All curb spaces occupied at once. |
+| 428 · Cruiser doors | 80% | Front officer and rear passenger use separate hinges and seated poses. Checked boarding reversal, exiting, returning and the stationary disabled cruiser. | Tight roadside clearance, more viewing angles. |
+| 429 · Witness and care continuity | 80% | A helper stays with the incident, moves aside and can speak to police. Care advances on elapsed town time, not lighting changes. Observed one hospital admission, recovery progress and discharge after a feed change. | Longer observation of returning residents. |
+| 430 · On patrol view | 85% | Optional unit, area and current action follow the scene without personal data. Checked desktop and mobile spectator views. Moved the status below the controls on narrow screens after locating a 600 px overlap. | Physical devices with notches and larger text. |
+| 431 · Ambulance access | 75% | Check scene occupants even off camera. Measured the detour and a blocked approach that ended in a walk from a safe stop, without skipping straight to arrival. | Two crews approaching the same obstruction. |
+| 432 · Crew handoff | 75% | Crews leave the cab, assess, lift, roll and load through opening doors. Followed the patient through Mercy intake with clear and obstructed access at 20 and 30 Hz respectively. | Dense foot traffic, sharp turns and simultaneous cot routes. |
+
+**Exact next step · 433.** Start from `radioChecks425.reel_page()`. With two active EMS calls, obstruct the last usable curb at Mercy before the first van arrives. Compare the same approach on On patrol and basketball. Check crew separation, continuous patient motion, a reachable walk and exactly one admission per patient. Do not substitute elapsed time for arrival.
+
+### Previous pass · Build 18 · Household privacy, loose balls and patrol continuity
+
+**[VERIFIED 2026-12-19]** 420–424 built on 419. Offline file: 21,348,444 bytes. `cityChecks424.py`, `cityChecks419.py`, the existing sports, diary, service, City Hall, safety and specialist checks, and direct Chromium probes. See `release-18.md`. **[INFERRED]** About 85% of these five fixes, not of the entire game.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 420 · Audience at delivery | 90% | Queue intent rather than reply text. Recheck both people at delivery; derive badges and previews from surviving reactions. Switched residents, withdrew access, reloaded and compared saved, search, phone Messages and desktop Activity. Only the still-authorized resident replied. | Long threads and simultaneous edits on paused devices. |
+| 421 · Personal lines | 85% | Scoped messages, appointment alerts, service receipts, calendar and reminders. Checked shared read-only events, Family tasks, private entries, owner-only 311 completion and opening the ticket from Messages. | No reliable recipient for some old shared saves; keep ambiguous private mail unassigned. |
+| 422 · Pickup handoff | 85% | Finish abandoned throws without moving the ball to a new receiver. Loose balls rebound off obstacles and players return to the line for a restart. Checked Liberty at 30 and 60 Hz, court inbound, soccer throw-in, and leaving 8× viewing at Westside. Six-sport fixture, score and motion checks passed. | Crowded corners, full-time exits and a receiver leaving while a ball is against a fence. |
+| 423 · On patrol | 85% | Keep active calls running across title broadcasts. Separate helpers and cruisers; animate stepping out, walking and boarding. Two controlled injury calls reached distinct transports. In another run the call progressed during basketball and the camera returned to the same responding unit. | Disable a cruiser midway through a call, then compare replacement response and hearing results. |
+| 424 · Addressed receipts | 85% | Health and individual court notices use the intended line. Reproduced a visible specialist booking and missing history after switching; booking, reminder, missed appointment and one history entry now stayed with the original patient over two reloads. | Longer household rotations, changed phone and closed cases. |
+
+**Exact next step · 425.** Start with `cityChecks419.py`’s controlled crash. Give two calls one available unit, disable it before officer contact, then free a replacement while watching a title sports feed. Check for duplicate dispatch, statements, booking or court action. A report alone is not a verdict.
+
+### Previous pass · Build 17 · Local conversations, sports restarts and roadside response
+
+**[VERIFIED 2026-12-19]** 414–419 built on 413. Offline file: 21,336,411 bytes. `cityChecks419.py`, `motionChecks368.py` (114,360 samples), `leagueChecks.py`, `sportsChecks369.py` and direct Chromium checks. See `release-17.md`. **[INFERRED]** About 80% of this focused pass, not whole-game completion or a claim of full real-world coverage.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 414 · Pickup ball ownership | 85% | Fixed pass endpoint, misses, bounce, rolling friction and physical collection. Removed a receiver at Liberty while seated at 30 and 60 Hz, looked away and checked ground contact before recovery. Also checked on foot. | Obstructed or unattended balls near the fence; other sites after accelerated viewing. |
+| 415 · Dead balls and restarts | 80% | Baseline inbounds and rebounds, keeper returns and goal kicks, board deflections and face-offs, fouls and fielding returns, carried or relayed football spots. Six sports checked for continuous possession boundaries, score parity, live, replay and title playback. | Not a full rulebook. Check long sprint speeds and full-time exits. |
+| 416 · Title-town traffic | 80% | Moved the beach group off the through lane. Drivers brake, witnesses can call, help or confront, and officers check evidence. Controlled minor and serious impacts, medical dispatch, no available patrol, citation and booking. Advanced the separate town clock through a hearing. | Multiple simultaneous collisions and long pursuits with camera cuts. |
+| 417 · Resident sources and audiences | 80% | Daily Palm reports versus witnesses, posted prices, released media, set attendance, scores and completed visits. Tested private venue exclusion, mutual trust changes, reload, organic replies and saved posts. | More varied conversations and cross-household delivery checks. |
+| 418 · Loop | 85% | Phone, desktop and web use shared post IDs. Checked search, activity, saved posts, repost, draft, profile, hide/undo, reply, Messages link and story expiry. | Longer threads and accessibility at extreme text sizes. |
+| 419 · Blockline | 80% | District board, questions, following, market comparison and public pages. Checked installation, reload, web posting, price links, desktop and narrow phone layouts. | More place-specific answers and midnight inventory turnover. |
+
+**Exact next step · 420.** In a two-person household, queue a reply to a friends-only post, switch residents and withdraw access before delivery. Check badges, phone, desktop, search, Messages and reload against the original audience. Then resume the other open 414–419 checks in `PLAN.md`.
+
+### Previous pass · Build 16 · Live sports and spectator seating
 
 **[VERIFIED 2026-12-19]** Recovered build 14 plus stages 408–413. The earlier turn's 400–407 are not in this assembly. `out-on-parole.html`: 21,246,131 bytes. Chromium: `leagueChecks.py`, `sportsChecks369.py`, `motionChecks368.py` (114,360 samples on the final run) and direct desktop/touch checks. **[INFERRED]** 85% of these six spectator stages, not whole-game completion. Staff rules are fictional Palmera venue policies.
 

@@ -6,13 +6,21 @@ from filmChecks import city, browser, pl, errors
 def local():
     page,q=city((960,650))
     try:
-        result=q('''G.flags.motives=G.flags.biology=false;visitAt(L.gym);syncNPCs(true);
-          const a=G.people.kai,c=G.cars[1],near=L.gym.entry,e=roadLeg(street(near.x),street(near.z),1);
-          Object.assign(c,lanePoint(e,19),{ai:true,s:6.6,turnTo:null,returnNav:null,removed:false});
-          Object.assign(a,near);a.purse=127;travelInstead65(a,DEF.kai,'studio',false,false,false);
+        # The old gym fixture now offers a stop across the arterial and a
+        # 762 m approach. At the library the cab's turn sweeps across
+        # the door target. The rider waits back until the driver stops.
+        result=q('''const rng71=rng(464432);Math.random=()=>rng71(0,1);worldTime=0;
+          startWorld(newState(profile({name:'Rowan King',age:27,body:10,hair:4}),'parole',opt.flags,false,464432));
+          rate=0;closeAll();G.parole.free=true;G.h=11;G.cash=8500;
+          G.flags.accidents=G.flags.approaches=G.flags.streetLife=G.flags.bias=false;
+          G.flags.motives=G.flags.biology=false;visitAt(L.library);syncNPCs(true);
+          const a=G.people.kai,c=G.cars[1],near=L.library.entry,e=roadLeg(4,2,2);
+          Object.assign(c,lanePoint(e,22),{d:2,ix:4,iz:3,stand:false,ai:true,s:6.6,turnTo:null,returnNav:null,removed:false});
+          Object.assign(a,near,{where:'library',lot:''});a.purse=127;travelInstead65(a,DEF.kai,'studio',false,false,false);
           window.run71=(n)=>{const a=G.people.kai,v=journeys65.get(a);let k=0,seen=false;
            while(k++<n&&v?.car71){
-             worldTime+=.09;trafficTick(.09);rideTick(.09);commutes70(.09);
+             worldTime+=.09;G.link134.time+=.09;streetTick136(.09);G.h+=.09/95;
+             trafficTick(.09);walkerTick(.09);rideTick(.09);commutes70(.09);
              if(v.exchange71&&!seen){updateHUD();drawWorld();seen=true}
              if(a.ride&&!v.exchange71&&v.guide71?.at>42&&n===900)break
            }return [seen,a.ride,a.purse,v?.to,G.cash,G.stat.fares,gl.getError(),!!G.rideJob]};run71(900)''')
@@ -31,8 +39,9 @@ def run(seed=464432):
         startWorld(newState(profile({name:'Rowan King',age:27,body:10,hair:4}),'parole',opt.flags,false,%d));
         rate=0;closeAll();G.parole.free=true;G.h=11;G.cash=8500;
         G.flags.accidents=G.flags.approaches=G.flags.streetLife=G.flags.bias=false'''%(seed,seed))
+        # Patrols remain on duty even with background traffic switched off.
         rows=q('''G.flags.traffic=false;G.flags.motives=G.flags.biology=false;G.weather='Clear';trafficTick(.05);
-        const state=()=>[G.cars.length,new Set(G.cars.map(c=>c.id)).size,G.cars.filter(c=>c.patrol&&c.offShift61).map(c=>c.id)];
+        const state=()=>[G.cars.length,new Set(G.cars.map(c=>c.id)).size,G.cars.filter(c=>c.patrol&&!c.removed&&!c.offShift61).map(c=>c.id)];
         let states=[state()];for(let i=0;i<3;i++){reload54();states.push(state())}states''')
         assert all(r==rows[0] and r[0]==r[1] and len(r[2])>0 for r in rows),rows
         print('PASS · three reloads, stable fleet',rows[0][:2],flush=True)

@@ -4,12 +4,24 @@ Every build we can point to. The game's own line comes first, newest to oldest; 
 
 ## Builds held in this workspace
 
-**[VERIFIED 2026-12-19]** Active checkout: the current edition, folders 7–16 and the original `pre build 0.1a/` are present. No build 15 archive was recovered. Rows 1–6 are retained historical records from the supplied notes, not claims that those folders came with this checkout.
+**[VERIFIED 2026-12-19]** Active checkout: the current edition, folders 7–22 and the original `pre build 0.1a/` are present. No build 15 archive was recovered. Rows 1–6 are retained historical records from the supplied notes, not claims that those folders came with this checkout.
 
 | # | Build | Where | Stage | Form | Bytes | SHA-256 (first 16) | Sure? |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
-| **Latest** | Beta AE 0.1A 16 | `Latest Build (standalone)/Beta AE 0.1A 16.html` and `dist/out-on-parole.html` | 413 | Single offline HTML | 21,246,131 | `7f0a13a16eb93bb1` | **[VERIFIED 2026-12-19]** Tests and limits in the 408–413 log |
-| same | Hosted source | `palmera.html` | 413 | 387 numbered scripts | 6,204,878 | `176a7bf63da8f996` | **[VERIFIED 2026-12-19]** Current assembly |
+| **Latest** | Beta AE 0.1A 22 | `Latest Build (standalone)/Beta AE 0.1A 22.html` and `dist/out-on-parole.html` | 461 | Single offline HTML | 21,506,923 | `784478684f013d1b` | **[VERIFIED 2026-12-19]** Tests and limits in the 451–461 log |
+| same | Hosted source | `palmera.html` | 461 | 435 numbered scripts | 6,465,670 | `5f1f165ef869d4f2` | **[VERIFIED 2026-12-19]** Current assembly |
+| 22 | Beta AE 0.1A 21 | `Older Builds/22 - Beta AE 0.1A 21 (stages to 450)/` | 450 | Single offline HTML and note | 21,477,137 | `802d19db7394db73` | **[VERIFIED 2026-12-19]** Preserved before replacement |
+| same | Hosted source | Folder 22 `palmera.html` | 450 | 424 numbered scripts | 6,435,884 | `ed9f5b9679c074a9` | **[VERIFIED 2026-12-19]** Prior source |
+| 21 | Beta AE 0.1A 20 | `Older Builds/21 - Beta AE 0.1A 20 (stages to 442)/` | 442 | Single offline HTML and note | 21,442,982 | `24fa5ecf8a2d8bf5` | **[VERIFIED 2026-12-19]** Preserved before replacement |
+| same | Hosted source | Folder 21 `palmera.html` | 442 | 416 numbered scripts | 6,401,729 | `fc71943bf817f4cf` | **[VERIFIED 2026-12-19]** Prior source |
+| 20 | Beta AE 0.1A 19 | `Older Builds/20 - Beta AE 0.1A 19 (stages to 432)/` | 432 | Single offline HTML and note | 21,381,597 | `21cc36ec332c715d` | **[VERIFIED 2026-12-19]** Preserved before replacement |
+| same | Hosted source | Folder 20 `palmera.html` | 432 | 406 numbered scripts | 6,340,344 | `4f9023176e7a0e05` | **[VERIFIED 2026-12-19]** Prior source |
+| 19 | Beta AE 0.1A 18 | `Older Builds/19 - Beta AE 0.1A 18 (stages to 424)/` | 424 | Single offline HTML and note | 21,348,444 | `e35297b4a4b6a462` | **[VERIFIED 2026-12-19]** Preserved before replacement |
+| same | Hosted source | Folder 19 `palmera.html` | 424 | 398 numbered scripts | 6,307,191 | `69de25810bd31c0b` | **[VERIFIED 2026-12-19]** Prior source |
+| 18 | Beta AE 0.1A 17 | `Older Builds/18 - Beta AE 0.1A 17 (stages to 419)/` | 419 | Single offline HTML and note | 21,336,411 | `6d80005c1111d503` | **[VERIFIED 2026-12-19]** Preserved before replacement |
+| same | Hosted source | Folder 18 `palmera.html` | 419 | 393 numbered scripts | 6,295,158 | `f417ad3d5e1d5b53` | **[VERIFIED 2026-12-19]** Prior source |
+| 17 | Beta AE 0.1A 16 | `Older Builds/17 - Beta AE 0.1A 16 (stages to 413)/` | 413 | Single offline HTML and note | 21,246,131 | `7f0a13a16eb93bb1` | **[VERIFIED 2026-12-19]** Preserved before replacement |
+| same | Hosted source | Folder 17 `palmera.html` | 413 | 387 numbered scripts | 6,204,878 | `176a7bf63da8f996` | **[VERIFIED 2026-12-19]** Prior source |
 | 16 | Beta AE 0.1A 14 | `Older Builds/16 - Beta AE 0.1A 14 (stages to 399)/` | 399 | Single offline HTML and note | 21,210,037 | `0d09730fd64134d5` | **[VERIFIED 2026-12-19]** Preserved before replacement |
 | same | Hosted source | Folder 16 `palmera.html` | 399 | 381 numbered scripts | 6,168,784 | `4caef71a4a9ed573` | **[VERIFIED 2026-12-19]** Prior source |
 | 15 | Beta AE 0.1A 13 | `Older Builds/15 - Beta AE 0.1A 13 (stages to 392)/` | 392 | Single offline HTML and note | 21,092,219 | `18844f18499d965f` | **[VERIFIED 2026-12-19]** Preserved before replacement |

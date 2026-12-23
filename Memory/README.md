@@ -4,6 +4,18 @@ This folder is the project's memory: what the game is meant to be, what the owne
 
 **You do not need to read the log.** Read `HANDOFF.md`, then only what your task needs.
 
+**[VERIFIED 2026-12-19] Build 22.** Stages 451–461: phone and cloud photo storage, cab seats, seated appearance, positional footsteps, water and vehicle audio. See `log/release-22.md`. Next check: 462.
+
+**[VERIFIED 2026-12-19] Build 21.** Stages 443–450: live needs, urgency, compact display and room controls. Checked the pending vehicle inspection framing. See `log/release-21.md`. Next check: 451.
+
+**[VERIFIED 2026-12-19] Build 20.** Stages 433–442: Mercy access, wheel clearance, panel flex, modular repairs, vehicle sound and ambience. See `log/release-20.md`. Next check: 443.
+
+**[VERIFIED 2026-12-19] Build 19.** Stages 425–432: dispatch, relief patrols, station intake, spectator status and EMS handoffs. See `log/release-19.md`. Next check: 433.
+
+**[VERIFIED 2026-12-19] Build 18.** Stages 420–424: social audiences, household messages and appointments, pickup recovery and title patrols. See `log/release-18.md`. Next check: 425.
+
+**[VERIFIED 2026-12-19] Build 17.** Stages 414–419: resident posts, Loop and Blockline, live sports restarts and title-town traffic response. See `log/release-17.md`. Next check: 420.
+
 **[VERIFIED 2026-12-19] Build 16.** Stages 408–413: continuous live sports, spectator seats, venue signs and staff. `PLAN.md` starts with 414. The missing 400–407 work is not included.
 
 **[VERIFIED 2026-12-19] Build 14.** Stages 393–399: City Hall, city.state, service maps, reports and device charging. `HANDOFF.md` gives play paths and `PLAN.md` the exact battery regression to resume at 400.

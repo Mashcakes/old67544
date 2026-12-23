@@ -1,0 +1,9 @@
+# Build 19 · release verification
+
+**[VERIFIED 2026-12-19]** Build 18's 21,348,444-byte standalone and note matched folder 19 before replacement. Its hosted source matches the previous register. The new standalone is 21,381,597 bytes. The public file is still `out-on-parole.html`. `ENVIRONMENT.md` lists the checksums.
+
+- `python3 -B edits/radioChecks425.py`: two calls with a single initial patrol, failure before contact, relief during a basketball cut, two officers at separate scenes, separate transports and physical arrivals before booking. The harness supplies opposite hearing draws; both outcomes occurred exactly once, with no extra charges on repeated processing. The real game does not force these events or outcomes.
+- `patrolChecks384.py`: no invented unit, distance and rain affect response time, review and return survive reload, approach and booking. `transportChecks.py` and `safetyChecks396.py`: a staffed ambulance, Mercy shift and one admission, saved transport, private reports, no automatic penalty from an unidentified report.
+- Additional controlled Chromium runs: a driver's uncorroborated call ended without a citation; a failed cruiser during boarding left supervision on scene; fuel loss during transport preserved the passenger and case on the next car. Checked the optional status on desktop and small screens. Traced ambulance and cot positions at 20 Hz for a normal approach and 30 Hz with a parked obstruction. Both reached Mercy after a feed change. A final probe checked a single visit, recorded arrival, elapsed care and discharge.
+
+The title town is independent from personal saves. These scenarios do not establish every lane or simultaneous hospital arrival. See `stages-299-onward.md` for per-stage estimates and `../PLAN.md` for the next test.

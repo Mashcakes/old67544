@@ -82,7 +82,31 @@ Run from this folder. `edits/assemble.py` and `portable.mjs` use relative paths.
 
 After editing anything under `edits/`: `npm run release`. After editing only `public/` assets or `scripts/`: `npm run build`, or `npm run standalone` if you only want the single file.
 
-## Current release · Version Beta AE 0.1A 16
+## Current release · Version Beta AE 0.1A 22
+
+**[VERIFIED 2026-12-19]** Uploaded photos free local slots. Cab passengers use rear seats and tire noise has its own slider. `dist/out-on-parole.html` matches `Latest Build (standalone)/Beta AE 0.1A 22.html` (21,506,923 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-22.md` for tests and the remaining resident cab issue.
+
+## Previous release · Version Beta AE 0.1A 21
+
+**[VERIFIED 2026-12-19]** The live Needs display now shows all nine daily needs, health, stamina and stress. Tap the heading to switch layouts or tap or hover over a reading for an explanation. `dist/out-on-parole.html` matches `Latest Build (standalone)/Beta AE 0.1A 21.html` (21,477,137 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-21.md`.
+
+## Previous release · Version Beta AE 0.1A 20
+
+**[VERIFIED 2026-12-19]** Stages 433–442 cover ambulance access, wheel clearance, impact deformation, the Body & suspension inspection and sound. `dist/out-on-parole.html` matches `Latest Build (standalone)/Beta AE 0.1A 20.html` (21,442,982 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-20.md`.
+
+## Previous release · Version Beta AE 0.1A 19
+
+**[VERIFIED 2026-12-19]** Stages 425–432 continue the title town's roadside response through relief, transport, station intake and hospital care. `dist/out-on-parole.html` matches `Latest Build (standalone)/Beta AE 0.1A 19.html` (21,381,597 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-19.md`.
+
+## Previous release · Version Beta AE 0.1A 18
+
+**[VERIFIED 2026-12-19]** Stages 420–424 fix cross-resident privacy, pickup restarts and title patrol continuity. `dist/out-on-parole.html` matches `Latest Build (standalone)/Beta AE 0.1A 18.html` (21,348,444 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-18.md`.
+
+## Previous release · Version Beta AE 0.1A 17
+
+**[VERIFIED 2026-12-19]** Stages 414–419. Loop now draws on events in the saved city. Blockline is available via the phone store, desktop and web. This build also changes sports restarts and title-town traffic incidents. `dist/out-on-parole.html` matches `Latest Build (standalone)/Beta AE 0.1A 17.html` (21,336,411 bytes). See `Memory/HANDOFF.md` for play paths and `Memory/log/release-17.md` for verification.
+
+## Previous release · Version Beta AE 0.1A 16
 
 **[VERIFIED 2026-12-19]** Stages 408–413. `dist/out-on-parole.html` and `Latest Build (standalone)/Beta AE 0.1A 16.html` are the same offline file (21,246,131 bytes). Live sports now support spectator seating and venue staff. See `Memory/HANDOFF.md` for the new play paths, and `Memory/PLAN.md` for the next check.
 

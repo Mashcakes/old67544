@@ -1,0 +1,35 @@
+/* The lower left stack remains one instrument with the map above it. */
+#hud #radar-wrap{--wide443:clamp(186px,26vw,292px);grid-template-columns:minmax(0,1fr);justify-items:start;row-gap:0}
+#hud #state443{container:readout443 / inline-size;width:max(var(--wide443),100%);text-align:left;box-sizing:border-box;margin-top:9px;border-radius:12px;--pad443:13px;--size443:11.8px;--icon443:15px;background:linear-gradient(120deg,#101422f2,#141928ec);border-color:#ffffff2a}
+#hud #radar-wrap #vitals{display:flex;gap:14px;padding:11px var(--pad443) 10px;margin:0}
+#hud #needs443{padding:0 var(--pad443) 13px;position:relative;border-radius:0 0 12px 12px}
+#hud #size443{display:flex;align-items:center;text-align:left;justify-content:space-between;width:100%;gap:6px;min-height:30px;border-top:1px solid #ffffff22;font-size:10px;line-height:1.1;color:#d2d6e3}
+#hud #size443 b{font-weight:790;letter-spacing:.11em;text-transform:uppercase}
+#hud #sense443{flex:1;min-width:0;font-size:11px;font-weight:660;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em;text-align:right;color:#c3c6d6}
+#hud #fold443{display:grid;place-items:center;color:#c7cada}
+#hud #size443:hover #fold443,#hud #size443:hover b{color:var(--gold)}
+#hud #size443:focus-visible{outline-offset:0;border-radius:4px}
+#hud #gauges443{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:9px 16px}
+#hud .level443{--tint443:var(--ink443);--lane443:var(--green);display:grid;grid-template-columns:var(--icon443) minmax(0,1fr) auto;align-items:center;gap:4px;min-width:0;position:relative;color:#f3f3f7;font-size:var(--size443);letter-spacing:-.01em;line-height:1.15;font-weight:580;white-space:nowrap;font-variant-numeric:tabular-nums}
+#hud .level443[data-need=stress]{--lane443:#acaed7}
+#hud .level443>svg{color:var(--tint443);width:var(--icon443);height:var(--icon443);stroke-width:2}
+#hud .level443 b{color:#e1e4ee;font-size:calc(var(--size443) - .6px);font-weight:710;text-align:right;line-height:1.1}
+#hud .level443 b small{font-size:.8em;letter-spacing:-.02em}
+#hud .short443,#hud #vitals :is(.short443,.long443){display:none}
+#hud .rail443{display:block;grid-column:1/-1;border-radius:6px;overflow:hidden;height:4px;background:#ffffff21}
+#hud .rail443 i{display:block;height:100%;background:var(--lane443);border-radius:inherit;transition:width .25s ease-out,background-color .2s}
+#hud #vitals .level443{--lane443:var(--ink443);flex:1;gap:6px}
+#hud #vitals .level443 svg{fill:color-mix(in srgb,currentColor 22%,transparent)}
+#hud #vitals .level443 .rail443{grid-row:1;grid-column:2;height:5px}
+#hud #vitals .level443 b{font-size:var(--size443);color:var(--tint443);grid-column:3}
+#hud .level443[data-alert='1']{--tint443:var(--gold);--lane443:var(--gold)}
+#hud :is(#gauges443,#vitals) .level443:is([data-alert='2'],[data-alert='3']){--tint443:#ff8482;--lane443:#ff797b;color:#ffadab}
+#hud #gauges443 .level443:not([data-alert='0']) b{color:var(--tint443)}
+#hud #gauges443 .level443[data-alert='3'] .rail443{background:repeating-linear-gradient(108deg,#dd59624a 0 3px,#dd596288 3px 5px)}
+#hud #needs443[data-level='1'] #sense443{color:var(--gold)}
+#hud #needs443:is([data-level='2'],[data-level='3']) #sense443{color:#ff9895}
+#hud #needs443[data-level='3']{box-shadow:0 4px 19px #08041033,inset 0 -2px #ff797bd1}
+#hud .level443[data-move] b:before{content:'';position:absolute;left:-8px;top:5px;width:5px;height:5px;border-top:1.8px solid currentColor;border-right:1.8px solid currentColor;transform:rotate(-45deg)}
+#hud .level443[data-move=down] b:before{transform:rotate(135deg);top:3px}
+#hud #radar-wrap.change443 .rail443 i{transition:none}
+@media(prefers-reduced-motion:reduce){#hud .rail443 i{transition:none}}

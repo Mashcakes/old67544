@@ -21,5 +21,11 @@ Nothing in this folder is deployed. One file is read by the build: the original 
 | `14 - Beta AE 0.1A 12 (stages to 386)/` | Build 12: `Beta AE 0.1A 12.html`, its hosted source and its unchanged release note |
 | `15 - Beta AE 0.1A 13 (stages to 392)/` | Build 13: `Beta AE 0.1A 13.html`, its hosted source and its release note |
 | `16 - Beta AE 0.1A 14 (stages to 399)/` | Build 14: `Beta AE 0.1A 14.html`, its hosted source and its unchanged release note |
+| `17 - Beta AE 0.1A 16 (stages to 413)/` | Build 16: `Beta AE 0.1A 16.html`, its hosted source and its unchanged release note |
+| `18 - Beta AE 0.1A 17 (stages to 419)/` | Build 17: `Beta AE 0.1A 17.html`, its hosted source and its unchanged release note |
+| `19 - Beta AE 0.1A 18 (stages to 424)/` | Build 18: `Beta AE 0.1A 18.html`, its hosted source and its unchanged release note |
+| `20 - Beta AE 0.1A 19 (stages to 432)/` | Build 19: `Beta AE 0.1A 19.html`, its hosted source and its unchanged release note |
+| `21 - Beta AE 0.1A 20 (stages to 442)/` | Build 20: `Beta AE 0.1A 20.html`, its hosted source and its unchanged release note |
+| `22 - Beta AE 0.1A 21 (stages to 450)/` | Build 21: `Beta AE 0.1A 21.html`, its hosted source and its unchanged release note |
 
-This checkout has `pre build 0.1a/` and folders 7–16. Rows 1–6 are the earlier environment’s retained records. The next archive folder will be `17 - …`. Steps are in `Memory/BUILDS.md`.
+This checkout has `pre build 0.1a/` and folders 7–22. Rows 1–6 are the earlier environment’s retained records. The next archive folder will be `23 - …`. Steps are in `Memory/BUILDS.md`.
