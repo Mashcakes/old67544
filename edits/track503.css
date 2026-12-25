@@ -1,0 +1,6 @@
+.kerb503{background:#0e1620;border-radius:14px;padding:10px;margin-bottom:10px;color:#eaf2f8}
+.kerb503 header{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.02em;margin:2px 2px 8px}
+.kerb503 header i{width:22px;height:22px;border-radius:7px;background:#35c08a;display:grid;place-items:center;color:#0e1620;font-style:normal;font-weight:900;font-size:13px}
+.kerb503 svg{width:100%;height:auto;border-radius:10px;display:block}
+.kerb503 .line503{margin:9px 3px 2px;display:grid;gap:2px}.kerb503 .line503 b{font-size:16px}.kerb503 .line503 small{color:#a9bccb;font-size:12px}
+.kerb503 .who503{display:flex;align-items:center;gap:9px;margin:8px 2px 0;font-size:12.5px;color:#cfdde8}

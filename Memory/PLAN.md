@@ -2,6 +2,298 @@
 
 What to do next, in order. Update it at the end of every session. The full list of every next step ever written down is generated in `log/NEXT-STEPS.md`; this page is the short, current view.
 
+## Release cutoff · build 36 · 505–507
+
+**[VERIFIED 2026-12-23]** See `log/release-36.md`. **[INFERRED]** 62%. Ledger: Drive modes stays 3 of 4 (a touch control remains). Two rows opened:
+
+| Scope | Opened | Closes when | State |
+| --- | --- | --- | --- |
+| Smooth at speed | build 36 | Allocation per frame under 2 MB; simulation spikes spread; measured on a real graphics card | 1 of 3 (507, partly) |
+| American traffic | build 36 | Weighted random picks; fixed placements in proportion; mix checked against a source; saved cities refreshed over time | 1 of 4 (506) |
+
+**508 next · falls and belts.** See the exact next step in `log/stages-299-onward.md`. The request covers: balance on two wheels, lowside and highside, being thrown from a bicycle or motorcycle, falling and getting up, ejection from a car, and seat belts. None of it was looked at in build 36.
+
+**Then, from this build:**
+1. `pt` allocates 0.7 MB a frame at speed. It is called from 446 places; a reuse scheme needs each caller checked for holding its result past the frame.
+2. Patrol cars are a tenth of moving traffic. Thinning them touches the beat roster.
+3. Simulation-step spikes of 6 to 13 ms (`trafficTick`, `advance`, `achievements`).
+4. Easy drive and red lights; third gear at a steady 20 mph; the alternating posted limits.
+
+**Then:** crutches (displaced twice), and the lists under builds 35 and 34 below.
+
+**Test debt:** rendering is not repeatable frame to frame, so picture comparisons need vertex hashes; crashed cars are not repeatable either. Straight-line checks run without traffic. `playbayChecks.py` fails. `screenChecks.py` fails on the tube set. `trafficChecks356.py` is intermittent and unseeded. `replyChecks.py` fails; `pursuitChecks.py` is random.
+
+## Release cutoff · build 35 · 504
+
+**[VERIFIED 2026-12-23]** See `log/release-35.md`. **[INFERRED]** 68%. Ledger: Drive modes stays 3 of 4 (504 corrects 502; a touch control remains).
+
+**505 next · crutches,** carried from build 34.
+
+**Opened by this build:**
+1. **Posted limits that alternate along a straight street** (20, 30, 20, 30 mph in about 100 to 280 m). Find which rule in `localLimit` produces the 20 mph stretches and whether signs are drawn for them.
+2. **Easy drive and the road ahead.** It does not slow for a red light or a stopped car. A casual driver does.
+3. **Third gear at a steady 20 mph** after pulling away, about 1,830 rpm. The upshift should come once the pedal settles.
+4. **Mode lists against a source,** vehicle by vehicle. They are from memory.
+
+**Then:** the list under build 34 below (custody interiors, a larger prison, bribes, bending, Kerbside's phone icon), and the kitchen bin.
+
+**Test debt:** straight-line checks now run without traffic. `doorChecks491` intermittent before it retried dispatch. `playbayChecks.py` fails. `screenChecks.py` fails on the tube set. `trafficChecks356.py` is intermittent and unseeded. `replyChecks.py` fails; `pursuitChecks.py` is random.
+
+## Release cutoff · build 34 · 502–503
+
+**[VERIFIED 2026-12-23]** See `log/release-34.md`. **[INFERRED]** 70% of the two stages. Ledger changes: Drive modes 3 of 4 (477, 500, 502; a touch control remains); Kerbside 3 of 4 (483, 490, 503; a tow truck remains, and the phone icon). Neither closed.
+
+**504 next · crutches.** See the exact next step in `log/stages-299-onward.md`.
+
+**From the build 34 request, not started:**
+1. **Custody interiors.** Prison, jail, court and police station were said to have broken pathfinding and displaced objects. `roomAudit487` found no overlaps or unreachable objects in them, so the fault is in what it does not measure: the special-case walls in `indoorBlocked` for `station`, `county` and `benchHall`, and what is drawn. First step: walk an actor from the door to every fixture in those four rooms and log where it stops.
+2. **A larger prison.** Cells, a yard, a mess, work details, visits, and consequences for what happens inside. Several builds. First step: write down what `inFacility` does today, hour by hour.
+3. **Corruption and bribes.** An offer that can be made at a traffic stop, a desk or a hearing, judged by the official's record, temperament and mood and the player's standing and skill, with consequences both ways. First step: list the officials who have a profile at all.
+4. **Bending and other animations.** Not looked at.
+5. **Drive modes, the rest.** Check each vehicle's list and equipment against a source; ride comfort from dampers; a hybrid battery; a touch control.
+6. **Kerbside, the rest.** A phone icon; the valet's trip to the car on the map; a tow truck.
+
+**Then:** the kitchen bin (displaced three times), and the lists under builds 33 and 32 below.
+
+**Test debt:** `doorChecks491` intermittent before it retried dispatch. `playbayChecks.py` fails. `screenChecks.py` fails on the tube set. `trafficChecks356.py` is intermittent and unseeded. `replyChecks.py` fails; `pursuitChecks.py` is random.
+
+**Ideas, not promised:** a mode dial drawn in the cabin; the instrument cluster changing colour by mode; a valet who is late because the bus was.
+
+## Release cutoff · build 33 · 499–501
+
+**[VERIFIED 2026-12-23]** See `log/release-33.md`. **[INFERRED]** 71% of the three stages. The scope ledger is under build 32 below; this build adds three rows and closes none.
+
+| Scope | Opened | Closes when | State |
+| --- | --- | --- | --- |
+| Controls that respond | build 33 | F at vehicles, F at doors and prompts, the other action keys, touch and gamepad each examined with real input and fixed | 1 of 4 (499) |
+| Drive modes | build 26 | Easy drive, Sport without a power cheat, profiles checked car by car against counterparts, a touch control | 2 of 4 (477, 500) |
+| Car culture | build 33 | Named parts, stance and styling, a car meet, a track day or sanctioned race, a crew, a magazine or show | 1 of 6 (501) |
+
+**502 next · the kitchen bin as an object,** carried from build 32.
+
+**From the build 33 request, not started:**
+1. **A car meet.** A weekly gathering at a lot: residents' modified cars parked with hoods up, people walking between them, the player's build sheet read back by onlookers. First step: find a lot large enough and the code that parks residents' cars.
+2. **Track day and sanctioned racing** at `circuit` and `libertyTrack`, with tech inspection reading the build sheet, and Sport and Track modes mattering.
+3. **Stance and styling:** ride height that shows, wheel fitment, wraps, body kits; laws on tint, noise and height enforced at a stop.
+4. **Crews, a magazine, a show:** a group that meets and has members with builds; a monthly feature car chosen from the city; a televised build programme on the screens from stage 496.
+5. **Vehicle interiors.** The ambulance and others were said to have glitches; none was looked at. First step: a contact sheet of every vehicle's cabin from the driver's eye.
+6. **Crutches.** Walking on crutches is a speed multiplier and a sound. First step: look at the gait from the side.
+7. **Stairs.** The cut at the half landing remains the main fault.
+8. **Valet and delivery apps.** Kerbside has no app; see the ledger.
+9. **Other controls.** Only F at a vehicle was examined.
+
+**Test debt:** `doorChecks491` was intermittent before it was made to retry dispatch; watch it. `playbayChecks.py` fails. `screenChecks.py` fails on the tube set. `trafficChecks356.py` is intermittent and unseeded. `replyChecks.py` fails; `pursuitChecks.py` is random.
+
+**Ideas, not promised:** a dyno sheet printed at the service desk; a ticket for an exhaust over the noise limit; onlookers who recognise a maker's name.
+
+## Release cutoff · build 32 · 494–498
+
+**[VERIFIED 2026-12-23]** See `log/release-32.md`. **[INFERRED]** 71% of the five stages.
+
+### Scope ledger · what moves the version letter
+
+**[RECORDED]** Build 32: the letter advances "after an entire pass or scope is complete, not after every build or only when the whole game is complete". A scope here is everything one request asked for; a pass is a named group of stages with an exit written down before it starts. When one closes, run `npm run pass:close` in the build that closes it and say so in that release file. The owner's judgement overrides this table.
+
+| Scope | Opened | Closes when | State |
+| --- | --- | --- | --- |
+| Chores as play | build 32 | Rubbish, mowing, cleaning and one job shift are each done by the player's own movement and actions, with a check for each | 1 of 4 (rubbish, 498) |
+| Objects with a purpose | build 32 | A kitchen bin, a cabinet with its own contents, a cup that stays where it is put, dishes used and washed, stove cloths | 0 of 5 |
+| Laundry | build 32 | Detergent choice, dryer lint, shrinkage or colour runs, care labels, and the porthole | 1 of 5 (497) |
+| Stairs | build 28 | Walked by the player, by the household, with no cut at the half landing and a hall to stand in | 2 of 4 (484/493, 489) |
+| Kerbside | build 27 | Driven delivery, cancel, a phone app, a tow truck for cars that cannot be driven | 2 of 4 (483, 490) |
+| Rideshare | build 31 | Seat by door, pickup rules, trip sharing and safety sheet, the app drawn to each phone OS | 2 of 4 (491, 492) |
+| Screens | build 27 | Power state, sleep, a picture when left on, sound and electricity when left on, computers and phones | 3 of 5 (482, 496) |
+
+Older requests (builds 24 to 28) each still have items not started and are listed below; they are not in the table because none is near closing.
+
+**499 next · a kitchen bin as an object.** See the exact next step in `log/stages-299-onward.md`. It is the first row of "Objects with a purpose" and finishes the indoor half of the rubbish chore.
+
+**Then:** mowing as play (push the mower in strips across the lawn); a cabinet with contents; the cup and dishes; Build & Buy on every floor, which has been next since build 30 and keeps being displaced by newer requests.
+
+**First, when GitHub is reachable:** compare the 85 pictures in `edits/` with the repository, byte for byte.
+
+**Test debt:** `playbayChecks.py` fails. `screenChecks.py` fails on the tube set. `trafficChecks356.py` is intermittent and unseeded. `soundChecks470` reads spectra through a 0.17 s window. `replyChecks.py` fails; `pursuitChecks.py` is random.
+
+**Ideas, not promised:** a bag that splits if it is overfilled; raccoons at an open cart; the news studio showing the day's actual city headline.
+
+## Release cutoff · build 31 · 491–493
+
+**[VERIFIED 2026-12-23]** See `log/release-31.md`. **[INFERRED]** 70% of the three stages. The pictures deleted in build 30 are restored.
+
+**First, when GitHub is reachable:** compare the 85 pictures in `edits/` with the repository, byte for byte.
+
+**494 next · Build & Buy on every floor.** List every use of `G.room` in the build screens before changing anything.
+
+**From the build 31 request, still to do:**
+1. **Stairs.** The cut at the half landing: draw both half flights in one scene so the character is never moved across the screen. Then a hall the player can stand and turn in; a hand on the rail; a camera that looks along the flight; a person to walk it and say whether it feels right.
+2. **Vylo against the real apps.** A PIN the rider can misread; trip sharing; a safety sheet; scheduled rides; split fares; rider rating; surge as a visible multiplier; the app drawn to each phone OS's conventions (sheet handles, back gestures, notifications on the lock screen); the mid-way cancel fee in a check.
+3. **Seats.** Doors marked on arrival; getting out on the side you got in when it is safe; a second rider; a different greeting in the front seat.
+
+**Then, in this order,** the rest of the build 28 list, then builds 27, 26, 25 and 24 as listed below.
+
+**Test debt:** `playbayChecks.py` fails. `screenChecks.py` fails on the tube set. `trafficChecks356.py` is intermittent and unseeded. `soundChecks470` reads spectra through a 0.17 s window. `replyChecks.py` fails; `pursuitChecks.py` is random.
+
+**Ideas, not promised:** the driver unlocking only the door you are at; a child seat that takes the rear right; being out of breath after running three floors.
+
+## Release cutoff · build 30 · 489–490
+
+**[VERIFIED 2026-12-23]** See `log/release-30.md`. **[INFERRED]** 71% of the two stages. Item 1 of the build 28 list (NPCs on the stairs) is done for household members; the Kerbside cancel from the build 27 list is done.
+
+**The 85 pictures were restored in build 31.**
+
+**Build & Buy on every floor** became 494. See the exact next step in `log/stages-299-onward.md`: list every use of `G.room` in the build screens before changing anything.
+
+**Then, in this order,** the rest of the build 28 list (stairs as a real hall, elevators, Plumbline as a design service, outfits and blending, bicycle balance, vehicle mass and jumps, ragdolls, handling by counterpart, CPU and memory, view distance remainder), then builds 27, 26, 25 and 24 as listed below.
+
+**Left from 489–490:** visitors on the stairs; routines for a member who is on a floor the player is not on (today nothing runs there, so someone sent up to bed does not actually sleep until the player comes up); beds the player can assign; two people meeting on the stairs; a Kerbside phone app and tow truck.
+
+**Test debt:** `playbayChecks.py` fails and has for some time. `screenChecks.py` fails on the tube set. `trafficChecks356.py` is intermittent and unseeded. `soundChecks470` reads spectra through a 0.17 s window. `replyChecks.py` fails; `pursuitChecks.py` is random.
+
+**Ideas, not promised:** a member calling down the stairs that dinner is ready; lights following people between floors; a valet who phones when two minutes away.
+
+## Release cutoff · build 29 · 486–488
+
+**[VERIFIED 2026-12-23]** See `log/release-29.md`. **[INFERRED]** 76% of the three stages. Sports by gender, carried since build 25, is done as far as described there; items 6 (interior audit) of the build 28 list and the `originChecks473` entry under test debt are closed.
+
+**489 first · NPCs on the stairs.** See the exact next step in `log/stages-299-onward.md`. Start with the log of who is in which room and why.
+
+**Then, in this order,** the rest of the build 28 list below (stairs as a real hall, elevators, Build & Buy on every floor, Plumbline as a design service, outfits and blending, bicycle balance, vehicle mass and jumps, ragdolls, handling by counterpart, CPU and memory, view distance remainder), then builds 27, 26, 25 and 24 as listed.
+
+**Left from 486–488:** a choice of cheer division; residents' own sports careers by bracket; what interiors look like, which no probe here measures; edging that passes through a vehicle; the player's own "Take detour".
+
+**Test debt:** `screenChecks.py` fails on the tube set. `trafficChecks356.py` is intermittent and unseeded. `soundChecks470` reads spectra through a 0.17 s window. `replyChecks.py` fails; `pursuitChecks.py` is random. Any check that compares two readings of a sound that swells should take them at the same phase, as `surfChecks481` now does.
+
+**Ideas, not promised:** a women's league with its own team names rather than the shared ones; a stunt role for men on Co-ed squads; a siren that changes pattern when the unit is boxed in.
+
+## Release cutoff · build 28 · 484–485
+
+**[VERIFIED 2026-12-23]** See `log/release-28.md`. **[INFERRED]** 71% of the two stages. Thirteen parts of the build 28 request were not started. They are below with what exists today and a first step.
+
+**486 · sports by gender.** Done in build 29.
+
+**From the build 28 request, not started:**
+1. **NPCs on the stairs.** Household members and visitors change floor by having their room reassigned. First step: find every place an actor's `lot` is set to another floor of the same house, and route those through a walk to the door, the same hall segments as `pose484`, and an arrival at the other door, visible when the player is on either floor.
+2. **Stairs, the rest.** A real hall with free movement and collision instead of a rail; both half flights in one scene so the landing is not a cut; a camera that looks up or down the flight; touch.
+3. **Elevators.** None exist. They need buildings tall enough to want one, a cab with doors and a panel, call buttons per floor, waiting, and NPCs who use it. First step: list which buildings have four or more floors and whether their floors are rooms at all.
+4. **Build & Buy on every floor.** The editor is bound to `G.room`. First step: count and list every read and write of `G.room` inside the build screens, then give the editor a "current floor record" that is `G.room` downstairs and the fitted record upstairs. Plumbline stays as the planning tool rather than the only way in.
+5. **Plumbline as a design service.** Today it plans layouts and quotes work. Wanted: mood boards, room-by-room briefs, a budget, a choice of designers with styles and fees, a site visit where the designer walks the rooms and measures, proposals a day later, revisions, then fitting. First step: write the real-world sequence down and mark which steps `plan262` and `quote262` already cover.
+6. **Interior glitches.** Not audited. First step: a probe that enters every room template and reports furniture outside the grid, overlapping footprints, blocked doors and unreachable service edges, using `pathProblems` and `canPlace`.
+7. **Outfits, animation and blending.** Not audited. First step: render every outfit on both body types in the idle, walk, run, sit and stairs poses to a contact sheet and look for clipping.
+8. **Bicycle balance and falls.** First step: read how `lightRide` vehicles lean and stop today; a bicycle that can be dropped at walking pace and thrown in a collision needs a rider state the game does not have.
+9. **Vehicle mass, jumps and impacts.** `mass385` exists and feeds dent springs. First step: check whether collision response uses the two masses or treats cars as equal, and whether there is any vertical velocity at all.
+10. **Ragdolls and reactions.** People fall with a `down` flag and a pose. First step: decide between a short keyframed stumble by impact direction and a real limb simulation; the second is several builds.
+11. **Handling by counterpart.** Build 24 mapped 37 engines. The same table for weight distribution, drive wheels, tire width and body roll does not exist.
+12. **CPU and memory.** Not measured in this build. First step: a 60-second profile of `simulate` and `drawWorld` at the busiest corner, and a heap snapshot after ten minutes.
+13. **View distance, the rest.** Level of detail for buildings past 355 m so the longer view costs less; night; the deck and the coast.
+
+**Carried forward, in order:** build 27's list (vehicle access and security, accident procedure, siren and service controls, dispatch, accessories, Kerbside app and tow truck, geography and roads, screen and sound remainders, cloud remainders), then builds 26, 25 and 24 as listed below.
+
+**Test debt:** `originChecks473` failed once in three runs. `screenChecks.py` fails on the tube set. `trafficChecks356.py` is intermittent and unseeded. `soundChecks470` reads spectra through a 0.17 s window. `replyChecks.py` fails; `pursuitChecks.py` is random.
+
+**Ideas, not promised:** footsteps that change on the stairs; a neighbour met in the stair hall; being out of breath at the top after running; a view-distance slider beside the automatic one.
+
+## Release cutoff · build 27 · 480–483
+
+**[VERIFIED 2026-12-23]** See `log/release-27.md`. **[INFERRED]** 66% of the four stages. Ten parts of the build 27 request were not started. They are below with what exists today and a first step, in the order chosen.
+
+**484 first · sports by gender.** Deferred twice. Unchanged from build 25: audit `clubs141`, `cheer140` and the roster generators in writing, then football for men, a women's flag league if there is none, cheer squads as the build 25 request describes.
+
+**From the build 27 request, not started:**
+1. **Vehicle access and security.** Nothing exists: no car has a lock, key or alarm state, and any parked car can be entered. First step: one table from model and year to a fictional profile (turn key, remote fob, proximity key or phone key; immobiliser; alarm; tracker; fleet key and run-lock for service vehicles), shown on the vehicle card. Then lock state on the player's own cars, then what each profile does to taking someone else's. Stay descriptive: outcomes and delays, never method.
+2. **Accident procedure.** `reportCrash` opens a 45-second scene with statements, a 911 call and aid. Wanted: stop, hazards, check on people, exchange details as a conversation, photographs, a police report number, the insurer's first notice from the Harbor Mutual app, a tow if it cannot be driven. First step: write the existing flow down step by step and mark which steps the game performs for the player.
+3. **Siren and service-vehicle controls.** `siren441` decides for every unit; the player has no control. First step: lights and siren modes on a key when driving a patrol car, ambulance or engine, with traffic yielding.
+4. **Dispatch interactions.** Radio traffic exists for police. Wanted: acknowledging a call, status codes, asking for a unit's position. Depends on 3.
+5. **In-car accessories.** Phone mount, dash camera, charger, child seat, roof rack. First step: list what `accessoryList` and `rideBuild` already sell.
+6. **Kerbside, the rest.** A phone app with a live map; cancel; the valet arriving on a scooter or with a chase car instead of a wait; a flatbed for cars that cannot be made roadworthy on the spot; the same service for bought cars and for the tow yard.
+7. **Geography.** The city is a flat square grid with two wooded drives, sixteen roundabouts and thirty-five curved runs already in it. There is no height field: `lift126` covers bridges and one coastal spur only. Hills change drawing, physics, routing and every placed object, so this is several builds. First step: draw the map's outline and road graph to an image and mark dead ends, lots with no way in and overlapping footprints, then fix those. Second: a forest belt and high ground outside the grid as scenery, where nothing drives. Third: decide with the owner whether a real height field is wanted. Ask what Cedar Forest refers to.
+8. **Screens, the rest.** Electricity for a set left on, its sound in the room, the computer monitor going dark in 3D, phones and consoles, a setting for the timers.
+9. **Sound by place, the rest.** River, pools, fountains, wind, gulls; a second ray for the surf; windows.
+10. **Cloud, the rest.** Backups counted against the quota; family sharing as something that can be turned on and seen; a storage-full notice on the phone.
+
+**Carried forward, in order:** build 26's list (car app on the phone, shop drop-off and history, Easy drive on curves and at lights, Sport on touch), build 25's list (appearing and vanishing, NPCs who start things, conversation by context, dating beyond 476, random events and satire, devices and operating systems, the counterpart audit, vehicle draw cost), build 24's listening pass, tire handling, frame-time readout, soak test.
+
+**Test debt:** `screenChecks.py` fails on the tube set and has for some time. `trafficChecks356.py` is intermittent and unseeded. `soundChecks470` reads spectra through a 0.17 s window. `replyChecks.py` fails; `pursuitChecks.py` is random.
+
+**Ideas, not promised:** a valet who comments on the state of the car; a television that someone else in the household turns off; surf that grows in a storm; a "storage almost full" email that tries to sell the next tier.
+
+## Release cutoff · build 26 · 477–479
+
+**[VERIFIED 2026-12-23]** See `log/release-26.md`. **[INFERRED]** 71% of the three stages.
+
+**480 first · sports by gender.** Unchanged from build 25's 477: audit `clubs141`, `cheer140` and the roster generators in writing, then football for men, a women's flag league if there is none, cheer squads as the build 25 request describes.
+
+**From the build 26 request, still to do:**
+1. **Garage, the customer's side.** A car app on the phone after the maker and service apps real owners use: fuel or charge, tire pressures, lock state, last service, the inspection, booking a slot at Tessa Respray, and the invoices. `health479` and `inspect479` are the data; the app registry in `359-insurance-app.py` is the pattern.
+2. **Garage, the shop's side.** Drop-off and pickup instead of standing by the car; an appointment on the calendar; a waiting room; a courtesy ride through Vylo; a service history kept with the car (needs a save field, so its own stage); brake and battery wear so the inspection can list them honestly.
+3. **Easy drive.** Drive it on curves, the expressway deck, in rain and on a motorcycle. Follow the lane for the look-ahead instead of a straight line. Ease off for a red light and for traffic ahead. Decide whether cruise control should take the same foot.
+4. **Sport.** A one-tap control on touch. What each named mode does beyond gears, pedal and exhaust: stability threshold, steering weight, dampers where the build has them, launch on the cars that have it. Check Sport's existing torque figure against each counterpart.
+5. **Normal mode on a keyboard** is still all or nothing. Consider a pedal that ramps with how long the key is held.
+
+**Carried forward, in order:** everything listed under build 25 below (appearing and vanishing, NPCs who start things, conversation by context, dating beyond 476, random events and satire, devices and operating systems, the counterpart audit, vehicle draw cost, sound by place), then build 24's listening pass, tire handling, frame-time readout, soak test, passing-traffic voices, and the older open checks.
+
+**Test debt:** `soundChecks470` reads spectra through a 0.17 s window; lengthen it before relying on any low-frequency figure. `replyChecks.py` fails; `pursuitChecks.py` is random.
+
+**Ideas, not promised:** a paper-style window sticker for each car with its counterpart's real options; a state inspection sticker that expires; a check-engine lamp with readable codes; a shop that upsells and a customer who can decline line by line; parts on back-order.
+
+## Release cutoff · build 25 · 473–476
+
+**[VERIFIED 2026-12-23]** See `log/release-25.md`. **[INFERRED]** 66% of the four stages. The request listed about twelve things; the eight not built are below with a first step each, in the order chosen.
+
+**477 first · sports by gender.** Asked for in build 25: “gender-separated football and cheerleading”. Read `clubs141`, `cheer140`, the varsity code from 369 and the roster generators. Write down, per league and squad, who may try out and who is generated on the field and sideline. Then: football rosters and tryouts for men, a women's flag league if there is none, cheer squads as described, and the same rule for residents' own careers. Check with a man and a woman player and a saved athlete of each.
+
+**Then, from the build 25 request:**
+1. **Appearing and vanishing, the rest.** Parked ambulance at Mercy should be the one that leaves. Audit by the same probe as `release-25.md`, extended to street scenes, parties, time skips, loading a save, tow and recovery trucks, couriers, the delivery of a bought car, and Vylo's out-of-view supply (created 190–600 m away). Give the title film the long ambulance run only if it still reads on camera.
+2. **NPCs who start things.** Today a resident can start a kiss, a date, a walk or a party trick inside a conversation the player opened. Wanted: residents who open the conversation, refer to what was just said and to their own day, and act on it afterwards. First step: log for one day who spoke first in every exchange near the player.
+3. **Conversation by context.** Topics from the resident's job, district, recent Loop posts, the weather, last night's game and what they were doing when approached. First step: list the inputs `response78` actually reads.
+4. **Dating beyond 476.** The same lead rule for messages, calls and invitations between meetings; who pays; who plans. Ask the owner whether a player setting should exist.
+5. **Random events and satire.** Parody holidays exist. Wanted: news, adverts, street happenings and public figures that are recognisably American without naming anyone real. First step: collect what `wire111`, the radio and Blockline already generate and find the gaps.
+6. **Devices and operating systems.** FruitOS and DroidOS phones and two desktop systems exist. Audit each against its counterpart for: lock screen, notifications, app store rules, settings layout, file handling, cross-device handoff and what is deliberately restricted. One system per stage.
+7. **Counterpart audit.** One table of every vehicle, shop, app and brand with its real counterpart and what is still generic. The 37 engines mapped in build 24 are the model for it.
+8. **Vehicle cost, the rest.** The springing second after a hit; `tapered` and `cutBox434` string keys built per box per frame; wheels and liners. Measure with the build 25 fixture before touching.
+9. **Sound by place, the rest.** Thunder, awnings and bus shelters outdoors; footsteps, voices and appliances by room size indoors; window positions instead of the door alone.
+
+**Carried forward, still open:** the build 24 listening pass (needs a person), tire handling, a frame-time readout for real hardware, the 30-minute soak, passing-traffic and electric voices, the limiter with cruise control, the needs strip in room view, `replyChecks.py`, seeding `pursuitChecks.py`, the missing debug pages, the wider HUD rework.
+
+**Ideas, not promised:** a dispatcher voice giving the unit's actual distance; residents pulling over for sirens; a second ambulance post so far districts are not two minutes away; rain heard through an open car window; a resident who remembers who asked whom.
+
+## Release cutoff · build 24 · 468–472
+
+**[VERIFIED 2026-12-23]** See `log/release-24.md`. **[INFERRED]** 70% of the five stages. The numbers moved the right way; whether it sounds right is unknown until someone listens.
+
+**473 first · listening pass.** Debug → Spawners and Current car. Camara (I4), Vandal R/T (V8), Iron 900 (V-twin), Sprinter (diesel), Aura H (hybrid). For each: idle outside and in the cabin, 30 mph at the limiter, flat out to 60 mph, lift off, a stop. On speakers and headphones. Note what is wrong against the mix table, then change one constant at a time in `voices470.js` or `471-road-noise.py` and re-run `soundChecks470.py`.
+
+**Requested in build 24 and not yet done, in order:**
+1. **Tire handling.** Only sound and the limiter changed. Grip, slip and weight transfer are as in build 23. Start by logging `c.slip`, `contact295` grip and yaw for a 90° turn at 30, 50 and 70 km/h on dry and wet, per compound, before touching `drive`.
+2. **Frame rate on real hardware.** The profile here is a software GPU. Add an on-screen frame-time readout to Debug → World (average, worst, simulation and draw split) so a player's machine can report it.
+3. **Simulation cost.** Traffic is 42% of a step, walkers 17%. Candidates measured but not taken: `needsCrutches` per walker per step (3.5%), the spatial index rebuild (about 10% with its collections), `followBus136` (2.6%).
+4. **Soak test.** 30 minutes of accelerated play with heap sampled every minute; the three short loops here were flat by the end.
+5. **Passing traffic and electric cars** still use the build 23 voices. Share `plant469` and the road law with `traffic441.js`; give the Arc S, Pebble, Ridge X and F-160 Volt their own motor notes.
+6. **Limiter:** with cruise control, on a motorcycle, on the expressway deck, and with a patrol watching a zone entry.
+7. **World and city** work asked for in this request was not started.
+
+**Carried from build 23:** the strip in room view and linked navigation (was "468 first"; now 474), `replyChecks.py`, road feel on a driven route, the missing debug pages, spawner and current-car follow-ups, the wider HUD rework.
+
+**Test debt:** `pursuitChecks.py` fails at random on builds 23 and 24. Seed `Math.random` in its `boot()` and find which draw decides "refusing to pull over".
+
+**Ideas, not promised:** exhaust pops on lift-off for the sport V8s; a manual gearbox option; gear whine by transmission type; engine note changing with a failing service level; tire squeal pitch by compound; a rev limiter cut at the redline; driver fatigue from sustained high cabin noise feeding the 467 road-feel link.
+
+## Release cutoff · build 23 · 462–467
+
+**[VERIFIED 2026-12-23]** See `log/release-23.md`. **[INFERRED]** 73% of the six stages, recalculated from the tests that ran. The resident cab passed eight times here; the build 22 failure is unexplained, not fixed.
+
+**468 first · strip in room view and navigation.** Extend `edits/foldChecks463.py`: `enterLot('home')`, then a GPS route outdoors, at 390 × 844 and 320 × 568 in strip view. Assert `#state443` clears `#radar-btn`, `#map448` and `#maneuver389`. Only then decide whether `--after447` in `active447.css` can be lower for the strip; check a first-save toast and a street caption against it.
+
+**Then, in order:**
+1. `replyChecks.py` fails on builds 22 and 23 with `[True, 'Shared a kiss', False, False, 0]`. Find which assertion and whether the check or the game drifted.
+2. Road feel on a driven route: `passengerChecks` style loop with the player at the wheel, flat rear tire, Civic Center to the market. Compare stress and comfort with the direct fixture and with a cab ride. Add bent mounts and park assist.
+3. Debug coverage still missing a page of its own: emergency response and wanted level, transit and cabs, cloud photos, weather fronts, audio mix. Add one bounded page at a time through each system's owner, as 464–466 did.
+4. Spawners: drive a placed service body, place in a crowded street, follow a brought resident for two city hours.
+5. Current car on a bike and an electric model, edits while moving, 390 × 844 touch layout.
+6. The wider HUD rework asked for in build 23 covered only the needs instrument. Status, prompts, shortcuts and the help bar still use their build 22 layout; at 390 wide the help bar sits under the shortcut row.
+7. Resident cab: other seeds and pickup points with the new trace. Keep the build 22 follow-ups below.
+
+**Ideas, not promised:** driver fatigue from low Energy on long drives; a rested, calm driver wearing tires less; residents posting about a car left with a flat; a tire warning on the strip caption while driving.
+
 ## Release cutoff · build 22 · 451–461
 
 **[VERIFIED 2026-12-19]** See `log/release-22.md` for the completed player cab, cloud photo, sound and label checks. **[INFERRED]** 79% of the eleven stages. The resident trip failed separately; it is not included among the passes.

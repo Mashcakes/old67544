@@ -1,5 +1,7 @@
 # Older builds
 
+**[VERIFIED 2026-12-23]** This checkout holds only `pre build 0.1a/` and folders 23 to 36. Folders 1–22 are described for the record; they did not come with the repository snapshot.
+
 Nothing in this folder is deployed. One file is read by the build: the original HTML in `pre build 0.1a/`. The numbered folders run oldest to newest. The full register, with sizes and hashes, is `Memory/BUILDS.md`. The latest build is in `Latest Build (standalone)/`.
 
 | Folder | What it is |
@@ -26,6 +28,20 @@ Nothing in this folder is deployed. One file is read by the build: the original 
 | `19 - Beta AE 0.1A 18 (stages to 424)/` | Build 18: `Beta AE 0.1A 18.html`, its hosted source and its unchanged release note |
 | `20 - Beta AE 0.1A 19 (stages to 432)/` | Build 19: `Beta AE 0.1A 19.html`, its hosted source and its unchanged release note |
 | `21 - Beta AE 0.1A 20 (stages to 442)/` | Build 20: `Beta AE 0.1A 20.html`, its hosted source and its unchanged release note |
+| `36 - Beta FE 0.1A 35 (stages to 504)/` | Build 35: the standalone as shipped, its recovered hosted source and a note. **Present in this workspace** |
+| `35 - Beta FE 0.1A 34 (stages to 503)/` | Build 34: the standalone as shipped, its recovered hosted source and a note. **Present in this workspace** |
+| `34 - Beta FE 0.1A 33 (stages to 501)/` | Build 33: the standalone as shipped, its recovered hosted source and a note. **Present in this workspace** |
+| `33 - Beta FE 0.1A 32 (stages to 498)/` | Build 32: the standalone as shipped, its recovered hosted source and a note. **Present in this workspace** |
+| `32 - Beta FE 0.1A 31 (stages to 493)/` | Build 31: the standalone as shipped, its recovered hosted source and a note. **Present in this workspace** |
+| `31 - Beta FE 0.1A 30 (stages to 490)/` | Build 30: the standalone as shipped, its recovered hosted source and a note. **Present in this workspace** |
+| `30 - Beta FE 0.1A 29 (stages to 488)/` | Build 29: the standalone as shipped, its recovered hosted source and a note. **Present in this workspace** |
+| `29 - Beta FE 0.1A 28 (stages to 485)/` | Build 28: the standalone as shipped, its recovered hosted source and a note. **Present in this workspace** |
+| `28 - Beta FE 0.1A 27 (stages to 483)/` | Build 27: the standalone as shipped, its recovered hosted source and a note. **Present in this workspace** |
+| `27 - Beta FE 0.1A 26 (stages to 479)/` | Build 26: the standalone as shipped, its recovered hosted source and a note. **Present in this workspace** |
+| `26 - Beta FE 0.1A 25 (stages to 476)/` | Build 25: the standalone as shipped, its recovered hosted source and a note. **Present in this workspace** |
+| `25 - Beta FE 0.1A 24 (stages to 472)/` | Build 24: the standalone as shipped, its recovered hosted source and a note. **Present in this workspace** |
+| `24 - Beta FE 0.1A 23 (stages to 467)/` | Build 23: the standalone as shipped, its recovered hosted source and a note. **Present in this workspace** |
+| `23 - Beta AE 0.1A 22 (stages to 461)/` | Build 22: the standalone as it came in snapshot `b898a1e`, its recovered hosted source and a note. **Present in this workspace** |
 | `22 - Beta AE 0.1A 21 (stages to 450)/` | Build 21: `Beta AE 0.1A 21.html`, its hosted source and its unchanged release note |
 
 This checkout has `pre build 0.1a/` and folders 7–22. Rows 1–6 are the earlier environment’s retained records. The next archive folder will be `23 - …`. Steps are in `Memory/BUILDS.md`.

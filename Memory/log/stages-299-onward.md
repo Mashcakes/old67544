@@ -5,7 +5,179 @@ Status of everything in this file: **[RECORDED]**. It is the project's own notes
 Find a pass without reading this file: `Memory/log/INDEX.md`. Stage ledger: `Memory/log/STAGES.md`.
 
 <!-- verbatim below this line -->
-### Current pass · Build 22 · Phone storage, cab seats and local sound
+### Current pass · Build 36 · Easy drive in place of the mode, traffic mix, panel memory
+
+**[VERIFIED 2026-12-23]** Stages 505–507 continue build 35. Assembly, `npm run build`, the mode check with new cases and eight older checks were run; see `release-36.md`. Standalone 21,630,417 bytes. **[INFERRED]** 62% for this pass (186 / 3). **No scope closed, so the version letter stays A.** Not whole-game completion.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 505 · Easy drive in place of the mode | 78% | Switching Easy drive on sets the car's drive mode aside: the car is in its standard calibration and the instrument reads EASY DRIVE where a mode is shown. Switching it off brings back the mode that was set, by name, and Easy drive is not shown or named. The mode key pressed during Easy drive ends it and returns to the car's mode. In Normal with Easy drive off the line is absent. Terrain and towing settings are set aside and returned the same way, including across a save. | Drive controls keeps an "Easy drive" switch so that it can be turned on without a keyboard; that is the one place it is named while off. Easy drive still does not brake for a red light or a car ahead. |
+| 506 · Traffic mix | 55% | Random civilian picks for moving and kerbside cars in a new city come from one weighted table (about two in five crossovers and SUVs, a little under one in five pickups, a little over a quarter sedans and hatchbacks, then minivans, vans, electric and sports cars, old model years thin) instead of a uniform pick over eight models. Among 200 moving vehicles the two half-ton pickups went from 5.5% to 14%, the compact crossover from 0.5% to 7.5%, the full-size SUV from 10.5% to 3.5%. | Weights are from memory of the American fleet, not a source. New games only; a saved city keeps its cars. Fixed placements were not touched: patrol cars are still 10.5% of moving traffic, taxis 5.5%, vans 8.5%. No trims, fleets, rental cars, trailers or regional differences. |
+| 507 · Panel memory | 52% | Measured first: in this environment a frame costs the same at 180 km/h as parked (about 10.7 ms); what rises with speed is memory collection. Body panels now look their shape up by number and reuse their corner lists. Allocation per frame fell from 3.7 to 3.3 MB parked and from 4.7 to 4.0 MB at 180 km/h. The vertex output for all 43 vehicles in four states, 1,090,554 vertices, is identical before and after. | No frame-rate gain could be shown here: draw time moved within the noise of the measurement. The graphics card's share cannot be measured in this environment at all. The frame still allocates about 4 MB; `pt` alone is 0.7 MB of it. Periodic spikes in the simulation step (traffic planning, achievements) were seen and not addressed. |
+
+**Exact next step · 508.** Falls and belts, from this request: read what happens today when a bicycle or motorcycle hits something and when a car is struck with the driver unbelted, and write it down, before changing anything.
+
+### Previous pass · Build 35 · Drive modes corrected, Easy drive on its own
+
+**[VERIFIED 2026-12-23]** Stage 504 corrects 502 from build 34. Assembly, `npm run build`, the rewritten mode check, two changed checks and four older ones were run; see `release-35.md`. Standalone 21,628,646 bytes. **[INFERRED]** 68% for this pass. **No scope closed, so the version letter stays A.** Not whole-game completion.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 504 · Modes corrected; Easy drive | 68% | **Lists** redone car by car against the counterpart's own selector: the family sedan has Eco, Normal, Sport; the muscle car a Sport button; the supercar its three-position switches; the trail utility its five-position terrain dial; eleven vehicles have no selector. **The default is called Normal on every vehicle.** **A personal setup** (Individual, Custom, My Mode) exists on the eight cars whose counterparts have one, is a switch that replaces Normal, and is not on the dial. **Right Shift** turns the road settings only; terrain and Tow/Haul are chosen in Drive controls and switch back to Normal. The instrument shows the mode's name and nothing in Normal; the announcement is "Drive mode · Sport". **Easy drive** is separate from modes again: either can be on with the other, neither cancels the other, and it shows as its own item. It pulls away at about 2.0 m/s² where it did 2.6, and no longer speeds up for a stretch too short to hold the higher pace for about fourteen seconds. | Lists are from memory of each counterpart, not checked against a handbook. The posted limits themselves alternate 20 and 30 mph along one straight street; Easy drive now rides that out, but the map was not corrected. At a steady 32 km/h the gearbox can sit in third at about 1,830 rpm after pulling away. Easy drive does not brake for a red light or a car ahead. Not driven by a person. |
+
+**Exact next step · 505.** Crutches, carried from build 34: look at the gait from the side on both body types, then give it a three-beat rhythm with the hands on the grips.
+
+### Previous pass · Build 34 · Drive modes by vehicle, Kerbside live
+
+**[VERIFIED 2026-12-23]** Stages 502–503 continue build 33. Assembly, `npm run build`, one new check script, two changed and six older ones were run; see `release-34.md`. Standalone 21,625,255 bytes. **[INFERRED]** 70% for this pass (140 / 2). **No scope closed, so the version letter stays A.** Not whole-game completion.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 502 · Drive modes by vehicle | 74% | Sixteen kinds of mode. Each of 43 vehicles has its counterpart's list under that maker's names (the trail utility has eight terrain modes; the 1972 fastback has one). A mode moves only what the vehicle is fitted with: steering, adaptive dampers, staged stability control, four-wheel drive, low range. Sport differs by model. Torque maps only ever hold output back, on the models that have them. Snow softens and steadies; Tow/Haul holds gears and adds engine braking; Sand, Mud and Baja recover pace on soft ground; Rock Crawl is low range; Range trims power and adds regeneration; EV runs a hybrid without fuel at low speed; Eco trims climate load. Individual combines pedal, steering and stability. Right Shift steps through the list. Descriptions say what a mode moves and nothing else. | Equipment and lists were set from memory of each counterpart, not checked against a source model by model. Dampers change handling only, not ride comfort. No ignition, boost or valve-timing model: a "map" is an output and response figure. Hybrid EV mode has no battery to run down. Snow mode has no snow to drive on. Not driven by a person. |
+| 503 · Kerbside live | 66% | The Kerbside screen has a live map: the car, the valet on foot, the route left and the kerb, moving while it is open, with distance and minutes. After the handover the valet walks back to the Kerbside desk at Coastline Motors by pavements and crossings however far it is, and can be followed on the map or in the street. | It is a screen opened from My vehicles, not an app icon on the phone. The valet's trip to the car is still a wait with nothing on the map. At the desk the valet goes in and is no longer simulated. No tow truck. |
+
+**Exact next step · 504.** Crutches, from this request: look at the gait from the side on both body types, then give it a three-beat rhythm (crutches forward, swing through, plant) with the hands on the grips, and no bending at the waist that leaves the crutches behind.
+
+### Previous pass · Build 33 · F follows through, drive modes, named parts
+
+**[VERIFIED 2026-12-23]** Stages 499–501 continue build 32. Assembly, `npm run build`, two new check scripts, three extended and seven older ones were run; see `release-33.md`. Standalone 21,611,377 bytes. **[INFERRED]** 71% for this pass (213 / 3). **No scope closed, so the version letter stays A.** Not whole-game completion.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 499 · F follows through | 68% | Three cases where one press was not enough were found by pressing F with real key events: on the kerb side of your own car, while still rolling, and a couple of steps too far away. Now the character walks straight round the nearer end of the car, the car brakes to a stop and you get out, or the character walks over and gets in. Walking off or touching the throttle cancels. | "Unresponsive controls" was asked in general; only F at a vehicle was examined. Other keys, other F contexts (doors, garages, ride prompts), touch and gamepad were not. Brake lamps do not light during the automatic stop. The walk round the car takes as long as walking does. |
+| 500 · Drive modes | 72% | Sport no longer adds 21% torque or a flat 24% fuel use. It sharpens the pedal, quickens the steering and lets the car rotate and slide further before it is reined in, by fourteen named modes from PWR to Track; fuel rises only with the revs it holds. 0–100 km/h and top speed are the same in Normal and Sport. Normal's pedal now takes a fifth of a second to floor. | Profiles are by mode name, not tuned car by car against each counterpart. No dampers, launch control or selectable stability. Eco still cuts torque. Not driven by a person, so whether it feels different enough is unknown. |
+| 501 · Named parts | 66% | Every upgrade level is a real kind of part from a parody maker (intake, exhaust, headers; pads, rotors, big brake kit; springs, coilovers, sway bars; and so on), with electric variants. The service desk orders them by name and the car carries a build sheet. | Names and a list: each part's effect is still its level's old number. No stance, wheels-and-fitment, wraps, body kits or dyno sheet. The 31 makers are in the game only as names on parts. |
+
+**Exact next step · 502.** The kitchen bin as an object, carried from build 32: placed in the room, fills as packaging is thrown away, and is where a bag is tied and picked up.
+
+### Previous pass · Build 32 · Naming process, door mat, screens, washer, carrying rubbish
+
+**[VERIFIED 2026-12-23]** Stages 494–498 continue build 31. Assembly, `npm run build`, one new check script, one rewritten and six older ones were run; see `release-32.md`. Standalone 21,602,752 bytes. **[INFERRED]** 71% for this pass (355 / 5). **No scope closed in this build, so the version letter stays A.** Not whole-game completion.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 494 · Naming process | 85% | The rules are code: `scripts/version.mjs` with `npm run bump` (next build), `npm run pass:close` (a pass or scope has closed) and `npm run version:test`. Letter A to F, then the decimal, to 42, then the primary; build resets only with the primary; the fixed value is never touched. A scope ledger in `PLAN.md` says what must be true for each open scope to close. | No scope has closed yet under the ledger, so the letter has not moved. The owner may judge a scope closed sooner than the ledger does. |
+| 495 · Door mat | 80% | 1.5 m by 0.85 m, under the door frame and to the lip of the porch; now 0.9 m by 0.55 m, clear of both. Looked at before and after. | Only the front-door mat was found to overlap anything. Indoor rugs can still be placed under furniture by design. |
+| 496 · Screens left on | 72% | A set left on draws a coarse picture of its channel four times a second: a news studio with a ticker, letterboxed films that cut, brighter series, or the smart set's home screen. Looked at on four kinds of set. | It is a representation, not the programme: the same studio for every bulletin. Computers and phones left on are not drawn. No sound from a set left on. |
+| 497 · Washer cycle | 70% | The row of dots in front of the door is gone. The drum fills, sloshes with suds on a tilting water line, reverses, rinses lower and clearer, and spins dry with the load at the rim. Looked at in six phases. | "Expand laundry depth, variety and realism" was asked: only the picture changed. No detergent choice, dryer lint, shrinkage, colour runs, hand-wash-only labels or laundromat queue. |
+| 498 · Carrying rubbish | 62% | "Sort & take out" was a four-second animation. Now a bag is picked up at home, carried in the hand at a walk, refused at the wrong lid, and counted only when it is in the right cart. | Of the four chores named, one. Mowing, cleaning and working a shift are still timed animations. The bag is picked up from a panel, not from a bin in the kitchen. Household members do not carry bags. |
+
+**Exact next step · 499.** A kitchen bin as an object: placed in the room, fills as packaging is thrown away, and is where a bag is tied and picked up, replacing the panel button.
+
+### Previous pass · Build 31 · Seat by door, Vylo pickup rules, stair feel
+
+**[VERIFIED 2026-12-23]** Stages 491–493 continue build 30. The 85 reference pictures were restored before any other work. Assembly, `npm run build`, two new check scripts, two extended and five older ones were run; see `release-31.md`. Standalone 21,593,047 bytes. **[INFERRED]** 70% for this pass (211 / 3). Not whole-game completion.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 491 · Seat by door | 76% | In a rideshare car or a friend's lift the seat is the one behind the door the player walks to: front passenger, rear right or rear left. That door opens, on the street side too, and nobody slides across the bench. The prompt names the seat; the app no longer asks and reports the seat once the rider is in. Taxis are unchanged. | The doors are not marked on the ground. Getting out is still on the kerb side. A second rider or luggage does not take a seat. The front seat of a rideshare has no different conversation. Looked at once, from one angle. |
+| 492 · Vylo pickup rules | 62% | A four-digit ride PIN in the app that the driver asks for at the door. Cancelling is free at first, $3 once the driver is most of the way, $5 at the kerb. A driver kept waiting says so at three minutes and leaves at five with a $5 no-show fee and the rest refunded. | "Realistic based on device, OS and environment counterparts" was asked of the whole app; this is three rules. Not done: the PIN as something the player can get wrong, sharing a trip, a safety sheet, scheduled rides, split fares, ratings of the rider, surge shown as a multiplier, the app's look against each phone OS. Fees are by distance, not the clock, because a game minute is a real second. |
+| 493 · Stair feel | 66% | Eight treads a flight with the body rising tread by tread and the stride in time with them, two steps a second up and a little quicker down, speed that builds and fades, turns that take a moment, a forward lean going up, a footfall per tread, a stop at the hall corner. Household members climb the same way. A floor takes 7.7 s at a walk instead of 4.9. | Still a rail of three straight segments, and the floor still changes as a cut at the half landing: that is the largest thing wrong with it and it is not fixed. No hand on the rail, no two-at-a-time when running, no stumble. The lean was checked from a top-down view only. Not walked by a person. |
+
+**Exact next step · 494.** Build & Buy on every floor, as recorded for 491 in build 30: before any change, list every read and write of `G.room` inside the build screens and write the list into `release-32.md`.
+
+### Previous pass · Build 30 · Household on the stairs, Kerbside cancel
+
+**[VERIFIED 2026-12-23]** Stages 489–490 continue build 29, chosen from `PLAN.md`. Assembly, `npm run build`, one new check script and one extended one pass; of eight older ones run, seven pass and one fails for a reason that predates this build; see `release-30.md`. Standalone 21,587,472 bytes. **[INFERRED]** 71% for this pass (142 / 2). Not whole-game completion.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 489 · Household on the stairs | 66% | The log asked for in build 29 showed household members were put on the ground floor when they moved in and never left it. Each now decides about every half minute which floor they have a reason to be on (their own bed at night, the nearest toilet or shower, the kitchen, the player's company, the living floor by day), walks to the door, and takes the same doorway, flights and half landings as the player at the same pace. Seen leaving, seen arriving, and drawn on the flight with their name tag. A floor change only ever happens at a half landing. | Visitors and guests still do not use stairs. Upstairs, with the player elsewhere, a member does nothing: their routines only run in the player's room. "Their own bed" is a rule of thumb, not something the player assigns. They do not queue, pass each other or talk on the stairs. Not watched by a person. |
+| 490 · Kerbside cancel | 76% | The button on a car being fetched did nothing; it now opens a status sheet with each step, the distance, a map pin and Cancel. Cancelling before pickup refunds in full; after roadside work keeps that charge; once the car is moving there is no refund and the valet pulls over at the next legal kerb and locks up. | Still ordered from My vehicles, not a phone app. No tow truck. The valet's trip to the car is still a wait. |
+
+**Exact next step · 491.** Build & Buy on every floor, from the build 28 list. First step, before any change: list every read and write of `G.room` inside the build screens (`openBuild`, `V.build`, placement, undo, stock) and write the list into `release-31.md`.
+
+### Previous pass · Build 29 · Sports by gender, interior audit, no divert jump
+
+**[VERIFIED 2026-12-23]** Stages 486–488 continue build 28, chosen from `PLAN.md`. Assembly, `npm run build`, two new check scripts, one extended and twelve older ones were run; see `release-29.md`. Standalone 21,579,146 bytes. **[INFERRED]** 76% for this pass (228 / 3). Not whole-game completion.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 486 · Sports by gender | 72% | Stage 386 had already given every sport Women's, Men's and Open rosters. Tackle football no longer has an Open bracket: public games alternate Women's and Men's and everyone on the field is of that league's gender; the player enters the bracket for their gender, and a saved Open football registration is settled. Cheer squads follow the two real divisions: a woman is on an All-Girl squad of six women; anyone else is on a Co-ed squad. Nobody is locked out. | Flag football and the other five sports keep Open by choice. Pick-up games in the park are still mixed. Cheer has no choice of division. The cheer panel says which division; nothing else in the interface explains it. Residents' own sports careers were not looked at. |
+| 487 · Interior audit | 78% | A probe walked all 1,069 rooms, 196 distinct layouts: no overlapping footprints, nothing outside the grid, the entrance clear, every object reachable, no spawn inside furniture. It found a fault of my own: indoor rain (475) and surf (481) were placed by an interior door, usually the washroom's, and 26 layouts have none. Both now use the street entrance. The audit is kept as a check. | The audit does not look at what is drawn: clipping, floating or misaligned models, wall and window placement, lighting. Rooms edited by the player are not covered. |
+| 488 · No divert jump | 78% | An ambulance held up for 14 seconds was moved straight to the scene, a rule from when units started 58 m away; since 473 that could be hundreds of metres. It now pulls out round the vehicle in front, and after 14 seconds either stages where it stands if the crew can walk in, or edges through at a crawl. Forced hold-up test added; the failing leg passed in 18 runs after the fix. | Edging through passes through the blocking vehicle for a moment. The player's own "Take detour" still skips time and moves the unit. The fire engine and the valet have their own rules and were not changed. |
+
+**Exact next step · 489.** NPCs on the stairs, from the build 28 list. No system moves an NPC between floors today: household members are skipped by `syncNPCs`, and visitors are placed in the player's room. First step: log, for one evening in a three-floor home with two household members, which room each is in every minute and what set it.
+
+### Previous pass · Build 28 · Walked stairs, clear air
+
+**[VERIFIED 2026-12-23]** Stages 484–485 continue build 27. Assembly, `npm run build`, two new check scripts and eleven older ones were run, one of which failed once in three runs; see `release-28.md`. Standalone 21,577,043 bytes. **[INFERRED]** 71% for this pass (142 / 2). The request had about fifteen parts; two were built. Not whole-game completion.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 484 · Walked stairs | 68% | The 1.6-second climbing cutscene is gone. The player pushes into a floor's door, walks the doorway, picks the flight up or down in the hall, and climbs or descends with the stick, at a walk or a run, stopping or turning back on any step. Holding the direction carries on up through every floor. Upstairs and Downstairs buttons walk the same route and still run their callback; touching the stick takes over. | The player is on a rail: three straight segments, not free movement in a hall. The floor still changes as a cut at the half landing. Household members and visitors still change floors without walking. No elevators exist. The follow camera on the stairs was looked at once, not tuned. Touch was not tried. |
+| 485 · Clear air | 74% | Far edge on a clear day 355 → 519 m; haze begins at 311 m instead of 99 m. Rain and mist keep their old far edge. The frame-pace limiter still pulls the edge in on a slow machine and can now let it out to 520. | Draw cost at the test street rose from 4.8 to 7.0 ms on the software renderer here; real hardware unknown. Night, the expressway deck and the coast were not looked at. Nothing was done for CPU or memory. |
+
+**Exact next step · 486.** Sports by gender, deferred from builds 25, 26 and 27: write down who may try out and who is generated on each roster in `clubs141` and `cheer140`, then change football and cheer as the build 25 request describes. If the owner would rather the build 28 list continue first, the next item there is NPCs on the stairs.
+
+### Previous pass · Build 27 · Cloud ladder, surf, screen power, Kerbside valet
+
+**[VERIFIED 2026-12-23]** Stages 480–483 continue build 26. Assembly, `npm run build`, four new check scripts and fifteen older ones were run, two of which fail for reasons recorded in `release-27.md`. Standalone 21,572,471 bytes. **[INFERRED]** 66% for this pass (264 / 4). The request had about fourteen parts; four were built, and that is why the plan below is long. Not whole-game completion.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 480 · Cloud ladder | 60% | Four tiers per platform shaped like the services they parody: 5 / 50 / 200 / 2,000 MB for $0 / 1 / 3 / 10 on FruitCloud, 15 / 100 / 200 / 2,000 MB for $0 / 2 / 3 / 10 on Link One; yearly is ten months; photo room 4 to 10 by tier; a line on each card saying what the tier is for. Existing subscribers keep their tier number and pay less for more. | No new restriction is enforced: sharing, backup size and upload rules are as they were. Photo counts stay small because photos live in the save file. Device backups do not yet count against the quota the card says they share. Nimbus unchanged. |
+| 481 · Surf | 68% | The sea carries inland and fades by about 260 m, loses its hiss first, drops by more than half behind a building, comes from the side the water is on, and is faint through the door of a seafront room. Inland rooms and streets are silent. | Not heard. One line-of-sight ray, east or south only. The river, pools, fountains, wind and gulls are untouched. Open windows and cars by the beach use the old door figure. |
+| 482 · Screen power | 66% | A television is off until the remote is picked up, stays on and lit in the room after it is put down, shows a dark screen with a standby light when switched off, keeps that across a save, and goes to standby after four hours without input, except the tube set. A computer display sleeps after ten idle minutes and wakes on a key. | A set left on uses no electricity and makes no sound. The computer's 3D monitor does not go dark. Phones, tablets, consoles, radios and stereos untouched. No user setting for the timers. |
+| 483 · Kerbside valet | 70% | "Deliver" is now a named valet who goes to the car, adds fuel, inflates a flat or has a wreck made roadworthy, then drives it through traffic and signals to a legal kerb near the player, gets out, hands over the key and walks away. 705 m in 99–127 s with no position jump over 0.64 m. From home storage, across a reload, unattended handover, and refund when it fails. | No phone app; it is ordered from My vehicles. The valet's own trip to the car is a wait, not a visible journey. No tow truck: a wreck is repaired where it stands. The player cannot cancel. Pauses while the player is indoors. A stored car at a home with no driveway is placed on the kerb unseen. |
+
+**Exact next step · 484.** Sports by gender, deferred from builds 25 and 26: write down who may try out and who is generated on each roster in `clubs141` and `cheer140`, then change football and cheer as the build 25 request describes.
+
+### Previous pass · Build 26 · Easy drive, Sport on right Shift, service desk
+
+**[VERIFIED 2026-12-23]** Stages 477–479 continue build 25. Assembly, `npm run build`, two new check scripts and fourteen older ones were run; see `release-26.md`. Standalone 21,556,106 bytes. **[INFERRED]** 71% for this pass (213 / 3). Not whole-game completion.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 477 · Easy drive | 75% | Left Shift is a relaxed, lawful pace: peak 2.7 m/s² and 2,818 rpm against 5.8 and 5,489 with it off, no lamps, never over the limit in a minute of city driving. A 12 m junction gap no longer lets the car surge. A lower zone ahead is met by lifting off 84 m out. The foot varies with stress, fatigue and skill and is equalised across cars. | Curves, the expressway deck, rain, motorcycles and cruise control were not driven. The look-ahead is a straight line. Traffic lights are not anticipated. |
+| 478 · Drive modes | 70% | Right Shift is the car's sport setting where it has one: 27 models by counterpart name, a tuner map after a stage 2 modification, Tow/Haul wording on trucks. Exclusive with Easy drive. Sport holds gears and opens the exhaust; Eco shifts earlier. Sprint on foot unchanged. | Touch has no one-tap Sport. No launch control, no traction setting, no mode memory per car beyond the existing field. Sport's handling is the existing torque figure. Not driven by a person. |
+| 479 · Service desk | 68% | Repair order, nine-line inspection read from the car's own state, every job priced as labour and parts to the dollar at unchanged prices, bay time on the city clock, one charge on completion, invoice. Owner's list shows the same inspection in a line. Desktop and 390 px touch. | No service history, appointment, drop-off and pickup, loaner or waiting room. Brakes and battery health are not simulated, so not listed. Tires and body sections still open their own pages. A phone app for the car was not built. |
+
+**Exact next step · 480.** Sports by gender, carried from build 25: in `clubs141` and `cheer140`, write down who may try out and who is generated on each roster and sideline, then change football and cheer as the build 25 request describes.
+
+### Previous pass · Build 25 · Response origin, dented bodies, indoor rain, first move
+
+**[VERIFIED 2026-12-23]** Stages 473–476 continue build 24. Assembly, `npm run build`, four new check scripts and twelve older ones were run; see `release-25.md`. Standalone 21,541,796 bytes. **[INFERRED]** 66% for this pass (265 / 4). The request had about a dozen parts; this pass covers four, and that is counted against the estimate rather than left out of it. Not whole-game completion.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 473 · Response origin | 75% | Mercy EMS leaves the Mercy General curb and Engine 4 leaves and returns to Fire Station 4 by road, with no position jump over about 1 m a step. Reload en route, a call next door and a network with no route are covered. | The parked ambulance at Mercy stays in its bay while another answers. The title film keeps the short approach. The player's own wait as a patient was not played. Tow trucks, couriers and cabs not audited. |
+| 474 · Dented bodies | 70% | 32,700 body points a frame reused, identical to the fold equations in five views. Panel cutting on a first dent spread over frames. Settled frame 12.8 against 14.8 ms; worst first frame about 100 → 50–65 ms. | The second or so of springing after a hit still folds every point. Real hardware. Pile-ups of more than six close cars. |
+| 475 · Indoor rain | 65% | By building: sheds drum low and loud, shopfronts patter, quiet halls a fifth of that. Placed by the door from where the player stands and looks; louder near it. | Not heard. No window positions, only the door. Thunder, awnings, upper floors, other indoor sounds by room. |
+| 476 · First move | 55% | A male resident asks for a kiss or a date on most days, a female resident mostly waits for a male player; other pairs unchanged; flirting always opens both. | One rule in one function. Messages, calls and plans outside a conversation, and the player's own partner in the household, are untouched. Sports rosters not started. |
+
+**Exact next step · 477.** Sports by gender, as asked. In `clubs141` and `cheer140`, list for each league and squad which genders can try out and who is generated on the roster and sideline; write the table into `release-26.md` before changing anything, then make football rosters men's, add the women's flag league if absent, and keep cheer squads as the request describes.
+
+### Previous pass · Build 24 · Limiter, gears, engine voices and road noise
+
+**[VERIFIED 2026-12-23]** Stages 468–472 continue build 23. Assembly, `npm run build`, `soundChecks470.py` and eleven older checks were run; see `release-24.md`. Standalone 21,535,745 bytes. **[INFERRED]** 70% for this pass (350 / 5). Sound is measured, not heard: that caps 470 and 471 however good the numbers look. Not whole-game completion.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 468 · Limiter governor | 80% | Holding the limit reads 14–19% throttle, no lamps. A lower zone is entered at 2.4–4.6 m/s² with lamps instead of 8; a small excess is lift-off only. No speeding clock while slowing. | Cruise control with the limiter, bikes and electric cars, a patrol actually watching a zone entry, wet roads. |
+| 469 · Shift schedule | 75% | Gears follow pedal and each engine's rev range. 32 km/h D3 1,820 rpm, 48 km/h D5 1,634 rpm, flat out 1-2-3-4, kickdown, no hunting on a 24-point grid, bus under 2,500 rpm. Dial reads the same crank speed. | Sport and motorcycle ranges in play, road-trip path, shift feel by ear. |
+| 470 · Engine voices | 65% | Firing-order waves for eight layouts, 37 models mapped to counterparts, idle 25 dB under flat out (was 22 with the limiter cruise 2 dB under flat out), tone over noise in five states, diesel knock, turbo, hybrid sleep. | A listening pass on speakers and headphones. Passing traffic and electric cars keep the old voices. |
+| 471 · Road noise | 70% | About 9 dB a doubling: −78 / −64 / −53 dBA at 20 / 48 / 100 km/h (was −68 / −63 / −55), centroid 430 Hz (was 1,300), under the engine in town and level with it at 100. | Wet, dirt, flats and bent mounts after the change; passing traffic's tire noise; by ear. |
+| 472 · Steady work | 60% | Voice automation calls per tick 35 → 1.2–1.4. Traffic limit lookups 92 → 17 a step, about 0.18 ms of a 4.6 ms step. Heap flat over three loops. | No frame-rate gain shown on real hardware. Rendering not profiled: the test GPU is software. Walker and index costs untouched. |
+
+**Exact next step · 473.** Listen. In the game, Debug → Current car and Spawners: Camara, Vandal R/T, Iron 900, Sprinter and Aura H; idle, 30 mph at the limiter, flat out to 60, lift off. Write down what sounds wrong against `log/release-24.md` → Mix table before changing any constant.
+
+### Previous pass · Build 23 · Minimized needs, debug pages and road feel
+
+**[VERIFIED 2026-12-23]** Stages 462–467 continue build 22 from repository snapshot `b898a1e`. Assembly, `npm run build`, the two new check scripts and ten older ones were run; see `release-23.md`. Standalone 21,523,550 bytes. **[INFERRED]** 73% for this pass (440 / 6, rounded). Recalculated from what was actually tested, not from code volume; not whole-game completion.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 462 · Resident cab after reload | 60% | `passengerChecks.py --sweep` passed once and `local()` once more on the build 22 source, then `local()` six times after 463–467. Trip ends near step 2,130 of 3,200. The check now prints the last positions if it fails. | The build 22 failure was not reproduced, so its cause is unknown. Other seeds and pickup points. |
+| 463 · Minimized needs readout | 85% | One status line and a ten-segment strip by default; tap cycles strip, labels, icons. Clear of the minimap at five sizes in all three views. | Room view, linked navigation, physical phones, large text. Toast offset in portrait still assumes the tall readout. |
+| 464 · Debug · Current car | 80% | Condition, fuel, upgrades, four tire records, body reset, paint. Service and hired vehicles read only. | Bikes, electric models, edits while moving, touch layout. |
+| 465 · Debug · Spawners | 70% | Parked and registered vehicles survive reload; a known resident; scenes through the street-life owner; removal. | Service bodies driven, crowded streets, the resident's return to schedule, touch. |
+| 466 · Debug · Social media | 75% | Audience-checked likes and notices, due reactions, follow cap, sweep keeps own and saved posts. | Blockline boards, two playable residents, desktop view after a sweep. |
+| 467 · Road feel | 70% | Tire and mount condition raise driver stress and lower comfort; healthy car 0; switches, passenger and standstill. | A real route, park assist, bent mounts, balance against other stress sources. |
+
+**Exact next step · 468.** In `edits/foldChecks463.py` add a room case and a linked-navigation case: `enterLot('home')` and a GPS route, at 390 × 844 and 320 × 568, strip view. Assert `#state443` clears `#radar-btn`, `#map448` and `#maneuver389`, then lower `--after447` for the strip only if the toast still clears it.
+
+### Previous pass · Build 22 · Phone storage, cab seats and local sound
 
 **[VERIFIED 2026-12-19]** Stages 451–461 continue build 21. See `release-22.md` for evidence and the incomplete resident trip. **[INFERRED]** 79% for this pass (865 / 11, rounded). Estimates reflect tested scenarios, not code volume or whole-game completion.
 

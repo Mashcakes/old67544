@@ -1,0 +1,21 @@
+/* Minimized readout. The ten meters stay mounted and in order; only their
+   labels, icons and numbers are put away. Each segment keeps its own tint
+   until it needs attention, then follows the same gold and red as before. */
+#hud #radar-wrap.mini463 #state443 #gauges443{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:auto;grid-auto-flow:row;gap:0 3px}
+#hud #radar-wrap.mini463 #state443 #gauges443 .level443{display:block;padding:4px 0 2px;min-height:0}
+#hud #radar-wrap.mini463 #state443 #gauges443 .level443>:not(.rail443){display:none}
+#hud #radar-wrap.mini463 #state443 #gauges443 .rail443{display:block;width:100%;height:4px;border-radius:3px}
+#hud #radar-wrap.mini463 #state443 #gauges443 .level443[data-alert='0']{--lane443:color-mix(in srgb,var(--ink443) 78%,#ffffff 0%)}
+/* Stress is the one scale where a high reading is bad. In the strip its
+   segment shows the calm that is left, so ten full segments mean all is well. */
+#hud #radar-wrap.mini463 #state443 #gauges443 .level443[data-need=stress] .rail443{background:var(--lane443);display:flex;justify-content:flex-end}
+#hud #radar-wrap.mini463 #state443 #gauges443 .level443[data-need=stress] .rail443 i{background:#353a4d;border-radius:0}
+#hud #radar-wrap.mini463 #state443 #needs443{padding-bottom:8px}
+#hud #radar-wrap.mini463 #state443 #size443{min-height:26px}
+#hud #radar-wrap.mini463 #state443 #vitals{padding-block:9px 8px}
+#hud #size443[aria-expanded=false] #sense443{color:#aeb4c8}
+#hud #needs443:not([data-level='0']) #size443[aria-expanded=false] #sense443{font-weight:720}
+@media(max-height:555px) and (orientation:landscape){
+ #hud #radar-wrap.mini463 #state443 #vitals{padding-block:5px}
+ #hud #radar-wrap.mini463 #state443 #needs443{padding-bottom:5px}
+}

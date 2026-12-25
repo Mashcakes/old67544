@@ -4,6 +4,164 @@ Why things are the way they are. Newest first. Add an entry whenever you choose 
 
 Each entry: **Decision** · **Why** · **Rejected** · **Evidence** · **Revisit if**.
 
+## Build 36 · the stored mode is never touched; measure before optimising
+
+**Easy drive.** The owner's rule, replacing rule 4 of build 35: Easy drive is not a drive mode, but while it is on it takes the mode's place, on the car and on the instrument, and when it is off the previous mode is back and Easy drive is not mentioned. **How:** the stored mode is left alone and the mode in effect is Normal while Easy drive is on. Nothing is copied aside, so nothing can be lost by a save, a change of car or a pursuit ending Easy drive. **Rejected:** remembering the mode in a separate field. **Kept:** a switch in Drive controls, because a touch player has no left Shift.
+
+**Performance.** The request said frame rate falls at speed. The measurement here did not show that, and showed memory collection rising instead. One change was made against that, proven to draw the same vertices, and reported as an allocation figure, not as a frame-rate gain. A wider change to `pt` was not made because its 446 callers could not be checked in this build.
+
+**Traffic.** Types are remapped where they were random; the number of random draws is unchanged so the rest of a seeded city is the same. Fixed placements were left because they carry gameplay (beats, cab stands).
+
+**Scope.** Crash physics was not started rather than touched lightly.
+
+## Build 35 · what build 34 got wrong, and the rules that follow
+
+**The mistake.** The owner described how real drive modes work so that the game's cars would behave like their counterparts. Build 34 read the description as a feature list and put as many of those modes as possible on as many cars as possible, renamed the default on some, made Individual a mode, and folded Easy drive into the scheme.
+
+**Rules from now on.**
+1. A vehicle has the modes its counterpart has, and no others. When unsure, fewer.
+2. The default is called Normal.
+3. A personal setup replaces Normal on the cars that have one. It is not a position on the dial.
+4. Easy drive is not a drive mode. It is the character driving casually and lawfully, on its own key, in any mode.
+5. A list of real-world options in a request is reference for behaviour unless the request says to add them.
+6. Announce a mode by its name.
+
+**Easy drive.** Gentler pull-away, and no speeding up for a stretch too short to be worth it. **Rejected:** ignoring the lower posted figure, which would put the player over the limit. **Not done:** correcting the limit map itself.
+
+## Build 34 · a mode is a list of systems, and a vehicle is a list of what it has
+
+**Drive modes.** Three tables: what each vehicle has (modes, equipment, names), what each kind of mode asks for, and where a model differs. A mode's effect is the intersection. **Why:** it makes "when equipped" a property of data, not of code, and makes "Sport is not one calibration" a row. Torque maps can only reduce output from the car's stated figure, so no mode can be a power cheat. **Rejected:** giving every modern car every mode; keeping Eco's 23% torque cut. **Changed on purpose:** the 1972 and 1999 cars lose a Sport mode they should never have had; trucks gain theirs; three powerful cars now hold a tenth back in their default mode, as their counterparts do. Right Shift steps through the list instead of toggling Sport.
+
+**Descriptions.** A mode is announced by the systems it moves on that vehicle. Sentences about what a mode or a car does not do were removed, including mine from build 33.
+
+**Kerbside.** The valet is simulated until they walk in at the desk, wherever the player is. **Rejected:** turning them into a street pedestrian by reusing the record meant for drivers whose car was taken.
+
+**Scope.** Two of about seven requested things. Prison, bribes and crutches were not started rather than touched lightly.
+
+## Build 33 · measure the press, take the power out, name the parts
+
+**F.** The report was "sometimes needs multiple presses". Real key events showed no press was ever lost; the game either took seconds to act or refused and forgot. The fix is to carry the intention through: route round the car, brake then exit, walk then enter. **Rejected:** teleporting to the driver's seat; letting the player bail out of a moving car.
+
+**Sport.** Power is the car's, not the button's. Sport changes pedal travel, steering quickness, and how much rotation and slide are allowed, and costs fuel through revs. **Cost accepted:** a car that was 21% stronger in Sport is not any more; Normal has a fifth of a second of pedal travel it did not have. **Rejected:** keeping a smaller bonus "for feel". Profiles are per mode name for now, and that is said.
+
+**Parts.** Named after real kinds of part in the order people fit them, with parody makers. Effects were not changed in this stage so that nothing about balance moved under the new names.
+
+## Build 32 · a ledger for the letter; one chore made real
+
+**Naming.** The rules are a script with tests, not a habit. The letter moves when a scope in the ledger closes, and the ledger states each scope's exit before the work, so the letter cannot be moved by redefining "done" afterwards. **Rejected:** advancing the letter for this build, since no listed scope closed; advancing it for the naming change itself. The owner can overrule the ledger.
+
+**Rubbish.** A bag is carried in the world and counted only on delivery, so nothing is held in a transient state a save could lose. **Rejected:** keeping the one-button chore as a shortcut. **Cost accepted:** the pick-up is still a panel button until the kitchen bin exists.
+
+**Screens.** A coarse picture by kind of channel, redrawn four times a second, rather than rendering the programme: about a hundred flat cells per set.
+
+**Washer.** The first version was looked at and was wrong (water hidden, suds still a row). It was fixed before shipping.
+
+**Scope.** Five of about fifteen requested things. Inventory, cabinets, cups, dishes and stove cloths were not started rather than touched lightly.
+
+## Build 31 · the door is the choice; fees by distance; treads before geometry
+
+**Seat by door.** The nearest of the car's doors when the player presses to get in decides the seat, and the app's picker is removed for those rides. The front seat is allowed in a rideshare, because the request was any door. **Rejected:** keeping the picker as a preference; refusing the street-side door. Taxis keep the rear kerb-side seat.
+
+**Vylo fees.** Real services charge by the clock. A game minute here is one real second, so a two-minute grace period would be two seconds. Cancel fees go by how far the driver has come, and the no-show rule runs on real seconds of play, which do not advance while the player sleeps or skips time. **Rejected:** copying the real minute figures.
+
+**Stairs.** The request was that it looks and feels wrong. Momentum, turning, treads, pace, lean and footfalls were changed; the route was not. The cut at the half landing was left and is named as the main remaining fault, because removing it means drawing two floors' flights in one scene.
+
+**Pictures.** Restored from a CDN mirror because the repository could not be reached, and said so. The clean-up step no longer deletes.
+
+## Build 30 · reasons before routes, and a refund that follows the work
+
+**Process fault.** A clean-up that deletes whatever is missing from a reference must first prove the reference is there. Mine did not, the network was down, and it deleted 85 pictures. The rule from now on: no deletion against a reference that failed to load.
+
+**Deploy gate.** The host began refusing Python files. They were excluded from the upload with `.vercelignore` rather than renamed or wrapped to get past the check. **Cost accepted:** the published copy of the project is no longer complete.
+
+**Household floors.** A member changes floor only for a reason the game can state (bed, toilet, shower, kitchen, company, living floor), then walks. **Why:** the build 29 log showed there was no floor behaviour at all, so the first thing missing was a reason, not an animation. **Rejected:** random wandering between floors; moving a member instantly when the player is not looking (an unseen trip still takes the walking time and still passes each half landing). The stair geometry and pace are the player's from stage 484, so there is one set of numbers. **Cost accepted:** a member upstairs alone is idle, because routines only run in the player's room; that is the next thing to fix there.
+
+**Beds.** "Own bed" is the household in order against the beds from the ground up. It is a guess at intent and is recorded as one.
+
+**Kerbside.** Cancelling costs what has been done: nothing before pickup, the roadside work after it, the delivery once the car is moving. The car is never left in a traffic lane: the valet finishes at a legal kerb. The old check that blessed a dead button was wrong and was rewritten.
+
+## Build 29 · separate leagues, not closed doors; fix the cause the check found
+
+**Football.** "Gender-separated football" is implemented as separate Men's and Women's competitions with no mixed bracket for tackle football. Every player still has a league to play in. **Why:** that is how the sport is organised in the country the game parodies, and a saved player of any gender keeps a career. **Rejected:** removing the Open bracket from every sport (co-ed flag football, soccer and softball-style leagues are real); barring women from tackle football.
+
+**Cheer.** All-Girl and Co-ed are the two divisions competitive cheer has. A woman's squad is all women; a man cheers Co-ed, as men do. **Rejected:** all-women squads with men barred, which would end saved careers and is not how it works. If the owner wants a stricter rule, it is one line in `allGirl486`.
+
+**Street door.** The fault was mine, from builds 25 and 27, and is recorded as such. The check for it reads the shipped source because the sound code is inside a closure the page cannot reach.
+
+**Divert.** The intermittent check was treated as a report of a bug, not as noise. `walkIn431`, written for the title film, already staged a unit where it stood; it is now used in play too.
+
+## Build 28 · a rail the player drives, and clear air only when it is clear
+
+**Stairs.** Control was given to the player along the path the cutscene already used, rather than building a walkable hall. **Why:** every floor is a separate room with its own collision grid; the flight is already drawn; and the activity queue already supplies the pose and camera for a character outside the room's bounds. **Rejected:** widening the room grid to include the hall, which would move every saved object's coordinates; keeping the cutscene for button presses. `climb246` keeps its name, arguments and callback so its callers did not change. **Cost accepted:** the landing is still a cut between two rooms.
+
+**Elevators and NPC stairs** were not faked. There are no elevators to convert, and NPCs do not travel between floors at all yet.
+
+**View distance.** The extra range is added only when mist and rain are near zero, so bad weather keeps its old far edge exactly. The haze start is a function of the far edge, which leaves interiors and bad weather alone without a new uniform. **Rejected:** a fixed 520 m in all weather; removing the frame-pace limiter. **Cost accepted:** more to draw on clear days; measured here at about 45% more draw time at one street.
+
+**Scope.** Two of about fifteen requested parts. Build & Buy upstairs was investigated and left, because the editor is bound to the ground floor's record and that is a stage of its own.
+
+## Build 27 · megabytes stay megabytes, the remote is the switch, a person brings the car
+
+**Cloud ladder.** Sizes and prices follow the two real ladders in ratio; the unit stays megabytes because the files are real. **Rejected:** relabelling megabytes as gigabytes; raising photo counts, which are bounded by the save file; printing restrictions on the cards that nothing enforces. Existing subscribers keep their tier number, so they gain.
+
+**Surf.** One model for level, tone, direction and cover in place of a hard edge. **Rejected:** extra voices; a ray per frame (it is checked a few times a second).
+
+**Television power.** Picking up the remote turns the set on, so opening a television still goes straight to the picture and existing flows are not one press longer. The off screen is shown when the set is switched off. **Rejected:** greeting every open with an off screen. **Cost accepted:** a set left on is free to run for now.
+
+**Valet.** The car is driven by the same route and signal code the couriers and cabs use. The one placement by hand is taking a car out of home storage, and only when the player is more than 60 m away. **Rejected:** a visible tow truck in this pass; charging on handover (charging at order with a refund is harder to abuse).
+
+**Scope.** Four of about fourteen requested parts. Vehicle security and geography were not started rather than touched lightly; both need their own audits first.
+
+## Build 26 · a driver's foot, the maker's names, the shop's own prices
+
+**Easy drive.** The assist shapes the throttle and reads the road ahead; the build 24 cap stays underneath and holds the assist's figure. **Why:** the complaint was three separate faults (full throttle to the limit, racing shifts that followed from it, and the junction reading). **Rejected:** changing `localLimit` at junctions, because tickets and traffic read it too; slowing the car's physics, because Normal and Sport need them as they are.
+
+**Names.** "Limiter" became **Easy drive** on the instrument, in Drive controls, the guide and the bindings. The saved field is still `limiter`, so saves are untouched.
+
+**Right Shift.** Both Shift keys used to toggle the limiter. Right Shift now means Sport at the wheel only; on foot both still sprint. Rule B.8 says not to change existing controls; this one was changed because the owner asked for exactly this key, and an optional binding was added beside it. Quoted in `PROMPTS.md`.
+
+**Which cars have Sport.** A table by counterpart, plus any car modified to stage 2. Buses, the ambulance, bicycles and scooters never. **Why:** the menu offered Sport on everything. A saved car left in Sport without the setting is put back to Normal when it is started. **Rejected:** removing the Eco and Normal maps or the menu.
+
+**Service desk.** Prices are the existing prices split into labour and parts, not raised by tax or fees. Work takes bay time through the same timed-activity path the handling parts already use. **Why:** the shop was the only place in the game where car work was instant. **Rejected:** a separate inspection fee; inventing brake and battery readings that nothing simulates.
+
+**What "garage app" meant** was a judgement: the shop screen. The phone app is in the plan.
+
+## Build 25 · drive from the base, reuse what has not changed, lead as a frequency
+
+**Response origin.** Ambulances route from Mercy General and the engine from Fire Station 4; the short approach remains only as a fallback and for the title film. **Why:** both buildings already exist and the routes do too. **Rejected:** standby posts around the city, because no unit would be visibly waiting at them; making the parked Mercy ambulance the one that leaves, because that changes a saved vehicle and needs its own stage. **Cost accepted:** help takes as long as the drive, and fires burn longer. **Revisit** after play.
+
+**Dented bodies.** Keep each folded point beside its inputs and compare on every use. **Why:** correctness does not depend on knowing every place a dent can change. **Rejected:** a lower-detail mesh for damaged cars, folding at half rate, or dropping the springing: each loses detail the owner asked to keep.
+
+**Indoor rain.** A table by building type and the door's position. **Why:** rooms have a door record and no window records. **Rejected:** inventing window positions.
+
+**First move.** “male partners usually initiating interactions with female partners” is implemented as how often a resident asks, never as what the player may do, and never past the existing consent, space and tension checks. Pairs that are not a man and a woman are unchanged. **Rejected:** blocking a female resident from ever asking, or a male player from being asked.
+
+**Scope.** Four of about twelve requested items were built; the rest were planned rather than touched lightly.
+
+## Build 24 · the limiter governs, levels are measured, orders come from firing
+
+**Limiter.** It closes the throttle and only brakes for a large excess, at a service rate. **Why:** build 23 cut 8 m/s² with lamps at every lower zone and left the pedal record at 100% while holding the limit, which is what made cars look, sound and feel braked. The speeding clock is held while the assist is slowing, because a slower stop would otherwise be ticketed. **Rejected:** keeping the hard stop and only hiding the lamps.
+
+**Gears.** One schedule scaled by each engine's redline, driven by the governed pedal. **Why:** a fixed 23.6 km/h step gave every vehicle the same ranges. Gear choice never changed thrust, only the shift dip, so handling is untouched. **Rejected:** per-model ratio tables; nothing else in the game reads ratios.
+
+**Voices.** Each layout's wave is the Fourier series of its firing angles, played at the cycle frequency through a fixed silencer filter. **Why:** burble and lope then come from the engine's geometry, and tone stops sliding with revs. **Rejected:** hand-tuned harmonic lists per model; more noise layers.
+
+**Levels.** Calibrated on A-weighted measurements of the rendered bus, against build 23 measured the same way. **Why:** gain numbers misled: the road beds were 20 dB under the engine unweighted yet read as hiss because they sat at 1.3 kHz. Peak engine level was kept; idle and cruise were lowered. Road level at 48 km/h was kept within 1 dB of build 23, lowered in town and raised 2.5 dB at 100. **Revisit after** the listening pass.
+
+**Performance.** Only two changes with a measured effect and no behaviour change were taken. **Rejected for now:** caching `needsCrutches`, because checks read it in the same step a record changes.
+
+## Build 23 · version label, the strip, bounded debug pages
+
+**Label.** “Change the fixed AE value to FE and update the version number or letter, whichever applies.” Fixed value `FE`, space kept, build 22 → 23. **Why:** rule F.3 raises the build number every release; nothing recorded says when the letter in `0.1A` moves. **Rejected:** `0.1B`. **Revisit if** the owner says the letter was meant.
+
+**Needs strip.** Default to one line and ten segments; tap cycles strip, labels, icons. **Why:** the request was to minimize by default and stay clear of the map; the build 21 decision to keep every need visible still holds, since all ten stay on screen in fixed order. Stress is drawn as remaining calm so ten full segments mean all is well. **Rejected:** hiding the meters behind a button; a tap that only toggles open and shut, which would have removed the existing labels-to-icons tap.
+
+**Debug pages.** Current car, Spawners and Social media edit only through each system's own records and functions. Panel strain is not typed in because it must add up with condition. Likes go through `allowed417` and `react417`. Residents are moved, never created. **Rejected:** free-form editors over save fields; inventing followers.
+
+**Road feel.** Driver stress and comfort read the same `contact295` figures the handling uses. **Why:** one source for how the car feels. **Rejected:** a separate "car quality" number.
+
+**Archive.** Build 22 went to `Older Builds/23 - …/` with its recovered `palmera.html`. `Latest Build/` keeps the snapshot's folder name and file pattern. **Revisit if** the owner wants the `(standalone)` name back.
+
 ## Build 22 · separate local copies from hosted originals
 
 Count unsynced originals and explicit offline copies against the handset, and hosted photos against the account. Do not remove the image from the save to free a local slot: that would also break linked posts. A failed upload keeps its original. See `log/release-22.md` for partial transfers and reload checks. Revisit if storage moves outside the game save.

@@ -4,12 +4,42 @@ Every build we can point to. The game's own line comes first, newest to oldest; 
 
 ## Builds held in this workspace
 
+**[VERIFIED 2026-12-23]** This checkout came from snapshot `b898a1e`, which holds only the latest build and `pre build 0.1a/`. Folders 7–22 are recorded below but are not in this workspace; folder 23 was made here. The snapshot names the folder `Latest Build/`.
+
 **[VERIFIED 2026-12-19]** Active checkout: the current edition, folders 7–22 and the original `pre build 0.1a/` are present. No build 15 archive was recovered. Rows 1–6 are retained historical records from the supplied notes, not claims that those folders came with this checkout.
 
 | # | Build | Where | Stage | Form | Bytes | SHA-256 (first 16) | Sure? |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
-| **Latest** | Beta AE 0.1A 22 | `Latest Build (standalone)/Beta AE 0.1A 22.html` and `dist/out-on-parole.html` | 461 | Single offline HTML | 21,506,923 | `784478684f013d1b` | **[VERIFIED 2026-12-19]** Tests and limits in the 451–461 log |
-| same | Hosted source | `palmera.html` | 461 | 435 numbered scripts | 6,465,670 | `5f1f165ef869d4f2` | **[VERIFIED 2026-12-19]** Current assembly |
+| **Latest** | Beta FE 0.1A 36 | `Latest Build/out-on-parole Beta FE 0.1a 36.html` and `dist/out-on-parole.html` | 507 | Single offline HTML | 21,630,417 | `a78a47c1d62d86ec` | **[VERIFIED 2026-12-23]** Tests and limits in `log/release-36.md` |
+| same | Hosted source | `palmera.html` | 507 | 479 numbered scripts | 6,589,164 | `a6e44743a284f47a` | **[VERIFIED 2026-12-23]** Current assembly |
+| 36 | Beta FE 0.1A 35 | `Older Builds/36 - Beta FE 0.1A 35 (stages to 504)/` | 504 | Single offline HTML and note | 21,628,646 | `f8c0937a3d6a9acf` | **[VERIFIED 2026-12-23]** Moved, not deleted |
+| same | Hosted source | Folder 36 `palmera.html` | 504 | 476 numbered scripts | 6,587,393 | `f7f04aca3e880c23` | **[VERIFIED 2026-12-23]** Recovered; hash matches the build 35 record |
+| 35 | Beta FE 0.1A 34 | `Older Builds/35 - Beta FE 0.1A 34 (stages to 503)/` | 503 | Single offline HTML and note | 21,625,255 | `c1607f25f8abe9e6` | **[VERIFIED 2026-12-23]** Moved, not deleted |
+| same | Hosted source | Folder 35 `palmera.html` | 503 | 475 numbered scripts | 6,584,002 | `cc7adf24ac4618bf` | **[VERIFIED 2026-12-23]** Recovered; hash matches the build 34 record |
+| 34 | Beta FE 0.1A 33 | `Older Builds/34 - Beta FE 0.1A 33 (stages to 501)/` | 501 | Single offline HTML and note | 21,611,377 | `b83cb10f4b324551` | **[VERIFIED 2026-12-23]** Moved, not deleted |
+| same | Hosted source | Folder 34 `palmera.html` | 501 | 473 numbered scripts | 6,570,124 | `b4fb5306df04fb5e` | **[VERIFIED 2026-12-23]** Recovered; hash matches the build 33 record |
+| 33 | Beta FE 0.1A 32 | `Older Builds/33 - Beta FE 0.1A 32 (stages to 498)/` | 498 | Single offline HTML and note | 21,602,752 | `067a5751730668e6` | **[VERIFIED 2026-12-23]** Moved, not deleted |
+| same | Hosted source | Folder 33 `palmera.html` | 498 | 470 numbered scripts | 6,561,499 | `e2fc23281fe35c7d` | **[VERIFIED 2026-12-23]** Recovered; hash matches the build 32 record |
+| 32 | Beta FE 0.1A 31 | `Older Builds/32 - Beta FE 0.1A 31 (stages to 493)/` | 493 | Single offline HTML and note | 21,593,047 | `803023a7c529c9b4` | **[VERIFIED 2026-12-23]** Moved, not deleted |
+| same | Hosted source | Folder 32 `palmera.html` | 493 | 466 numbered scripts | 6,551,794 | `eebd0478bce7f516` | **[VERIFIED 2026-12-23]** Recovered; hash matches the build 31 record |
+| 31 | Beta FE 0.1A 30 | `Older Builds/31 - Beta FE 0.1A 30 (stages to 490)/` | 490 | Single offline HTML and note | 21,587,472 | `4148892641b5f118` | **[VERIFIED 2026-12-23]** Moved, not deleted |
+| same | Hosted source | Folder 31 `palmera.html` | 490 | 463 numbered scripts | 6,546,219 | `e17bf030734faf9d` | **[VERIFIED 2026-12-23]** Recovered; hash matches the build 30 record |
+| 30 | Beta FE 0.1A 29 | `Older Builds/30 - Beta FE 0.1A 29 (stages to 488)/` | 488 | Single offline HTML and note | 21,579,146 | `2546bb81a99f1760` | **[VERIFIED 2026-12-23]** Moved, not deleted |
+| same | Hosted source | Folder 30 `palmera.html` | 488 | 461 numbered scripts | 6,537,893 | `4960cd3c67578a2d` | **[VERIFIED 2026-12-23]** Recovered; hash matches the build 29 record |
+| 29 | Beta FE 0.1A 28 | `Older Builds/29 - Beta FE 0.1A 28 (stages to 485)/` | 485 | Single offline HTML and note | 21,577,043 | `9641317060adbd33` | **[VERIFIED 2026-12-23]** Moved, not deleted |
+| same | Hosted source | Folder 29 `palmera.html` | 485 | 458 numbered scripts | 6,535,790 | `6c382164766f6961` | **[VERIFIED 2026-12-23]** Recovered; hash matches the build 28 record |
+| 28 | Beta FE 0.1A 27 | `Older Builds/28 - Beta FE 0.1A 27 (stages to 483)/` | 483 | Single offline HTML and note | 21,572,471 | `2b2a251423908e6d` | **[VERIFIED 2026-12-23]** Moved, not deleted |
+| same | Hosted source | Folder 28 `palmera.html` | 483 | 456 numbered scripts | 6,531,218 | `87a60179d04e708b` | **[VERIFIED 2026-12-23]** Recovered; hash matches the build 27 record |
+| 27 | Beta FE 0.1A 26 | `Older Builds/27 - Beta FE 0.1A 26 (stages to 479)/` | 479 | Single offline HTML and note | 21,556,106 | `ecdbd2cfeaf2e881` | **[VERIFIED 2026-12-23]** Moved, not deleted |
+| same | Hosted source | Folder 27 `palmera.html` | 479 | 452 numbered scripts | 6,514,853 | `81344645508f3eba` | **[VERIFIED 2026-12-23]** Recovered; hash matches the build 26 record |
+| 26 | Beta FE 0.1A 25 | `Older Builds/26 - Beta FE 0.1A 25 (stages to 476)/` | 476 | Single offline HTML and note | 21,541,796 | `abdafd6a329f2acd` | **[VERIFIED 2026-12-23]** Moved, not deleted |
+| same | Hosted source | Folder 26 `palmera.html` | 476 | 449 numbered scripts | 6,500,543 | `4e4dc546a154a88e` | **[VERIFIED 2026-12-23]** Recovered; hash matches the build 25 record |
+| 25 | Beta FE 0.1A 24 | `Older Builds/25 - Beta FE 0.1A 24 (stages to 472)/` | 472 | Single offline HTML and note | 21,535,745 | `69c9b63f57bb3fd6` | **[VERIFIED 2026-12-23]** Moved, not deleted |
+| same | Hosted source | Folder 25 `palmera.html` | 472 | 445 numbered scripts | 6,494,492 | `bed8d8351f38beaa` | **[VERIFIED 2026-12-23]** Recovered; hash matches the build 24 record |
+| 24 | Beta FE 0.1A 23 | `Older Builds/24 - Beta FE 0.1A 23 (stages to 467)/` | 467 | Single offline HTML and note | 21,523,550 | `25cd83ceb164622e` | **[VERIFIED 2026-12-23]** Moved, not deleted |
+| same | Hosted source | Folder 24 `palmera.html` | 467 | 440 numbered scripts | 6,482,297 | `626f518f7795f382` | **[VERIFIED 2026-12-23]** Recovered; identical to a reassembly without 468–472 |
+| 23 | Beta AE 0.1A 22 | `Older Builds/23 - Beta AE 0.1A 22 (stages to 461)/` | 461 | Single offline HTML and note | 21,506,923 | `784478684f013d1b` | **[VERIFIED 2026-12-23]** As received in snapshot `b898a1e`; moved, not deleted |
+| same | Hosted source | Folder 23 `palmera.html` | 461 | 435 numbered scripts | 6,465,670 | `5f1f165ef869d4f2` | **[VERIFIED 2026-12-23]** Recovered with `tools/unpack.mjs`; hash matches the build 22 record |
 | 22 | Beta AE 0.1A 21 | `Older Builds/22 - Beta AE 0.1A 21 (stages to 450)/` | 450 | Single offline HTML and note | 21,477,137 | `802d19db7394db73` | **[VERIFIED 2026-12-19]** Preserved before replacement |
 | same | Hosted source | Folder 22 `palmera.html` | 450 | 424 numbered scripts | 6,435,884 | `ed9f5b9679c074a9` | **[VERIFIED 2026-12-19]** Prior source |
 | 21 | Beta AE 0.1A 20 | `Older Builds/21 - Beta AE 0.1A 20 (stages to 442)/` | 442 | Single offline HTML and note | 21,442,982 | `24fa5ecf8a2d8bf5` | **[VERIFIED 2026-12-19]** Preserved before replacement |

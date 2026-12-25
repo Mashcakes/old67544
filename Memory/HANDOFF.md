@@ -1,4 +1,183 @@
-# Handoff · Beta AE 0.1A 22 · 451–461
+# Handoff · Beta FE 0.1A 36 · 505–507
+
+**[VERIFIED 2026-12-23]** Build 35 is in archive folder 36. No new dependencies. See `log/release-36.md`. Chat summaries are to be very short.
+
+- **Easy drive** (left Shift) sets the car's drive mode aside and shows as `EASY DRIVE` where the mode is shown. Off, the mode is back and Easy drive is not shown. `set502(c)` is the stored mode, `mode502(c)` the one in effect; never write Normal over the stored mode for Easy drive's sake.
+- **Traffic** for a new city is drawn from `mix506` in `edits/506-us-traffic-mix.py`. Fixed placements (patrol, taxi, vans, one of each newer model) are separate and still heavy.
+- **Performance:** measure with the CPU profiler and the allocation sampler before changing anything; this environment showed no slowdown with speed, only more memory collection. `pt` is the largest allocator left.
+
+**[INFERRED]** 62% of these stages. **508 next:** falls and belts; see `PLAN.md`.
+
+---
+
+## Preserved handoff · Beta FE 0.1A 35 · 504
+
+**[VERIFIED 2026-12-23]** Build 34 is in archive folder 35. No new dependencies. See `log/release-35.md`. Chat summaries are to be very short.
+
+- **Drive modes** follow each counterpart's real selector (`fit502` in `edits/modes504.js`, one commented row per vehicle). The default is always "Normal". Do not add a mode to a vehicle unless its counterpart has it.
+- **Right Shift** turns the road settings. Terrain and Tow/Haul are in Drive controls. A personal setup is a switch on eight cars that replaces Normal.
+- **Easy drive (left Shift) is not a drive mode** and must stay independent of them. It is the character's casual, lawful driving: light foot, early gears, the limit held, no surging.
+- The owner listed real-world modes as background on how they work, not as a list to add everywhere. Treat such lists as reference.
+
+**[INFERRED]** 68% of this stage. **505 next:** crutches; see `PLAN.md`.
+
+---
+
+## Preserved handoff · Beta FE 0.1A 34 · 502–503
+
+**[VERIFIED 2026-12-23]** Build 33 is in archive folder 34. No new dependencies. See `log/release-34.md`. Chat summaries are to be very short.
+
+- **Drive modes** are the vehicle's own. Right Shift steps through them; Drive controls lists them with what each one moves on that vehicle. Individual lets you pick pedal, steering and stability separately. Left Shift is still Easy drive, which belongs to Normal.
+- **Kerbside** is in My vehicles: a live map of the valet and your car. After the handover the valet walks back to the desk at Coastline Motors.
+- **Tables to keep honest:** `fit502` (modes, equipment and names per vehicle), `base502` (what each kind of mode does), `cal502` (model exceptions) in `edits/modes502.js`.
+
+**[INFERRED]** 70% of these stages. **504 next:** crutches; see `PLAN.md`.
+
+---
+
+## Preserved handoff · Beta FE 0.1A 33 · 499–501
+
+**[VERIFIED 2026-12-23]** Build 32 is in archive folder 33. No new dependencies. See `log/release-33.md`. Chat summaries are to be very short.
+
+- **F at a car:** one press. From the kerb side you walk round to the driver's door; a few steps away you walk over first; still rolling, the car brakes and you get out. Walk off or press the throttle to cancel.
+- **Sport** adds no power. It sharpens the pedal, quickens the steering and lets the car move around more, by the car's own mode (PWR is mild, Track is loose). It uses more fuel only when revs are held high.
+- **Normal** now has a short pedal travel instead of instant full throttle.
+- **Parts** at Tessa Respray have names and makers, and each car has a build sheet on the service desk.
+
+**[INFERRED]** 71% of these stages. **502 next:** the kitchen bin; see `PLAN.md`.
+
+---
+
+## Preserved handoff · Beta FE 0.1A 32 · 494–498
+
+**[VERIFIED 2026-12-23]** Build 31 is in archive folder 32. No new dependencies. See `log/release-32.md`. **The owner wants a very short summary in chat from now on.**
+
+- **Version names:** `npm run bump` for each build. `npm run pass:close` when a whole pass or scope closes; it moves the letter A to F, then the decimal to 42, then the primary, and resets the build only with the primary. Never edit the fixed value. The scope ledger in `PLAN.md` says what closes each scope. Nothing has closed yet: the label is `Version Beta FE 0.1A 32`.
+- **Rubbish:** Trash & recycling at home offers a bag to carry. Take it out of the door to the carts at the kerb and press E at the cart with the matching lid. You walk while carrying.
+- **Televisions** left on show a coarse moving picture of their channel.
+- **The washer's window** shows the cycle: filling, washing with suds, rinsing, spinning.
+- **The door mat** is the size of a door mat.
+
+**[INFERRED]** 71% of these stages. **499 next:** a kitchen bin as an object; see `PLAN.md`.
+
+---
+
+## Preserved handoff · Beta FE 0.1A 31 · 491–493
+
+**[VERIFIED 2026-12-23]** Build 30 is in archive folder 31. No new dependencies. The 85 pictures deleted in build 30 are restored, from a CDN mirror of the repository; compare them with the repository once it can be reached. See `log/release-31.md`.
+
+- **Rideshare and lifts:** when the car pulls up, walk to the door you want. The prompt reads **Get in · front seat**, **rear right** or **rear left**; that door opens and that is where you sit. Taxis are as before.
+- **Vylo:** the tracking screen shows a ride PIN and the driver asks for it at the door. Cancelling is free at first, $3 when the driver is most of the way, $5 once they are at the kerb. Keep a driver waiting five minutes and they leave with a $5 no-show fee.
+- **Stairs:** eight treads a flight, climbed a step at a time; you build up speed, turn at the hall, lean into the climb and hear each step. Slower and steadier than before: about eight seconds a floor at a walk. Household members climb the same way.
+
+**[INFERRED]** 70% of these stages. **494 next:** Build & Buy on every floor; see `PLAN.md`.
+
+---
+
+## Preserved handoff · Beta FE 0.1A 30 · 489–490
+
+**[VERIFIED 2026-12-23]** Build 29 is in archive folder 30. The pictures deleted at the end of that session were restored in build 31.
+
+- **Household members use the stairs.** In a house with more than one floor they go to their own bed at night (the household in order, the beds from the ground floor up), to the nearest toilet or shower, to the kitchen when hungry, sometimes to whichever floor you are on, and back to the living floor by day. They walk to the door and take the flights at your pace; you can watch them leave, meet them arriving, or see them on the flight.
+- **They only act where you are.** A member on another floor is there, but does nothing until you are on that floor too.
+- **Kerbside:** the button on a car that is on its way now opens a status sheet. **Cancel request** refunds everything before the valet reaches the car, keeps any roadside charge after that, and once the car is moving makes the valet pull over and lock up with no refund.
+
+**[INFERRED]** 71% of these stages. **491 next:** Build & Buy on every floor; see `PLAN.md`.
+
+---
+
+## Preserved handoff · Beta FE 0.1A 29 · 486–488
+
+**[VERIFIED 2026-12-23]** Build 28 is in archive folder 29. No new dependencies. See `log/release-29.md`, including a correction to the surf figures reported for build 27.
+
+- **Football:** tackle football is Men's or Women's. Public games at the stadium alternate between the two leagues and each is played by that league's players. You try out for, and play in, the one for your character; a character who is neither picks either. Flag football and the other sports still offer a co-ed Open roster as well.
+- **Cheer:** squads are All-Girl or Co-ed. A woman cheers on an All-Girl squad; anyone else cheers Co-ed. The Cheerleading notice says which.
+- **Indoor rain and surf** now come from the building's street entrance. Before, they were placed by a washroom door.
+- **Ambulances** no longer jump to the scene when traffic holds them up.
+
+**[INFERRED]** 76% of these stages. **489 next:** NPCs on the stairs; see `PLAN.md`.
+
+---
+
+## Preserved handoff · Beta FE 0.1A 28 · 484–485
+
+**[VERIFIED 2026-12-23]** Build 27 is in archive folder 28. No new dependencies. See `log/release-28.md` for what was found first, the changed check and the intermittent one.
+
+- **Stairs:** walk into a floor's door to enter the stair hall. From there, move towards the flight you want; the flight up and the flight down are on opposite sides. Keep moving to climb, let go to stop, pull back to turn round, hold Shift to run. Keep holding the same direction and you carry on to the next floor. Walk back through the door to return to the room. **Upstairs** and **Downstairs** buttons, and E at the door, walk the route for you; moving the stick takes over.
+- **Ground floor:** E at the door still leaves the building.
+- **View distance:** clear days are drawn to about 520 m, and the haze starts about three blocks away instead of under one. Rain and mist look as they did. If frames run slow, the existing automatic range (Settings) pulls the far edge in.
+
+**[INFERRED]** 71% of these stages. **486 next:** sports by gender; see `PLAN.md`.
+
+---
+
+## Preserved handoff · Beta FE 0.1A 27 · 480–483
+
+**[VERIFIED 2026-12-23]** Build 26 is in archive folder 27. No new dependencies. See `log/release-27.md` for what was measured first, the two failing older checks and what was not rerun.
+
+- **Storage plans:** four tiers on each platform. FruitCloud 5 / 50 / 200 / 2,000 MB for $0 / 1 / 3 / 10 a month; Link One 15 / 100 / 200 / 2,000 MB for $0 / 2 / 3 / 10. Anyone already subscribed keeps their tier and now pays less for more.
+- **The sea:** audible for a couple of blocks inland as a low wash, quieter behind buildings, from the side the water is on, and faintly through the door of a seafront room.
+- **Televisions:** picking up the remote turns the set on. **Leave on** puts the remote down with the set still on and lit in the room. The power button shows a dark screen with a standby light. Sets other than the 19-inch tube go to standby after four hours without a button press.
+- **Computers:** the display sleeps after ten idle minutes; press a key to wake. Shut down is unchanged.
+- **Kerbside valet:** in **My vehicles**, the old Deliver button. A valet goes to the car, fixes what stops it moving, and drives it to a kerb near you. Stay outdoors and nearby; walk up to the valet to take the key. From about $20, more with distance, plus $15 fuel, $18 for a flat or the roadside rate for a wreck. Refunded to savings if it cannot be delivered.
+
+**[INFERRED]** 66% of these stages. **484 next:** sports by gender; see `PLAN.md`.
+
+---
+
+## Preserved handoff · Beta FE 0.1A 26 · 477–479
+
+**[VERIFIED 2026-12-23]** Build 25 is in archive folder 26. No new dependencies. See `log/release-26.md` for what was measured and which checks were changed.
+
+- **Left Shift · Easy drive.** Hold the throttle and the driver does the rest: a gentle pull away, early gears, the posted limit, and lifting off before a slower zone. The speedometer reads EASY DRIVE. How brisk it is depends on who is driving: stressed is heavier, tired is lighter.
+- **Right Shift · Sport.** On cars that have it, under the maker's name: R Mode, Sport Plus, Track, +R, Overdrive, PWR, S# and others. A stage 2 tune or parts give any car a Tuner map. Trucks say Tow/Haul instead. Sport turns Easy drive off and the other way round; with both off the car is in Normal and the pedal is direct. **Controls → Drive → Sport mode** can be rebound.
+- **Tessa Respray · service desk.** A repair order, a multi-point inspection of the actual car, and each job quoted as labour and parts. Approve it and the car is in the bay for the quoted time; you are charged once, when it is done. Prices are what they were.
+- **My vehicles:** each card has a one-line health summary from the same inspection.
+
+**[INFERRED]** 71% of these stages. **480 next:** sports by gender; see `PLAN.md`.
+
+---
+
+## Preserved handoff · Beta FE 0.1A 25 · 473–476
+
+**[VERIFIED 2026-12-23]** Build 24 is in archive folder 25. No new dependencies. See `log/release-25.md` for what was measured first and what each check covers.
+
+- **Emergencies:** Mercy EMS now drives from Mercy General and Engine 4 from Fire Station 4, and the engine drives home afterwards. Expect real response times: under a minute downtown, about two minutes at the stadium. In EMS details, **Change view** follows the unit.
+- **Crashes:** a dented car no longer costs extra every frame once the metal has settled, and the first frame after a hit is about half as long. The picture is unchanged.
+- **Rain indoors:** it depends on the building and on where you stand. Warehouses and depots drum, cafés and shops patter on the street side, theatres and libraries are nearly silent. Walk towards the door and it grows; turn round and it changes ears.
+- **Dating:** a boyfriend asks for a kiss or a date on most days; a girlfriend mostly waits for a male player to ask, unless he has just flirted. Same-gender pairs are as before. Every ask can still be declined.
+
+**[INFERRED]** 66% of these stages. **477 next:** sports rosters by gender, starting with a written audit; see `PLAN.md`.
+
+---
+
+## Preserved handoff · Beta FE 0.1A 24 · 468–472
+
+**[VERIFIED 2026-12-23]** Build 23 is in archive folder 24. No new dependencies. **Nobody has listened to this build**; see `log/release-24.md` for what was measured instead.
+
+- **Limiter on:** holding the key at the limit is now part throttle, with no brake lamps. Entering a slower zone eases down in about three seconds; a few km/h over is lift-off only.
+- **Gears:** an automatic that follows the pedal. Light foot shifts early (48 km/h in D5 near 1,600 rpm), a floored pedal holds each gear and kicks down. The rev dial reads the same crank speed as the sound.
+- **Engines:** each model has a power unit after its counterpart: fours, sixes, cross-plane V8s, a boxer, twins, diesels that knock, turbos that spool, a hybrid that goes silent at a stop. Idle is quiet and low; only revs and throttle make it loud.
+- **Road noise:** a low rumble that grows with speed, near nothing in town, level with the engine around 100 km/h. **Settings → Audio & voices → Tire noise** still trims it.
+
+**[INFERRED]** 70% of these stages. **473 next:** a listening pass on five named cars before any constant is changed; see `PLAN.md`.
+
+---
+
+## Preserved handoff · Beta FE 0.1A 23 · 462–467
+
+**[VERIFIED 2026-12-23]** Build 22 is in archive folder 23. No new dependencies. See `log/release-23.md` for the checks, one older failing check and what was not run.
+
+- **Needs on the HUD:** one line and a strip of ten levels by default, under or above the map depending on the screen. Tap **Needs** to step through strip, labels and icons. Hover over or tap a segment to read it. **Settings → Play & HUD → Minimize needs HUD** stores the choice.
+- **Debug → Current car:** sit in a vehicle or stand within 12 m of one. Condition, fuel, upgrades, each tire's tread, pressure and leak, body reset and paint. Cabs, patrols and hired rides are read only.
+- **Debug → Spawners:** park any model near you, optionally registered to you; bring a known resident; ask street life for a scene. **Debug → Social media:** likes from residents allowed to see your latest post, due reactions, following, notices, resident posts.
+- **Driving:** a soft, bald or flat tire now wears on the driver. Stress rises and comfort falls while you drive it; the strip and Life show it. A sound car adds nothing.
+
+**[INFERRED]** 73% of these stages. **468 next:** check the strip in room view and during linked navigation at 390 × 844 and 320 × 568; see `PLAN.md`.
+
+---
+
+## Preserved handoff · Beta AE 0.1A 22 · 451–461
 
 **[VERIFIED 2026-12-19]** Build 21 is in archive folder 22. No new dependencies. See `log/release-22.md` for the checks and a failed resident trip.
 

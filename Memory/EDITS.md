@@ -2,6 +2,34 @@
 
 How the game is changed. Read this before writing an edit. A table of all scripts is generated in `log/EDIT-FILES.md`.
 
+**[VERIFIED 2026-12-23] Build 36 override.** 479 scripts through 507. Next unused number **508**. Keep 344–348 and 400–407 reserved.
+
+**[VERIFIED 2026-12-23] Build 35 override.** 476 scripts through 504. `modes504.js` replaces the section `modes502.js` put in. Next unused number **505**. Keep 344–348 and 400–407 reserved.
+
+**[VERIFIED 2026-12-23] Build 34 override.** 475 scripts through 503. Next unused number **504**. Keep 344–348 and 400–407 reserved.
+
+**[VERIFIED 2026-12-23] Build 33 override.** 473 scripts through 501. Next unused number **502**. Keep 344–348 and 400–407 reserved.
+
+**[VERIFIED 2026-12-23] Build 32 override.** 470 scripts through 498. Next unused number **499**. Keep 344–348 and 400–407 reserved.
+
+**[VERIFIED 2026-12-23] Build 31 override.** 466 scripts through 493. Next unused number **494**. Keep 344–348 and 400–407 reserved. A part that reads constants from another part in the same slot must be inserted with `after`, not `before`.
+
+**[VERIFIED 2026-12-23] Build 30 override.** 463 scripts through 490. Next unused number **491**. Keep 344–348 and 400–407 reserved.
+
+**[VERIFIED 2026-12-23] Build 29 override.** 461 scripts through 488. Next unused number **489**. Keep 344–348 and 400–407 reserved.
+
+**[VERIFIED 2026-12-23] Build 28 override.** 458 scripts through 485. Next unused number **486**. Keep 344–348 and 400–407 reserved.
+
+**[VERIFIED 2026-12-23] Build 27 override.** 456 scripts through 483. Next unused number **484**. Keep 344–348 and 400–407 reserved.
+
+**[VERIFIED 2026-12-23] Build 26 override.** 452 scripts through 479. Next unused number **480**. Keep 344–348 and 400–407 reserved.
+
+**[VERIFIED 2026-12-23] Build 25 override.** 449 scripts through 476. Next unused number **477**. Keep 344–348 and 400–407 reserved. `.tmp/slots.py "text"` prints which slot holds a piece of assembled text.
+
+**[VERIFIED 2026-12-23] Build 24 override.** 445 scripts through 472. Next unused number **473**. Keep 344–348 and 400–407 reserved. `soundChecks470.py` adds a probe inside the Sound module for its own run; use it for any audio measurement.
+
+**[VERIFIED 2026-12-23] Build 23 override.** 440 scripts through 467. Next unused number **468**. Keep 344–348 and 400–407 reserved. Check scripts honour `CHECK_TIMEOUT` (ms) on slow hosts.
+
 **[VERIFIED 2026-12-19] Build 22 override.** 435 scripts through 461. Next unused number **462**. Keep 344–348 and 400–407 reserved.
 
 **[VERIFIED 2026-12-19] Build 21 override.** 424 scripts through 450. Next unused number **451**. Keep 344–348 and 400–407 reserved.
@@ -79,7 +107,7 @@ Consequences worth remembering:
 
 ## Version label
 
-**[VERIFIED 2026-12-21]** `edits/337-version.py` writes the title-screen label from `edits/version337.json` (`stage`, `fixed`, `number`, `build`). `npm run bump` adds one to `build`. Because the label is part of `palmera.html`, bumping changes the assembled file and both hashes; update `BUILDS.md` and `ENVIRONMENT.md` when you ship.
+**[VERIFIED 2026-12-23]** `edits/337-version.py` writes the title-screen label from `edits/version337.json` (`stage`, `fixed`, `number`, `build`). `scripts/version.mjs` holds the rules: `npm run bump` adds one to `build`; `npm run pass:close` advances the letter (A to F, then the decimal to 42, then the primary, resetting the build only then); `npm run version:test` checks them. Because the label is part of `palmera.html`, bumping changes the assembled file and both hashes; update `BUILDS.md` and `ENVIRONMENT.md` when you ship.
 
 ## Writing a check
 

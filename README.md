@@ -82,7 +82,63 @@ Run from this folder. `edits/assemble.py` and `portable.mjs` use relative paths.
 
 After editing anything under `edits/`: `npm run release`. After editing only `public/` assets or `scripts/`: `npm run build`, or `npm run standalone` if you only want the single file.
 
-## Current release · Version Beta AE 0.1A 22
+## Current release · Version Beta FE 0.1A 36
+
+**[VERIFIED 2026-12-23]** Easy drive sets the drive mode aside and returns it; weighted traffic mix for new cities; less per-frame memory when drawing vehicles. `dist/out-on-parole.html` matches `Latest Build/out-on-parole Beta FE 0.1a 36.html` (21,630,417 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-36.md`.
+
+## Previous release · Version Beta FE 0.1A 35
+
+**[VERIFIED 2026-12-23]** Drive modes corrected to each counterpart's own selector; Easy drive is independent of them and gentler. `dist/out-on-parole.html` matches `Latest Build/out-on-parole Beta FE 0.1a 35.html` (21,628,646 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-35.md`.
+
+## Previous release · Version Beta FE 0.1A 34
+
+**[VERIFIED 2026-12-23]** Each vehicle has its counterpart's drive modes, and a mode moves only the systems that vehicle is fitted with; Kerbside shows the valet and the car on a live map. `dist/out-on-parole.html` matches `Latest Build/out-on-parole Beta FE 0.1a 34.html` (21,625,255 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-34.md`.
+
+## Previous release · Version Beta FE 0.1A 33
+
+**[VERIFIED 2026-12-23]** F at a vehicle follows through on one press; Sport mode sharpens pedal and handling without adding power; modifications are named parts from parody makers with a build sheet. `dist/out-on-parole.html` matches `Latest Build/out-on-parole Beta FE 0.1a 33.html` (21,611,377 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-33.md`.
+
+## Previous release · Version Beta FE 0.1A 32
+
+**[VERIFIED 2026-12-23]** New version naming rules (`npm run pass:close`); rubbish carried to the carts by hand; televisions left on show their channel; the washer window follows the cycle; the door mat fits the porch. `dist/out-on-parole.html` matches `Latest Build/out-on-parole Beta FE 0.1a 32.html` (21,602,752 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-32.md`.
+
+## Previous release · Version Beta FE 0.1A 31
+
+**[VERIFIED 2026-12-23]** Rideshare and lift seats are chosen by the door you walk to; Vylo has a ride PIN, cancellation fees and a no-show rule; stairs are climbed a tread at a time. `dist/out-on-parole.html` matches `Latest Build/out-on-parole Beta FE 0.1a 31.html` (21,593,047 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-31.md`.
+
+## Previous release · Version Beta FE 0.1A 30
+
+**[VERIFIED 2026-12-23]** Household members use every floor of the house and walk the stairs between them; Kerbside valet requests show their progress and can be cancelled. `dist/out-on-parole.html` matches `Latest Build/out-on-parole Beta FE 0.1a 30.html` (21,587,472 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-30.md`.
+
+## Previous release · Version Beta FE 0.1A 29
+
+**[VERIFIED 2026-12-23]** Football leagues and cheer divisions by gender, an interior audit with one sound fix, and no more ambulance jump in traffic. `dist/out-on-parole.html` matches `Latest Build/out-on-parole Beta FE 0.1a 29.html` (21,579,146 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-29.md`.
+
+## Previous release · Version Beta FE 0.1A 28
+
+**[VERIFIED 2026-12-23]** Stairs are walked, run, stopped on and turned back on by the player; the climbing cutscene is gone. Clear-day view distance is about 520 m. `dist/out-on-parole.html` matches `Latest Build/out-on-parole Beta FE 0.1a 28.html` (21,577,043 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-28.md`.
+
+## Previous release · Version Beta FE 0.1A 27
+
+**[VERIFIED 2026-12-23]** Cloud storage has four tiers per platform at prices shaped like the real services; the sea is heard by distance, direction and cover; televisions keep their power state and computers sleep; vehicle delivery is a valet driving the car through traffic. `dist/out-on-parole.html` matches `Latest Build/out-on-parole Beta FE 0.1a 27.html` (21,572,471 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-27.md`.
+
+## Previous release · Version Beta FE 0.1A 26
+
+**[VERIFIED 2026-12-23]** Left Shift is Easy drive, a relaxed lawful pace driven by the character; right Shift is the car's own sport setting where it has one; Tessa Respray writes a repair order, inspects the car and takes bay time. `dist/out-on-parole.html` matches `Latest Build/out-on-parole Beta FE 0.1a 26.html` (21,556,106 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-26.md`.
+
+## Previous release · Version Beta FE 0.1A 25
+
+**[VERIFIED 2026-12-23]** Emergency vehicles drive from Mercy General and Fire Station 4 instead of appearing near the scene; dented cars are cheaper to draw with the same picture; indoor rain varies by building and position; between a man and a woman the man usually asks first. `dist/out-on-parole.html` matches `Latest Build/out-on-parole Beta FE 0.1a 25.html` (21,541,796 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-25.md`.
+
+## Previous release · Version Beta FE 0.1A 24
+
+**[VERIFIED 2026-12-23]** The speed limiter now governs the throttle instead of braking, gears follow the pedal, each model has an engine voice after its counterpart, and road noise rises with speed as a rumble. `dist/out-on-parole.html` matches `Latest Build/out-on-parole Beta FE 0.1a 24.html` (21,535,745 bytes). Sound was verified by measurement only. See `Memory/HANDOFF.md` and `Memory/log/release-24.md`.
+
+## Previous release · Version Beta FE 0.1A 23
+
+**[VERIFIED 2026-12-23]** The needs display is one line and a ten-level strip by default and stays clear of the minimap. The debug menu gains Current car, Spawners and Social media. Tire and mount condition now affect the driver. `dist/out-on-parole.html` matches `Latest Build/out-on-parole Beta FE 0.1a 23.html` (21,523,550 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-23.md` for tests, one older failing check and what was not run.
+
+## Previous release · Version Beta AE 0.1A 22
 
 **[VERIFIED 2026-12-19]** Uploaded photos free local slots. Cab passengers use rear seats and tire noise has its own slider. `dist/out-on-parole.html` matches `Latest Build (standalone)/Beta AE 0.1A 22.html` (21,506,923 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-22.md` for tests and the remaining resident cab issue.
 

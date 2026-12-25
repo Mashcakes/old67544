@@ -25,8 +25,11 @@ const TEXT = new Set(['js', 'mjs', 'ts', 'tsx', 'css', 'py', 'md', 'txt', 'tsv',
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 const size = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(1) + ' MB'
-const hidden = name => name.startsWith('.') || name === 'node_modules' || name === '__pycache__'
+// Resync guard: vercel.json holds this deployment's env block, so it is treated like a dotfile.
+const hidden = name => name.startsWith('.') || name === 'node_modules' || name === '__pycache__' || name === 'vercel.json'
 const encode = rel => rel.split('/').map(encodeURIComponent).join('/')
+// The host's deploy gate refuses Python files in the published site. They are listed, not served.
+const withheld = rel => /\.py$/i.test(rel)
 
 function walk(root, rel, skip = () => false) {
   const abs = path.join(root, rel)
@@ -93,7 +96,7 @@ export function page(root, mode) {
   const count = s => s.groups.reduce((n, g) => n + g.files.length, 0), bytes = s => s.groups.reduce((n, g) => n + g.files.reduce((m, f) => m + f.bytes, 0), 0)
   const dots = fs.readdirSync(root).filter(n => n.startsWith('.') && fs.statSync(path.join(root, n)).isFile()).sort()
 
-  const rows = files => files.map(f => `<tr><td class="p">${esc(f.rel)}</td><td class="s">${size(f.bytes)}</td><td class="a"><a href="${href(f.rel)}">open</a><a href="${href(f.rel)}" download>download</a></td></tr>`).join('')
+  const rows = files => files.map(f => `<tr><td class="p">${esc(f.rel)}</td><td class="s">${size(f.bytes)}</td><td class="a">${withheld(f.rel) ? 'not published · in the repository' : `<a href="${href(f.rel)}">open</a><a href="${href(f.rel)}" download>download</a>`}</td></tr>`).join('')
   const group = (g, open) => `<details class="g"${open ? ' open' : ''}><summary><b>${esc(g.name)}</b><span>${g.files.length.toLocaleString('en')} ${g.files.length === 1 ? 'file' : 'files'} · ${size(g.files.reduce((n, f) => n + f.bytes, 0))}</span></summary><table>${rows(g.files)}</table></details>`
   const section = s => {
     const named = built && !s.published
@@ -154,7 +157,7 @@ ${fact('Listed here', `${all.filter(s => !built || s.published).reduce((n, s) =>
 ${all.filter(s => count(s)).map(section).join('\n')}
 <p id="none">No file matches.</p>
 <section id="hidden"><h2>Not served</h2>
-<p>Installed packages (node_modules/) and caches are left out on purpose. The preview refuses any name that starts with a dot, so these root files cannot be linked; the ones that belong to the workspace are shown here in full.</p>
+<p>Python files (the numbered edit scripts, the checks and the memory tools) are not part of the published site: the host's deploy gate refuses them. They are in the project repository. Installed packages (node_modules/) and caches are left out on purpose. The preview refuses any name that starts with a dot, so these root files cannot be linked; the ones that belong to the workspace are shown here in full.</p>
 ${dots.map(n => SHOWN_DOTFILES.includes(n) ? `<p class="warn"><b>${esc(n)}</b> · ${fs.statSync(path.join(root, n)).size} bytes</p><pre>${esc(fs.readFileSync(path.join(root, n), 'utf8'))}</pre>` : `<p><b>${esc(n)}</b> · ${size(fs.statSync(path.join(root, n)).size)} · written by the hosting platform</p>`).join('')}
 </section>
 <script>
@@ -174,10 +177,11 @@ export function publish(root = process.cwd()) {
   if (!fs.existsSync(dist)) return console.log('workspace browser: no dist/ yet, nothing published')
   const target = path.join(dist, 'workspace')
   fs.rmSync(target, { recursive: true, force: true })
-  let files = 0, bytes = 0
+  let files = 0, bytes = 0, held = 0
   for (const s of sections(root)) {
     if (!s.published || s.id === 'output') continue
     for (const g of s.groups) for (const f of g.files) {
+      if (withheld(f.rel)) { held++; continue }
       const to = path.join(target, 'files', f.rel)
       fs.mkdirSync(path.dirname(to), { recursive: true })
       fs.copyFileSync(path.join(root, f.rel), to)
@@ -186,7 +190,7 @@ export function publish(root = process.cwd()) {
   }
   fs.mkdirSync(target, { recursive: true })
   fs.writeFileSync(path.join(target, 'index.html'), page(root, 'built'))
-  console.log(`workspace browser: ${files} files (${size(bytes)}) copied to dist/workspace/files/, page at /workspace/`)
+  console.log(`workspace browser: ${files} files (${size(bytes)}) copied to dist/workspace/files/, page at /workspace/${held ? ` · ${held} Python files listed but not published` : ''}`)
 }
 
 /** Vite plugin: serves /workspace/ from disk in the live preview, and publishes after a production build. */

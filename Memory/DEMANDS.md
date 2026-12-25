@@ -25,7 +25,7 @@ What the owner has asked for that applies to every session, not just one task. E
 5. **Change the game only through numbered edits.** Run assembly, then the build, after editing them. Do not hand-edit `palmera.html` or the original HTML.
 6. **Continue from the existing assembly; do not replace the game.**
 7. **Keep the title as "Palmera City"**, without a USA suffix. The US setting shows in the city, culture and map.
-8. **Do not change existing controls.** Add optional bindings in settings instead.
+8. **Do not change existing controls.** Add optional bindings in settings instead. **[RECORDED]** One exception, asked for in build 26: at the wheel, right Shift is Sport and left Shift is Easy drive ("controlled with right Shift rather than the limiter's left Shift").
 9. **Real brands appear only as fictional clone names.**
 
 Feature-by-feature "preserve and check" lists (stages 22–53) are long; they live in `log/stages-001-053-and-early-requests.md` under "What to preserve and check". Read the bullet for any system you are about to touch.
@@ -62,7 +62,10 @@ Feature-by-feature "preserve and check" lists (stages 22–53) are long; they li
 
 1. The title screen shows, bottom right: `Version <Current Version><Fixed Value> <current version number> <current build number>`. The first was `Version BetaFE 0.1A 2`.
 2. `FE` stayed fixed through build 6. **[RECORDED]** Build 7: “Change the fixed value next to Beta from FE to AE, with a space so it reads 'Beta AE'.” Keep the two components separate and include the space in all displayed labels.
-3. The build number goes up with every shipped build. The historical `npm run bump` alias is absent here; increment `build` in `edits/version337.json` once per release.
+3. **[RECORDED]** Build 23: “Change the fixed AE value to FE and update the version number or letter, whichever applies.” The fixed value is `FE` again, still with the space: `Version Beta FE 0.1A 23`.
+4. The build number goes up with every shipped build: `npm run bump`.
+5. **[RECORDED]** Build 32: “advance the beta letter after an entire pass or scope is complete, not after every build or only when the whole game is complete. Advance A through F; after F, increment the decimal number. The decimal runs through 42, then the primary number increments and the decimal resets to 0 (for example, 0.1–0.42, then 1.0–1.42). Reset the build number only when the primary number changes, such as 0.0 to 1.0. Do not change the fixed value.” `npm run pass:close` applies it; the scope ledger in `PLAN.md` says when.
+6. **[RECORDED]** Build 32: “Provide a very short summary when the task is done, in chat rather than in the game or codebase.”
 
 ## G. Standing decisions from the older prompt history
 
@@ -98,6 +101,8 @@ Feature-by-feature "preserve and check" lists (stages 22–53) are long; they li
 
 - What was done, per stage, with an estimate that is "not whole-game completion".
 - Reassess estimates against the checks and unresolved cases every build. Build 19, `PROMPTS.md`: “don't always trust your own progress estimates and recalculate each with build.”
+- **[RECORDED]** Build 25: “ambulances should come from their simulated patrol location or a hospital rather than appearing at the scene, and NPCs should not appear out of thin air.” Nothing is created or removed where the player could see it; it arrives and leaves by a door, a vehicle or the road.
 - Exactly what was tested, and what was not.
+- **[RECORDED]** Build 23: “Review the memory/reference MD system for changes that genuinely improve the workflow; do not remove or simplify it, or change it for the sake of change.” Add to it; do not restructure it.
 - What remains.
 - One exact next step, concrete enough to start from.

@@ -4,7 +4,184 @@ Newest first. **Paste every new request at the top of its section before startin
 
 Everything quoted here is **[RECORDED]**. Notes outside the quotes are the assistant's and are labelled.
 
-## Build 22 · current request
+## Build 36 · current request
+
+> EDIT MODE — (same preamble as build 23)
+>
+> Requested change:
+> Fix/improve fps/performance while driving at high speeds without losing detail/gameplay/simulations/depth etc. realistically/immersively. All vehicles in game should represent real life usa 2026 traffic/variety/depth based on real life counterparts clone/fake brand/model realistically/immersively. Easy drive should toggle off driving modes and switch back to the driving mode that was enabled before it was on when easy drive is disabled, easy drive is not an actual driving mode its a 4th wall driving mode it is for simulating/emulating the character's legal/casual driving/speed limit/throttle/gear control however it should show like a driving mode whenever enabled and when disabled it should not be mentioned or be on the hud etc realistically/immersively think this through and fix and improve it, and all the driving modes. Also fix/improve/expand bike/bicycle/cars etc. vehicle physics/balance/ragdoll/falling/ejection/wipeouts/lowsides/highside and other things that go with it like seatbelts etc realistically/immersively/optimized/efficiently implement all fixes/improvements. continue updating/fixing/improving/expanding in an immersive/realistic way using your reference md
+
+**Assistant note [VERIFIED 2026-12-23].** Built as 505 (Easy drive sets the mode aside and shows in its place), 506 (seeded traffic drawn from a weighted American mix) and 507 (less memory allocated per frame when drawing vehicles). Not started: crash physics for cars and two-wheelers (balance, lowside, highside, ejection, ragdoll, seatbelts). Crutches move to 508.
+
+## Build 35 · request
+
+> EDIT MODE — (same preamble as build 23)
+>
+> Requested change:
+> revert/fix/improve the unimmersive snow/dirt etc options you added I specifically said make it immersive/realistic/ based on real world counterpart car/clone/fake brand/model and I never said change the off mode to intellegent what the actual... is that ? fix all of the unimmersive unneccessary stuff you added with the last update. I only gave all snow mode/individual etc options so you can know what they do and how they work in the real world not so you unimerrsively add it and change everything to be that way in a way that doesn't make sense or match real world model/counterpart car and just a side note custom/individual timings/isnt a mode it overrides normal mode on most cars and can add modes etc based on car etc. and easy drive is not a driving mode technically, that's why it uses a different button, it is for legal/casual driving/speed limit/throttle/gear control simulation in other words it shouldn't unimmersively start slamming it till it gets to the speed limit and jump to no limit between intersections, have high rpm like I'm driving with breaks on, change gears like the player is trying to speed etc. its more like a casual mode/character based throttle control/gear/limiter simulator etc. please fix/improve/expand realistically/immersively make sure all choices/implementations are immersive/realistic and based off real world and the actual counterpart car the clone/fake brand/model is representing. continue updating/fixing/improving/expanding in an immersive/realistic way using your reference md
+
+**Assistant note [VERIFIED 2026-12-23].** Built as 504, a correction of 502. What was wrong in build 34, in the owner's terms: modes were spread onto cars whose counterparts do not have them; the default was renamed on some cars ("Intelligent", "Street", "Tour"); Individual was put on the dial as a mode; Easy drive was tied to drive modes; announcements listed systems. Lessons recorded in `DECISIONS.md`. Crutches move to 505.
+
+## Build 34 · request
+
+> EDIT MODE — (same preamble as build 23)
+>
+> Requested change:
+> Fix and expand driving modes realistically and immersively according to each fictional vehicle's real-life counterpart, model and fitted equipment. Normal uses standard calibrations. Eco softens throttle, shifts earlier and may reduce climate load; Comfort smooths responses and adjusts equipped steering and dampers; Sport and Sport+ sharpen powertrain response, hold gears longer and adjust equipped chassis and stability systems. Race/Track uses the model's track-oriented calibrations without implying a different fuel grade. Snow/Wet, Tow/Haul, Off-road, Mud/Ruts, Sand, Rock Crawl and Baja/Rally should adjust the appropriate throttle, gears, traction, driveline and suspension systems when equipped. Individual/Custom should allow the driver to combine available settings. EV Range/Eco and Electric/Hybrid should reflect electric and hybrid powertrain behavior. Model-specific engine maps can alter torque, ignition, fueling, boost and valve timing; don't treat Sport as a universal calibration. Remove immersion-breaking mode descriptions that explain what modes do not do.
+>
+> Fix and expand animations including bending and walking with crutches: hands and gait should coordinate realistically with the crutches. Make vehicle delivery an immersive clone app with live tracking of the person and vehicle; delivery NPCs should not disappear when done, but continue their lives realistically. Fix broken pathfinding and glitched or displaced prison, jail, court and police-station interiors. Expand interiors and make prison much larger, with a yard, activities and consequences. Add realistic corruption and bribe interactions influenced by background, personality, skills and mood.
+>
+> Continue updating, fixing, improving and expanding the simulation immersively and realistically using the reference MD files.
+
+**Assistant note [VERIFIED 2026-12-23].** Built as 502 (drive modes by vehicle and equipment) and 503 (Kerbside live map; the valet walks back to the desk). Not started: crutch and bending animation; prison, jail, court and station interiors and pathfinding; a larger prison with a yard; corruption and bribes. The kitchen bin moves to 504.
+
+## Build 33 · request
+
+> EDIT MODE — (same preamble as build 23)
+>
+> Requested change:
+> Fix unresponsive controls, including F sometimes needing multiple presses. Deepen car modifications, simulation, jobs, events, culture, NPCs, handling and sport/race modes based on 2026 USA: car meets, races, tracks, crews, magazines, shows, styling and stance, with actual engine parts using fictional counterpart brands. Sport mode should realistically change relevant vehicle behavior such as throttle and handling based on each fictional car's real-life counterpart, rather than act as a speed and fuel-use cheat.
+>
+> Fix interior detail glitches in ambulances and other vehicles. Improve crutch walking and smooth staircase controls and animations. Expand valet and car delivery procedures and their apps for realism, reflecting 2026 USA services, devices, software and laws through clone brands. Continue improving the game immersively using the reference MD files.
+
+**Assistant note [VERIFIED 2026-12-23].** Built as 499 (F follows through), 500 (what a drive mode changes) and 501 (named parts and a build sheet). Not started: car meets, races, tracks, crews, magazines and shows; styling and stance; ambulance and other vehicle interior glitches; crutch walking; further stair smoothing; valet and delivery apps. The kitchen bin, which build 32 had as 499, moves to 502.
+
+## Build 32 · request
+
+> EDIT MODE — (same preamble as build 23)
+>
+> Requested change:
+> Update the naming process: advance the beta letter after an entire pass or scope is complete, not after every build or only when the whole game is complete. Advance A through F; after F, increment the decimal number. The decimal runs through 42, then the primary number increments and the decimal resets to 0 (for example, 0.1–0.42, then 1.0–1.42). Reset the build number only when the primary number changes, such as 0.0 to 1.0. Do not change the fixed value.
+>
+> Make daily tasks and jobs, such as taking out trash, mowing, cleaning and working a shift, simulated and playable rather than cutscenes or canned animations. Fix objects, appliances and furniture, including welcome mats overlapping other objects. Screens left on should display a suitable low-FPS, low-detail or pixelated representation of what is playing; fix the laundry machine's glitched water-bubble animation and expand laundry depth, variety and realism. Expand furniture and appliance variety, parody brands, uses and detail based on the real 2026 USA.
+>
+> Make clutter, furniture and appliances serve realistic purposes, such as accessible cabinets with inventory. Improve character inventory, dressing and bags as physical objects. Make placing a cup put it on a table, involve dishes in eating, and use or buy stove cloths for cooking. Draw inspiration from Project Zomboid's inventory and immersion without changing this game's own vision for greater simulation depth.
+>
+> Continue improving the game using the reference MD files. Provide a very short summary when the task is done, in chat rather than in the game or codebase.
+
+**Assistant note [VERIFIED 2026-12-23].** Built as 494 (naming process), 495 (door mat), 496 (screens left on), 497 (washer cycle), 498 (carrying the rubbish out). Not started: mowing, cleaning and shifts as play; more laundry depth; more furniture and brands; cabinets with inventory; bags and clothes as objects; cups, dishes and stove cloths. The owner asked for a very short chat summary from now on.
+
+## Build 31 · request
+
+> EDIT MODE — (same preamble as build 23)
+>
+> Requested change:
+> In rideshare cars and lifts, but not taxis, let the player choose a seat by physically entering through the nearest door rather than selecting a seat in the app. Make the rideshare clone apps and simulations realistic and immersive based on their real-life device, OS and environment counterparts. Fix and improve clunky staircase traversal and animations so going up and down looks and feels realistic and immersive. Continue updating, fixing, improving and expanding the game using the reference MD files.
+
+**Assistant note [VERIFIED 2026-12-23].** Built as 491 (seat by door), 492 (Vylo pickup rules) and 493 (stair feel). The 85 pictures deleted in build 30 were restored first. Build & Buy on every floor, which the plan had as 491, moves to 494.
+
+## Build 30 · request
+
+> EDIT MODE — (same preamble as build 23)
+>
+> Requested change:
+> Continue updating, fixing, improving and expanding the game in an immersive, realistic way using your reference MD files.
+
+**Assistant note [VERIFIED 2026-12-23].** No new items. Taken from `PLAN.md`: 489 NPCs on the stairs (the exact next step recorded in build 29, first asked for in build 28), then the Kerbside cancel and status sheet from the build 27 list (490).
+
+## Build 29 · request
+
+> EDIT MODE — (same preamble as build 23)
+>
+> Requested change:
+> Continue updating, fixing, improving and expanding the game in an immersive, realistic way using your reference MD files.
+
+**Assistant note [VERIFIED 2026-12-23].** No new items. Taken from `PLAN.md` in its order: 486 sports by gender (asked for in build 25, deferred three times), then the interior audit from the build 28 list (487), then the intermittent `originChecks473` failure from the test-debt list, which turned out to be a real teleport (488).
+
+## Build 28 · request
+
+> EDIT MODE — (same preamble as build 23)
+>
+> Requested change:
+> Replace staircase and elevator context actions and cutscenes with manual traversal: let the player walk or run up and down stairs, enter and call elevators, press floor buttons and wait without losing control. Make NPCs follow the same rules, with realistic placement and behavior. Fix outfit details, animations and blending.
+>
+> Expand realistic and efficient people, vehicle and world physics, reactions and ragdolls: bicycle balance and falls or collisions, vehicle mass, jumps and impacts should matter; handling should reflect real-life and fictional counterpart vehicles. Improve CPU, memory, FPS and physics performance without losing detail or gameplay, and fix the short or foggy perceived view distance.
+>
+> Fix house and building interior glitches. Make the normal first-floor build/buy experience and appropriate layouts available on all floors, without requiring Plumbline to decorate. Expand Plumbline into an advanced planning, layout, interior design and designer-hiring app based on real-life and clone counterparts. Hired designers should generate more layouts and physically visit and move around the home, following realistic steps.
+>
+> Use the reference MD files to determine the next focused stages and track progress, recalculated completion estimates, remaining work, ideas, scope, vision and the exact next focus. Review procedural logic, tests, simulations, interfaces, performance, gameplay, AI, interconnectedness, immersion, consequences and realism for improvements. Break work into granular stages, test and polish each thoroughly, and reassess estimates with every build.
+
+**Assistant note [VERIFIED 2026-12-23].** Built as stages 484–485: stairs walked under the player's control, and the clear-day view distance. Not started: elevators (the game has none), NPCs on stairs, outfits and animation blending, all of the physics and ragdoll work, CPU and memory work, interior glitches, Build & Buy upstairs, and Plumbline with visiting designers. Sports by gender is deferred a third time, to 486.
+
+## Build 27 · request
+
+> EDIT MODE — (same preamble as build 23)
+>
+> Requested change:
+> Improve cloud storage plans, pricing, restrictions and photo capacity based on realistic parody services and device storage. Fix ocean and ambient sounds so they are heard only where appropriate, directionally and with realistic acoustics. Make TVs, PCs and other devices retain their power state, show an off screen when powered off, and apply realistic screen-sleep timeouts where appropriate.
+>
+> Make accident procedures playable and believable rather than instant or automated. Give all vehicles, including service vehicles, vehicle-specific access and security gameplay: fictional, non-transferable representations of locks, key fobs, trackers and anti-hijack features that vary with model, year and features, without real-world bypass instructions. Add siren controls, dispatch interactions and in-car accessories. Expand vehicle delivery with parody 2026 USA apps and an NPC who actually retrieves the vehicle, fixes or tows it if needed, and gets it on the road.
+>
+> Expand Cedar Forest and the world with natural geography, hills and trees instead of a square, flat map. Make towns and roads more believable with curves, roundabouts, sensible highways, varied road widths and terrain. Fix disconnected roads and parking lots, overlapping placements and unnatural layouts.
+>
+> Continue updating and improving the game realistically and immersively using the reference MD files.
+
+**Assistant note [VERIFIED 2026-12-23].** Built as stages 480–483: cloud plan ladder, surf by distance and cover, television power state and computer display sleep, and the Kerbside valet. Not started: accident procedures, vehicle locks and security, siren controls, dispatch, in-car accessories, a delivery phone app, and all of the geography and road work. There is no place called Cedar Forest in the game; the nearest things are two wooded drives (`drives127`) and the districts Cypress Ridge and The Canyons. Sports by gender is deferred a second time, to 484.
+
+## Build 26 · request
+
+> EDIT MODE — (same preamble as build 23)
+>
+> Requested change:
+> Improve and expand the garage app simulation to be immersive, realistic and cohesive with the game's parody USA universe, based on real-life counterpart apps, operating systems, devices, software and procedures. Make the simulated garage experience detailed, intuitive, optimized and playable.
+>
+> Fix the limiter as a casual, lawful driving mode with realistic character-based throttle, speed-limit and gear control: it should not accelerate aggressively to the limit, shift as if racing, or jump to unlimited speed between intersections. Add a racing or sport mode for applicable cars and modifications based on their real-world and parody counterparts, controlled with right Shift rather than the limiter's left Shift. Rename or move the limiter if needed for a realistic, cohesive implementation of vehicle drive modes.
+>
+> Use the reference MD files to decide what to do next and track progress, completion estimates, remaining work, ideas, scope, vision and the exact next focus. Review the procedural logic, tests, simulations, UI, gameplay, details, AI, interconnectedness, immersion, consequences and realism for improvements or missing reminders. Work in granular stages, test and polish each thoroughly, and recalculate completion estimates with each build rather than assuming they are accurate.
+
+**Assistant note [VERIFIED 2026-12-23].** Delivered as stages 477–479: Easy drive, drive modes with Sport on right Shift, and the Tessa Respray service desk. "The garage app" was read as the Tessa Respray shop screen, which was a list of instant buttons; if the owner meant a phone app for the car, that is planned, not built. Sports by gender, named as 477 in build 25, moved to 480.
+
+## Build 25 · request
+
+> EDIT MODE — (same preamble as build 23)
+>
+> Requested change:
+> Add these recommended fixes and improvements to the reference plan, then use the reference MD files to choose the next staged work. Fix unrealistic teleporting and spawning: for example, ambulances should come from their simulated patrol location or a hospital rather than appearing at the scene, and NPCs should not appear out of thin air. Base vehicles, items, brands, apps, objects and simulations on real-life USA counterparts, clone brands or parodies. Fix FPS stutter and drain from soft-body deformation, vehicle simulations and other mechanics without losing overall detail or experience. Make rain and other sounds vary realistically between interiors and play spatially as heard from the player's position.
+>
+> Improve NPC AI, interactions and conversation based on context, backgrounds, the current conversation, routines, character and agency. Make interactions natural and shared, with NPCs initiating conversations and actions, in-universe references and backstories. Reflect the requested 2026 USA gender roles in sports and relationships, including gender-separated football and cheerleading and male partners usually initiating interactions with female partners. Add random events and satirical or parody references to the USA.
+>
+> Improve simulated devices, operating systems and environments to reflect their real-world counterparts and clone brands, including their interfaces, interactions, use cases, restrictions and available software.
+>
+> Continue reviewing procedural generation, logic, tests, simulations, emulations, UI, experiences, gameplay, details, AI, interconnectedness, immersion, consequences and realism. Use the reference MD files to track progress, completion estimates, remaining work, ideas, scope, vision and the exact next focus. Break work into granular stages, test and polish each stage thoroughly, and recalculate estimates with each build rather than assuming they are accurate.
+
+**Assistant note [VERIFIED 2026-12-23].** Every item is in `PLAN.md` → build 25. Four were built as stages 473–476: emergency vehicle origin, dented-body frame cost, indoor rain, and who makes the first move. The rest (sports rosters, NPC conversation and agency, random events and satire, devices and operating systems, the counterpart audit) were not started; each has a first step in the plan. The listening pass that build 24 named as next was not possible here and is still open.
+
+## Build 24 · request
+
+> EDIT MODE — (same preamble as build 23)
+>
+> Requested change:
+> Improve FPS, performance, lag, simulation lag or runaway behavior, bug fixing, tests and memory leaks without removing systems, detail, simulations, realism or immersion. Improve vehicle, world, city and tire handling, sound design, simulated mechanics and cohesion. Cars with the limiter on currently handle, look and sound as though they are driving with the brakes on, with high revs, unrealistic gear ranges and idling that sounds like maximum revs, compared with before the recent sound-design work. Fix and polish this realistically based on real-life counterparts and clone brands. Make car sounds reflect their counterparts, and fix tire noise sounding like constant white noise that overwhelms the car, including realistic sound levels and mixing.
+>
+> Add these requests and ideas to the plan. Use the reference MD files to decide what changes to make next and continue in granular, focused stages. Recursively review the references, procedural generation, logic, tests, simulations, emulations, UI, experiences, gameplay, details, AI, interconnectedness, immersion, consequences and realism for improvements and missing reminders. Track progress, completion estimates, remaining work, ideas, scope, vision and the exact next focus in the reference files. Test and polish each stage thoroughly, and recalculate progress estimates with each build rather than assuming they are accurate.
+
+**Assistant note [VERIFIED 2026-12-23].** Delivered as stages 468–472; measurements and limits in `log/release-24.md`. Nobody has listened to the result: every sound claim is a measurement of the rendered signal. Tire handling physics, the wider world and city work, and a frame-rate gain on real hardware were not delivered and are in `PLAN.md`.
+
+## Build 23 · request
+
+> EDIT MODE — you are CONTINUING a deliverable you ALREADY BUILT in this workspace. Apply ONLY the requested change as a MINIMAL, targeted edit to the existing file(s), then re-run the build to regenerate the SAME deliverable (same format, same filename) and ship it the way you shipped it before: a deployed site only changes when you call deploy_to_vercel again, a published deck only when you call build_slides again. Do NOT start over, re-plan, or rebuild the deliverable from scratch. Do NOT use web_search unless THIS change genuinely needs new external facts — a structural change (removing, renaming, or reordering a section, column, or slide) needs none. Finish with a one-line summary.
+>
+> Requested change:
+> Change the fixed AE value to FE and update the version number or letter, whichever applies, with this next build update.
+>
+> Use the memory/reference MD files to see what changes to make next and continue fixing, improving and expanding the world, game and simulation/emulation systems for realistic, immersive cohesion. Simulation layers and the things simulated within them should work together and gain deeper interconnected layers. Recursively review the references, procedural generation, logic, tests, simulations, UIs, experiences, gameplay, details, AI, interconnectedness, immersion, consequences and realism as reminders for the next changes listed in the stages.
+>
+> Rework and expand the UI to be immersive, realistic, simple to understand and visually cohesive. It should not clash with the minimap; if the expanded mod is kept, minimize it by default and make it stylistically cohesive. Expand the Debug/Cheat menu to cover all game systems, including modifying the current car, spawners and social media.
+>
+> Review the memory/reference MD system for changes that genuinely improve the workflow; do not remove or simplify it, or change it for the sake of change. Keep it updated with progress and recalculated completion estimates, remaining work, ideas, plans, scope, vision and the exact next focus. Break work into granular, focused stages to stay within tool size limits. Test and polish each stage and step thoroughly, and reassess progress estimates with each build rather than assuming they are accurate.
+
+**Assistant note [VERIFIED 2026-12-23].** Read as: fixed value `FE` with the space kept (rule F.2), build number 22 → 23 (rule F.3); the letter in `0.1A` has no rule that changes it, so it stays. Delivered as stages 462–467; see `log/release-23.md`.
+
+## Resync · 2026-12-23 · before build 23
+
+> EDIT MODE — (same preamble as above)
+>
+> Requested change:
+> Update and resync the current web app and working project files from this newer repository snapshot: https://github.com/Mashcakes/old67544/tree/main. Replace the older project files with the current snapshot, including its memory/reference Markdown system, while keeping device-only, system and hidden files that could break things, as well as files unrelated to the web app. Preserve existing secrets and configuration; check and build the resulting project. If the repository cannot be accessed, report that rather than guessing at its contents.
+
+**Assistant note [VERIFIED 2026-12-23].** Done from commit `b898a1e`; details in `log/release-23.md` → Workspace.
+
+## Build 22 · request
 
 > EDIT MODE — you are CONTINUING a deliverable you ALREADY BUILT in this workspace. Apply ONLY the requested change as a MINIMAL, targeted edit to the existing file(s), then re-run the build to regenerate the SAME deliverable (same format, same filename) and ship it the way you shipped it before: a deployed site only changes when you call deploy_to_vercel again, a published deck only when you call build_slides again. Do NOT start over, re-plan, or rebuild the deliverable from scratch. Do NOT use web_search unless THIS change genuinely needs new external facts — a structural change (removing, renaming, or reordering a section, column, or slide) needs none. Finish with a one-line summary.
 >

@@ -40,7 +40,9 @@ const LEFT_OUT = [
 // The host does not upload .gitignore and rewrites vercel.json. A local build keeps a copy of both in
 // scripts/host-dotfiles.json, and a build on the host packs that copy, so the download is the same either way.
 const SNAP = 'scripts/host-dotfiles.json', NEED = ['.gitignore', 'vercel.json']
-const onHost = !!process.env.VERCEL || !fs.existsSync(path.join(root, '.gitignore'))
+// Resync guard: vercel.json in this workspace holds the deployment's env block, so the kept copy in
+// host-dotfiles.json is always the one packed and it is never rewritten from disk. .env* is never packed.
+const onHost = true
 let snap = fs.existsSync(path.join(root, SNAP)) ? JSON.parse(fs.readFileSync(path.join(root, SNAP), 'utf8')) : {}
 if (!onHost) {
   const fresh = Object.fromEntries(NEED.filter(n => fs.existsSync(path.join(root, n))).map(n => [n, fs.readFileSync(path.join(root, n), 'utf8')]))
@@ -59,7 +61,7 @@ function walk(rel) {
 }
 const read = rel => onHost && snap[rel] != null ? Buffer.from(snap[rel]) : fs.readFileSync(path.join(root, rel))
 
-const rootFiles = [...new Set([...fs.readdirSync(root).filter(n => fs.statSync(path.join(root, n)).isFile() && !SKIP_ROOT.has(n)), ...(onHost ? Object.keys(snap) : [])])].sort()
+const rootFiles = [...new Set([...fs.readdirSync(root).filter(n => fs.statSync(path.join(root, n)).isFile() && !SKIP_ROOT.has(n) && !/^\.env/.test(n)), ...(onHost ? Object.keys(snap) : [])])].sort()
 const groups = GROUPS.map(([name, what, dir]) => ({ name, what, list: dir ? walk(dir) : rootFiles }))
 groups.find(g => g.name === 'Older Builds/').list.push(...['Older Builds/README.md'].filter(f => fs.existsSync(path.join(root, f))))
 

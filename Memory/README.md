@@ -4,6 +4,34 @@ This folder is the project's memory: what the game is meant to be, what the owne
 
 **You do not need to read the log.** Read `HANDOFF.md`, then only what your task needs.
 
+**[VERIFIED 2026-12-23] Build 36.** Stages 505–507: Easy drive takes the drive mode's place while on and gives it back when off; new cities draw traffic from a weighted American mix; vehicle panels allocate less memory per frame. See `log/release-36.md`. Next: 508, falls and belts.
+
+**[VERIFIED 2026-12-23] Build 35.** Stage 504 corrects build 34: drive modes follow each counterpart's real selector, the default is always Normal, a personal setup replaces Normal, and Easy drive is separate from modes and drives more gently. See `log/release-35.md` and the rules in `DECISIONS.md`. Next: 505, crutches.
+
+**[VERIFIED 2026-12-23] Build 34.** Stages 502–503: drive modes by vehicle and fitted equipment, sixteen kinds across 43 vehicles; Kerbside with a live map and a valet who walks back to the desk. See `log/release-34.md`. Next: 504, crutches.
+
+**[VERIFIED 2026-12-23] Build 33.** Stages 499–501: one press of F is enough at a vehicle; Sport changes how the car responds, not its power; upgrades are named parts with a build sheet. See `log/release-33.md`. Next: 502, the kitchen bin.
+
+**[VERIFIED 2026-12-23] Build 32.** Stages 494–498: the version naming rules as a script and a scope ledger; the door mat resized; televisions left on show a coarse picture; the washer window follows the cycle; rubbish is carried out by hand. See `log/release-32.md`. Next: 499, a kitchen bin as an object. Chat summaries are to be very short.
+
+**[VERIFIED 2026-12-23] Build 31.** Stages 491–493: in a rideshare or a lift the seat is the door you walk to; Vylo has a ride PIN, cancellation fees and a no-show rule; stairs are climbed tread by tread with momentum. The 85 pictures deleted in build 30 are restored from a CDN mirror. See `log/release-31.md`. Next: 494, Build & Buy on every floor.
+
+**[VERIFIED 2026-12-23] Build 30.** Stages 489–490: household members choose a floor for a reason and walk the stairs to it; the Kerbside valet has a status sheet and can be cancelled. See `log/release-30.md`. Next: 491, Build & Buy on every floor.
+
+**[VERIFIED 2026-12-23] Build 29.** Stages 486–488: tackle football is Men's or Women's and cheer squads are All-Girl or Co-ed; an audit of all 1,069 rooms, which found indoor rain and surf placed by the wrong door; ambulances no longer jump to the scene when held up. See `log/release-29.md`. Next: 489, NPCs on the stairs.
+
+**[VERIFIED 2026-12-23] Build 28.** Stages 484–485: stairs are walked under the player's control instead of watched, and clear days are drawn to about 520 m with the haze starting three blocks away. Two of about fifteen requested parts. See `log/release-28.md`. Next: 486, sports by gender.
+
+**[VERIFIED 2026-12-23] Build 27.** Stages 480–483: a four-tier cloud storage ladder, surf that carries and is blocked, televisions that stay on or off and computers that sleep, and a valet who drives the car to you. Four of about fourteen requested parts. See `log/release-27.md`. Next: 484, sports by gender.
+
+**[VERIFIED 2026-12-23] Build 26.** Stages 477–479: the limiter is now Easy drive on left Shift, Sport by model on right Shift, and Tessa Respray is a service desk with an inspection, priced labour and bay time. See `log/release-26.md`. Next: 480, sports by gender.
+
+**[VERIFIED 2026-12-23] Build 25.** Stages 473–476: ambulances and the fire engine drive from their bases, dented cars stop costing extra each frame, rain indoors depends on the building and where you stand, and the man usually makes the first move. Four of about twelve requested items. See `log/release-25.md`. Next: 477, sports by gender.
+
+**[VERIFIED 2026-12-23] Build 24.** Stages 468–472: limiter as a throttle governor, pedal-driven gears, engine voices by counterpart, road-noise law, less repeated audio and traffic work. Sound was measured, not heard. See `log/release-24.md`. Next: 473, a listening pass.
+
+**[VERIFIED 2026-12-23] Build 23.** Stages 462–467: minimized needs strip, debug pages for the current car, spawners and social media, road feel, resident cab recheck. Label is `Beta FE`. See `log/release-23.md`. Next check: 468.
+
 **[VERIFIED 2026-12-19] Build 22.** Stages 451–461: phone and cloud photo storage, cab seats, seated appearance, positional footsteps, water and vehicle audio. See `log/release-22.md`. Next check: 462.
 
 **[VERIFIED 2026-12-19] Build 21.** Stages 443–450: live needs, urgency, compact display and room controls. Checked the pending vehicle inspection framing. See `log/release-21.md`. Next check: 451.

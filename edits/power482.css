@@ -1,0 +1,6 @@
+.off482 .glass482{min-height:min(46vh,340px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(120% 90% at 30% 10%,#1b202b 0,#07080c 60%);border-radius:6px;color:#8b93a6;text-align:center;position:relative}
+.off482 .glass482 p{margin:0;font-size:13px}
+.off482 .glass482 i{position:absolute;right:14px;bottom:12px;width:7px;height:7px;border-radius:50%;background:#c2413a;box-shadow:0 0 8px #c2413a}
+.off482.tube82 .glass482{border-radius:26px/22px;background:radial-gradient(90% 80% at 40% 30%,#2a2f33 0,#101315 70%)}
+.off482.pc482 .glass482 b{font:300 clamp(40px,9vw,72px)/1 system-ui;color:#c9cfdc;font-variant-numeric:tabular-nums}
+.off482 .bar82 button[aria-label="Power on"]{color:#ff8a7f}

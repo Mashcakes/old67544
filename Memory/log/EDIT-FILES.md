@@ -2,7 +2,7 @@
 
 # Numbered edit scripts · in assembly order
 
-435 scripts. `edits/assemble.py` runs them in this order. “Slots” is how many different original-HTML line numbers the script addresses; “parts” is how many other files in `edits/` it pulls in with `part()`. The note is the script’s own first comment, if it has one.
+479 scripts. `edits/assemble.py` runs them in this order. “Slots” is how many different original-HTML line numbers the script addresses; “parts” is how many other files in `edits/` it pulls in with `part()`. The note is the script’s own first comment, if it has one.
 
 | # | Script | Bytes | Slots | Parts | First comment in the script |
 | ---: | --- | ---: | ---: | ---: | --- |
@@ -441,5 +441,49 @@
 | 459 | `459-local-water.py` | 2,511 | 3 | 1 | Give water a location. The old listener used the same mono generator for every room, rain, rail and surf. Its address check started a block inland. K… |
 | 460 | `460-tire-mix.py` | 3,209 | 6 | 0 | The brake light was acting like a skid detector. Use slip and measured deceleration; a steady approach to a light is not a locked wheel. |
 | 461 | `461-cabin-sources.py` | 3,628 | 2 | 1 | A seat is a listener, not an emitter. Keep the exhaust behind the rear axle and the engine ahead of the dash as the listener looks around. |
+| 463 | `463-needs-fold.py` | 2,234 | 7 | 1 | One instrument, three views of the same mounted meters: a status line with a ten-segment strip (the default), labels, icons. No timer, drain or new n… |
+| 464 | `464-current-car.py` | 578 | 1 | 1 | Debug → Current car. The vehicle the player is in, or the nearest one outdoors. Uses the tire, body and garage records as they are; no new save field… |
+| 465 | `465-spawners.py` | 557 | 1 | 1 | Debug → Spawners. Vehicles through makeCar and the fleet register, known residents through their own records, scenes through the street-life owner. T… |
+| 466 | `466-social-console.py` | 512 | 1 | 1 | Debug → Social media. One page for Loop and Blockline, built on the feed's own audience, reaction and notice functions. No new save fields. |
+| 467 | `467-road-feel.py` | 481 | 1 | 1 | Vehicle condition → driver. energyTick already runs once per driven step of the player's own car (ordinary driving, pulling over and park assist), af… |
+| 468 | `468-limiter-governor.py` | 303 | 1 | 1 | The limiter governs the throttle. Lamps, pose, fuel and sound all read c.braking and the pedal record, so correcting those two inputs corrects what t… |
+| 469 | `469-shift-schedule.py` | 645 | 4 | 1 | Gears follow the pedal and the engine's own rev range instead of a fixed 23.6 km/h step for every vehicle. The dial reads the same crank speed the so… |
+| 470 | `470-engine-voices.py` | 2,115 | 3 | 1 | Engine sound by counterpart. The voice is rebuilt on the firing order of each layout and on crank speed from the shared drivetrain (469). Electric an… |
+| 471 | `471-road-noise.py` | 1,968 | 2 | 0 | Tire and wind noise follow speed the way they do on a road: about 9 dB for each doubling, close to nothing at walking pace, and a low rumble through… |
+| 472 | `472-steady-work.py` | 1,352 | 2 | 0 | Less repeated work when nothing is changing. 1. The vehicle voices were re-scheduled about 1,300 times a second even at a standstill. A parameter tha… |
+| 473 | `473-response-origin.py` | 3,025 | 1 | 0 | Emergency vehicles drive from where they are kept. An ambulance used to be created 58 m short of the patient and an engine 58 m short of the fire; th… |
+| 474 | `474-fold-memo.py` | 976 | 3 | 0 | Deformed bodies: reuse the folded points while the dent has not changed, and spread the one-time panel cutting over a few frames. |
+| 475 | `475-indoor-rain.py` | 690 | 1 | 1 | Rain indoors by building and by where the player stands. One voice and the existing drops; no new layers or settings. Cars and the open air are as th… |
+| 476 | `476-first-move.py` | 547 | 1 | 0 | Requested gender roles in dating: the man usually initiates. A frequency rule inside the existing in-conversation initiative; nothing is forced. |
+| 477 | `477-easy-drive.py` | 784 | 2 | 1 | The limiter becomes Easy drive: a relaxed, lawful pace with the driver's own foot, the road ahead and early gears. The hard cap from 468 stays undern… |
+| 478 | `478-drive-modes.py` | 4,616 | 11 | 1 | Right Shift: sport setting by model or by modification. Left Shift keeps the assist. Both are also in Drive controls, and Sport has an optional bindi… |
+| 479 | `479-service-desk.py` | 2,896 | 5 | 2 | Tessa Respray becomes a service desk: repair order, multi-point inspection from the car's own state, priced lines with labour and parts, bay time, an… |
+| 480 | `480-cloud-ladder.py` | 1,698 | 2 | 0 | Cloud storage plans follow the shape of the two real services they parody: a small free tier, then roughly ten, forty and four hundred times as much… |
+| 481 | `481-surf-carry.py` | 913 | 1 | 1 | The sea is heard where it would be: carried inland and thinned by distance, blocked by buildings, placed by direction, and faint through the door of… |
+| 482 | `482-power-state.py` | 2,221 | 5 | 2 | Television power is a saved state with an off screen and a standby timer; a computer's display sleeps when idle. State lives in the saved G.cool bag… |
+| 483 | `483-kerbside-valet.py` | 1,024 | 7 | 1 | Vehicle delivery is a person driving the car to you, not the car appearing. |
+| 484 | `484-walked-stairs.py` | 1,864 | 4 | 1 | Stairs under the player's own control. The 1.6 second climbing cutscene is gone; climb246 keeps its name, arguments and arrival callback but now walk… |
+| 485 | `485-clear-air.py` | 1,171 | 3 | 0 | On a clear day the world was drawn to 355 m and began to fade into the sky colour at 99 m, under one block away. Clear air now reaches about 520 m an… |
+| 486 | `486-divisions.py` | 2,964 | 2 | 1 | Tackle football by gender only; cheer squads in All-Girl and Co-ed divisions. |
+| 487 | `487-street-door.py` | 630 | 1 | 0 | Found by the interior audit: stages 475 and 481 placed indoor rain and surf by the first object of kind "door" in the room. That object is an interio… |
+| 488 | `488-no-divert-jump.py` | 1,160 | 1 | 0 | Found by originChecks473 failing about one run in four: an ambulance held up for 14 seconds was "diverted" by moving it straight to the scene. That r… |
+| 489 | `489-housemates-stairs.py` | 580 | 4 | 1 | Household members choose a floor for a reason and walk the stairs to it. |
+| 490 | `490-kerbside-cancel.py` | 1,229 | 1 | 1 | Kerbside valet: status sheet and cancellation with a refund that depends on how far the job has got. Carried from the build 27 list. |
+| 491 | `491-seat-by-door.py` | 2,384 | 4 | 1 | Rideshare and lifts: the seat is chosen by the door the player walks to. |
+| 492 | `492-vylo-pickup.py` | 1,651 | 4 | 1 | Vylo: ride PIN at the door, cancellation fees by how far the driver has come, and a no-show rule. |
+| 493 | `493-stair-feel.py` | 3,989 | 1 | 1 | Stair traversal: treads, momentum, turning, lean and footfalls, for the player (484) and household members (489). Same route and same controls. |
+| 495 | `495-door-mat.py` | 486 | 1 | 0 | The door mat was 1.5 m by 0.85 m: it ran under the door frame at the back and to the lip of the porch slab at the front. A real one is about 0.9 m by… |
+| 496 | `496-screens-playing.py` | 767 | 3 | 1 | A television left on shows a coarse, low-frame-rate picture of its channel. |
+| 497 | `497-washer-cycle.py` | 468 | 1 | 1 | The washer's porthole follows the cycle instead of a row of floating dots. |
+| 498 | `498-carry-trash.py` | 1,440 | 5 | 1 | Taking out the rubbish: pick up, carry, drop in the right cart. |
+| 499 | `499-f-follows-through.py` | 1,427 | 4 | 1 | One press of F is enough: walk round the car, brake to get out, walk the last steps to get in. |
+| 500 | `500-sport-feel.py` | 1,481 | 2 | 1 | Drive modes change how the car responds, not how much power it has. |
+| 501 | `501-named-parts.py` | 1,336 | 4 | 1 | Modifications are named parts from named makers, and the car carries a build sheet. |
+| 502 | `502-modes-by-vehicle.py` | 4,239 | 6 | 1 | Drive modes by model and fitted equipment: sixteen kinds of mode, each vehicle with its counterpart's list and names, each mode moving only the syste… |
+| 503 | `503-kerbside-live.py` | 2,200 | 3 | 2 | Kerbside: live map of the valet and the vehicle, and a valet who walks all the way back to the desk. |
+| 504 | `504-modes-corrected.py` | 3,722 | 4 | 1 | Corrections to build 34. Mode lists redone against each counterpart's real selector; the default is always "Normal"; a personal setup overrides Norma… |
+| 505 | `505-easy-drive-as-a-mode.py` | 4,126 | 4 | 0 | Easy drive and the car's own drive mode. With Easy drive on, the car's mode is set aside and the car is in its standard calibration; the instrument s… |
+| 506 | `506-us-traffic-mix.py` | 1,728 | 5 | 0 | The cars a new city is seeded with. Random civilian picks were uniform over the first eight models, or over short lists, so a full-size SUV, a wagon… |
+| 507 | `507-body-panel-scratch.py` | 2,792 | 2 | 0 | Drawing vehicles allocates memory on every frame for every body panel: a text label built from ten numbers to look the panel's shape up, a new list f… |
 
-Other files in `edits/` (parts pulled in by the scripts, check scripts, images): 772 `.js`, 228 `.css`, 111 `.py`, 69 `.jpg`, 16 `.png`, 6 `.json`, 2 `.html`, 1 `.glsl`.
+Other files in `edits/` (parts pulled in by the scripts, check scripts, images): 804 `.js`, 232 `.css`, 135 `.py`, 69 `.jpg`, 16 `.png`, 6 `.json`, 2 `.html`, 1 `.glsl`.

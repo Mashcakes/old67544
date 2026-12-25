@@ -6,32 +6,46 @@ Use this to jump to one pass instead of reading the log. Everything listed is **
 
 | Stages | Pass or section | Where | Recorded status line | Recorded next step | Owner’s prompt quoted |
 | --- | --- | --- | --- | --- | --- |
-| 451–461 | Current pass · Build 22 · Phone storage, cab seats and local sound | [stages-299-onward.md:8](stages-299-onward.md) | [VERIFIED 2026-12-19] | — |  |
-| 443–450 | Previous pass · Build 21 · Needs during play | [stages-299-onward.md:28](stages-299-onward.md) | [VERIFIED 2026-12-19] | Exact next step · 451 |  |
-| 433–442 | Previous pass · Build 20 · Wheel clearance, impact repair and sound | [stages-299-onward.md:45](stages-299-onward.md) | [VERIFIED 2026-12-19] | Exact next step · 443 |  |
-| 425–432 | Previous pass · Build 19 · From the roadside to Central Station and Mercy | [stages-299-onward.md:64](stages-299-onward.md) | [VERIFIED 2026-12-19] | Exact next step · 433 |  |
-| 420–424 | Previous pass · Build 18 · Household privacy, loose balls and patrol continuity | [stages-299-onward.md:81](stages-299-onward.md) | [VERIFIED 2026-12-19] | Exact next step · 425 |  |
-| 414–419 | Previous pass · Build 17 · Local conversations, sports restarts and roadside response | [stages-299-onward.md:95](stages-299-onward.md) | [VERIFIED 2026-12-19] | Exact next step · 420 |  |
-| 408–413 | Previous pass · Build 16 · Live sports and spectator seating | [stages-299-onward.md:110](stages-299-onward.md) | [VERIFIED 2026-12-19] | Exact next step · 414 |  |
-| 393–399 | Previous pass · Build 14 · City Hall and phone charging | [stages-299-onward.md:125](stages-299-onward.md) | [VERIFIED 2026-12-19] | — |  |
-| 387–392 | Previous pass · Build 13 · Larger streets, driving, farming and housing | [stages-299-onward.md:139](stages-299-onward.md) | [VERIFIED 2026-12-19] | — |  |
-| 380–387 | Current pass · Build 12 · Interiors, patrols, collisions and teams | [stages-299-onward.md:154](stages-299-onward.md) | [VERIFIED 2026-12-19] | — |  |
-| 375–379 | Current pass · Build 11 · Cloud accounts and phone setup | [stages-299-onward.md:171](stages-299-onward.md) | [VERIFIED 2026-12-19] | Exact next focus: 380 |  |
-| 371–374 | Previous pass · Build 10 · Debug tools, public works and local supply | [stages-299-onward.md:185](stages-299-onward.md) | [VERIFIED 2026-12-19] | — |  |
-| 367–370 | Previous pass · Build 9 · Patient services, sport and object placement | [stages-299-onward.md:198](stages-299-onward.md) | 367–370 assembled · estimated 56% of this request | Exact next step · 371 |  |
-| 361–366 | Previous pass · Build 8 · Maps, reading and neighborhood stores | [stages-299-onward.md:213](stages-299-onward.md) | 361–366 assembled · estimated 84% of these stages | Exact next step · 366b |  |
-| 355–360 | Previous pass · Build 7 · Beta AE, deliveries, local shopping, insurance and contracts | [stages-299-onward.md:228](stages-299-onward.md) | 355–360 assembled · estimated 80% of these stages | Exact next step · 356b |  |
-| 349–354 | Previous pass · Build 6 · dressing, work, business and property | [stages-299-onward.md:245](stages-299-onward.md) | 349–354 built · estimated 82% of these six stages | Exact next step · 352b |  |
-| 340–343 | Previous pass · Project download in the debug menu; patrol cars at traffic stops | [stages-299-onward.md:264](stages-299-onward.md) | 343 built and deployed · estimated 85% of this stage; 342 raised from 55% to 70% | Exact next step · 342c |  |
-| 342 | Previous pass · Taking patrol cars and ambulances | [stages-299-onward.md:278](stages-299-onward.md) | 342 built and deployed · estimated 55% of this stage | Exact next step · 342b |  |
-| 338–342 | Previous pass · Alcohol, impairment and roadside sobriety checks | [stages-299-onward.md:290](stages-299-onward.md) | 341 built and deployed · estimated 70% of this stage | Exact next step · 342a |  |
-| 337–347 | Previous pass · Police stops, foot pursuit, buses and the version label | [stages-299-onward.md:302](stages-299-onward.md) | 337–340 built and deployed · estimated 76% of these four stages | Exact next step · 341a |  |
-| 334–336 | Previous pass · Stages 334–336 · recovered from the latest build, notes incomplete | [stages-299-onward.md:322](stages-299-onward.md) | 334–336 are in the latest build. The notes for this pass were never written. | Exact next step · not recorded for 334–336 |  |
-| 328–333 | Previous pass · Camera privacy and shared bathrooms | [stages-299-onward.md:339](stages-299-onward.md) | 328–333 deployed · estimated 80% of these six stages | Exact next step · 333b |  |
-| 320–327 | Previous pass · Resident routines, patrol visibility, the bay and Meetups | [stages-299-onward.md:354](stages-299-onward.md) | 320–327 deployed · estimated 78% of these eight stages | Exact next step · 327b |  |
-| 312–319 | Previous pass · City limits, reach, staffed response and device apps | [stages-299-onward.md:371](stages-299-onward.md) | 312–319 deployed · estimated 80% of this pass | Exact next step · 319b |  |
-| 306–311 | Previous pass · Linked reminders, Planner and the Palmera street survey | [stages-299-onward.md:388](stages-299-onward.md) | 306–311 deployed · estimated 80% of this pass | Exact next step · 311b |  |
-| 299–305 | Previous pass · Quiet defaults, physical devices, homes, privacy and Messages | [stages-299-onward.md:403](stages-299-onward.md) | Stages 299–305 deployed · estimated 80% of these seven stages | Exact next step · 305b |  |
+| 505–507 | Current pass · Build 36 · Easy drive in place of the mode, traffic mix, panel memory | [stages-299-onward.md:8](stages-299-onward.md) | [VERIFIED 2026-12-23] | Exact next step · 508 |  |
+| 504 | Previous pass · Build 35 · Drive modes corrected, Easy drive on its own | [stages-299-onward.md:20](stages-299-onward.md) | [VERIFIED 2026-12-23] | Exact next step · 505 |  |
+| 502–503 | Previous pass · Build 34 · Drive modes by vehicle, Kerbside live | [stages-299-onward.md:30](stages-299-onward.md) | [VERIFIED 2026-12-23] | Exact next step · 504 |  |
+| 499–501 | Previous pass · Build 33 · F follows through, drive modes, named parts | [stages-299-onward.md:41](stages-299-onward.md) | [VERIFIED 2026-12-23] | Exact next step · 502 |  |
+| 494–498 | Previous pass · Build 32 · Naming process, door mat, screens, washer, carrying rubbish | [stages-299-onward.md:53](stages-299-onward.md) | [VERIFIED 2026-12-23] | Exact next step · 499 |  |
+| 491–493 | Previous pass · Build 31 · Seat by door, Vylo pickup rules, stair feel | [stages-299-onward.md:67](stages-299-onward.md) | [VERIFIED 2026-12-23] | Exact next step · 494 |  |
+| 489–490 | Previous pass · Build 30 · Household on the stairs, Kerbside cancel | [stages-299-onward.md:79](stages-299-onward.md) | [VERIFIED 2026-12-23] | Exact next step · 491 |  |
+| 486–488 | Previous pass · Build 29 · Sports by gender, interior audit, no divert jump | [stages-299-onward.md:90](stages-299-onward.md) | [VERIFIED 2026-12-23] | Exact next step · 489 |  |
+| 484–485 | Previous pass · Build 28 · Walked stairs, clear air | [stages-299-onward.md:102](stages-299-onward.md) | [VERIFIED 2026-12-23] | Exact next step · 486 |  |
+| 480–483 | Previous pass · Build 27 · Cloud ladder, surf, screen power, Kerbside valet | [stages-299-onward.md:113](stages-299-onward.md) | [VERIFIED 2026-12-23] | Exact next step · 484 |  |
+| 477–479 | Previous pass · Build 26 · Easy drive, Sport on right Shift, service desk | [stages-299-onward.md:126](stages-299-onward.md) | [VERIFIED 2026-12-23] | Exact next step · 480 |  |
+| 473–476 | Previous pass · Build 25 · Response origin, dented bodies, indoor rain, first move | [stages-299-onward.md:138](stages-299-onward.md) | [VERIFIED 2026-12-23] | Exact next step · 477 |  |
+| 468–472 | Previous pass · Build 24 · Limiter, gears, engine voices and road noise | [stages-299-onward.md:151](stages-299-onward.md) | [VERIFIED 2026-12-23] | Exact next step · 473 |  |
+| 462–467 | Previous pass · Build 23 · Minimized needs, debug pages and road feel | [stages-299-onward.md:165](stages-299-onward.md) | [VERIFIED 2026-12-23] | Exact next step · 468 |  |
+| 451–461 | Previous pass · Build 22 · Phone storage, cab seats and local sound | [stages-299-onward.md:180](stages-299-onward.md) | [VERIFIED 2026-12-19] | — |  |
+| 443–450 | Previous pass · Build 21 · Needs during play | [stages-299-onward.md:200](stages-299-onward.md) | [VERIFIED 2026-12-19] | Exact next step · 451 |  |
+| 433–442 | Previous pass · Build 20 · Wheel clearance, impact repair and sound | [stages-299-onward.md:217](stages-299-onward.md) | [VERIFIED 2026-12-19] | Exact next step · 443 |  |
+| 425–432 | Previous pass · Build 19 · From the roadside to Central Station and Mercy | [stages-299-onward.md:236](stages-299-onward.md) | [VERIFIED 2026-12-19] | Exact next step · 433 |  |
+| 420–424 | Previous pass · Build 18 · Household privacy, loose balls and patrol continuity | [stages-299-onward.md:253](stages-299-onward.md) | [VERIFIED 2026-12-19] | Exact next step · 425 |  |
+| 414–419 | Previous pass · Build 17 · Local conversations, sports restarts and roadside response | [stages-299-onward.md:267](stages-299-onward.md) | [VERIFIED 2026-12-19] | Exact next step · 420 |  |
+| 408–413 | Previous pass · Build 16 · Live sports and spectator seating | [stages-299-onward.md:282](stages-299-onward.md) | [VERIFIED 2026-12-19] | Exact next step · 414 |  |
+| 393–399 | Previous pass · Build 14 · City Hall and phone charging | [stages-299-onward.md:297](stages-299-onward.md) | [VERIFIED 2026-12-19] | — |  |
+| 387–392 | Previous pass · Build 13 · Larger streets, driving, farming and housing | [stages-299-onward.md:311](stages-299-onward.md) | [VERIFIED 2026-12-19] | — |  |
+| 380–387 | Current pass · Build 12 · Interiors, patrols, collisions and teams | [stages-299-onward.md:326](stages-299-onward.md) | [VERIFIED 2026-12-19] | — |  |
+| 375–379 | Current pass · Build 11 · Cloud accounts and phone setup | [stages-299-onward.md:343](stages-299-onward.md) | [VERIFIED 2026-12-19] | Exact next focus: 380 |  |
+| 371–374 | Previous pass · Build 10 · Debug tools, public works and local supply | [stages-299-onward.md:357](stages-299-onward.md) | [VERIFIED 2026-12-19] | — |  |
+| 367–370 | Previous pass · Build 9 · Patient services, sport and object placement | [stages-299-onward.md:370](stages-299-onward.md) | 367–370 assembled · estimated 56% of this request | Exact next step · 371 |  |
+| 361–366 | Previous pass · Build 8 · Maps, reading and neighborhood stores | [stages-299-onward.md:385](stages-299-onward.md) | 361–366 assembled · estimated 84% of these stages | Exact next step · 366b |  |
+| 355–360 | Previous pass · Build 7 · Beta AE, deliveries, local shopping, insurance and contracts | [stages-299-onward.md:400](stages-299-onward.md) | 355–360 assembled · estimated 80% of these stages | Exact next step · 356b |  |
+| 349–354 | Previous pass · Build 6 · dressing, work, business and property | [stages-299-onward.md:417](stages-299-onward.md) | 349–354 built · estimated 82% of these six stages | Exact next step · 352b |  |
+| 340–343 | Previous pass · Project download in the debug menu; patrol cars at traffic stops | [stages-299-onward.md:436](stages-299-onward.md) | 343 built and deployed · estimated 85% of this stage; 342 raised from 55% to 70% | Exact next step · 342c |  |
+| 342 | Previous pass · Taking patrol cars and ambulances | [stages-299-onward.md:450](stages-299-onward.md) | 342 built and deployed · estimated 55% of this stage | Exact next step · 342b |  |
+| 338–342 | Previous pass · Alcohol, impairment and roadside sobriety checks | [stages-299-onward.md:462](stages-299-onward.md) | 341 built and deployed · estimated 70% of this stage | Exact next step · 342a |  |
+| 337–347 | Previous pass · Police stops, foot pursuit, buses and the version label | [stages-299-onward.md:474](stages-299-onward.md) | 337–340 built and deployed · estimated 76% of these four stages | Exact next step · 341a |  |
+| 334–336 | Previous pass · Stages 334–336 · recovered from the latest build, notes incomplete | [stages-299-onward.md:494](stages-299-onward.md) | 334–336 are in the latest build. The notes for this pass were never written. | Exact next step · not recorded for 334–336 |  |
+| 328–333 | Previous pass · Camera privacy and shared bathrooms | [stages-299-onward.md:511](stages-299-onward.md) | 328–333 deployed · estimated 80% of these six stages | Exact next step · 333b |  |
+| 320–327 | Previous pass · Resident routines, patrol visibility, the bay and Meetups | [stages-299-onward.md:526](stages-299-onward.md) | 320–327 deployed · estimated 78% of these eight stages | Exact next step · 327b |  |
+| 312–319 | Previous pass · City limits, reach, staffed response and device apps | [stages-299-onward.md:543](stages-299-onward.md) | 312–319 deployed · estimated 80% of this pass | Exact next step · 319b |  |
+| 306–311 | Previous pass · Linked reminders, Planner and the Palmera street survey | [stages-299-onward.md:560](stages-299-onward.md) | 306–311 deployed · estimated 80% of this pass | Exact next step · 311b |  |
+| 299–305 | Previous pass · Quiet defaults, physical devices, homes, privacy and Messages | [stages-299-onward.md:575](stages-299-onward.md) | Stages 299–305 deployed · estimated 80% of these seven stages | Exact next step · 305b |  |
 | 291–298 | Previous pass · Planning, cloud storage, live TV, road safety and public holidays | [stages-254-298.md:8](stages-254-298.md) | Stages 291–298 · estimated 82% of this pass | Exact next step · 292b / 272b |  |
 | 283–290 | Previous pass · Calendar, vehicle continuity, navigation and fire response | [stages-254-298.md:25](stages-254-298.md) | Stages 283–290 · estimated 80% of this pass | Exact next step · 284b |  |
 | 277–282 | Previous pass · Cloud backups, street clearance and Palmera Transit | [stages-254-298.md:42](stages-254-298.md) | Stages 277–282 · estimated 85% of this pass | Exact next step · 279b |  |

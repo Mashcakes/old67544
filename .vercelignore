@@ -1,7 +1,0 @@
-/.tmp/
-/.git/
-/.agon-env
-/.env*
-/node_modules/
-/dist/
-**/__pycache__/
