@@ -2,7 +2,7 @@
 
 # Numbered edit scripts · in assembly order
 
-479 scripts. `edits/assemble.py` runs them in this order. “Slots” is how many different original-HTML line numbers the script addresses; “parts” is how many other files in `edits/` it pulls in with `part()`. The note is the script’s own first comment, if it has one.
+481 scripts. `edits/assemble.py` runs them in this order. “Slots” is how many different original-HTML line numbers the script addresses; “parts” is how many other files in `edits/` it pulls in with `part()`. The note is the script’s own first comment, if it has one.
 
 | # | Script | Bytes | Slots | Parts | First comment in the script |
 | ---: | --- | ---: | ---: | ---: | --- |
@@ -485,5 +485,7 @@
 | 505 | `505-easy-drive-as-a-mode.py` | 4,126 | 4 | 0 | Easy drive and the car's own drive mode. With Easy drive on, the car's mode is set aside and the car is in its standard calibration; the instrument s… |
 | 506 | `506-us-traffic-mix.py` | 1,728 | 5 | 0 | The cars a new city is seeded with. Random civilian picks were uniform over the first eight models, or over short lists, so a full-size SUV, a wagon… |
 | 507 | `507-body-panel-scratch.py` | 2,792 | 2 | 0 | Drawing vehicles allocates memory on every frame for every body panel: a text label built from ten numbers to look the panel's shape up, a new list f… |
+| 508 | `508-easy-drive-own-foot.py` | 2,848 | 5 | 0 | Easy drive is the driver, not the car. Three corrections. 1. Gearing. The six overall ratios ran 13.68 to 3.21, so top gear was as short as a real fo… |
+| 509 | `509-hazards-by-hand.py` | 319 | 1 | 0 | After a collision that injures someone, the player's hazard lights were switched on for them. They are the driver's to switch on (the Hazards button… |
 
-Other files in `edits/` (parts pulled in by the scripts, check scripts, images): 804 `.js`, 232 `.css`, 135 `.py`, 69 `.jpg`, 16 `.png`, 6 `.json`, 2 `.html`, 1 `.glsl`.
+Other files in `edits/` (parts pulled in by the scripts, check scripts, images): 804 `.js`, 232 `.css`, 136 `.py`, 69 `.jpg`, 16 `.png`, 6 `.json`, 2 `.html`, 1 `.glsl`.

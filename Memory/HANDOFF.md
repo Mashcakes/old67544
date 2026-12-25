@@ -1,4 +1,17 @@
-# Handoff · Beta FE 0.1A 36 · 505–507
+# Handoff · Beta FE 0.1A 37 · 508–509
+
+**[VERIFIED 2026-12-23]** Build 36 is in archive folder 37. No new dependencies. See `log/release-37.md`. Chat summaries are to be very short.
+
+- **Easy drive is the driver, not the car.** It never changes the drive mode, the gearbox programme or the instrument's mode text. It is a light foot that keeps to the limit. Three builds got this wrong in three ways; read `DECISIONS.md` build 37 before touching it.
+- **Instrument:** `EASY DRIVE` only when no mode is selected; with a mode, the mode's name with a green light. Off: no trace.
+- **Gearbox:** `ratios469` is now a six-speed automatic's spread. 35 mph on a light foot is fourth gear.
+- **Hazard lights** are not switched on for the player after an injury collision.
+
+**[INFERRED]** 66% of these stages. **510 next:** evidence before a charge; see `PLAN.md`.
+
+---
+
+## Preserved handoff · Beta FE 0.1A 36 · 505–507
 
 **[VERIFIED 2026-12-23]** Build 35 is in archive folder 36. No new dependencies. See `log/release-36.md`. Chat summaries are to be very short.
 

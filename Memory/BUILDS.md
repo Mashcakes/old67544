@@ -10,8 +10,10 @@ Every build we can point to. The game's own line comes first, newest to oldest; 
 
 | # | Build | Where | Stage | Form | Bytes | SHA-256 (first 16) | Sure? |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
-| **Latest** | Beta FE 0.1A 36 | `Latest Build/out-on-parole Beta FE 0.1a 36.html` and `dist/out-on-parole.html` | 507 | Single offline HTML | 21,630,417 | `a78a47c1d62d86ec` | **[VERIFIED 2026-12-23]** Tests and limits in `log/release-36.md` |
-| same | Hosted source | `palmera.html` | 507 | 479 numbered scripts | 6,589,164 | `a6e44743a284f47a` | **[VERIFIED 2026-12-23]** Current assembly |
+| **Latest** | Beta FE 0.1A 37 | `Latest Build/out-on-parole Beta FE 0.1a 37.html` and `dist/out-on-parole.html` | 509 | Single offline HTML | 21,630,316 | `d4f190fabe12e9e3` | **[VERIFIED 2026-12-23]** Tests and limits in `log/release-37.md` |
+| same | Hosted source | `palmera.html` | 509 | 481 numbered scripts | 6,589,063 | `a53ad1e4a35c1ae8` | **[VERIFIED 2026-12-23]** Current assembly |
+| 37 | Beta FE 0.1A 36 | `Older Builds/37 - Beta FE 0.1A 36 (stages to 507)/` | 507 | Single offline HTML and note | 21,630,417 | `a78a47c1d62d86ec` | **[VERIFIED 2026-12-23]** Moved, not deleted |
+| same | Hosted source | Folder 37 `palmera.html` | 507 | 479 numbered scripts | 6,589,164 | `a6e44743a284f47a` | **[VERIFIED 2026-12-23]** Recovered; hash matches the build 36 record |
 | 36 | Beta FE 0.1A 35 | `Older Builds/36 - Beta FE 0.1A 35 (stages to 504)/` | 504 | Single offline HTML and note | 21,628,646 | `f8c0937a3d6a9acf` | **[VERIFIED 2026-12-23]** Moved, not deleted |
 | same | Hosted source | Folder 36 `palmera.html` | 504 | 476 numbered scripts | 6,587,393 | `f7f04aca3e880c23` | **[VERIFIED 2026-12-23]** Recovered; hash matches the build 35 record |
 | 35 | Beta FE 0.1A 34 | `Older Builds/35 - Beta FE 0.1A 34 (stages to 503)/` | 503 | Single offline HTML and note | 21,625,255 | `c1607f25f8abe9e6` | **[VERIFIED 2026-12-23]** Moved, not deleted |

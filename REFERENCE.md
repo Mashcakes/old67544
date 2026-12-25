@@ -8,6 +8,8 @@ The hosted version and `out-on-parole.html` use the same `palmera.html` simulati
 
 ## What is in this folder
 
+**[VERIFIED 2026-12-23] Version Beta FE 0.1A 37** · stages 508–509. Easy drive is the driver, not the car; hazards by hand. `palmera.html` 6,589,063 bytes, standalone 21,630,316 bytes in `Latest Build/`, 481 numbered scripts, 1,747 files in `edits/`. **[INFERRED]** 66% of this pass. Next: 510. See `Memory/HANDOFF.md` and `Memory/log/release-37.md`.
+
 **[VERIFIED 2026-12-23] Version Beta FE 0.1A 36** · stages 505–507. Easy drive in place of the mode, traffic mix, panel memory. `palmera.html` 6,589,164 bytes, standalone 21,630,417 bytes in `Latest Build/`, 479 numbered scripts, 1,744 files in `edits/`. **[INFERRED]** 62% of this pass. Next: 508. See `Memory/HANDOFF.md` and `Memory/log/release-36.md`.
 
 **[VERIFIED 2026-12-23] Version Beta FE 0.1A 35** · stage 504. Drive modes corrected, Easy drive on its own. `palmera.html` 6,587,393 bytes, standalone 21,628,646 bytes in `Latest Build/`, 476 numbered scripts, 1,741 files in `edits/`. **[INFERRED]** 68% of this pass. Next: 505. See `Memory/HANDOFF.md` and `Memory/log/release-35.md`.

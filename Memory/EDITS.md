@@ -2,6 +2,8 @@
 
 How the game is changed. Read this before writing an edit. A table of all scripts is generated in `log/EDIT-FILES.md`.
 
+**[VERIFIED 2026-12-23] Build 37 override.** 481 scripts through 509. 508 undoes the mode set-aside of 505 and the gearbox special case of 504. Next unused number **510**. Keep 344–348 and 400–407 reserved.
+
 **[VERIFIED 2026-12-23] Build 36 override.** 479 scripts through 507. Next unused number **508**. Keep 344–348 and 400–407 reserved.
 
 **[VERIFIED 2026-12-23] Build 35 override.** 476 scripts through 504. `modes504.js` replaces the section `modes502.js` put in. Next unused number **505**. Keep 344–348 and 400–407 reserved.

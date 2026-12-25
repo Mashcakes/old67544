@@ -4,6 +4,23 @@ Why things are the way they are. Newest first. Add an entry whenever you choose 
 
 Each entry: **Decision** · **Why** · **Rejected** · **Evidence** · **Revisit if**.
 
+## Build 37 · Easy drive, third attempt: change nothing about the car
+
+**What went wrong three times.** Build 35 made the gearbox read Easy drive's pedal in a special way. Build 36 made Easy drive switch the mode to Normal. Under both, the real fault went unseen: the gear ratios themselves were too close, so any light foot reached sixth by 35 mph. The owner's complaint each time was about what the car did, and each time the answer changed Easy drive's rules instead of looking at the gearbox.
+
+**Rules, replacing build 36's.**
+1. Easy drive changes only the driver's inputs: how far the pedal goes and what speed is aimed for.
+2. It never changes the drive mode, and a drive mode never changes it.
+3. The gearbox has one behaviour per mode, the same for every driver.
+4. On the instrument, Easy drive is a light. Its name is written only where no mode name is.
+5. When something about how the car drives is reported, measure the car first (speeds, gears, revs in a table) and compare with a real one.
+
+**Ratios.** One realistic six-speed set for all geared vehicles. **Cost accepted:** flat out, a car now uses three gears in 25 seconds where it used four, and engine notes at a cruise are lower. **Rejected:** per-vehicle gear counts in this build.
+
+**Hazards.** The automatic switch-on was removed for the player only. NPC scenes were left because their stop logic depends on it.
+
+**Scope.** The request has about eleven parts. Two were done; the rest are staged in `PLAN.md`, none touched lightly.
+
 ## Build 36 · the stored mode is never touched; measure before optimising
 
 **Easy drive.** The owner's rule, replacing rule 4 of build 35: Easy drive is not a drive mode, but while it is on it takes the mode's place, on the car and on the instrument, and when it is off the previous mode is back and Easy drive is not mentioned. **How:** the stored mode is left alone and the mode in effect is Normal while Easy drive is on. Nothing is copied aside, so nothing can be lost by a save, a change of car or a pursuit ending Easy drive. **Rejected:** remembering the mode in a separate field. **Kept:** a switch in Drive controls, because a touch player has no left Shift.

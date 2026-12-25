@@ -5,7 +5,20 @@ Status of everything in this file: **[RECORDED]**. It is the project's own notes
 Find a pass without reading this file: `Memory/log/INDEX.md`. Stage ledger: `Memory/log/STAGES.md`.
 
 <!-- verbatim below this line -->
-### Current pass · Build 36 · Easy drive in place of the mode, traffic mix, panel memory
+### Current pass · Build 37 · Easy drive is the driver, not the car
+
+**[VERIFIED 2026-12-23]** Stages 508–509 continue build 36. Assembly, `npm run build`, the mode check with new cases, one new check and six older ones were run; see `release-37.md`. Standalone 21,630,316 bytes. **[INFERRED]** 66% for this pass (132 / 2); the request as a whole is far larger, see below. **No scope closed, so the version letter stays A.** Not whole-game completion.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 508 · Easy drive's own foot | 74% | **Cause of sixth gear at 35 mph:** the six ratios were so close that top gear was as short as a real fourth. They now have a six-speed automatic's spread. On a light foot the sedan shifts 1–2 at 13 mph, 2–3 at 21, 3–4 at 30, 4–5 at 43, 5–6 at 59; it holds 20 mph in third at 1,495 rpm, 35 mph in fourth at about 1,900 and 65 mph in sixth at 2,146; three shifts to reach 35. **Foot:** pulls away at 1.1 to 1.5 m/s², was 2.0. **Modes:** Easy drive no longer sets the mode aside or reads the gearbox differently; the car shifts as its own mode shifts for the pedal it is given. **Instrument:** EASY DRIVE written only with no mode selected; with a mode, the mode is written and its light is Easy drive's green; off is unchanged. Looked at in all four states. | The ratios are one set for every vehicle, scaled only by final drive; no 8- or 10-speed, CVT or manual. A sports car is in fifth at 35 mph. Electric and hybrid cars have no gears, as before. Easy drive still does not brake for a red light or a car ahead. The posted limits still alternate along some streets. Not driven by a person. |
+| 509 · Hazards by hand | 58% | After a collision that injures someone the player's hazard lights are left as they were. | Only that one switch. Other drivers still always stop and light theirs; what leaving the scene costs was not examined. |
+
+**Not started from this request, in the order planned:** evidence before a charge; how quickly a refused stop becomes a pursuit; drivers who do not stop after a collision; force, weapons and police use of force; gangs, detectives and illicit trade; toast and HUD declutter; a combat presentation; actions that take time (eating); inventory and map overhauls. See `PLAN.md`.
+
+**Exact next step · 510.** Evidence before a charge: list every place a fine or charge is given to the player, and for each one what identifies the player (a witness who saw the face, a plate read, a camera, an officer present). Start from `logDispatch` and `injuryReport`. Write the list before changing any of them.
+
+### Previous pass · Build 36 · Easy drive in place of the mode, traffic mix, panel memory
 
 **[VERIFIED 2026-12-23]** Stages 505–507 continue build 35. Assembly, `npm run build`, the mode check with new cases and eight older checks were run; see `release-36.md`. Standalone 21,630,417 bytes. **[INFERRED]** 62% for this pass (186 / 3). **No scope closed, so the version letter stays A.** Not whole-game completion.
 

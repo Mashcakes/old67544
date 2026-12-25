@@ -82,7 +82,11 @@ Run from this folder. `edits/assemble.py` and `portable.mjs` use relative paths.
 
 After editing anything under `edits/`: `npm run release`. After editing only `public/` assets or `scripts/`: `npm run build`, or `npm run standalone` if you only want the single file.
 
-## Current release · Version Beta FE 0.1A 36
+## Current release · Version Beta FE 0.1A 37
+
+**[VERIFIED 2026-12-23]** Realistic gear ratios; Easy drive changes only the driver's foot; hazard lights by hand. `dist/out-on-parole.html` matches `Latest Build/out-on-parole Beta FE 0.1a 37.html` (21,630,316 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-37.md`.
+
+## Previous release · Version Beta FE 0.1A 36
 
 **[VERIFIED 2026-12-23]** Easy drive sets the drive mode aside and returns it; weighted traffic mix for new cities; less per-frame memory when drawing vehicles. `dist/out-on-parole.html` matches `Latest Build/out-on-parole Beta FE 0.1a 36.html` (21,630,417 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-36.md`.
 

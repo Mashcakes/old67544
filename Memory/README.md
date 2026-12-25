@@ -4,6 +4,8 @@ This folder is the project's memory: what the game is meant to be, what the owne
 
 **You do not need to read the log.** Read `HANDOFF.md`, then only what your task needs.
 
+**[VERIFIED 2026-12-23] Build 37.** Stages 508–509: a six-speed automatic's gear ratios, Easy drive as a lighter foot that leaves the car's mode alone, the instrument light, and hazard lights left to the driver. See `log/release-37.md` and the rules in `DECISIONS.md`. Next: 510, evidence before a charge.
+
 **[VERIFIED 2026-12-23] Build 36.** Stages 505–507: Easy drive takes the drive mode's place while on and gives it back when off; new cities draw traffic from a weighted American mix; vehicle panels allocate less memory per frame. See `log/release-36.md`. Next: 508, falls and belts.
 
 **[VERIFIED 2026-12-23] Build 35.** Stage 504 corrects build 34: drive modes follow each counterpart's real selector, the default is always Normal, a personal setup replaces Normal, and Easy drive is separate from modes and drives more gently. See `log/release-35.md` and the rules in `DECISIONS.md`. Next: 505, crutches.

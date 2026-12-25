@@ -2,6 +2,30 @@
 
 What to do next, in order. Update it at the end of every session. The full list of every next step ever written down is generated in `log/NEXT-STEPS.md`; this page is the short, current view.
 
+## Release cutoff · build 37 · 508–509
+
+**[VERIFIED 2026-12-23]** See `log/release-37.md`. **[INFERRED]** 66% of the two stages. Ledger: Drive modes stays 3 of 4. New rows:
+
+| Scope | Opened | Closes when | State |
+| --- | --- | --- | --- |
+| Law that needs evidence | build 37 | Every charge traced to an identification; drivers and the player may leave a collision with consequences that follow from who was identified; a refused stop becomes a pursuit in seconds | 0 of 3 (509 is a first step on collisions) |
+| Force | build 37 | Weapons carried and used under the law; police force by policy and threat; injuries and aftermath; a combat presentation | 0 of 4 |
+| Calm interface | build 37 | Toasts restyled and rate-limited; HUD decluttered; looked at on desktop and phone | 0 of 3 |
+
+**The build 37 request, staged. One stage per build unless a stage is small.**
+
+1. **510 · Evidence before a charge.** Exact next step in `log/stages-299-onward.md`.
+2. **511 · Refusing a stop.** Measure the seconds from lights on to a declared pursuit today. In the United States an officer calls a failure to yield within a few seconds of a driver accelerating away or after a short distance of ignoring lights and siren.
+3. **512 · After a collision.** Other drivers: some stop, some leave, by temperament and what they risk. The player: no forced stop; leaving is hit-and-run only if someone identified the car or driver. The 45-second accident timer and what it forces need reading first.
+4. **513 · Toasts and HUD.** Count toasts in ten minutes of play; group, shorten, rate-limit; restyle. Look at it.
+5. **514 · Actions that take time.** Eating first: a duration, an animation, interruptible, and walking still allowed.
+6. **515 onward · Force.** Read what weapons, fights and police responses exist today before designing. Use-of-force as a ladder tied to threat; gangs and trade by neighbourhood; detectives who build a case. Sanitised, as asked. Several builds.
+7. **Later · inventory and map overhauls.** Not scoped yet; each needs its own reading pass.
+
+**Carried:** falls and belts (was 508 in build 36's plan, displaced by this request), crutches, custody interiors, a larger prison, bribes, Kerbside's phone icon, the kitchen bin. `pt` allocation; patrol cars a tenth of traffic; Easy drive and red lights; alternating posted limits; per-vehicle gear counts.
+
+**Test debt:** as in build 36. Straight-line driving checks cannot run past about 370 m on the standard street without hitting something.
+
 ## Release cutoff · build 36 · 505–507
 
 **[VERIFIED 2026-12-23]** See `log/release-36.md`. **[INFERRED]** 62%. Ledger: Drive modes stays 3 of 4 (a touch control remains). Two rows opened:
