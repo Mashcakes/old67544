@@ -2,6 +2,32 @@
 
 How the game is changed. Read this before writing an edit. A table of all scripts is generated in `log/EDIT-FILES.md`.
 
+**[VERIFIED 2026-12-19] Build 51.** 522 numbered edits through `587-formation-motion.py`. Next unused number **588**. See `log/release-51.md` and `PLAN.md`.
+
+**[VERIFIED 2026-12-19] Build 50.** 512 numbered edits through `577-juniper-finishes.py`. Next unused number **578**. See `log/release-50.md` and `PLAN.md`.
+
+**[VERIFIED 2026-12-19] Build 48.** 498 numbered edits through `563-road-load.py`. Next unused number **564**. See `log/release-48.md` and `PLAN.md`.
+
+**[VERIFIED 2026-12-19] Build 47.** 494 numbered edits through `559-warning-panel.py`. Next unused number **560**. See `log/release-47.md` and `PLAN.md`.
+
+**[VERIFIED 2026-12-19] Build 46.** 488 numbered scripts through `553-juniper-cut.py`. Next unused number **554**. See `log/release-46.md` and `PLAN.md`.
+
+**[VERIFIED 2026-12-19] Build 44.** 475 numbered edits through `540-engine-voices.py`. Next unused number **541**. See `log/release-44.md` and `PLAN.md`.
+
+**[VERIFIED 2026-12-19] Build 43.** 470 numbered edits through `535-wheel-load.py`. Next unused number **536**. See `log/release-43.md` and `PLAN.md`.
+
+**[VERIFIED 2026-12-19] Build 42.** 464 numbered edits through `529-coach-gaps.py`. Next unused number **530**. See `log/release-42.md` and `PLAN.md`.
+
+**[VERIFIED 2026-12-19] Build 41.** 459 numbered edits through `524-case-record.py`. Next unused number **525**. See `log/release-41.md` and `PLAN.md`.
+
+**[VERIFIED 2026-12-19] Build 40.** 454 numbered edits through `519-street-frames.py`. Next unused number **520**. See `log/release-40.md` and `PLAN.md`.
+
+**[VERIFIED 2026-12-19] Build 39 override.** 449 numbered edits through 514. The three `512-z*` follow-ups precede `513-notice-priority.py` and `514-portions.py`. The current driving parts are `foot508.js` and `driveline508.js`; the earlier parts are assembly inputs, not final behavior. Next unused number **515**.
+
+**[VERIFIED 2026-12-19] Build 38 override.** 444 numbered scripts through 512. Four `509-` follow-ups sort after `509-recovered.py`; `510` and `511` follow, then both `512` files. Next unused number **513**. Keep 344–348 and 400–407 reserved. Edit the sources, not assembled HTML. Read `log/release-38.md` for coverage.
+
+**[VERIFIED 2026-12-19] Resynced baseline.** Build 37 here has 435 numbered edits through 461 plus `509-recovered.py` reading 36 parts. Its output matches the registered source hash. Consult `log/snapshots/EDIT-FILES-build-37.md` for historical filenames, not for availability. In particular a loose JS part may be changed again later in the same slot; inspect the final assembly before adding a follow-up. Never replay the original scripts 462–509 on top of the recovery.
+
 **[VERIFIED 2026-12-23] Build 37 override.** 481 scripts through 509. 508 undoes the mode set-aside of 505 and the gearbox special case of 504. Next unused number **510**. Keep 344–348 and 400–407 reserved.
 
 **[VERIFIED 2026-12-23] Build 36 override.** 479 scripts through 507. Next unused number **508**. Keep 344–348 and 400–407 reserved.

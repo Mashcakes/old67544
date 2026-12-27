@@ -1,0 +1,9 @@
+/* Keep the one-hand controls in one position even when a notice comes and goes.
+   In portrait the space between the two instruments and the prompts can be 10px. */
+@media (max-width:710px) and (orientation:portrait) {
+ .touching #hud:not([hidden],[inert],.match-active)~#touch #touch-buttons{bottom:calc(41px + env(safe-area-inset-bottom))}
+ .touching #hud:not([hidden],[inert],.match-active)~#touch #stick{bottom:calc(41px + env(safe-area-inset-bottom));width:98px;height:98px}
+ .touching #hud:not([hidden],[inert],.match-active):not(:has(#street-caption:not([hidden])))~#toast{top:auto;bottom:calc(4px + env(safe-area-inset-bottom));width:calc(100vw - 18px);gap:0}
+ .touching #hud:not([hidden],[inert],.match-active)~#toast .toast{padding:4px 10px;line-height:1.18;font-size:11px;max-width:100%;border-radius:7px;overflow-wrap:anywhere;text-wrap:pretty}
+ .touching #hud:not([hidden],[inert],.match-active)~#toast .toast:not(:last-child){display:none}
+}

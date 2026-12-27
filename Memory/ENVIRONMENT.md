@@ -2,7 +2,59 @@
 
 Commands and install steps are in the root `README.md`. This page is the map, the reasons, and the proof.
 
-## Active checkout · build 22
+## Current environment · Beta AE 0.1A 51
+
+**[VERIFIED 2026-12-19]** 522 numbered scripts through 587. No new dependencies, save slots or public filename. See `BUILDS.md` and `log/release-51.md`.
+
+## Previous environment · Beta AE 0.1A 50
+
+**[VERIFIED 2026-12-19]** 512 numbered scripts through 577. No new dependencies, save slots or public filename. See `BUILDS.md` and `log/release-50.md`.
+
+## Previous environment · Beta AE 0.1A 48
+
+**[VERIFIED 2026-12-19]** 498 numbered scripts through 563. No new dependencies, save slots or public filename. See `BUILDS.md` and `log/release-48.md`.
+
+## Previous environment · Beta AE 0.1A 47
+
+**[VERIFIED 2026-12-19]** 494 numbered scripts through 559. No new dependencies, save slots or public filename. See `BUILDS.md` and `log/release-47.md`.
+
+## Previous environment · Beta AE 0.1A 46
+
+**[VERIFIED 2026-12-19]** 488 numbered scripts through 553. Unchanged dependency set, public filename and save slots. See `BUILDS.md` and `log/release-46.md`.
+
+## Previous environment · Beta AE 0.1A 44
+
+**[VERIFIED 2026-12-19]** 475 numbered scripts through 540. No new dependencies, filenames or save slots. See `BUILDS.md` and `log/release-44.md`.
+
+## Previous checkout · Beta AE 0.1A 43
+
+**[VERIFIED 2026-12-19]** 470 numbered scripts through 535. Unchanged dependencies, public filename and save slots. See `BUILDS.md` and `log/release-43.md`.
+
+## Previous checkout · Beta AE 0.1A 42
+
+**[VERIFIED 2026-12-19]** 464 numbered scripts through 529. No dependency change. Same hosted game and `out-on-parole.html`. See `BUILDS.md` and `log/release-42.md`.
+
+## Previous checkout · Beta AE 0.1A 41
+
+**[VERIFIED 2026-12-19]** 459 numbered scripts through 524. No dependency or public filename change. See `BUILDS.md` and `log/release-41.md`.
+
+## Previous checkout · Beta AE 0.1A 40
+
+**[VERIFIED 2026-12-19]** 454 numbered scripts through 519. Same dependencies and public filename. See `BUILDS.md` and `log/release-40.md`.
+
+## Previous checkout · Beta AE 0.1A 39
+
+**[VERIFIED 2026-12-19]** 1,706 files in `edits/`, 449 numbered scripts through 514. No dependency change. `npm run env:check -- --full` matched assembly, offline export, unpacked game and copy in `dist/`. See `BUILDS.md` and `log/release-39.md`.
+
+## Previous checkout · Beta AE 0.1A 38
+
+**[VERIFIED 2026-12-19]** 1,693 files in `edits/`, 444 numbered scripts through 512. Same toolchain. Packaging, unpacking and clean assembly matched in `npm run env:check -- --full`. See `BUILDS.md` for hashes and paths. `/workspace/` lists Python and build configuration files as local only; they are not individually served as site assets. The website and offline download share one simulation.
+
+## Resynced baseline · build 37
+
+**[VERIFIED 2026-12-19]** Snapshot `5d1198b` plus the local assembly tools. Build 37: 436 numbered scripts, 1,677 edit files. `palmera.html` 6,589,063 bytes (`a53ad1e4a35c1ae8…`); standalone 21,630,316 (`d4f190fabe12e9e3…`). No separate `Repo Archive/` here. The local package has `bump`, `version:test`, `memory`, `assemble`, `env:check` and `release`. Do not apply setup directions from older checkouts over this one. Use `Latest Build (standalone)/` and the top entry of `BUILDS.md` for the active version. See `log/review-23-37.md`.
+
+## Previous checkout · build 22
 
 **[VERIFIED 2026-12-19]** `Version Beta AE 0.1A 22` · 435 numbered scripts in 1,640 edit files. No new dependencies. Folder 22 preserves build 21.
 

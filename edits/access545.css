@@ -1,0 +1,7 @@
+#panel.console371 .plan545{position:relative;display:grid;grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:11/8;max-width:418px;margin:auto;gap:1px;border:2px solid #536074;border-radius:5px;padding:2px;background:linear-gradient(#2e394a 1px,transparent 1px),linear-gradient(90deg,#2e394a 1px,transparent 1px),#101722;background-size:calc(100%/11) 12.5%}
+#panel.console371 .plan545 :is(button,i,em){display:grid;place-items:center;min-width:0;padding:0;border-radius:4px;background:#344359;color:#d5e3f3;border:1px solid #485973}
+#panel.console371 .plan545 .wall545{background:#222936;border-color:#535d6c}
+#panel.console371 .plan545 button:hover{background:#556981}
+#panel.console371 .plan545 button.issue545{color:#ffa379;border-color:#d07c53}
+#panel.console371 .plan545 button[aria-pressed=true]{background:#ffb37a;color:#171c24;border-color:#ffd5aa}
+#panel.console371 .plan545 em{grid-area:8/6;color:#91eac7;background:#16493f;border-color:#368d79}

@@ -1,0 +1,8 @@
+#panel.console371 .pair543{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 13px;margin-bottom:11px}
+#panel.console371 .pair543 .field{margin:0}
+#panel.console371 .pair543 :is(select,input){width:100%;border:1px solid #3b4757;background:#101722;color:#f4f6f8;padding:9px;min-height:39px;line-height:1.3;border-radius:8px}
+#panel.console371 .group371>.editor-grid+.pair543{margin-top:14px}
+#panel.console371 .row543{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #35404d;padding:10px 0;font-size:13px;gap:10px}
+#panel.console371 .row543 span:last-child{text-align:right;color:#9ee7cd}
+#panel.console371 .row543 small{display:block;margin-top:3px;font-size:11px;color:#b7c5d6}
+@media(max-width:510px){#panel.console371 .pair543{grid-template-columns:minmax(0,1fr);gap:10px}#panel.console371 .row543{font-size:12px}}

@@ -4,6 +4,30 @@ This folder is the project's memory: what the game is meant to be, what the owne
 
 **You do not need to read the log.** Read `HANDOFF.md`, then only what your task needs.
 
+**[VERIFIED 2026-12-19] Beta AE 0.1A 50.** Screen coverage, baseball contact, loaded grades, stair movement and Juniper. [Checks and limits](log/release-50.md) · [Next check](PLAN.md).
+
+**[VERIFIED 2026-12-19] Beta AE 0.1A 48.** Home access, stairs, shifting and drivetrain response. [Checks and limits](log/release-48.md) · [Next check](PLAN.md).
+
+**[VERIFIED 2026-12-19] Beta AE 0.1A 47.** Juniper restore, custody and emergency services. [Checks and limits](log/release-47.md) · [Next check](PLAN.md).
+
+**[VERIFIED 2026-12-19] Beta AE 0.1A 46.** Patrol response, equipment, fit, transfers, mortality and city continuity, pedestrians and Juniper. [Checks and limitations](log/release-46.md) · [Next check](PLAN.md).
+
+**[VERIFIED 2026-12-19] Beta AE 0.1A 44.** Partial witness accounts, recognition after care, drift control, North Quay and powertrain voices. [Checks and limits](log/release-44.md) · [Next: 541](PLAN.md).
+
+**[VERIFIED 2026-12-19] Beta AE 0.1A 43.** Self-defense and victim statements, driving response, GPS signals, County Line clearance, traffic and tire loads. [Checks and limits](log/release-43.md) · [Next: 536](PLAN.md).
+
+**[VERIFIED 2026-12-19] Beta AE 0.1A 42.** Escort, automatic shifting and sound, stairs and crutches, upstairs Build & Buy and Salt Creek coach queues. [Checks and limits](log/release-42.md) · [Next: 530](PLAN.md).
+
+**[VERIFIED 2026-12-19] Beta AE 0.1A 41.** Occupied aisles, patrol response, witnesses, orders and records. [Checks and limits](log/release-41.md) · [Next: 525](PLAN.md).
+
+**[VERIFIED 2026-12-19] Beta AE 0.1A 40.** Contact, Motor Ave, cruise, awareness and frame pacing. [Checks and limits](log/release-40.md) · [Next: 520](PLAN.md).
+
+**[VERIFIED 2026-12-19] Beta AE 0.1A 39.** Accelerator-only Easy drive, vehicle response, rider collisions, notices and interruptible meals. [Release checks](log/release-39.md) · [Next: 515](PLAN.md). Earlier handoffs are retained as history.
+
+**[VERIFIED 2026-12-19] Beta AE 0.1A 38.** Review follow-ups through 509, then 510–512. [Checks and limits](log/release-38.md) · [Evidence trace](log/charge-paths-510.md) · [Current plan](PLAN.md). The next numbered step is 513. Earlier release dates are retained as received.
+
+**[VERIFIED 2026-12-19]** [Review of builds 23–37](log/review-23-37.md) separates tests on the recovered game from reports on historical builds. For current work use the first entry in `PLAN.md`, not the last unreconciled “next” in an old section. `log/snapshots/EDIT-FILES-build-37.md` preserves the original stage-to-script map; `log/EDIT-FILES.md` is generated from what is physically present here.
+
 **[VERIFIED 2026-12-23] Build 37.** Stages 508–509: a six-speed automatic's gear ratios, Easy drive as a lighter foot that leaves the car's mode alone, the instrument light, and hazard lights left to the driver. See `log/release-37.md` and the rules in `DECISIONS.md`. Next: 510, evidence before a charge.
 
 **[VERIFIED 2026-12-23] Build 36.** Stages 505–507: Easy drive takes the drive mode's place while on and gives it back when off; new cities draw traffic from a weighted American mix; vehicle panels allocate less memory per frame. See `log/release-36.md`. Next: 508, falls and belts.

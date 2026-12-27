@@ -5,7 +5,160 @@ Status of everything in this file: **[RECORDED]**. It is the project's own notes
 Find a pass without reading this file: `Memory/log/INDEX.md`. Stage ledger: `Memory/log/STAGES.md`.
 
 <!-- verbatim below this line -->
-### Current pass · Build 37 · Easy drive is the driver, not the car
+### Current pass · Build 51 · Juniper service, home layouts, audio, clothes, care and sports
+
+**[VERIFIED 2026-12-19]** See `release-51.md` for test evidence and the failed court check. Per-area estimates are **[INFERRED]**.
+
+| Stage | Estimate | Verified here | Still open |
+| --- | ---: | --- | --- |
+| 578 · City service map | 88% | Juniper search, pin, boundary and saved request. | Additional dispatch routes. |
+| 579 · Floor layouts | 87% | Four floors, finishes, undo and reload; separate Plumbline. | More furnished owner moves. |
+| 580 · Car radio | 85% | Local tuner vs paired app, loss of charge, stop and exit. | Second-device transfers. |
+| 581 · Fitting rooms | 78% | Two booths, entry, privacy, cancellation, payment. | Interruptions and crowded shops. |
+| 582 · Personal kit | 71% | Stock, tools, gel, water, daily sets and restore. | Longer household routines. |
+| 583 · US sizing | 73% | Inches, cut-specific guides and alterations. | Separate garment lengths and footwear. |
+| 584 · Sports perspectives | 89% | Title views distinct from seats and TV at six venues. | More seat occlusions. |
+| 585 · Base paths | 78% | Runner speeds and continuity across pitches. | Contested bags. |
+| 586 · Strides | 73% | Support feet, blades and line official at two rates. | Multi-player contacts and fast playback. |
+| 587 · Formation changes | 48% | Initial football and diamond re-calls passed. | Basketball repeat speed failed. |
+
+**Exact next check · 588.** Reproduce the court separation spike at beat .544 in `formationChecks587.py`. See `../PLAN.md`.
+
+### Current pass · Build 50 · Screen and road follow-ups, stair movement and Juniper
+
+**[VERIFIED 2026-12-19]** See `release-50.md` for evidence. Per-area estimates are **[INFERRED]**.
+
+| Stage | Estimate | Verified here | Still open |
+| --- | ---: | --- | --- |
+| 571 · Prop coverage | 88% | Motel shots, endings, seek and delayed speech. | Other sets and devices. |
+| 572 · Baseball contact | 85% | Glove and hand positions on return throws and changes of side. | Wider fielding and runner traffic. |
+| 573 · Loaded grades | 75% | Two trims, equal Auto and D traces, empty and full, rendered sound. | More trims and refits. |
+| 574 · Stair entry | 86% | Controlled, assisted, continuous and multi-floor routes. | Remodeled approaches and two-way traffic. |
+| 575 · Stair surroundings | 68% | Joinery across both floor origins, daylight and night, cutaway. | Reverse-view fixtures, close walls. |
+| 576 · Juniper road rules | 74% | Both lanes, parking, signals, rim contacts and saves. | City Hall pins, broader routing. |
+| 577 · Juniper finishes | 63% | Road joins, signage, terrain, court, clearance and night views. | Distant detail, lighting and hardware profiling. |
+
+**Exact next check · 578.** Reproduce the City Hall service-map rejection of Juniper Motor Court, then test pin validity at each gate and outside the rim. See `../PLAN.md`.
+
+### Previous work · Build 48 · Home access and drivetrains
+
+**[VERIFIED 2026-12-19]** Same standalone and save slots. See `release-48.md`. Estimates are **[INFERRED]**.
+
+| Stage | Estimate | Verified here | Still open |
+| --- | ---: | --- | --- |
+| 560 · Thresholds | 88% | Deeds, curb and door, pointer and held inputs, reload. | Player-remodeled approaches. |
+| 561 · Shift schedule | 86% | Auto and D, sustained acceleration, Easy input replay. | Loaded uphill kickdown. |
+| 562 · Gearbox fitment | 70% | Thirteen donor sets, selectors and ratio summaries. | Broader refit and save combinations. |
+| 563 · Road load | 60% | Speed limits by trim, stock and modified pulls, rendered sound. | More trim comparisons, hardware listening. |
+
+**Next step · 564.** Compare hill and flat pedal traces before changing the calibration. The prior dispatch follow-up remains open in `../PLAN.md`.
+
+### Earlier work · Build 44 · Partial accounts, follow-up, grip and sound
+
+**[VERIFIED 2026-12-19]** Beta AE 0.1A 44. 475 numbered edits. Same `out-on-parole.html` (21,765,107 bytes). Archive 44 holds build 43. See `release-44.md`.
+
+| Stage | Estimate | Verified here | Still open |
+| --- | ---: | --- | --- |
+| 536 · Partial accounts | 78% | Late witnesses, interrupted statement, one case. | Conflicting reports. |
+| 537 · Return after care | 70% | Recognition after discharge, actual approach and boarding. | Crowds, multiple responders. |
+| 538 · Axle balance | 76% | Mirrored slips, power, lift, countersteer, wet and dry grip. | Load and worn tires. |
+| 539 · North Quay | 81% | Both bends, timed gates, input and camera checks. | Human stick feedback. |
+| 540 · Engine voices | 65% | Rendered audio across 50 models and real gear transitions. | Hardware listening comparisons. |
+
+**[INFERRED]** 74% of this group only. Next step: 541, disputed accounts in the same incident. See `../PLAN.md`.
+
+### Previous pass · Build 43 · Defensive contact, statements and road behavior
+
+**[VERIFIED 2026-12-19]** Beta AE 0.1A 43. 470 numbered edits, same `out-on-parole.html` (21,744,924 bytes). Archive 43 preserves 42. Measures and limits in `release-43.md`.
+
+| Stage | Estimate | Verified here | Still open |
+| --- | ---: | --- | --- |
+| 530 · Defensive contact | 76% | A breakaway from the active aggressor stays with the original incident. Obstruction, retreat, cancellation and further aggression tested. | Conflicting accounts, multiple aggressors. |
+| 531 · Victim statements | 72% | Nearby responder offers an optional interview after custody. Now, later, reload and duplicate guards. | Interrupted interview, indoor response. |
+| 532 · Shifting and handling | 75% | 180 automatic traces, hold and kickdown, four models under steering and different brakes. | More surfaces and counterpart calibration. |
+| 533 · Route indicators | 83% | Left and right, stopped, cancel, reverse, hazards. No automatic steering. | Rerouting and complex junctions. |
+| 534 · Road and traffic clearance | 69% | Both County Line interchanges and four aprons. Early passing on clear lanes, no pass into a blocked one. | Multiple staggered vehicles, more districts. |
+| 535 · Tire load | 63% | Bridge, ramp and raised pavement, different speeds, six marked residential sites. | Other grades, suspension travel, heading and cargo. |
+
+**[INFERRED]** 73% of this group, not game completion. The force pass stays open.
+
+**Exact next step · 536.** Interrupt the victim interview, change what a second witness saw and reload an active case with an unrelated bulletin. Verify role, evidence, care and escort without duplicate reports. See `../PLAN.md`.
+
+### Previous pass · Build 42 · Escort, Drive, movement, home and bus queues
+
+**[VERIFIED 2026-12-19]** Beta AE 0.1A 42. Same game, public `out-on-parole.html` (21,725,078 bytes), 464 numbered edits. Archive 42 preserves 41. Checks in `release-42.md`.
+
+| Stage | Estimate | Verified here | Still open |
+| --- | ---: | --- | --- |
+| 525 · Police escort | 79% | Same pedestrian pair and unit through door, walk, boarding and reload. One case and hearing. | Groups, injuries, opposed access. |
+| 526 · Drive range | 82% | Lift-off shifts in both automatic ranges, stock vs fitted sound paths, compatible transmission parts. | Human listening, hills and uncertain trims. |
+| 527 · Stairs and crutches | 71% | One landing profile, coordinated stair poses, choice at a fork, hand and grip anchors, assisted pace. | Crowds, irregular landings, tip contacts, turns. |
+| 528 · Build & Buy | 78% | Upstairs catalog, purchases, undo, redo, isolated rooms and reload. Renovation still accessible. | Long saves, existing work orders and more clutter. |
+| 529 · Salt Creek | 60% | Four B2 coaches, clear-exit check, acceleration after a hold, stop spacing. | Owner's exact queue, live city, passengers, route diversity. |
+
+**[INFERRED]** 74% of these five areas. Keep the current scope and beta letter.
+
+**Exact next step · 530.** Compare retreat, interrupted contact and continued aggression with and without an intervening bystander in the existing adult contact scene. Follow through care and the case. See `../PLAN.md` for the full matrix and reminders.
+
+### Previous pass · Build 41 · Aisles, witnesses and police contact
+
+**[VERIFIED 2026-12-19]** Beta AE 0.1A 41. Folder 41 preserves build 40. 459 numbered edits, same simulation and public `out-on-parole.html` (21,709,905 bytes). See `release-41.md` for measurements and caveats.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 520 · Occupied aisles | 78% | Diner and library, people and furniture, no pushing. Tested 140 diner gait/time-step pairs. | Opposing groups, privacy and other floor plans. |
+| 521 · Witnesses and sight | 78% | Independent caller after partial patrol report, one case, interruption and reload. Loss of sight freezes the observed position; fleet location is separate. | Crowds, conflicting accounts and cross-household changes. |
+| 522 · Address response | 70% | Both approaches to six public addresses; curb, walk, door and contact. No routine entry to a closed shop or home. | Escort out, shared entrances, in-service bus conflicts. |
+| 523 · Street contact | 73% | Nearby orders and compliance on keyboard and touch; actual movement, warning and identification before a pursuit tackle. Ambient repeats limited. | Multiple voices, larger text, long encounters and legal review. |
+| 524 · Case records | 66% | Records use filed descriptions and court status instead of an urgency score. Confirmed request for contact, no automatic braking. | Check old cases, contested records, more complicated simultaneous calls. |
+
+**[INFERRED]** 73% of these five slices only (365 points out of 500). The force pass remains open; no letter change. Reminders recorded for transport, scale, physical handling and storage without moving them ahead of the current work.
+
+**Exact next step · 525.** Repeat the diner detention at (5,3) through the exit and return to the original cruiser. Track both people and the officer's identity across a save while on foot, then confirm a single booking, medical handoff and court decision. See `../PLAN.md`.
+
+### Current pass · Build 40 · Contact, Motor Ave, cruise, awareness and frame pacing
+
+**[VERIFIED 2026-12-19]** Beta AE 0.1A 40. Folder 40 preserves 39. 454 edits, one game and the same `out-on-parole.html` (21,689,609 bytes). See `release-40.md` for controls, results and outstanding checks. **[INFERRED]** (71 + 88 + 82 + 72 + 57) / 5 = 74% of these five areas, not of the game. No scope closed.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 515 · Short contact | 71% | Focus, short step, contact and reaction checked with mouse and touch. Holster, surrender, moving out of range and obstructions cancel contact. | Police decision and separation in a crowd. |
+| 516 · Motor Ave | 88% | Spring, bank, map and channel now start beyond the sidewalk. 24,087 dry samples, eight moving passes. | Older saves at the spring and path access. |
+| 517 · Cruise control | 82% | Separate record card and cruise switch. Tested 50 vehicle IDs, contextual K and 52 layouts. | Equipment references for other trims; physical controllers. |
+| 518 · Perceptible notices | 72% | Sight and occlusion checks, no dispatch countdown, local street cues, 26 linked layouts. | Speech, large type, all remaining disclosure paths. |
+| 519 · Frame pacing | 57% | Paired geometry checks, outdoor frame history, slower adjustment after sustained load. | Hardware frame times, longer trips and moving shadows. |
+
+**Exact next step · 520.** Continue the force pass by replaying the diner approach from cell (10,1) to (0,0) past the counter, then with a witness in the aisle. Compare contact, separation, line of sight and the officer's decision with a clear path. Details in `PLAN.md`.
+
+### Current pass · Build 39 · Accelerator control, rider impacts, notices and eating
+
+**[VERIFIED 2026-12-19]** Beta AE 0.1A 39. Build 38 preserved in folder 39. Assembled the same simulation and packaged `out-on-parole.html` (21,666,644 bytes). See `release-39.md` for measured results and exceptions. **[INFERRED]** (85 + 72 + 71 + 76) / 4 = 76% of this pass only. The two 512 entries below are follow-ups, not new historical stages.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 512 · Driver input follow-up | 85% | Accelerator only, shared vehicle and mode response, per-model reductions and clutch behavior. Matched 139 input replays and sampled two moving approaches. | Further trim verification, gradients, sustained hybrid use and human driving. |
+| 512 · Rider contact and route retries | 72% | Mass-weighted contact, separated frame and rider, single medical case after reload. More time for a blocked courier to reroute. | Multi-party and deck impacts; repeat intermittent courier cases. |
+| 513 · Notice priority | 71% | Measured ten simulated minutes at two widths; one active notice, repeat grouping and timely warnings. | Actual dialogue overlap and a human readability check. |
+| 514 · Interruptible food | 76% | Walk, pause, reload and resume with one serving removed and nutrition by bite. Routine and retail checks passed. | More concurrent actions and resident switches. |
+
+**Exact next step · 515.** Reproduce the offset unarmed miss in `PLAN.md`; compare reticle, target selection, contact, separation and witness state. No combat change is claimed here.
+
+### Current pass · Build 38 · Review repairs, evidence and roadside decisions
+
+**[VERIFIED 2026-12-19]** Beta AE 0.1A 38. Recovered build 37 preserved in folder 38. `npm run assemble`, packaging, `env:check -- --full`, browser probes and named checks in `release-38.md`. Standalone 21,647,734 bytes. **[INFERRED]** (76 + 64 + 78 + 58) / 4 = 69% of these work areas, not whole-game completion. `509` here is a follow-up, not a rewrite of the build 37 record. No scope closed.
+
+| Stage | Est. | Delivered and checked | Remaining |
+| --- | ---: | --- | --- |
+| 509 · Review follow-ups through 509 | 76% | Paid service state, pickup clock, keyboard wake, price breakdown, F braking, mobile notices, contact return and pedal/gear separation. Seed 371 completed delivery after restore. Tested straight approaches and held speeds. | Full fee matrix, real devices and listening, more models, old saves and mixed routes. See review by build. |
+| 510 · Evidence before a charge | 64% | Traced liability first. Separate visible vehicle, plate, clothing, face, filed testimony and personal decision. Rear view produced no personal bill; close front identification survived reload. | Multiple residents, ambiguous matches, glass variants, appeals and civil/NPC paths. |
+| 511 · Refusing a stop | 78% | Travel, acceleration and compliance now matter; observed 5.2 s / 62 m, same patrol, no immediate personal fine. No displacement did not escalate. | Queues, ramps, unit changes, interrupted reloads and deliberate slow evasion. |
+| 512 · Scene choices and custody | 58% | Airbag no longer switches on the player's hazards. Minor-impact departure decisions, visible witnesses and staff rounds. Collision check passed; station and county movement sampled. | Live departures, loss of sight, injuries, obstructed and crowded interior routes. |
+
+**Exact next step · 513.** Count and time visible notices during the ten-minute route in `PLAN.md` on desktop and narrow touch before editing the HUD. Preserve urgent prompts. Continue with 514 and 515; reminders do not reorder them.
+
+> Build 38 request and prior review request: full text in `Memory/PROMPTS.md`, under “Build 38 · request” and “After build 37 · review only”.
+
+### Previous pass · Build 37 · Easy drive is the driver, not the car
 
 **[VERIFIED 2026-12-23]** Stages 508–509 continue build 36. Assembly, `npm run build`, the mode check with new cases, one new check and six older ones were run; see `release-37.md`. Standalone 21,630,316 bytes. **[INFERRED]** 66% for this pass (132 / 2); the request as a whole is far larger, see below. **No scope closed, so the version letter stays A.** Not whole-game completion.
 

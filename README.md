@@ -82,7 +82,51 @@ Run from this folder. `edits/assemble.py` and `portable.mjs` use relative paths.
 
 After editing anything under `edits/`: `npm run release`. After editing only `public/` assets or `scripts/`: `npm run build`, or `npm run standalone` if you only want the single file.
 
-## Current release · Version Beta FE 0.1A 37
+## Current release · Version Beta AE 0.1A 51
+
+**[VERIFIED 2026-12-19]** Juniper service map, upper-floor layouts, car audio, fitting rooms, care products, sizing and sports. Same public `dist/out-on-parole.html` (22,032,421 bytes). Folder 51 preserves 50. See `Memory/HANDOFF.md` and `Memory/log/release-51.md` for checks and limits.
+
+## Previous release · Version Beta AE 0.1A 50
+
+**[VERIFIED 2026-12-19]** Motel framing, glove contact, loaded grades, stair movement and interiors, Juniper Cut and Motor Court. Same public `dist/out-on-parole.html` (21,997,425 bytes). Folder 50 preserves 49. See `Memory/HANDOFF.md` and `Memory/log/release-50.md`.
+
+## Previous release · Version Beta AE 0.1A 49
+
+**[VERIFIED 2026-12-19]** Driving and stair camera continuity, player and ball motion, live sports coverage, dialogue timing and procedural stories. Same public `dist/out-on-parole.html` (21,976,949 bytes). Folder 49 preserves 48. See `Memory/HANDOFF.md` and `Memory/log/release-49.md`.
+
+## Previous release · Version Beta AE 0.1A 48
+
+**[VERIFIED 2026-12-19]** Home entry, usable stair flights, gear selection, conversions and road load. Same public `dist/out-on-parole.html` (21,931,178 bytes). Folder 48 preserves 47. See `Memory/HANDOFF.md` and `Memory/log/release-48.md`.
+
+## Previous release · Version Beta AE 0.1A 44
+
+**[VERIFIED 2026-12-19]** Partial accounts, follow-up after care, cornering, North Quay and vehicle audio. Same public `dist/out-on-parole.html` (21,765,107 bytes). Folder 44 preserves build 43. See `Memory/HANDOFF.md` and `Memory/log/release-44.md`.
+
+## Previous release · Version Beta AE 0.1A 43
+
+**[VERIFIED 2026-12-19]** Defensive contact and optional victim statements, automatic shifting, tire loads, handling, route signals, County Line and parked-car clearance. The game remains `dist/out-on-parole.html` (21,744,924 bytes). Folder 43 preserves 42. See `Memory/HANDOFF.md` and `Memory/log/release-43.md`.
+
+## Previous release · Version Beta AE 0.1A 42
+
+**[VERIFIED 2026-12-19]** Police escort, automatic shifts and stock sound, stair and crutch movement, Build & Buy upstairs and bus spacing. The public game is `dist/out-on-parole.html` (21,725,078 bytes). Folder 42 preserves build 41. See `Memory/HANDOFF.md` and `Memory/log/release-42.md`.
+
+## Previous release · Version Beta AE 0.1A 41
+
+**[VERIFIED 2026-12-19]** Occupied aisles, witness reports, police response, encounter instructions and records. The public game is `dist/out-on-parole.html` (21,709,905 bytes). Folder 41 preserves build 40. See `Memory/HANDOFF.md` and `Memory/log/release-41.md`.
+
+## Previous release · Version Beta AE 0.1A 40
+
+**[VERIFIED 2026-12-19]** Contact, Motor Ave, vehicle-specific cruise, notices and frame pacing. The public game is `dist/out-on-parole.html` (21,689,609 bytes). Build 39 is preserved in folder 40. See `Memory/HANDOFF.md` and `Memory/log/release-40.md`.
+
+## Previous release · Version Beta AE 0.1A 39
+
+**[VERIFIED 2026-12-19]** Accelerator-only Easy drive, vehicle response, light-ride impacts, delivery retries, notices and interruptible meals. `dist/out-on-parole.html` matches `Latest Build (standalone)/out-on-parole Beta AE 0.1a 39.html` (21,666,644 bytes). Build 38 is preserved in folder 39. See `Memory/HANDOFF.md` and `Memory/log/release-39.md`.
+
+## Previous release · Version Beta AE 0.1A 38
+
+**[VERIFIED 2026-12-19]** Service and save repairs, driving inputs and transmissions, evidence, traffic stops, collision choices and custody routes. `dist/out-on-parole.html` matches `Latest Build (standalone)/out-on-parole Beta AE 0.1a 38.html` (21,647,734 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-38.md`. The previous release is preserved in archive folder 38.
+
+## Previous release · Version Beta FE 0.1A 37
 
 **[VERIFIED 2026-12-23]** Realistic gear ratios; Easy drive changes only the driver's foot; hazard lights by hand. `dist/out-on-parole.html` matches `Latest Build/out-on-parole Beta FE 0.1a 37.html` (21,630,316 bytes). See `Memory/HANDOFF.md` and `Memory/log/release-37.md`.
 

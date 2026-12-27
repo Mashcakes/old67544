@@ -1,0 +1,51 @@
+# Shipping reservations are not inventory. The till pays once, the dock
+# releases once, and only receiving puts the cases on the counter.
+after(1650,part('freight374.js'))
+after(1650,part('manifest374.js'))
+edit(286,'</style>',part('manifest374.css')+'\n</style>')
+edit(1092,'g.ops352=read352(g,raw.ops352);','g.ops352=read352(g,raw.ops352);g.freight374=read374(g,raw.freight374);')
+edit(1266,'let dt=Math.min(left,.5,24-G.h);', '''let dt=Math.min(left,.5,24-G.h);
+ if(G.freight374?.next>now()+1e-6)dt=Math.min(dt,G.freight374.next-now());
+ if(G.ship366?.next>G.h+1e-6)dt=Math.min(dt,G.ship366.next-G.h);
+ if(G.ops352?.next>G.h+1e-6)dt=Math.min(dt,G.ops352.next-G.h);''')
+edit(1267,'if(G.works372?.next<=now())clock372();','if(G.freight374?.next<=now()+1e-6)receive374();if(G.works372?.next<=now())clock372();')
+edit(1650,'dawn366();if(G.uni)','dawn366();dawn374();if(G.uni)')
+edit(1650,"const restock=v.auto&&v.team&&v.end!==day?Math.min(","const restock=v.auto&&v.team&&v.end!==day&&!order374(l)?Math.min(available374(l),")
+edit(1650,'v.till=r.balance;v.stock=r.left;v.orders=0;', '''v.till=r.balance;v.stock=r.left-r.restock;v.orders=0;
+  if(r.restock)send374(l,v,r.restock,true);''')
+edit(1650,"const value=v.till+v.stock*sector352(l)[3];", "const value=v.till+(v.stock+(order374(l)?.units||0))*sector352(l)[3];")
+edit(1650,"endDoc358(v.lease?'lease':'management'", "recall374(l);endDoc358(v.lease?'lease':'management'")
+edit(1650,"money(v.till+v.stock*sector352(l)[3])", "money(v.till+(v.stock+(order374(l)?.units||0))*sector352(l)[3])")
+edit(1650," const unit=sector352(l)[3];\n const blocks={deposit:", " const blocks={deposit:")
+edit(1650,"const blocks={deposit:[150,'Add working capital'],supplies:[12*unit,'Order 12 units'],", "if(k==='supplies')return confirm374(l,v);\n const blocks={deposit:[150,'Add working capital'],")
+edit(1650,"v.till<amount||(k==='supplies'?v.stock+12>limit352:k==='service'?", "v.till<amount||(k==='service'?")
+edit(1650,"if(k!=='supplies')v.expenses+=amount;if(k==='ad')v.ad=first+1;else if(k==='supplies')v.stock+=12;else", "v.expenses+=amount;if(k==='ad')v.ad=first+1;else")
+edit(1650,"${avail('supplies','Order 12 · '+money(unit*12),v.stock+12>limit352||v.till<12*unit,'box')}", "${avail('supplies','Order 12 · '+money(unit*12),!!issue374(l,v),'box')}")
+edit(1650,'<p>At closing, buy up to two shifts of stock at ${money(unit)} per order, keeping at least $120 in the till.</p></article>', '<p>At closing, order up to two shifts of supplies for ${money(unit)} per unit. Keep $120 in the till. No second order while a shipment is pending.</p></article>${manifest374(l,v)}')
+edit(1650,"live352(l,v)),nav)","live352(l,v)+(order374(l)?manifest374(l,v):'')),nav)")
+edit(1650,'${line352(\'Restocked from till\',money(r.restock))}',"${line352('Stock ordered from till',money(r.restock))}")
+edit(2179,"if(l===homeLot()&&(inside||atDoor214()))", "if(inside&&open&&dockSite374(l))body+=dockLink374(l);if(l===homeLot()&&(inside||atDoor214()))")
+edit(790,"function serviceSearch(l){if(l.id==='publicWorks')", "function serviceSearch(l){if(l.id==='depot'||l.id==='cannery')return 'freight warehouse shipping supplies wholesale logistics '+dockLabel374(l);if(l.id==='publicWorks')")
+edit(1475," refuse:['Sanitation'", " freight:['Logistics','box','Suppliers & deliveries','inventory shipment supplier freight wholesale truck logistics restock transport counter delivery receiving depot',debug374],\n refuse:['Sanitation'")
+# The same unit price is used at the till, online, in meal planning and
+# in NPC substitution, before personal benefits and optional promotions.
+edit(2552,'branches365();placeRetail370();','branches365();prices374();placeRetail370();')
+edit(947,'hot=G.weather===\'Heatwave\'','hot=outdoor182(now(),G.weather,l).temp>=32')
+edit(947,'t>=4&&t<=12','t>=4&&t<24')
+edit(947,'  arrived.add(id);delete r.due[id]', '''  const delay=receiveFood374(L[id]);if(delay>G.h){r.due[id]=delay;r.next=Math.min(r.next,delay);continue}
+  arrived.add(id);delete r.due[id]''')
+edit(947,"supply357(L[id],k)-(waiting?3:0)", "supply357(L[id],k)-(waiting?3:0)+produce374(id,k,waiting)")
+edit(1650,'*shelf352(id)*price357(L[id],k)', '*shelf352(id)*price357(L[id],k)*cost374(id,k)')
+edit(1650,"return ['market','bodega','saltMarket','harbor'].map(id=>{", "return sites366().filter(l=>l.entry).map(l=>l.id).map(id=>{")
+edit(1650,'const ready=keys.every(k=>stock(id,k)>0),cost=', 'const catalog=orderCatalog(L[id]),ready=!hold372(L[id])&&keys.every(k=>catalog.includes(k)&&stock(id,k)>0),cost=')
+edit(1650,'}).sort((a,b)=>Number(b.ready)-Number(a.ready)||a.cost-b.cost)', '}).sort((a,b)=>Number(b.ready)-Number(a.ready)||a.cost-b.cost||dist(L[a.id],homeLot())-dist(L[b.id],homeLot())).slice(0,6)')
+edit(1650,'One portion each of grain, vegetables, protein, dairy, fruit and fish.', 'Six lowest local quotes for grain, vegetables, protein, dairy, fruit and fish.')
+edit(947,"${recent?`<small class=\"recent357\">Last", "${shelfNotice374(l)}${recent?`<small class=\"recent357\">Last")
+edit(2028,"+'% local price index · restocks daily'", "+'% local price index'+(l.retail357?.basket?' · '+supplyLabel366(l):'')")
+edit(2026,"if(selling){if(take(k)){transact(c,'Sold '+d[0]);setStock(l.id,k,left+1)}", "if(selling){if(counterOpen(l)&&take(k)){transact(c,'Sold '+d[0]);setStock(l.id,k,stock(l.id,k)+1)}")
+edit(1580,'const fee=delivery?3+Math.ceil(meters/450):0,extra=', 'const base374=delivery?2+Math.min(5,Math.ceil(meters/580)):0,small374=delivery&&goods>0&&goods<12?2:0,heavy374=delivery&&usedSpace(cart)>22?2:0,fee=base374+small374+heavy374,extra=')
+edit(1580,'return {opens,picked,weather,rush,goods,fee,tip:extra','return {opens,picked,weather,rush,goods,fee,base374,small374,heavy374,tip:extra')
+edit(1580,'`${money(q.fee)} delivery`','`Delivery from ${money(q.fee)}`')
+edit(1580,"mode?money(q.fee)+' delivery':'Free pickup'", "mode?'Delivery from '+money(q.fee):'Free pickup'")
+edit(1580,"line214('Delivery',money(q.fee))+line214('Tip',money(q.tip))", "line214('Delivery · '+miles106(q.meters),money(q.base374))+(q.small374?line214('Small order · under $12',money(q.small374)):'')+(q.heavy374?line214('Large bag · over 22 L',money(q.heavy374)):'')+line214('Tip',money(q.tip))")
+edit(1580,'<strong class="caption214">Courier tip</strong>', '''<small>Delivery starts at '+money(q.base374)+'. Add $2 below $12 and $2 over 22 L. Pickup is free.</small><strong class="caption214">Courier tip</strong>''')

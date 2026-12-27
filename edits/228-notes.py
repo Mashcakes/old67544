@@ -1,0 +1,33 @@
+# Jotpad keeps the digital index and the physical board in the same save.
+# Locations are device-independent, attached to actual furniture, not cells.
+for n in (906,1042):edit(n,'k:f.k,...machine218(f)', 'k:f.k,...paperTag228(f),...machine218(f)')
+after(1042,'g.paper228=readPaper228(g,raw.paper228);')
+edit(1497,'G=g;p=G.people[G.active];','G=g;p=G.people[G.active];if(!G.paper228)G.paper228=readPaper228(G);')
+edit(700,"if(k==='cloth123'&&p)","if(k==='paper228'){brush221(r(2080,2760),opt.ui221*.19,.114,0,0);brush221(1370,opt.ui221*.12,.117,0,.07);brush221(620,opt.ui221*.046,.086,0,.165,412);return true}\n if(k==='cloth123'&&p)")
+edit(1441,"if(u.id==='entry227')bindEntry227();", "if(u.id==='entry227')bindEntry227();if(u.id==='jotWrite228')bindWrite228(u.arg);")
+edit(1444,"u.id==='messages'||u.id==='interests'", "u.id==='messages'||u.id==='jots228'||u.id==='interests'")
+edit(1549,'Change the first weekday, view and birthday interval in Calendar settings.', 'Change the first weekday, view and birthday interval in Calendar settings. In Jotpad, keep a list or set an alert. At home, walk to the fridge or desk to put up a paper note or photo. Peel it off to keep it in Jotpad.')
+edit(1577,"['calendar','Calendar',()=>show('calendar',{})]", "['calendar','Calendar',()=>show('calendar',{})],['file','Jotpad',()=>show('jots228')]")
+edit(1579,'const terms151={',"const terms151={Jotpad:'sticky notes post it calendar reminder list grocery memo magnets fridge desk photos',")
+edit(1579,'const marks151={', '''const marks151={
+ Jotpad:['#ffde6e','#f3a72c','<path d="M7 7h34v25l-9 9H7Z" fill="#fff9cf"/><path d="M32 41v-9h9Z" fill="#eba044"/><path d="M13 16h22M13 22h22M13 28h13" stroke="#6d5031" stroke-width="2.3"/>'],''')
+edit(1580,"const coreHome=['Daybreak',", "const coreHome=['Jotpad','Daybreak',")
+edit(1580,"'Safety','Emergency','Parole','Settings','Transit','Daybreak'];", "'Safety','Emergency','Parole','Settings','Transit','Jotpad','Daybreak'];")
+edit(1580,"const appViews83=new Set(['entry227',", "const appViews83=new Set(['jots228','jotWrite228','jotView228','pin228','entry227',")
+edit(1580,"calendar:['calendar','Calendar','#cf4759','calendar']", "calendar:['calendar','Calendar','#cf4759','calendar'],jotpad:['file','Jotpad','#d09c29','jots228']")
+edit(1580,"['files','cloud','system',...u.data.apps]", "['files','cloud','system','jotpad',...u.data.apps]")
+edit(1580,"if(!shared&&a.note)b+=btn('Copy account note here'", "b+=btn('Copy to Jotpad',()=>{const memo=$('note43').value.trim();if(!memo)return toast('Write a note first.');show('jotWrite228',{body:memo})},'fill',false,'file');\n  if(!shared&&a.note)b+=btn('Copy account note here'")
+edit(1580,"${btn('Download',download,'small',false,'download')}","${btn('Save to Jotpad',()=>show('jotWrite228',{photo:item.photo,title:item.caption.slice(0,45)}),'small',false,'file')}${btn('Download',download,'small',false,'download')}")
+edit(1576,'${esc(e.memo)}</textarea></label></div><p>', '${esc(e.memo)}</textarea></label></div>${linkNote228(e.clip,original,o.day)}<p>')
+before(1963,part('jotpad228.js'))
+edit(1964,"${btn('Light switches'", "${p.lot===homeId()?btn('Notes & photos',()=>show('jots228',{surfaces:true}),'small',false,'file'):''}${btn('Light switches'")
+edit(1969,"${home?objectNote114(f):''}", "${home?objectNote114(f)+paperLink228(f):''}")
+edit(1889,"if(f&&f.condition<=0&&!['upgrade','repair'].includes(q.option))return abort", "if(f&&f.condition<=0&&!q.live?.paper228&&!['upgrade','repair'].includes(q.option))return abort")
+edit(2016,"'Furniture sale');b.sel=-1;redraw(true)},'small bad')", "'Furniture sale');b.sel=-1;redraw(true)},'small bad',!!papers228(f).length)")
+edit(2016,"${nudges217(f,b)}", "${f&&papers228(f).length?'<p>Remove posted notes and photos before selling this piece.</p>':''}${nudges217(f,b)}")
+# Replace the old painted-on notes only in the player's own home.
+before(2649,part('paperProps228.js'))
+edit(2649,'  for(const [i,j,x,y,col] of [[.131,1.029', '''  if(p.lot===homeId()){drawPaper228(f,z);return}
+  for(const [i,j,x,y,col] of [[.131,1.029''')
+edit(2649,'  cylinder(-.759,.84,-.039,.083,.158,eggshell);', '  if(p.lot===homeId()){drawPaper228(f,0);deskDate228()}\n  cylinder(-.759,.84,-.039,.083,.158,eggshell);')
+edit(286,'</style>',part('paper228.css')+'\n</style>')

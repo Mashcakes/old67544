@@ -1,0 +1,15 @@
+# Build 51 · Beta AE 0.1A · checks and limits
+
+**[VERIFIED 2026-12-19]** `palmera.html` · 6,991,168 bytes · SHA-256 `0ced8b30b99f5aa0ea9d9c1e56c29ddf4088dec6ff5e5f945edc38bf3935909f`. Public `out-on-parole.html` · 22,032,421 bytes · SHA-256 `60a4c85f540a1ac158006ca66d036fb715b7a672c707ca542f1ae92f643347eb`. Production build passed with a bundle size warning. Checked the version and New Game screen on the hosted desktop build and offline touch build. Folder 51 preserves 50. No new pass or save slots.
+
+- **578** · `surveyChecks578.py` and `serviceChecks395.py` covered Juniper landmarks, map boundaries, selection and 311 persistence. The city footprint did not change.
+- **579** · `layoutChecks579.py` tested all four levels with mirrored plans, paint, storage, prices, undo/redo and reload. `floorChecks528.py` checked that upstairs work leaves 1F unchanged. `upstairsChecks391.py` covered the separate Plumbline proposal path.
+- **580** · `sourceChecks580.py` exercised local FM, paired Soundwave, leaving the car, buds, stopping from controls, power loss, removal, home stereo and reload. `audioChecks.py` and `shadeChecks.py` covered playback and controls.
+- **581** · `boothChecks581.py` covered both entrances, changing only inside, skipping, cancellation, blocked access and a single purchase. The preview is not a completed change.
+- **582** · `careChecks582.py` covered packs, shaving at a metered basin, clipper and razor use, gel, cycle coverage, cancellation and persistence. `linenChecks.py` covered automatic and manual daily use. These are gameplay routines, not health advice.
+- **583** · `tapeChecks583.py` sampled 1,890 cut and measurement combinations per viewport, sizing limits, payment, tailoring and reload. `threadChecks.py` exercised sewing and dye. The store uses its own size bands and extended grades. Measurement conventions: [Nike US alpha guide](https://www.nike.com/size-fit/gender-neutral-clothing-mens-based-alpha) and [Levi’s US measuring guide](https://www.levi.com/US/en_US/info/sizeguide). No universal brand fit is assumed.
+- **584** · `windowChecks584.py` checked the six title views separately from TV and venue cameras, including 42 title samples per viewport. The score and ball still come from the same fixture.
+- **585–586** · `pathChecks585.py`, `cleatChecks565.py` and `pocketChecks572.py` covered runner paths, changes of sides, stances and glove contact. `footChecks586.py` checked transformed support feet, stops, skate blades and the line official at 30 and 60 Hz. These are controlled traces, not a guarantee for every collision.
+- **587** · `flightChecks567.py` passed. `formationChecks587.py` passed the initial gridiron, flag and baseball cases but failed a repeated basketball call: 14.095 m/s at `23|23|58|1|0|0.544`, above 12.6. The remaining suite did not complete. The jump occurs after the call offset decays. The cause is not yet verified. Keep this case open, without changing the limit.
+
+**[INFERRED]** 77% of this group after the failing test, not of the game. See `../PLAN.md` for the next focused test and remaining requests.

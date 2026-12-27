@@ -1,5 +1,29 @@
 # Older builds
 
+**[VERIFIED 2026-12-19] Build 51.** Folder `51 - Beta AE 0.1A 50 (stages to 577)/` preserves build 50's standalone, source and note.
+
+**[VERIFIED 2026-12-19] Build 50.** Folder `50 - Beta AE 0.1A 49 (stages to 570)/` preserves build 49's standalone, source and note.
+
+**[VERIFIED 2026-12-19] Build 49.** Folder `49 - Beta AE 0.1A 48 (stages to 563)/` preserves build 48's standalone, source and note.
+
+**[VERIFIED 2026-12-19] Build 48.** Folder `48 - Beta AE 0.1A 47 (stages to 559)/` preserves build 47's standalone, source and note.
+
+**[VERIFIED 2026-12-19] Build 47.** Folder `47 - Beta AE 0.1A 46 (stages to 553)/` preserves build 46's matching standalone, source and note.
+
+**[VERIFIED 2026-12-19] Build 46.** Folder `46 - Beta AE 0.1A 45 (stages to 546)/` preserves build 45's standalone, source and note. Folder `45 - Beta AE 0.1A 44 (stages to 540)/` preserves 44.
+
+**[VERIFIED 2026-12-19] Build 44.** Folder `44 - Beta AE 0.1A 43 (stages to 535)/` preserves build 43's standalone, matching source and note.
+
+**[VERIFIED 2026-12-19] Build 43.** Folder `43 - Beta AE 0.1A 42 (stages to 529)/` holds build 42's standalone, matching assembled source and note.
+
+**[VERIFIED 2026-12-19] Build 42.** Folder `42 - Beta AE 0.1A 41 (stages to 524)/` preserves build 41's source, matching standalone and note. Folder `41 - Beta AE 0.1A 40 (stages to 519)/` preserves build 40.
+
+**[VERIFIED 2026-12-19] Build 40.** Folder `40 - Beta AE 0.1A 39 (stages to 514)/` preserves the build 39 source, offline game and original note.
+
+**[VERIFIED 2026-12-19] Build 39.** Folder `39 - Beta AE 0.1A 38 (stages to 512)/` preserves build 38's standalone, note and matching source. Both HTML hashes match the release register.
+
+**[VERIFIED 2026-12-19] Local inventory at build 38.** `pre build 0.1a/`, folders 7–23 and `38 - Beta FE 0.1A 37 (stages to 509)/` are here. Folder 38 contains build 37's original standalone, note and matching `palmera.html`. The earlier snapshot descriptions below are historical, not an inventory of this checkout.
+
 **[VERIFIED 2026-12-23]** This checkout holds only `pre build 0.1a/` and folders 23 to 37. Folders 1–22 are described for the record; they did not come with the repository snapshot.
 
 Nothing in this folder is deployed. One file is read by the build: the original HTML in `pre build 0.1a/`. The numbered folders run oldest to newest. The full register, with sizes and hashes, is `Memory/BUILDS.md`. The latest build is in `Latest Build (standalone)/`.

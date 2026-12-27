@@ -1,0 +1,31 @@
+/* A single, quiet speaker occupies the existing hint rail. No map pins,
+   second countdown or floating progress bar over the encounter. */
+#hud #quick+#helpbar.voice523{pointer-events:none;visibility:visible;line-height:1.32;font-size:13px;background:linear-gradient(108deg,#172a43f7,#111826f2);border:1px solid #9bc6ff47;border-radius:12px;box-shadow:0 5px 17px #080e1b33;padding:9px 14px;text-align:left;width:fit-content;max-width:min(420px,calc(100vw - 560px));color:#fcfbf5}
+.spoken523{display:flex;gap:11px;align-items:center;--uniform:#9dcefc;font-weight:500}
+.spoken523.clear{--uniform:#9ce4c3}
+.spoken523 i{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:#90caff14;border:1px solid #90caff35;color:var(--uniform)}
+#helpbar .spoken523 b{display:block;color:inherit;font-size:inherit;line-height:1.34;font-weight:550;letter-spacing:0;text-transform:none}
+#helpbar .spoken523 small{display:block;font:700 10px/1.25 var(--mono);letter-spacing:.13em;color:var(--uniform);margin:0 0 2px;text-transform:uppercase}
+#hud:not([hidden]):has(.voice523)~#banner.arrival{visibility:hidden}
+#hud.hand523 #nav #prompts{display:none}
+@media (min-width:711px) and (max-width:980px) and (min-height:556px){#hud #quick+#helpbar.voice523{max-width:calc(100vw - 510px);padding:7px 9px;font-size:12px}}
+@media (max-width:710px),(max-height:555px){
+ #hud #quick+#helpbar.voice523{padding:6px 9px;line-height:1.2;font-size:11.5px;border-radius:9px;max-width:min(336px,calc(100vw - 403px))}
+ #helpbar .spoken523 small{font-size:9px;margin-bottom:1px}.spoken523{gap:7px}.spoken523 i{width:23px;height:23px}.spoken523 svg{width:14px}
+}
+@media(max-width:710px) and (orientation:portrait){
+ #hud #quick+#helpbar.voice523,#hud #quick:has(#speed:not([hidden]))+#helpbar.voice523{width:min(43vw,195px);max-width:none;visibility:visible;padding:7px 9px;font-size:11px}
+ .spoken523 i{display:none}
+ /* On touch, the actions are already at the thumb. Put speech just above
+    them, clear of the person's face and the steering instruments. */
+ #hud.hand523:not(:has(#directions286:not([hidden]),#queue:not(:empty))) #quick+#helpbar.voice523{
+   top:auto;bottom:calc(147px + env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);
+   width:max-content;max-width:calc(100vw - 24px);padding:7px 12px 7px 9px;font-size:12px
+ }
+ #hud.hand523 .spoken523 i{display:grid}
+}
+@media(max-height:555px) and (orientation:landscape){
+ #hud #quick+#helpbar.voice523{max-width:min(335px,calc(100vw - 400px));font-size:11px}
+ #hud:not([hidden],[inert],.match-active):has(.voice523)~#toast{top:calc(var(--gap) + 80px)}
+}
+@media(max-width:638px) and (orientation:landscape){.spoken523 i{display:none}}

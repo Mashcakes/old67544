@@ -19,7 +19,7 @@ const root = process.cwd()
 const TOP = 'out-on-parole-project/'
 const STORED = new Set(['png', 'webp', 'mp3', 'woff2', 'jpg', 'jpeg', 'gif', 'zip'])
 const SKIP_ROOT = new Set(['.vite-source-tags.js', '.DS_Store', 'PROJECT-DOWNLOAD.txt'])
-const SKIP_NAME = name => name === '__pycache__' || name === '.DS_Store' || name === 'node_modules'
+const SKIP_NAME = name => name === '__pycache__' || name.startsWith('.') || name === 'node_modules'
 const GROUPS = [
   ['Root files', 'palmera.html (the assembled game), package and tool configuration, README and REFERENCE', null],
   ['edits/', 'numbered edit scripts, the parts they pull in, and the check scripts', 'edits'],
@@ -61,7 +61,8 @@ function walk(rel) {
 }
 const read = rel => onHost && snap[rel] != null ? Buffer.from(snap[rel]) : fs.readFileSync(path.join(root, rel))
 
-const rootFiles = [...new Set([...fs.readdirSync(root).filter(n => fs.statSync(path.join(root, n)).isFile() && !SKIP_ROOT.has(n) && !/^\.env/.test(n)), ...(onHost ? Object.keys(snap) : [])])].sort()
+// Only project metadata belongs in the archive, never local platform or device dotfiles.
+const rootFiles = [...new Set([...fs.readdirSync(root).filter(n => (!n.startsWith('.') || ['.gitattributes', '.vercelignore', '.gitignore'].includes(n)) && n !== 'vercel.json' && !SKIP_ROOT.has(n) && fs.statSync(path.join(root, n)).isFile()), ...NEED.filter(n => snap[n] != null)])].sort()
 const groups = GROUPS.map(([name, what, dir]) => ({ name, what, list: dir ? walk(dir) : rootFiles }))
 groups.find(g => g.name === 'Older Builds/').list.push(...['Older Builds/README.md'].filter(f => fs.existsSync(path.join(root, f))))
 

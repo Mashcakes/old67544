@@ -4,6 +4,52 @@ Why things are the way they are. Newest first. Add an entry whenever you choose 
 
 Each entry: **Decision** · **Why** · **Rejected** · **Evidence** · **Revisit if**.
 
+## Build 44 · What people can see and drivers can feel
+
+- Separate a call for assistance from testimony about the start of an incident. After care, require fresh recognition rather than tracking a patient. Recheck disputed identifications at 541.
+- Integrate tire direction separately from body yaw. An early version kept rotating after countersteer. Repeatable opposite-lock and release trials on North Quay now distinguish holding a slide from catching one.
+- Share the crank speed and installed parts with the audio graph. Measure its rendered output rather than treating dashboard values as listening evidence. No new audio dependency or recorded-car claim.
+
+## Build 43 · Defensive contact and road response
+
+- Classify a breakaway at contact with the actual aggressor, not by an immunity timer or by clearing the player's record. Separate an existing boundary from safety distance. A second hit was reportable. Count intervening bystanders, not the bank employee behind the person being approached; that false obstruction broke both bank escort cases.
+- The existing responder can ask after custody, not during the suspect search. A call and follow-up statement should not produce two cases. Revisit interrupted interviews, indoor response and partial observations.
+- Filter short accelerator corrections but preserve sustained kickdown and real ratios. The .08 s trace exposed repeated shifts on types 45 and 48. Keep wheel grip, brake type and actual grade in the simulation, not in an animation. The GPS signal reads route progress and never drives the car.
+- Widen only the constrained approaches, align the four driveway ends, and check a neighboring lane ahead of a parked vehicle. Never treat every stationary vehicle as empty. Recheck dense moving traffic, road borders and long queues before extending it. Measurements in `log/release-43.md`.
+
+## Build 42 · Continuity through a change of state
+
+- Follow the two people to the actual cruiser. Retain the officer across reloads, and drop a stale local maneuver after a road route has moved past it. The rain case failed to reach holding with that old maneuver; keep crowded curbs open for testing.
+- Correct the automatic's throttle-release condition rather than rolling back the different transmissions. Use the same actual gear for engine voice and display. A wheel or Sport selection alone must not produce an aftermarket exhaust sound. Recheck by ear on real hardware.
+- Use one stair profile and hand/handle joints, not an object-use pose or a detached aid. Keep an explicit route choice at a fork. On narrow screens the general queue limit hid the fourth action; the exception is confined to stair actions.
+- Reuse the existing catalog and the floor's saved fixtures. Never swap the downstairs room into an upstairs editing session. Keep renovation drawings separate and test stale drawings.
+- Check the junction exit before committing a coach, and avoid applying the schedule slowdown repeatedly to an already limited pull-away. The supplied picture identifies a route, not an elapsed delay. Test a blocked B2 explicitly instead of reducing fleet size or deleting vehicles. A rail platform isn't a shared bus bay.
+
+## Build 41 · Evidence and encounters
+
+- Preserve dispatch and court state separately from the HUD. A radio observation must not suppress another caller's completed identification, create two charges, or give the officer live coordinates behind an obstacle. Keep the vehicle beacon separate from face recognition. Recheck conflicting reports and old saves.
+- Approach an open public address from the curb. Use the same walking limits, actual doorway and stationary people, not a shortcut through them. Continue tracking the officer after an indoor booking; the exit remains unresolved.
+- Use nearby instructions, an explicit compliance action and filed records instead of a pursuit meter. A run pose alone is not a reason to tackle. Recheck against jurisdiction-specific sources before treating these simulation decisions as real policy.
+
+## Build 40 · Contact and information
+
+- Recheck reach at contact rather than snapping a recipient into a pose. The offset miss and through-the-back selection were reproducible; the player and recipient can now break contact. Repeat in crowds.
+- Move the spring footprint, not the street or a route ID. The old rounded end extended inside Motor Ave. Keep surface tests and the visible water together.
+- Dispatch a city record action instead of synthesizing K. Keep a dedicated cruise switch and a per-trim equipment list. Label the choices as simulation tuning pending complete trim references.
+- Keep calls and reports in the simulation, not a live commentary. Recheck what the resident can see and hear after any change to the HUD. Record frame intervals and reuse short-lived points rather than deleting scenery. See `log/release-40.md`.
+
+## Build 39 · Player brakes, vehicle responds
+
+- **Replace the brake request from 38 with an accelerator request only.** The owner expressly rejected stopping at junctions. Anticipate a lower sign by releasing the pedal, not by changing speed directly or exempting the player from penalties. The selected mode and gearbox see the same input with or without assistance. Recheck by replaying the pedal positions, not by comparing full throttle against a lighter foot.
+- **Use reductions and engine load, not a fixed gear per speed.** The sedan now settles in second near 20 mph, third near 25 and 30. A short-geared diesel or snow calibration may select differently. Preserve those differences. See `log/release-39.md` for the selected references and the limits of the measurements.
+- **Separate a toppled frame from its rider.** A second contact with an upright collision box stopped the heavier vehicle. Resolve the impulse once, keep the same injured person and track the frame separately. Test that insurance, assistance and reload still refer to the same incident.
+
+## Build 38 · Keep the facts that survive an interruption
+
+- **Save the work order, rebuild the road.** Seed 371 lost prepaid work and drove with zero fuel on 37. Persist elapsed work, needs, fee, cancellation and destination rather than serialising a live route or quoting again at reload. Older ID-only saves cannot prove a refund amount. Recheck if the owner, car or clock changes mid-service.
+- **Share one drivetrain.** The light foot now requests a pedal and brake, never writes speed, gears or the patrol timer. Separate reductions are game calibrations, not verified specifications for every trim. A skip must land above the downshift threshold; idle alone caused hunting. Revisit with identical input traces, not a new Easy-only shift rule.
+- **Search is not proof.** A person or vehicle description can justify a search, not a personal debt. In 37 a rear-view refusal produced an unverified charge. Keep a filed observation and a driver link separate from registration. Judge refusal by movement, not a countdown while blocked. Keep the driver's lights independent of an airbag. Recheck after a broken sightline and a driver swap. See `log/charge-paths-510.md` and `log/release-38.md`.
+
 ## Build 37 · Easy drive, third attempt: change nothing about the car
 
 **What went wrong three times.** Build 35 made the gearbox read Easy drive's pedal in a special way. Build 36 made Easy drive switch the mode to Normal. Under both, the real fault went unseen: the gear ratios themselves were too close, so any light foot reached sixth by 35 mph. The owner's complaint each time was about what the car did, and each time the answer changed Easy drive's rules instead of looking at the gearbox.

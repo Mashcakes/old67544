@@ -1,0 +1,12 @@
+# Build 47 · Beta AE 0.1A · checks and limitations
+
+**[VERIFIED 2026-12-19]** Same `out-on-parole.html` and save slots. Source `palmera.html` · 6,871,670 bytes · SHA-256 `0ef7b95e1a9322360b820b989ed9f818665934729b69a745686a1067e1ae02c8`. The previous standalone is preserved in folder 47. The following checks used Chromium with software WebGL and simulated input.
+
+- 554 · `valleyChecks554.py` and `surveyChecks387.py`: the old coastal migration was relocating people, cars and pins on valid western roads. Checked both gates, the court and city controls on foot and in a car, and the earlier migration outside the valley.
+- 555 · The generic driver's seat was selected for a non-taxi ride, and `pauseCitizen` cleared the booked ride on reload. The escort now secures the passenger at the rear door, then the officer takes the wheel. `rearChecks555.py` checked officer identity, sightline, inactive dash and controls, reload during boarding and transit, and one intake on desktop and touch. `escortChecks525.py`, `dischargeChecks537.py` and `responseChecks531.py` also passed after the escort adjustments.
+- 556 · The request path used to force every patient down. `mobileChecks556.py` checked bench waiting, standing, walking, seated indoor calls, assessment and an incapacitated control on desktop and touch.
+- 557 · `fleetChecks557.py`: three assigned Mercy units, two named staff per vehicle, disabled, missing and loaned units, queue, return, restock and save continuity. `transportChecks.py` and `curbChecks433.py` covered job handoff and two calls at a blocked receiving curb. This is not a citywide staffing model.
+- 558 · `bayChecks558.py` checked the parked vehicle, boarding, cab, assessment, stretcher, patient compartment and shift return. A frozen traffic fixture could block transport; the full simulation runs passed on both layouts. This does not rule out other blocked routes.
+- 559 · `warningChecks559.py` used the Drive controls and optional bindings for patrol and EMS vehicles. Offline audio measured Wail, Yelp, Hi-Lo and air horn against the same street's background, including the return to that background after the horn. Civilian car and engine-off controls passed. `consoleChecks371.py` checked 38 debug categories on desktop and touch.
+
+**[INFERRED]** 75% of these six scoped areas. See `../PLAN.md` for breakdown and remaining requests. **[UNKNOWN]** Hardware performance, physical-device audio quality and exhaustive traffic, floor plan, camera and dispatch coverage. No claim of parity with real emergency equipment or procedures.

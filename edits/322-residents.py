@@ -1,0 +1,26 @@
+# Use the existing garment copies, wash clock, civic schedules, inventory
+# sizes and message receipts. Do not grant control of another resident's bag.
+before(1169,part('life322.js'))
+edit(1061,'a.closet=readCloset(a,v.closet);', 'a.closet=readCloset(a,v.closet);if(v.kit322)a.kit322=readKit322(a,v.kit322);')
+edit(1169,'if(G.flags.motives)for(let [n,def] of Object.entries(NEEDS)){','if(G.flags.autonomy&&d&&!a.inCare)day322(a,d,dt,asleep);\n if(G.flags.motives)for(let [n,def] of Object.entries(NEEDS)){')
+edit(1169,'markArrival(a);a.motion=0;a.ph=d.i*.83;a.where=w;', 'markArrival(a);a.motion=0;a.ph=d.i*.83;a.where=w;')
+edit(1169,'if(inside){\n  let q=freeIndoor((d.i%3-1)*3.17', 'if(!watching&&G.flags.autonomy)arrive322(a,d);\n if(inside){\n  let q=freeIndoor((d.i%3-1)*3.17')
+edit(1169,"bank:0,next:0};\n  if(v.at&&schedules250())", "bank:0,next:0};\n  streetKit322(a,v);\n  if(v.at&&schedules250())")
+edit(1169,"v.at=r.at250=l.id;v.aim=plan.aim;", "v.at=r.at250=l.id;v.aim=plan.aim;streetKit322(a,v);")
+edit(849,'let d=introData(w,G.intros.length,G);', 'const oldKit322=w.local250?.kit322;let d=introData(w,G.intros.length,G);')
+edit(849,'adoptRecord(w,a);Object.assign(a,coords(w)', 'adoptRecord(w,a);if(oldKit322)a.kit322=readKit322(a,oldKit322);Object.assign(a,coords(w)')
+edit(2554,'function rememberActor(a,f){if(a.bio', 'function rememberActor(a,f){if(f&&(a.local250||a.kit322||a.id&&G?.carry?.away?.[a.id]))owners322.set(f,a);if(a.bio')
+edit(2554,'if((!pose?.cab275||pose.sill&&pose.sill.t<.23)', 'const other322=!simple&&!preview&&bag322(f,act);\n if((!pose?.cab275||pose.sill&&pose.sill.t<.23)')
+edit(2554,"&&!seated&&!fallen&&(preview&&current()?.id==='create'", "&&!seated&&!fallen&&(other322||preview&&current()?.id==='create'")
+edit(2554,'carriedBag(f,wide,hip,should,sw);','carriedBag(f,wide,hip,should,sw,other322);')
+edit(1496,'function carriedBag(f,wide,hip,should,sw){','function carriedBag(f,wide,hip,should,sw,other=null){')
+edit(1496,'wear=creating?creatorPack(o.arg):G.carry.wear,fabric=packColor(wear,creating?o.arg.kit?.color:G.carry.colors?.[wear])','wear=other?other.wear:creating?creatorPack(o.arg):G.carry.wear,fabric=packColor(wear,other?other.color:creating?o.arg.kit?.color:G.carry.colors?.[wear])')
+edit(1580,'if(now()<v.at||v.owner!==p.id)continue;list.splice(i,1);', '''if(now()<v.at||v.owner!==p.id)continue;
+  if(wait322(G.people[v.to],v))continue;
+  list.splice(i,1);''')
+edit(1580,'const typed=readBy305(a,v),close=', "readPhone322(a);const typed=readBy305(a,v),close=")
+edit(1580,'t.seen305=Math.min(v.at,now());last=t','t.seen305=now();last=t')
+edit(1690,"${r.met?threadLink(a):''}${socialContext(a)}", "${here&&r.met?beside322(a):''}${r.met?threadLink(a):''}${socialContext(a)}")
+edit(1654,"if(!phone&&gift59(a))options.push", "if(!phone&&canShare322(a))options.push(['Offer '+(canShare322(a)==='water'?'water':'a snack'),'ask59:share322']);\n   if(!phone&&gift59(a))options.push")
+edit(1654,"case 'gift':line='For me?", "case 'share322':{const k=canShare322(a);line=k&&share322(a,k)?k==='water'?'Thanks! I really needed that water.':'That’ll keep me going. Thanks for sharing.':'I’m all set, thanks.';gain=0;answers=[again,['See you later','bye']];break}\n  case 'gift':line='For me?")
+edit(1654,"return {day:'What’s been on your mind today?'", "return {share322:'I’ve got a little extra. Would you like some?',day:'What’s been on your mind today?'")

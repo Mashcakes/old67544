@@ -1,0 +1,22 @@
+# Driving attention is a per-driver reserve, not a per-trip charge. A short
+# stint in a different pace never bills earlier miles at the higher rate.
+section(2423,'const freeFocus60=g=>','function urgency60(c,g){',part('attention90.js'))
+edit(1061,'a.linen79=readLinen79(v.linen79);', 'a.linen79=readLinen79(v.linen79);if(v.road90)a.road90={used:num(v.road90.used,0,0,1),at:num(v.road90.at,0,0,1e7)};')
+edit(2423,'free:1580,skill:132,rate:1.7','free:2380,skill:254,rate:1.45')
+edit(2423,'free:1210,skill:106,rate:2.6','free:1380,skill:157,rate:2.7')
+edit(2423,'free:880,skill:85,rate:3.8','free:795,skill:94,rate:4.13')
+edit(2423,'free:435,skill:47,rate:7','free:388,skill:49,rate:7.45')
+edit(2423,'free:135,skill:30,rate:14','free:124,skill:26,rate:14.15')
+edit(2423,'const brake=G.weather===\'Rain\'?3.2:4.2;', '''const active90=g.mode==='focus'&&g.kind==='gps',ride90=active90?wheel90(c,g):null;
+ const brake=active90?ride90.brake:G.weather==='Rain'?3.2:4.2;''')
+edit(2423,"dt*(g.mode==='auto'?2.44:g.urgency===2?5.62:g.urgency?4.12:g.limit<=24?2.32:3.06)*weather", "dt*(active90?ride90.acc:g.mode==='auto'?2.44:g.limit<=24?2.32:3.06)*weather")
+edit(2423,"if(step>.00001&&blockedAt(c,pos.x,pos.z,pos.a))", "if(step>.00001&&blockedAt(c,pos.x,pos.z,pos.a,null,true,pos.deck88))")
+edit(2423,"if(!service){d.gearNum=", "if(active90&&old>4.1&&speed<old-.32)g.brakes90=(g.brakes90||0)+dt;\n if(!service){d.gearNum=")
+edit(2423,'function finishRoadTrip(c,g){', 'function finishRoadTrip(c,g){\n settleWheel90(c,g);')
+edit(2423,"const note=g.mode==='auto'?'Auto Drive · Stay alert':g.kind!=='gps'?'Focus · No mood cost':pace60(g).name+' · '+(cost?'−'+cost+' Fun':g.length<=strain?'No mood cost':usDistance44(Math.max(0,Math.round(strain-g.at)))+' until fatigue');", "const note=g.mode==='auto'?'Auto Drive · Stay alert':g.kind!=='gps'?'Focus · No mood cost':pace60(g).name+' · '+(cost&&G.flags.motives?'−'+cost+' Fun':g.length-g.at<=strain?'Easy drive':strain?usDistance44(strain)+' until fatigue':'Tiring drive');")
+edit(2423,'speedText(g.limit===56&&g.bypass?88.5:g.limit)', 'speedText(cap90(g))')
+edit(2423,'<b>${speedText(o.limit)}</b>', '<b>${speedText(cap90(trip))}</b>')
+edit(2423,'${t.note}</p><div class="trip-cost">${ic(\'heart\',15)}<span>Fatigue after ${usDistance44(freeFocus60(trip))}</span><b>${cost>0&&G.flags.motives?\'≈ −\'+cost+\' Fun\':cost&&G.flags.biology?\'Stress only\':\'No Fun cost\'}</b></div>', '${t.note}</p>${estimate90(trip,cost)}')
+edit(2423,"${g.sky88?'<p>Elevated route · keep left for the ramp, right for local streets.</p>':''}","${g.sky88?'<p>Expressway · keep left at ramps.</p>':''}")
+edit(1551,'Relaxed, City and Posted obey road rules.', 'Relaxed, City and Posted follow road rules. Relaxed starts and brakes gradually. City balances pace and comfort. Posted follows higher limits and spends attention faster. A comfortable, well-serviced car and practice extend your range. A quiet day, a less crowded route and good weather help. Switching modes costs only the new distance. Take a break between drives to get attention back. Obstacles, Auto Drive, and parking controls remain separate.')
+edit(286,'</style>',part('attention90.css')+'\n</style>')

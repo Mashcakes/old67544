@@ -1,0 +1,26 @@
+# Keep every existing garment and silhouette number. The two new shape
+# axes are neutral on a saved profile with no value. No gender lock.
+edit(814,"2:gender==='man'?0:1,0,5)","2:gender==='man'?0:1,0,8),seat549:int(f.seat549,50,0,100),rib549:int(f.rib549,50,0,100)")
+edit(814,'wear110:int(f.wear110,3,0,8)','wear110:int(f.wear110,3,0,10)')
+edit(816,'hipSpan:int(f.hipSpan,50,20,80)','hipSpan:int(f.hipSpan,50,0,100)')
+edit(816,"f.chest110=cl(int(proportions(0,4))+(f.gender==='woman'?1:-1),0,5);", '''shape549(f,proportions);''')
+edit(816,'function bodyViews48(f,refresh){',part('profile549.js')+'\nfunction bodyViews48(f,refresh){')
+edit(816,'front110:(f.chest110||0)*.019+ease*.009,ease110:ease*.028,hip:cl(hip+((f.hipSpan??50)-50)*.0044,-.168,.24),chest,seat:chest*.63+hip*.56', 'front110:Math.min(f.chest110||0,5)*.019+Math.max(0,(f.chest110||0)-5)*.012+ease*.009,ease110:ease*.028,hip:cl(hip+((f.hipSpan??50)-50)*.0044,-.222,.295),chest,seat:cl(chest*.63+hip*.56+((f.seat549??50)-50)*.0041,-.23,.37),rib549:((f.rib549??50)-50)*.0022')
+edit(2300,'x*=1+hips*m.hip+m.ease110*(hips*.73+trunk);','x*=1+hips*m.hip+(m.rib549||0)*trunk+m.ease110*(hips*.73+trunk);')
+edit(816,"'waist','hipSpan','legRatio','buildDepth'", "'waist','hipSpan','seat549','rib549','legRatio','buildDepth'")
+edit(816,'range(label,f[k],20,80,1,v=>f[k]=v)', "range(label,f[k],k==='hipSpan'?0:20,k==='hipSpan'?100:80,1,v=>{f[k]=v;fit549(f)})")
+edit(1535,"'3XL','4XL'],chestNames110=", "'3XL','4XL','5XL','6XL'],chestNames110=")
+edit(1535,"'Full','Very full','Extra full'];", "'Full','Very full','Extra full','Deep','Very deep','Extended'];")
+edit(1535,'b*4.4+((f.buildDepth??50)-50)*.125', 'Math.min(5,b)*4.4+Math.max(0,b-5)*3.1+((f.rib549??50)-50)*.177+((f.buildDepth??50)-50)*.125')
+edit(1535,'93+((f.hipSpan??50)-50)*.24+', '93+((f.hipSpan??50)-50)*.24+((f.seat549??50)-50)*.179+')
+edit(1535,'Math.ceil((max-79)/6.8),0,8)', 'Math.ceil((max-79)/6.8),0,sizes110.length-1)')
+edit(1535,'size110:int(x.size110,targetSize110(a.f),0,8)', 'size110:int(x.size110,targetSize110(a.f),0,sizes110.length-1)')
+edit(1535,"+bodySliders48(f)+choice('Bust / chest fullness','chest110',chestNames110)", "+bodySliders48(f)+sliders549(f,refresh)")
+edit(1535,"if($('fit-height'))$('fit-height').textContent=standingCm(f)+' CM'", "if($('fit-height'))$('fit-height').textContent=standingCm(f)+' CM';fit549(f)")
+for k549 in ('size','shoulders','waist'):
+ edit(1535,',1,v=>f.'+k549+'=v)',',1,v=>{f.'+k549+'=v;fit549(f)})')
+edit(1506,'delete current().arg.previousFace;f.gender=v;', '''if(!current().arg.shape549&&f.chest110===(prev==='woman'?2:prev==='man'?0:1))f.chest110=fem?2:male?0:1;
+ delete current().arg.previousFace;f.gender=v;''')
+edit(1580,"'body','chest110','jaw'", "'body','chest110','seat549','rib549','jaw'")
+edit(1475,"['chest110','Chest profile',5]", "['chest110','Bust / chest',8],['hipSpan','Hip width'],['seat549','Seat depth'],['rib549','Rib cage'],['size','Overall size',90,15],['waist','Waist',80,20],['shoulders','Shoulders',80,20],['buildDepth','Torso depth',80,20],['definition','Muscle tone',80,20],['legRatio','Leg length',80,20],['carriage','Posture',80,20]")
+edit(1475,'height appearance body build identity','height appearance body build identity bust chest hips seat sizing waist rib cage shape') if 'height appearance body build identity' in src[1474] else edit(1475,'height appearance body build', 'height appearance body build bust chest hips seat sizing waist rib cage shape')

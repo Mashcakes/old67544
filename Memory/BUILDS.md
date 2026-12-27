@@ -4,14 +4,52 @@ Every build we can point to. The game's own line comes first, newest to oldest; 
 
 ## Builds held in this workspace
 
+**[VERIFIED 2026-12-19] Build 51.** 522 numbered edits through 587. Folder 51 preserves 50 through 577. Same public filename and save slots. See `log/release-51.md`.
+
+**[VERIFIED 2026-12-19] Build 50.** 512 numbered edits through 577. Folder 50 preserves 49 through 570. Same public filename, dependencies and save slots. See `log/release-50.md`.
+
+**[VERIFIED 2026-12-19] Build 48.** 498 numbered edits through 563. Folder 48 preserves 47. Same public filename, dependencies and save slots. See `log/release-48.md`.
+
+**[VERIFIED 2026-12-19] Build 47.** 494 numbered scripts through 559. Folder 47 preserves 46. Same public filename, dependencies and save slots. See `log/release-47.md`.
+
+**[VERIFIED 2026-12-19] Build 46.** 488 numbered scripts through 553. Folder 46 preserves 45 (through 546); folder 45 preserves 44 (through 540). No change of public filename or dependency. See `log/release-46.md`.
+
+**[VERIFIED 2026-12-19] Build 43.** 470 numbered edits through 535. Folder 43 preserves 42. Same game and public filename; no new dependencies or save slots.
+
+**[VERIFIED 2026-12-19] Build 42.** 464 numbered edits through 529. Folder 42 preserves 41. No changes to public filename, save slots or dependencies.
+
+**[VERIFIED 2026-12-19] Build 41.** 459 numbered edits through 524. Folder 41 preserves 40. No change to the public filename, save slots or dependencies.
+
+**[VERIFIED 2026-12-19] Build 40.** 454 numbered edits through 519. Folder 40 preserves 39. No new dependency or public filename.
+
+**[VERIFIED 2026-12-19] Build 39.** The offline copy matches `dist/out-on-parole.html` and reassembles from 449 numbered edits. Archive folder 39 preserves the source and offline game from 38.
+
+**[VERIFIED 2026-12-19] Build 38.** The latest directory is `Latest Build (standalone)/`. Archive folder 38 holds the matching source and offline build 37. Older claims about archive availability describe earlier workspaces; see the resync inventory below.
+
+**[VERIFIED 2026-12-19] Local resync inventory at 37.** The actual local folders were `pre build 0.1a/` and 7–23. Folder 23 contains build 22. No local copies of builds 23–36 were supplied, despite the original register's archive paths. Build 37 was recovered with its assembly and matching standalone. Keep the register below as provenance, not proof of local availability. Dates in the imported notes are as received; use build numbers for order.
+
 **[VERIFIED 2026-12-23]** This checkout came from snapshot `b898a1e`, which holds only the latest build and `pre build 0.1a/`. Folders 7–22 are recorded below but are not in this workspace; folder 23 was made here. The snapshot names the folder `Latest Build/`.
 
 **[VERIFIED 2026-12-19]** Active checkout: the current edition, folders 7–22 and the original `pre build 0.1a/` are present. No build 15 archive was recovered. Rows 1–6 are retained historical records from the supplied notes, not claims that those folders came with this checkout.
 
 | # | Build | Where | Stage | Form | Bytes | SHA-256 (first 16) | Sure? |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
-| **Latest** | Beta FE 0.1A 37 | `Latest Build/out-on-parole Beta FE 0.1a 37.html` and `dist/out-on-parole.html` | 509 | Single offline HTML | 21,630,316 | `d4f190fabe12e9e3` | **[VERIFIED 2026-12-23]** Tests and limits in `log/release-37.md` |
-| same | Hosted source | `palmera.html` | 509 | 481 numbered scripts | 6,589,063 | `a53ad1e4a35c1ae8` | **[VERIFIED 2026-12-23]** Current assembly |
+| **Latest** | Beta AE 0.1A 44 | `Latest Build (standalone)/out-on-parole Beta AE 0.1a 44.html` and `dist/out-on-parole.html` | 540 | Single offline HTML | 21,765,107 | `271a53526b864307` | **[VERIFIED 2026-12-19]** See `log/release-44.md` |
+| same | Hosted source | `palmera.html` | 540 | 475 numbered scripts | 6,723,854 | `ef20144b8513c054` | **[VERIFIED 2026-12-19]** Assembled |
+| 44 | Beta AE 0.1A 43 | `Older Builds/44 - Beta AE 0.1A 43 (stages to 535)/` | 535 | Single offline HTML and note | 21,744,924 | `832726e00ead484c` | **[VERIFIED 2026-12-19]** See `log/release-43.md` |
+| same | Hosted source | Folder 44 `palmera.html` | 535 | 470 numbered scripts | 6,703,671 | `1754b2b0d7c20447` | **[VERIFIED 2026-12-19]** Preserved |
+| 43 | Beta AE 0.1A 42 | `Older Builds/43 - Beta AE 0.1A 42 (stages to 529)/` | 529 | Single offline HTML and note | 21,725,078 | `997319f1beff1408` | **[VERIFIED 2026-12-19]** See `log/release-42.md` |
+| same | Hosted source | Folder 43 `palmera.html` | 529 | 464 numbered scripts | 6,683,825 | `fbe75c89080b2141` | **[VERIFIED 2026-12-19]** Preserved |
+| 42 | Beta AE 0.1A 41 | `Older Builds/42 - Beta AE 0.1A 41 (stages to 524)/` | 524 | Single offline HTML and note | 21,709,905 | `d7d4437a8f9143a2` | **[VERIFIED 2026-12-19]** See `log/release-41.md` |
+| same | Hosted source | Folder 42 `palmera.html` | 524 | 459 numbered scripts | 6,668,652 | `1ee0906ab7837f2d` | **[VERIFIED 2026-12-19]** Preserved |
+| 41 | Beta AE 0.1A 40 | `Older Builds/41 - Beta AE 0.1A 40 (stages to 519)/` | 519 | Single offline HTML and note | 21,689,609 | `af77e6137561f065` | **[VERIFIED 2026-12-19]** See `log/release-40.md` |
+| same | Hosted source | Folder 41 `palmera.html` | 519 | 454 numbered scripts | 6,648,356 | `ffcac6479ce05641` | **[VERIFIED 2026-12-19]** Assembled |
+| 40 | Beta AE 0.1A 39 | `Older Builds/40 - Beta AE 0.1A 39 (stages to 514)/` | 514 | Single offline HTML and note | 21,666,644 | `d93188c12285bd8a` | **[VERIFIED 2026-12-19]** Tests and limits in `log/release-39.md` |
+| same | Hosted source | Folder 40 `palmera.html` | 514 | 449 numbered scripts | 6,625,391 | `028accde05667087` | **[VERIFIED 2026-12-19]** Reassembled byte for byte |
+| 39 | Beta AE 0.1A 38 | `Older Builds/39 - Beta AE 0.1A 38 (stages to 512)/` | 512 | Single offline HTML and note | 21,647,734 | `04366b5b12b81654` | **[VERIFIED 2026-12-19]** Tests and limits in `log/release-38.md` |
+| same | Hosted source | Folder 39 `palmera.html` | 512 | 444 numbered scripts | 6,606,481 | `3e769f992944116c` | **[VERIFIED 2026-12-19]** Reassembled byte for byte |
+| 38 | Beta FE 0.1A 37 | `Older Builds/38 - Beta FE 0.1A 37 (stages to 509)/` | 509 | Single offline HTML and note | 21,630,316 | `d4f190fabe12e9e3` | **[VERIFIED 2026-12-19]** Preserved; original tests in `log/release-37.md` |
+| same | Hosted source | Folder 38 `palmera.html` | 509 | 436 recovered scripts (481 originally recorded) | 6,589,063 | `a53ad1e4a35c1ae8` | **[VERIFIED 2026-12-19]** Matches the release register |
 | 37 | Beta FE 0.1A 36 | `Older Builds/37 - Beta FE 0.1A 36 (stages to 507)/` | 507 | Single offline HTML and note | 21,630,417 | `a78a47c1d62d86ec` | **[VERIFIED 2026-12-23]** Moved, not deleted |
 | same | Hosted source | Folder 37 `palmera.html` | 507 | 479 numbered scripts | 6,589,164 | `a6e44743a284f47a` | **[VERIFIED 2026-12-23]** Recovered; hash matches the build 36 record |
 | 36 | Beta FE 0.1A 35 | `Older Builds/36 - Beta FE 0.1A 35 (stages to 504)/` | 504 | Single offline HTML and note | 21,628,646 | `f8c0937a3d6a9acf` | **[VERIFIED 2026-12-23]** Moved, not deleted |

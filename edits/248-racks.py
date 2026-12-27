@@ -1,0 +1,17 @@
+# Exact departments are a browsing preference, not a retrofit of existing
+# people or clothing. Leave outfitsFor and its seeded NPC choices alone.
+edit(1496,"const cutFor=f=>{const type=f.gender==='woman'?'Female':f.gender==='man'?'Male':'';return type&&[type,'Unisex'].includes(wardrobe[f.look][1])?type+' + Unisex':'All'};", "const department248=f=>f.gender==='woman'?'Female':f.gender==='man'?'Male':'All';\nconst cutFor=f=>department248(f)===wardrobe[f.look]?.[1]?department248(f):'All';")
+edit(1496,"k==='All'||k===x||k.split(' + ').includes(x)","k==='All'||k===x")
+edit(1483,"draft=profile({likes:['Cars','Music','Travel']});draftFlags", "draft=profile({look:4,likes:['Cars','Music','Travel']});draftFlags")
+edit(1506,"if(prev===v)return;", "if(prev===v){const k=department248(f);if(!matchesCut(k,wardrobe[f.look][1]))f.look=k==='Female'?5:4;current().arg.section=k;redraw(true);return}")
+edit(1506,'f.look=fem?5:0;', 'f.look=fem?5:4;')
+edit(1506,'return varyAppearance(rolled,rnd,true)',"varyAppearance(rolled,rnd,true);if(binary&&wardrobe[rolled.look][1]!==department248(rolled))rolled.look=pick(preferred);return rolled")
+before(1535,part('racks248.js'))
+edit(1535,"o.section=cutFor(p.f);if(o.swimShop", "o.section=sec;if(o.swimShop")
+edit(1535,"if(!matchesCut(o.section,wardrobe[f.look][1]))o.section=cutFor(f);delete o.previousFace;", "if(!matchesCut(o.section,wardrobe[f.look][1])){const first=Object.keys(attireOptions('look',f,o,o.section))[0];if(first!=null)f.look=+first;else o.section=cutFor(f)}delete o.previousFace;")
+edit(1535,"const groups=['Male + Unisex','Female + Unisex','All','Male','Female','Unisex']", "const groups=['All','Female','Male','Unisex']")
+edit(1535,"  html+=item('Outfit','look',sec)+item('Footwear','shoes')", "  html+=rackStrip248(o,f,sec,creation,refresh)+item('Outfit','look',sec)+item('Footwear','shoes')")
+edit(1535,"${receipt}${p.outfits.length?", "${receipt}${purchase&&!where&&!quote.hair?bagOption248(quote):!total&&!o.owned?spareOption248(o):''}${p.outfits.length?")
+edit(1535," const place=closestFixture(hair?['stylist'", " if(total&&!hair&&!floorReady(L[p.lot],5/60))return toast('Not enough time before closing.');\n const place=closestFixture(hair?['stylist'")
+edit(790,"function layer182(a,id=worn96(a)){\n const t=piece97(a,id),k=t?.model??a.f.look;", "function layer182(a,id=worn96(a)){return fabric248(piece97(a,id),a.f.look)}\nfunction fabric248(t,model){\n const k=t?.model??model;")
+edit(286,'</style>',part('racks248.css')+'\n</style>')

@@ -1,4 +1,122 @@
-# Handoff · Beta FE 0.1A 37 · 508–509
+# Handoff · Beta AE 0.1A 51 · 578–587
+
+**[VERIFIED 2026-12-19]** [Checks and limits](log/release-51.md) · [next check](PLAN.md). Folder 51 preserves 50. Same `out-on-parole.html`, save slots and pass. Keep the summary to one line.
+
+- Keep Build & Buy independent of the Plumbline app. A car can tune FM without a phone; a phone cannot keep the car's station without Soundwave. Confirmed clothing changes happen behind the curtain. Keep the store's sizing based on cut and measurements, not a gender lock.
+- **[INFERRED]** 77% of the listed scope. Reproduce the failed court re-call before changing motion. Keep the title, stands and TV viewpoints distinct, and retain the player’s camera setting.
+
+## Preserved handoff · Beta AE 0.1A 50 · 571–577
+
+**[VERIFIED 2026-12-19]** [Checks and limits](log/release-50.md) · [next check](PLAN.md). Same game, `out-on-parole.html`, controls and save slots. Folder 50 preserves 49. No pass change.
+
+- Completed the motel, ball contact and loaded-grade checks first. Keep the camera chosen by the player on stairs. Test both wings, the intermediate landing and the entrance from inside an edited house.
+- The Juniper survey now drives the lane checks and signs. The City Hall map still rejects a Motor Court pin. Start at that boundary in 578; do not enlarge the playable footprint. Keep the force/care checks open.
+- **[INFERRED]** 77% of these seven areas, not the game. Keep the shipping summary to one line.
+
+## Preserved handoff · Beta AE 0.1A 49 · 564–570
+
+**[VERIFIED 2026-12-19]** [Checks and limits](log/release-49.md) · [next check](PLAN.md). Same game, public `out-on-parole.html` and save slots. Folder 49 preserves 48. No pass change.
+
+- Keep the driver's lens and indoor perspective stable. Sports broadcasts use the same fixture as the field, not a separately staged result. Check actual cleat, hand and ball positions, not just pose flags.
+- Beacon uses separate marks for the scene, the first word and the response. A new city can get a different story; a bookmark, a live retune and a replay must preserve the production. **[INFERRED]** 78% of this group. Keep earlier driving and force checks open and the shipping summary to one line.
+
+## Preserved handoff · Beta AE 0.1A 48 · 560–563
+
+**[VERIFIED 2026-12-19]** [Checks and limits](log/release-48.md) · [next check](PLAN.md). Folder 48 preserves 47. Same game, public filename, controls and save slots. No pass change.
+
+- At the home door E enters, O still works from the curb. V goes up, E by an upper landing goes down. Test both stairs with the mouse and touch after any camera change.
+- Normal is a drive mode, not a fixed ratio. Keep the same shift schedule for the same pedal input. Compare both Auto and D against the speed, gear, tach and rendered engine sound. **[INFERRED]** 76% of this group. Keep the previous force check open and the shipping summary to one line.
+
+## Preserved handoff · Beta AE 0.1A 47 · 554–559
+
+**[VERIFIED 2026-12-19]** [Checks and limits](log/release-47.md) · [next check](PLAN.md). Start with the existing 559 assembly. Folder 47 preserves 46. Same public file and save slots. No pass change.
+
+- `t.driver` is the historical detainee profile, not the officer. Verify the actual officer at the wheel and the booked player's seat separately. A call to Mercy is not a collapse. The same vehicle ID must not do two jobs.
+- **[INFERRED]** 75% of the six areas in this group. The cutoff leaves the broader simulation reminders open. Keep the shipping summary to one line.
+
+## Preserved handoff · Beta AE 0.1A 46 · 547–553
+
+**[VERIFIED 2026-12-19]** Same public `out-on-parole.html`, same save slots. The game is built through 553. [Checks and limitations](log/release-46.md) · [Scope and next check](PLAN.md). Folder 46 contains 45; 45 contains 44. No change of pass.
+
+- The owner's deployment cutoff stopped this pass. Juniper Motor Court is a physical location, not a scheduled car show. Don't describe hydraulic contests, custom liveries or forced-induction choices as shipped. The exact location restore at the court needs a regression check first.
+- **[INFERRED]** 64% of the seven scoped changes. Continue tracking the standing force, driving, voice, music, desktop and inventory requests. Keep summaries to one line.
+
+## Preserved handoff · Beta AE 0.1A 44 · 536–540
+
+**[VERIFIED 2026-12-19]** Same game, same saves and `out-on-parole.html`. Folder 44 preserves build 43. Read `DEMANDS.md`, [checks](log/release-44.md) and [next step](PLAN.md). **[INFERRED]** 74% of these five areas, not the game. Keep the force pass open.
+
+- **541 next:** compare conflicting accounts in the interrupted response fixture. A witness who only saw the breakaway cannot establish who initiated the encounter. Treatment is not an arrest.
+- Use North Quay for grip, exit speed and camera checks. Compare real audio output, not just gear labels. The voices are synthesized, not recordings. Keep the driving and Salt Creek reminders in the existing order. One-line shipping summary.
+
+---
+
+## Preserved handoff · Beta AE 0.1A 43 · 530–535
+
+**[VERIFIED 2026-12-19]** Read `DEMANDS.md`, [checks](log/release-43.md) and [next step](PLAN.md). Still one game, same `out-on-parole.html` and saves. Archive folder 43 preserves 42. **[INFERRED]** 73% of this group of changes only. The force pass remains open.
+
+- **536 next:** test interrupted victim statements and conflicting accounts before broadening defense. Keep actual contact, role, evidence and later actions separate. Do not delete a prior search, mark every hit justified, or turn an optional conversation into a police order.
+- The selected range, actual ratio, tire load and GPS signal have different jobs. Keep Easy drive accelerator-only. The two County Line flares are not a citywide road resize. The supplied Salt Creek photo is a queue reference, not a map of the interchange. Retain the neighborhood, backstory and services reminders in `PLAN.md`. Keep the shipping summary to one line.
+
+---
+
+## Preserved handoff · Beta AE 0.1A 42 · 525–529
+
+**[VERIFIED 2026-12-19]** Read `DEMANDS.md`, [release 42](log/release-42.md) and [PLAN](PLAN.md). Archive folder 42 holds the previous game and source. Same `out-on-parole.html`, same saves. **[INFERRED]** 74% of this pass only. The force pass continues.
+
+- Keep the actual officer with the person during the walk out. Do not substitute an automatic fine, an instant transfer or a wanted meter. **530 next:** the defense and disengagement control described in `PLAN.md`.
+- Drive range is not a fixed ratio. Keep Easy drive accelerator-only. The owner’s photo shows Salt Creek, served by B2. A controlled four-coach reproduction is not a reconstruction of their save.
+- Stairs and crutches share the character rig. The upper-floor catalog edits the occupied room, not the ground floor. Plumbline remains available for renovations. Backstory connections, domestic staff, gardeners and designer proposals are reminders for the existing roadmap, not shipped in 42. Keep the one-line summary.
+
+---
+
+## Preserved handoff · Beta AE 0.1A 41 · 520–524
+
+**[VERIFIED 2026-12-19]** Read `DEMANDS.md`, [release 41](log/release-41.md) and [PLAN](PLAN.md). Archive 41 preserves 40. One game, unchanged `out-on-parole.html` and save slots. **[INFERRED]** 73% of this pass only. The current force pass is not closed.
+
+- **525 next:** trace the diner escort to the same car. A submitted report, identification, actual contact and a court outcome remain distinct. Keep the underlying search working without a star or level meter. Check the voluntary approach and the interrupted-call control across a reload.
+- The owner's bus picture is pending. The seed and observed delays in the release notes are starting evidence, not a diagnosis. The law, handling, island, forest and physical storage reminders remain attached to the plan without changing priorities. One-line shipping summary.
+
+---
+
+## Preserved handoff · Beta AE 0.1A 40 · 515–519
+
+**[VERIFIED 2026-12-19]** Read `DEMANDS.md`, [release 40](log/release-40.md) and the top of [PLAN](PLAN.md). Folder 40 preserves 39. Same game and offline `out-on-parole.html`. No new dependencies. The force pass remains open. **[INFERRED]** 74% of this build's five work areas only.
+
+- Contact is resolved on the swing, not on selection. Keep holstering and surrender available. A phone does not tell the player whether a report succeeded. Never remove the underlying filing or appeal.
+- **Motor Ave**, not Malta, is the western spring at `road(-8)`. K is still contextual. The city card opens the record, not cruise. The cruise switch appears on equipped trims only. Keep Easy drive accelerator-only.
+- `panel519` in the debug world view shows outdoor frame timing. Do not infer hardware FPS from software WebGL or a test with drawing disabled.
+- **520 next:** reproduce the blocked diner approach and the library control before extending officer response. Retain the earlier review and the owner's reminders. Report only the work actually shipped, one line.
+
+---
+
+## Preserved handoff · Beta AE 0.1A 39 · driving and rider follow-ups, 513–514
+
+**[VERIFIED 2026-12-19]** Read `DEMANDS.md`, [release 39](log/release-39.md) and the first section of `PLAN.md`. Build 38 is preserved in folder 39. Same public `out-on-parole.html`, version **Beta AE 0.1A 39**, unchanged drive controls. Older handoffs are historical, especially the brake request from 38.
+
+- `512-z-driver-input.py` replaces the earlier driver logic with `foot508.js` and `driveline508.js`. **Only the accelerator.** No automatic stop, choice of vehicle mode, altered automatic shift program or police exception. Compare `pedalChecks508.py` both ways. Road-trip guidance is separate.
+- `spillChecks512.py` covers light rides, not every traffic or medical edge case. The same rider, loss and incident must survive a reload. Courier rerouting still needs repeated runs.
+- 513 measured notices before and after. 514 keeps the open serving on the resident, not in the activity queue. No new bindings or dependencies.
+
+**[INFERRED]** 76% of these four areas. **515 next:** reproduce the offset contact miss on mouse and touch; follow the exact matrix in `PLAN.md` before changing combat. Keep the [review backlog](log/review-23-37.md) and all prior reminders. No scope closed. One-line chat summary.
+
+---
+
+## Preserved handoff · Beta AE 0.1A 38 · review repairs, 510–512
+
+**[VERIFIED 2026-12-19]** Read `DEMANDS.md` and [release 38](log/release-38.md). The [builds 23–37 review](log/review-23-37.md) came first. Its right column is a backlog, not a list of things fixed. The original 37 and its matching `palmera.html` are in archive folder 38. One public file, `out-on-parole.html`. No new dependencies. The fixed value is now **AE**, with the space; no scope closed.
+
+- **Money and saves:** `kerb483` stores the job, not the route graph. A 37 save has only an ID; don't invent an amount to refund. Run the whole city, not just `valetTick483`, when testing a blocked road. Vylo waits use simulation seconds.
+- **Driving:** `driver508.js` only requests pedal and braking. `transmissions508.js` serves all drivers. A gear selected by Easy drive, a rewritten speed, or an exemption from police observation would be regressions. The player still steers and watches traffic.
+- **Evidence:** see [the charge trace](log/charge-paths-510.md). A description, a plate, a personal ID and a charge are different. Do not use the simulation's actor ID to fill a missing witness. A pursuit can occur without a personal fine.
+- **Scenes:** `scene512.js` leaves the switch to the driver. `rounds512.js` routes staff outside the cell. Test blocked routes, not just the walking animation.
+
+**[INFERRED]** 69% of the four work areas assessed in this pass, not of the game. **Next: 513**, measure notices in ten minutes of normal play before changing them. See `PLAN.md` for the exact capture, remaining evidence checks and the owner's other reminders. Keep the chat summary to one line.
+
+---
+
+## Preserved handoff · Beta FE 0.1A 37 · 508–509
+
+**[VERIFIED 2026-12-19] Review completed before starting 38.** Read `log/review-23-37.md` and the review checkpoint in `PLAN.md`. Here folder 37 is not on disk. Preserve the recovered build 37 before replacing it. First reproduce the paid service reload loss; then pick up 510 where the recorded handoff below left it.
 
 **[VERIFIED 2026-12-23]** Build 36 is in archive folder 37. No new dependencies. See `log/release-37.md`. Chat summaries are to be very short.
 

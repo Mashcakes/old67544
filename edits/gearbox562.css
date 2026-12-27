@@ -1,0 +1,10 @@
+.selector562{margin:9px 0 15px}.box562,.kit562{border:1px solid #ffffff20;border-radius:11px;background:#111725;overflow:hidden}
+.box562 summary,.kit562 header{display:flex;align-items:center;gap:7px;padding:10px 12px;list-style:none;background:#ffffff06}
+.box562 summary{cursor:pointer}.box562 summary::-webkit-details-marker{display:none}.box562 summary:hover{background:#ffffff0d}
+.box562 summary:after{content:'';width:7px;height:7px;transform:rotate(45deg);border:solid #a3b3c8;border-width:0 1.6px 1.6px 0;margin:0 2px 4px 4px;flex:none}.box562[open] summary:after{transform:rotate(225deg);margin:4px 2px 0 4px}
+.box562 summary b,.kit562 b{font-size:14px;font-weight:700}.box562 summary span{margin-left:auto;font-size:12px;white-space:nowrap;font-weight:700;color:#8fdfd0;font-variant-numeric:tabular-nums}
+#panel .selector562 small,#panel .kit562 small{display:block;font-size:12px;line-height:1.42;color:#b1bfd3}.box562>div,.kit562{padding:0 12px 11px}.kit562{margin-bottom:12px}.kit562 header{padding:10px 0;justify-content:space-between;background:none;border-bottom:1px solid #ffffff1a}.kit562 b{display:block}
+#panel .box562 p{margin:8px 0 0;font-size:13px;line-height:1.4}.selector562 .actions{margin:8px 0;gap:5px;flex-wrap:nowrap}.selector562 .actions button{padding:6px 4px;min-width:0}
+.ratios562{display:flex;gap:3px;align-items:end;margin:12px 0 9px;padding:0 0 7px;border-bottom:1px solid #ffffff1a;color:#c5d2e3}
+.ratios562 span{flex:1;min-width:0;display:grid;text-align:center;line-height:1.35;font-variant-numeric:tabular-nums}.ratios562 i{display:block;justify-self:center;width:86%;max-width:34px;border-radius:3px 3px 0 0;background:#536b89;margin-bottom:4px}.ratios562 .now562{color:#ffad62}.ratios562 .now562 i{background:#fc9546}.ratios562 b{font-size:12px}.ratios562 em{font-size:11px;font-style:normal}
+@media(max-width:400px){.ratios562{gap:1px}.ratios562 em{font-size:10px}.kit562,.box562>div{padding-inline:7px}.box562 summary{padding-inline:9px}.selector562 .actions button{font-size:12px}.box562 summary b{font-size:13px}}

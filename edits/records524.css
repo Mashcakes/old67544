@@ -1,0 +1,20 @@
+/* The file shows the record; the encounter stays out on the street. */
+#panel h3.head524{margin:18px 0 7px}
+#panel .paper524,#panel .desk524{--ink524:#9dcefc;overflow-wrap:anywhere;background:#172232;border:1px solid #9dcefc35;border-radius:12px;padding:14px 15px;margin:12px 0}
+#panel .paper524{background:#1b202c;border-color:#ffffff24}
+#panel .desk524.order524{--ink524:#ffbf85;background:#28232a;border-color:#ffc8914f}
+#panel .cleared524{--ink524:#90ddbc}
+#panel :is(.paper524,.desk524) header,#panel .paper524 header span{display:flex;align-items:center;gap:7px}
+#panel :is(.paper524,.desk524) header{position:static;background:none;flex-wrap:wrap;min-height:0;padding:0;margin:0 0 10px;border:none;font:700 10px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.082em;color:var(--ink524)}
+#panel .paper524 header{justify-content:space-between}
+#panel .paper524 header span+span{color:#c4cfdd;font-weight:550}
+#panel :is(.paper524,.desk524)>strong{display:block;font-size:16px;line-height:1.32;color:#fffaf2}
+#panel .desk524 p{font-size:13px;color:#d2deef;margin:5px 0 0;line-height:1.48}
+#panel .desk524 button{margin:12px 0 0;background:#9dcefc13;color:var(--ink524);border-color:#9dcefc38}
+#panel .desk524 button:hover{background:#9dcefc22}
+#panel .desk524 small{display:block;margin-top:10px;color:var(--ink524)}
+#panel .paper524>small{color:#aebace;display:block;margin:4px 0 11px;line-height:1.4}
+#panel .paper524 .who524{font-weight:620;font-size:13px;border-top:1px solid var(--line);padding-top:10px}
+#panel .who524 span{display:block;color:#bdc9dc;font-weight:450;font-size:12px;margin-top:3px}
+#panel :is(.paper524,.desk524) summary{cursor:pointer;font-size:13px;font-weight:650;color:var(--ink524);margin:9px 0;min-height:24px;line-height:1.6}
+#panel .paper524 .case-stamp{margin-top:8px;padding-top:9px;color:#b2bdd0}

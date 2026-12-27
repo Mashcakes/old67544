@@ -1,0 +1,43 @@
+/* A separate, full-width switch below the instrument, never a second
+   action inside the Easy drive button. The setpoint stays put on changes. */
+#quick:has(#cruise517:not([hidden])){--cluster517:184px;--space517:8px;gap:var(--space517)}
+#hud #quick #speed:has(+#cruise517:not([hidden])){width:var(--cluster517);max-width:var(--cluster517);min-width:0;border-radius:13px 13px 0 0;border-bottom:0}
+#hud #quick #cruise517:not([hidden]){display:flex;align-items:center;gap:7px;margin-top:calc(-1 * var(--space517));width:var(--cluster517);min-height:34px;color:#d4dce8;background:linear-gradient(#262838fa,#191b2afc);border:1px solid #ffffff26;border-top:1px solid #f5f4ff22;border-radius:0 0 12px 12px;box-shadow:0 6px 12px #0d102135;pointer-events:auto;padding:4px 12px;font-size:11px;letter-spacing:.065em;text-transform:uppercase;font-weight:750;white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums;touch-action:manipulation}
+#hud #quick #cruise517[aria-pressed=true]{background:linear-gradient(100deg,#143b36fa,#152b30fc);color:#93f7ca;border-color:#76e8bd6b}
+#cruise517 kbd{margin-left:auto;color:inherit;font-size:10px;letter-spacing:0;overflow:hidden;text-overflow:ellipsis}
+#cruise517 svg{flex:none}#cruise517:hover{filter:brightness(1.14)}#cruise517:active{filter:brightness(1.35)}
+#cruise517:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.touching #cruise517 kbd{display:none}
+@media(max-width:710px),(max-height:555px){
+ #quick:has(#cruise517:not([hidden])){--cluster517:135px;--space517:5px}
+ #hud #quick #cruise517:not([hidden]){font-size:10px;letter-spacing:.045em;gap:5px;min-height:32px;padding:3px 8px}
+ #hud #quick #cruise517 kbd{display:none}
+ #hud #quick:has(#cruise517:not([hidden]))+#helpbar,.touching #hud #quick:has(#cruise517:not([hidden]))+#helpbar{top:368px}
+}
+@media(max-height:555px) and (orientation:landscape){
+ #hud #quick:has(#cruise517:not([hidden]))+#helpbar,.touching #hud #quick:has(#cruise517:not([hidden]))+#helpbar{top:var(--gap)}
+}
+/* Low windshields: two distinct adjacent paddles between the wallet and
+   the touch pedals. Keep the speedometer operable in both camera views. */
+@media(max-height:555px) and (orientation:landscape){
+ .touching #hud #quick #speed:not([hidden]){display:block}
+ .touching #hud.has-dash:not(.linked389):has(#cruise517:not([hidden])) #nav{max-width:calc(100vw - 447px)}
+ .touching #hud:not(.in-dialogue) #quick:has(#cruise517:not([hidden])){display:grid;grid-template-columns:minmax(109px,1fr) 67px;column-gap:0;align-items:stretch;justify-items:end}
+ .touching #hud #quick #speed:has(+#cruise517:not([hidden])){display:block;width:100%;max-width:none;padding:5px 7px 4px;border-radius:10px 0 0 10px;border-bottom:1px solid #ffffff24;min-height:53px;line-height:1.1;white-space:nowrap}
+ .touching #hud #quick #speed strong{font-size:20px;vertical-align:middle}
+ .touching #hud #quick #speed small{font-size:9px}
+ .touching #hud #quick #speed .road-limit{border-width:2px;width:23px;height:23px;margin:0 3px 0 0;font-size:10px}
+ .touching #hud #quick #speed .limiter-row{font-size:9px;margin-top:4px;clear:both;gap:5px}
+ .touching #hud #quick #speed .limiter-row span{overflow:hidden;text-overflow:ellipsis}
+ .touching #hud #quick #speed .meter,.touching #hud #quick #speed .between.tiny{display:none}
+ .touching #hud #quick #cruise517:not([hidden]){width:100%;padding:4px;margin:0;white-space:normal;line-height:1.15;text-align:center;letter-spacing:0;gap:3px;flex-direction:column;justify-content:center;font-size:9px;border-radius:0 10px 10px 0;border-left:0}
+ .touching #hud #quick #shortcuts{grid-column:1/-1}
+}
+@media(max-width:710px) and (max-height:555px) and (orientation:landscape){
+ .touching #hud.has-dash:not(.linked389):has(#cruise517:not([hidden])) #nav{max-width:calc(100vw - 410px)}
+}
+@media(max-height:366px) and (orientation:landscape){
+ .touching #hud #quick #speed .dash77{display:none}
+ .touching #hud #quick #speed:has(.drive-dot){padding-block:2px}
+ .touching #hud #quick #speed .drive-dot{line-height:1}
+}

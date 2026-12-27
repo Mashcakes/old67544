@@ -10,6 +10,32 @@ Facts in that paragraph: the title and single-file form are **[VERIFIED 2026-12-
 
 ## The pillars
 
+**[RECORDED] Build 50 · city first.** “eventually it's going to represent a way bigger portion off the USA” and “for now keep working on the city till we have the city and like everything fleshed out correctly”. Keep the reminders in the plan without replacing the active work. A new district needs usable streets, consistent services and navigation, believable surroundings and saved positions. Crossing a threshold or landing should feel like continuing the same walk.
+
+**[RECORDED] Build 44.** “it needs to feel fun and engaging” and “the car sounds need to sound like like they're coming straight from the actual car”.
+
+**[INFERRED]** The driver should be able to initiate, balance and catch a slide. Speed, steering and sound should agree about what the tires and engine are doing. This is a reminder about driving feel, not a request for film content or a change of priorities.
+
+**[RECORDED] Build 43 · roles and road behavior.** “you didn't do anything wrong you defended yourself” and “why do you stop behind the park car and then switch lanes”.
+
+**[INFERRED]** A person breaking away from an attack should be treated as the victim, not as a suspect or a friend who betrayed someone. The same officer can ask for their account after custody. In traffic, look ahead, signal and use a safe gap rather than waiting for a stall. Distinguish a parked vehicle from a driver yielding. A hill should affect tire loading, not trigger a scripted stunt.
+
+**[RECORDED] Build 42 · lives already in progress.** “it should genuinely feel like you're jumping into a life” and “automatic cars even though you put them in drive technically they still have to switch gears internally”.
+
+**[INFERRED]** A past can mean relatives, old friends or living without family. A stair tread, crutch grip, working gearbox or hired service should be visible in what a person does and hears, not just in a label. Keep authored layouts separate from a designer's individual proposal for a real home. This is continuity, not a change of priorities. The bus reference is in `PROMPTS.md`.
+
+**[RECORDED] Build 41 · scale, handling and physical possessions.** The longer-term setting is “an island with cities, countryside and realistically sized forests.” The owner wants real differences in handbrakes, drifting and drivetrain response, overtaking and police behavior informed by applicable US law, and “bags worn by characters and items, weapons and storage objects accounted for.” Project Zomboid is an example of how interacting with physical storage can feel, not a request to copy it. No change of priority.
+
+**[INFERRED]** Distances should matter for the same reasons everywhere: travel time, terrain, sight lines, roads, service areas and response times. A forest label isn't a brake pedal. A person's load should have a real place, including the worn bag itself. An unseen report is not an announcement to the player. See the active pass and the attached follow-ups in `PLAN.md`.
+
+**[RECORDED] Build 40 · one believable world.**
+
+> I need to feel like I'm actually in a alternate universe of America
+
+> everything needs to be cohesion there needs to be cohesion in the whole system all of the things need to glue together in this game just like real life everything works together it's not one thing on top of another
+
+**[INFERRED]** Ask what the resident could see, hear, feel or learn, not what the simulation happens to know. A street, its water level and its driving surface must agree. Equipment belongs to the vehicle. A record is something the resident opens, not a switch on the dashboard. The game's own HUD should support that distinction without imposing its style on the fictional devices and apps. This is a continuing direction, not a restart of the pass.
+
 **[INFERRED] Build 21 · everyday awareness.** A player should notice thirst, fatigue or discomfort while doing something else. Keep comparable readings in familiar positions and let the same meal, rest or conversation change the HUD and My Life. Use the menu for deeper explanations and choices, not to discover whether a basic need is low. See the owner's wording in `PROMPTS.md`.
 
 ### 1. A believable American city

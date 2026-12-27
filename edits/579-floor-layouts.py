@@ -1,0 +1,32 @@
+# All occupied floors go through the same Build & Buy grid, layout cards,
+# purchasing and undo stack. The contractor app keeps its own drawings.
+edit(1975,' open262(id)\n}', ' openMap(homeId())\n}')
+section(1975,'function layouts528(){','// Tile coordinates, pocket doors',part('floors579.js')+'\n')
+edit(1975,'const plan=plans186[o.index],name=plan.name,price=quote.cost;', 'const plan=collection579(o)[o.index],name=plan.name,price=quote.cost,id=p.lot;')
+edit(1975,'const q=layout186(plan,o.flip,o.finish),check=pathProblems(q.fs);', '''if(id!==p.lot||id!==(build.upper528||homeId())||!residing246(id)||p.q.length)return back();
+  const q=preview579(plan,o),check=pathProblems(q.fs);''')
+edit(1975,'Object.assign(G.room,{fs:q.fs,stock:q.stock},q.surface);Object.assign(build,{k:\'\',sel:-1,stock:-1,rot:0,floor:G.room.floor,wall:G.room.wall});', '''const rm=room528();Object.assign(rm,{fs:q.fs,stock:q.stock},q.surface);
+  if(o.upper579)rm.layout391=o.index;
+  Object.assign(build,{k:'',sel:-1,stock:-1,rot:0,floor:rm.floor,wall:rm.wall});''')
+edit(1975,'const fs=q.fs,tiles=q.surface?.tiles||G.room.tiles;', 'const fs=q.fs,tiles=q.surface?.tiles||q.tiles579||G.room.tiles;')
+edit(1975,'q.surface?.floor??G.room.floor;', 'q.surface?.floor??q.base579??G.room.floor;')
+edit(1975,'o.index??=0;const plans=plans186.map(t=>layout186(t,o.flip,o.finish)),q=plans[o.index],plan=plans186[o.index];', '''o.index??=0;const rows=collection579(o),plans=rows.map(t=>preview579(t,o)),q=plans[o.index],plan=rows[o.index];''')
+edit(1975,"const group=i=>i>=14?'bath'", "const group=i=>o.upper579?(['sleep','sleep','leisure','study','leisure','study','study'][i]):i>=14?'bath'")
+edit(1975," let body=tabs({open:'Open layouts'", " let body=o.upper579?tabs({sleep:'Bedrooms',leisure:'Leisure',study:'Work & study'},category,v=>{o.index={sleep:0,leisure:2,study:5}[v];redraw(true)}):tabs({open:'Open layouts'")
+edit(1975,'const home=homeLot();if(home.match246!=null)body+=', 'const home=homeLot();if(!o.upper579&&home.match246!=null)body+=')
+edit(1975,"group(i)!==category?'':`<button", "group(i)!==category||x.hidden579?'':`<button")
+edit(1975,'${plans186[i].name}', '${rows[i].name}')
+edit(1975,"panel('Home layouts',homeLot().n+", "panel('Home layouts',floorLabel257(L[p.lot])+")
+edit(1975,'New finishes · tile in the bath and kitchen',"New finishes · ${o.upper579?'tile in wet rooms':'tile in the bath and kitchen'}")
+edit(1978,'[id]={fs,stock,layout391:int(v.layout391', '[id]={fs,stock,floor:int(v.floor,l.room199?.[1]??0,0,floors.length-1),layout391:int(v.layout391')
+edit(1978,'const floor=base?rm.floor:site.room199?.[1]??0','const floor=rm?.floor??site.room199?.[1]??0')
+edit(1978,'room={fs,stock,wall:plan.wall,tiles:plan.tiles}', 'room={fs,stock,floor:base.floor,wall:plan.wall,tiles:plan.tiles}')
+edit(1978,"panel(L[o.floor262]?.level246?'Build & Buy':'Plumbline'", "panel('Plumbline'")
+edit(1978,"tile('build','Renovate home',Object.keys(G.property.sheets262||{}).length?'Plumbline · Continue a drawing':'Floor plans, furnishings & contractor quotes',()=>open262())", "tile('build','Plumbline',!appOn('Plumbline')?'Get the home design app':Object.keys(G.property.sheets262||{}).length?'Continue a drawing':'Renovations & contractor quotes',()=>launchDownload('Plumbline'))")
+edit(2016,"${btn('Renovate',()=>open262(),'small',false,'build')}", "${b.upper528?`<small>${esc(name391(L[b.upper528]))}</small>`:''}")
+edit(1983,"build.sel=-1;build.k='';build.stock=-1;safeRoom()", "build.sel=-1;build.k='';build.stock=-1;build.floor=s.room.floor;build.wall=s.room.wall;safeRoom()")
+edit(1963,"const open=()=>show('plumb262',{floor262:id,tool:'shop',product:'@'+stock.indexOf(item)});", "const open=()=>focus579('',item);")
+edit(1963,'Stored upstairs · Select a tile in Plumbline','Stored upstairs · Place in Build & Buy')
+edit(1963,"btn('Place a divider',()=>open262(p.lot)","btn('Place a divider',()=>focus579('divider')")
+edit(1971,"const benchStock264=()=>G.property.fitted262?.[p.lot]?.stock||G.room.stock;", "const benchStock264=()=>L[p.lot]?.level246?(G.property.fitted262?.[p.lot]?.stock||[]):G.room.stock;")
+edit(1971,"if(L[p.lot]?.level246)return show('plumb262',{floor262:p.lot,tool:'shop',product:'@0'});openBuild();build.tab='stock';redraw()", "focus579()")

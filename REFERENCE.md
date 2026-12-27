@@ -8,6 +8,34 @@ The hosted version and `out-on-parole.html` use the same `palmera.html` simulati
 
 ## What is in this folder
 
+**[VERIFIED 2026-12-19] Version Beta AE 0.1A 51** · stages 578–587. City Hall's Juniper map, upper-floor layouts, audio ownership, fitting booths, personal supplies, clothing measurements and sports perspectives and motion. [Checks and limits](Memory/log/release-51.md) · [handoff](Memory/HANDOFF.md) · [next check](Memory/PLAN.md). Folder 51 preserves 50. **[INFERRED]** 77% of these ten areas. One basketball speed check still fails.
+
+**[VERIFIED 2026-12-19] Version Beta AE 0.1A 50** · stages 571–577, motel framing, baseball catches, loaded grades, stair entry and interiors, Juniper roads and Motor Court. [Checks and limits](Memory/log/release-50.md) · [handoff](Memory/HANDOFF.md) · [next check](Memory/PLAN.md). Folder 50 preserves build 49. **[INFERRED]** 77% of these seven areas only.
+
+**[VERIFIED 2026-12-19] Version Beta AE 0.1A 49** · stages 564–570, stable driving and stair cameras, sports motion, broadcast views and screen storytelling. [Checks and limits](Memory/log/release-49.md) · [handoff](Memory/HANDOFF.md) · [next check](Memory/PLAN.md). Folder 49 preserves build 48. **[INFERRED]** 78% of these seven areas only.
+
+**[VERIFIED 2026-12-19] Version Beta AE 0.1A 48** · stages 560–563, home access, stairs, gear changes, gearbox fitment and road load. [Checks and limits](Memory/log/release-48.md) · [handoff](Memory/HANDOFF.md) · [next check](Memory/PLAN.md). Folder 48 preserves build 47. **[INFERRED]** 76% of these four areas only.
+
+**[VERIFIED 2026-12-19] Version Beta AE 0.1A 47** · stages 554–559, Juniper saves, police transport, callers, Mercy fleet and warning controls. [Tests and limits](Memory/log/release-47.md) · [handoff](Memory/HANDOFF.md) · [next check](Memory/PLAN.md). Folder 47 preserves build 46. **[INFERRED]** 75% of these six areas only.
+
+**[VERIFIED 2026-12-19] Version Beta AE 0.1A 46** · stages 547–553, following 541–546 in 45. [Tests and limits](Memory/log/release-46.md) · [current handoff](Memory/HANDOFF.md) · [remaining work](Memory/PLAN.md). Folder 46 preserves build 45. **[INFERRED]** 64% of these seven areas only.
+
+**[VERIFIED 2026-12-19] Version Beta AE 0.1A 44** · stages 536–540. [Checks and limits](Memory/log/release-44.md) · [handoff](Memory/HANDOFF.md) · [next step 541](Memory/PLAN.md). Folder 44 preserves build 43. **[INFERRED]** 74% of these five areas only.
+
+**[VERIFIED 2026-12-19] Version Beta AE 0.1A 43** · stages 530–535. [Results](Memory/log/release-43.md) · [handoff](Memory/HANDOFF.md) · [reminders and next step 536](Memory/PLAN.md). Folder 43 preserves build 42. **[INFERRED]** 73% of these six areas only.
+
+**[VERIFIED 2026-12-19] Version Beta AE 0.1A 42** · stages 525–529. [Results](Memory/log/release-42.md) · [handoff](Memory/HANDOFF.md) · [reminders and next step 530](Memory/PLAN.md). Folder 42 preserves build 41. **[INFERRED]** 74% of this pass only.
+
+**[VERIFIED 2026-12-19] Version Beta AE 0.1A 41** · stages 520–524. [Checks and limits](Memory/log/release-41.md) · [handoff](Memory/HANDOFF.md) · [next step 525](Memory/PLAN.md). Build 40 is preserved in archive folder 41. **[INFERRED]** 73% of this pass only.
+
+**[VERIFIED 2026-12-19] Version Beta AE 0.1A 40** · stages 515–519. [Release checks](Memory/log/release-40.md) · [handoff](Memory/HANDOFF.md) · [next step 520](Memory/PLAN.md). Build 39 is preserved in archive folder 40. **[INFERRED]** 74% of this pass only.
+
+**[VERIFIED 2026-12-19] Version Beta AE 0.1A 39** · accelerator-only Easy drive, shared drivetrain, rider contacts, notices and meals. Build 38 is in folder 39. [Checks and limits](Memory/log/release-39.md) · [handoff](Memory/HANDOFF.md) · [next step 515](Memory/PLAN.md). **[INFERRED]** 76% of this pass only.
+
+**[VERIFIED 2026-12-19] Version Beta AE 0.1A 38** · review follow-ups and 510–512. One source and one offline game, preserved 37 in folder 38. See [checks and limits](Memory/log/release-38.md), [handoff](Memory/HANDOFF.md) and [next step 513](Memory/PLAN.md). **[INFERRED]** 69% of this pass only.
+
+**[VERIFIED 2026-12-19] Resync correction.** Read [the handoff](Memory/HANDOFF.md) for the live label and [the review](Memory/log/review-23-37.md) for the actual files and gaps. Paths, dates, counts and “next” entries in earlier records describe their original environments. Here the folder is `Latest Build (standalone)/`. Stages 462–509 are recovered together, not as the 46 original scripts.
+
 **[VERIFIED 2026-12-23] Version Beta FE 0.1A 37** · stages 508–509. Easy drive is the driver, not the car; hazards by hand. `palmera.html` 6,589,063 bytes, standalone 21,630,316 bytes in `Latest Build/`, 481 numbered scripts, 1,747 files in `edits/`. **[INFERRED]** 66% of this pass. Next: 510. See `Memory/HANDOFF.md` and `Memory/log/release-37.md`.
 
 **[VERIFIED 2026-12-23] Version Beta FE 0.1A 36** · stages 505–507. Easy drive in place of the mode, traffic mix, panel memory. `palmera.html` 6,589,164 bytes, standalone 21,630,417 bytes in `Latest Build/`, 479 numbered scripts, 1,744 files in `edits/`. **[INFERRED]** 62% of this pass. Next: 508. See `Memory/HANDOFF.md` and `Memory/log/release-36.md`.

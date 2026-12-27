@@ -1,0 +1,38 @@
+# The ambulance is a public service, not a newly owned vehicle. Rebuild its
+# navigation data from the two saved curb coordinates and distance traveled.
+before(2423,part('medic201.js')+'\n'+part('rescue201.js'))
+edit(2423,'  state.people[k]=a', '''  if(c.rescue201)a.rescue201=readCall201(c.rescue201);
+  state.people[k]=a''')
+edit(2423,'a.ward&&!r.care)beginCare','a.ward&&!r.care&&!r.rescue201)beginCare')
+edit(2423,'residentsByKey.clear();detainees.clear();','runs201.clear();residentsByKey.clear();detainees.clear();')
+edit(2423,"k[0]==='g'&&(r.care||detained(k)", "k[0]==='g'&&(r.care||r.rescue201||detained(k)")
+edit(2423,"k[0]==='g'&&!guests.includes(a)&&!r.care&&!detained(k)", "k[0]==='g'&&!guests.includes(a)&&!r.care&&!r.rescue201&&!detained(k)")
+edit(2423,'!r||r.care?.stay||detained(a))return false;markArrival(a);','!r||r.care?.stay||r.rescue201||detained(a))return false;markArrival(a);')
+edit(2423,"if(c.returnKey&&!detained(c.returnKey)&&!careOf(c.returnKey)?.stay)","if(c.returnKey&&!recordOf(c.returnKey)?.rescue201&&!detained(c.returnKey)&&!careOf(c.returnKey)?.stay)")
+edit(2423,'if(p.ward&&careOf(p)?.stay&&!detained(p))medicalRoom(p);', '''restoreCalls201();
+ if(p.ward&&careOf(p)?.stay&&!detained(p)&&!myCall201())medicalRoom(p);''')
+edit(2423,'const t=now();careClock(dt,sleep);justiceClock(skipped);','const t=now();careClock(dt,sleep);justiceClock(skipped);if(skipped&&runs201.size)rescueTick201(dt*120,true);')
+edit(2959,'moveTransports(dt);','moveTransports(dt);if(runs201.size)rescueTick201(dt,false);')
+edit(2423,'if(!a||a.dead||a.gone&&!a.down&&!a.inCustody&&!a.inCare)return;', 'if(!a||a.dead||a.gone&&!a.down&&!a.inCustody&&!a.inCare||recordOf(a)?.rescue201)return;')
+edit(2423,"function beginCare(a,emergency=false,reason='',legacy=false){", "function beginCare(a,emergency=false,reason='',legacy=false,transfer=null){")
+edit(2423,'if(was&&was.stay&&emergency)return;', '''if(was&&was.stay&&emergency)return;
+ if(!transfer&&!legacy&&!detained(k)&&!a.unit&&a.lot!=='clinic'&&reason!=='postpartum'&&(emergency||a.down||m.grade===3))return dispatch201(a,reason);
+ if(transfer){m.ambulance201=true;Object.assign(m,rate120(r.body120,planItems(m).reduce((sum,[,n,c])=>sum+n*c,0)))}''')
+edit(2423,'if(m.kind===\'checkup\')return list;', "if(m.ambulance201)list.push(['Ambulance · Mercy EMS',1,72]);\n if(m.kind==='checkup')return list;")
+edit(2423,'m.total=cl(m.total,1,168);','if(v.ambulance201)m.ambulance201=true;m.total=cl(m.total,1,168);')
+edit(2423,"r.careDue=now()+(serious?.095:.22)","r.careDue=now()+(serious?.015:.22)")
+edit(2423,'  if(isSceneActor(a)&&!a.down||a.ride&&!a.down||callerBusy(a)&&!a.down)continue;', '  if(r.rescue201||isSceneActor(a)&&!a.down||a.ride&&!a.down||callerBusy(a)&&!a.down)continue;')
+edit(2423,'if(a?.down||me&&a.hp<=0)continue;','if(r.rescue201||a?.down||me&&a.hp<=0)continue;')
+edit(2423,"function facilityGoal(){const d=courtFor(p);", "function facilityGoal(){const em=myCall201();if(em)return goal201(em);const d=courtFor(p);")
+edit(2423,"function facilityHint(){let d=courtFor(p);", "function facilityHint(){const em=myCall201();if(em)return status201(em);let d=courtFor(p);")
+edit(2423,"function institutionPrompts(){let d=courtFor(p);", "function institutionPrompts(){const em=myCall201();if(em)return prompt201(em);let d=courtFor(p);")
+edit(2423,'V.facility=()=>{', 'V.facility=()=>{\n if(myCall201())return dispatchView201(myCall201());')
+edit(2423,"  if(m)b+=`<div class=\"actions\">${btn('Rest · 2h'", "  if(!blocked)b+=assist201();\n  if(m)b+=`<div class=\"actions\">${btn('Rest · 2h'")
+edit(2423,'Health shows your treatment plan, pharmacy and medical bills.', 'Serious injuries dispatch an ambulance for you or a neighbor. You can also call from Health for an eligible injury. Follow the crew from curbside to Mercy General. Your bill is posted at handoff, including $72 for transport before coverage. Health shows your treatment plan, pharmacy and medical bills.')
+edit(2744,'function chooseCamera(){\nsyncPerspective();', 'function chooseCamera(){\nsyncPerspective();if(!watching&&myCall201())return rescueCamera201(myCall201());')
+edit(2776,'drawCommunityOfficer();','drawCommunityOfficer();if(!watching&&runs201.size)rescueMesh201();')
+edit(2779,'if(dist(p,target)<95&&visible(target,4)){','if(!myCall201()&&dist(p,target)<95&&visible(target,4)){')
+edit(2642,'c.pursuit&&sin(realTime*15)*s>0', '(c.pursuit||c.ems201&&!calm95.matches)&&sin(realTime*10)*s>0')
+edit(3033,"inFacility()?[['e','Menu'],['r','Time']", "inFacility()?[['e',myCall201()?'EMS':'Menu'],['r',myCall201()?'View':'Time']")
+edit(3031,'if(freeLook&&!p.armed&&lookOn()', 'if(!inFacility()&&freeLook&&!p.armed&&lookOn()')
+edit(3031,'if(!G.accident&&!G.heat&&!deciding()&&!p.q.length)help=quietHelp52()', 'if(!inFacility()&&!G.accident&&!G.heat&&!deciding()&&!p.q.length)help=quietHelp52()')

@@ -1,0 +1,48 @@
+/* Keep the street in the centre. Cash and the bag are one wallet;
+   the small light bar only appears during a perceptible encounter. */
+#hud #tr{gap:0;align-items:flex-end}
+#tr .cash518{display:flex;align-items:center;justify-content:space-between;gap:15px;background:linear-gradient(108deg,#131726ed,#171a29ec);border:1px solid #fff2;border-bottom:0;border-radius:13px 13px 0 0;min-width:141px;padding:8px 12px;color:#95e2c4;box-shadow:0 4px 18px #080c1828}
+#tr #money{color:#fff6e5;font-variant-numeric:tabular-nums;font-size:clamp(26px,2.1vw,34px);line-height:1;letter-spacing:.016em;text-shadow:none}
+#tr #wanted:not(:empty){display:flex;gap:6px;align-items:center;justify-content:flex-end;border-radius:8px;margin-bottom:5px;padding:5px 8px;color:#eef4ff;text-shadow:none;background:#131727ed;box-shadow:0 2px 8px #0b0f242f;font:750 10px/1.2 var(--mono);letter-spacing:.015em;text-transform:uppercase}
+#tr #wanted:not(:empty):before{content:"";width:16px;height:5px;border-radius:2px;background:linear-gradient(to right,#78b9ff 45%,transparent 45% 55%,#ff8878 55%)}
+#tr .loadout52,#tr .loadout52 #equip{min-width:141px}
+#tr .loadout52 #equip{border-radius:0 0 12px 12px;border-color:#ffffff22;justify-content:center;line-height:1.32;min-height:35px;font-size:11px;letter-spacing:.025em;background:#151829ef}
+#tr .loadout52 #equip:hover{background:#252c3b}
+#tr .loadout52:has(#sneak52:not([hidden])) #equip{border-radius:0 0 11px 11px}
+#tr #delta:not(:empty){margin-top:5px;line-height:1.2}
+@media(max-width:710px),(max-height:555px){
+ #tr .cash518,#tr .loadout52,#tr .loadout52 #equip{min-width:110px}
+ #tr .cash518{border-radius:10px 10px 0 0;padding:6px 8px;gap:5px}
+ #tr #money{font-size:23px}#tr .cash518 svg{width:17px}
+ #tr .loadout52 #equip{font-size:9.5px;gap:5px;padding:4px 7px;min-height:30px}
+ #tr #wanted:not(:empty){font-size:9px;line-height:1.1;padding:4px 6px}
+}
+@media(max-width:445px){
+ #tr .loadout52{align-items:center}
+ #tr #sneak52{width:30px;min-width:0;height:30px;padding:0}
+ #tr #sneak52 b{display:none}
+ #tr .loadout52 #equip{max-width:114px;white-space:normal;font-size:9px}
+ #tr .cash518{max-width:120px}#tr .cash518 #money{font-size:21px;overflow-wrap:anywhere}
+}
+@media(max-width:375px){
+ #tr .cash518,#tr .loadout52,#tr .loadout52 #equip{min-width:101px}#tr .loadout52 #equip{max-width:103px;font-size:9px;padding-inline:4px;gap:3px}
+ #tr #sneak52{width:27px}#tr #wanted:not(:empty){font-size:8.5px}
+}
+@media(max-width:341px){
+ #tr .loadout52:has(#sneak52:not([hidden])) #equip{min-width:95px;max-width:95px;letter-spacing:0}
+}
+/* Edge notices change only in the game window, not in a simulated app. */
+#hud:not([hidden],[inert],.match-active)~#toast .toast{border-radius:10px;border:1px solid #ffffff24;border-left:3px solid var(--tone513);background:linear-gradient(110deg,#151927ed,#111523ee);box-shadow:0 4px 14px #0a0c192d;font-weight:530;letter-spacing:.006em}
+#hud:not([hidden],[inert],.match-active)~#toast .urgent513{border-color:color-mix(in srgb,var(--tone513) 63%,#ffffff20);background:#171b2afb}
+@media(min-width:711px) and (min-height:556px){
+ #hud:not([hidden],[inert],.match-active)~#toast{top:calc(var(--gap) + 155px);left:var(--gap);transform:none;bottom:auto;width:clamp(198px,23vw,288px);justify-items:start;max-height:none;overflow:visible}
+ #hud:not([hidden],[inert],.match-active)~#toast .toast{font-size:12px;line-height:1.35;padding:8px 11px 8px 8px;gap:8px}
+}
+@media(max-width:710px) and (orientation:portrait){
+ .touching #hud:not([hidden],[inert],.match-active)~#toast{top:auto;bottom:calc(4px + env(safe-area-inset-bottom));width:calc(100vw - 18px);max-height:none;gap:0}
+}
+@media(max-height:555px) and (orientation:landscape){
+ #hud:not([hidden],[inert],.match-active)~#toast{bottom:auto;top:var(--gap);left:50%;transform:translateX(-50%);width:min(calc(100vw - 395px),397px);max-height:none}
+ #hud:has(~#toast:not(:empty)) #helpbar{visibility:hidden}
+ #hud:not([hidden],[inert],.match-active)~#toast .toast{font-size:10.5px;line-height:1.22;padding:5px 7px;gap:5px}
+}

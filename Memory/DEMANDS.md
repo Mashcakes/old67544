@@ -27,6 +27,13 @@ What the owner has asked for that applies to every session, not just one task. E
 7. **Keep the title as "Palmera City"**, without a USA suffix. The US setting shows in the city, culture and map.
 8. **Do not change existing controls.** Add optional bindings in settings instead. **[RECORDED]** One exception, asked for in build 26: at the wheel, right Shift is Sport and left Shift is Easy drive ("controlled with right Shift rather than the limiter's left Shift").
 9. **Real brands appear only as fictional clone names.**
+10. **Easy drive is accelerator assistance, not a vehicle mode.** Build 39 supersedes the braking instruction in 38: “it's not supposed to make you stop at every red light at every stop” and “if it's an automatic the gears are supposed to stay automatic”. Keep the driving-mode UI. The player brakes and steers; only the character riding or driving a manual operates its clutch and selects its gears. Compare identical pedal traces with assistance off before shipping a change.
+11. **[RECORDED] Build 40 · one world, separate actions.** “cruise controls button should have its own button can keep it K” and “cruise control is supposed to only be available with certain cars”. City records never operate the car. For the game HUD ask “what would you notice if it wasn't real life” in the context of the owner's explicit objection to disclosing witness knowledge. Preserve the underlying simulation and detail. See `VISION.md` and `PROMPTS.md`.
+12. **[RECORDED] Build 41 · consequences without a score display.** “keep being wanted and police responses working while making the HUD and UI more immersive without stars.” Do not expose unseen events via notices, heat numbers or timers. Keep the reports, actual patrols, identification checks and court outcomes. “Work on them now only if they go hand in hand with the current stage” applies to the reminders; retain the existing order. Use applicable US references for the police and road passes, distinguishing federal constraints, state rules and fictional gameplay choices.
+
+13. **[RECORDED] Build 42.** Keep the selected drive range separate from the actual gear, with engine sound appropriate to stock equipment and shift load. Keep the previous Easy drive and mode controls. Note the supplied Salt Creek queue, stair entry and exit, grip and weight on crutches, upper-floor Build/Buy, a lived-in backstory and hired household services including an interior designer. Continue the current pass. See `PROMPTS.md`, `VISION.md`, `PLAN.md`.
+
+14. **[RECORDED] Build 43.** “you were the victim” and “when they come and arrest the person then they can get your statement”. Keep self-defense distinct from retaliation, other reports and police suspicion. Preserve the current priorities. Keep the reminders on vehicle behavior, automatic indicators, the County Line approaches, parked cars and backyards in `PLAN.md`. Full text and reference image description in `PROMPTS.md`.
 
 Feature-by-feature "preserve and check" lists (stages 22–53) are long; they live in `log/stages-001-053-and-early-requests.md` under "What to preserve and check". Read the bullet for any system you are about to touch.
 
@@ -66,6 +73,7 @@ Feature-by-feature "preserve and check" lists (stages 22–53) are long; they li
 4. The build number goes up with every shipped build: `npm run bump`.
 5. **[RECORDED]** Build 32: “advance the beta letter after an entire pass or scope is complete, not after every build or only when the whole game is complete. Advance A through F; after F, increment the decimal number. The decimal runs through 42, then the primary number increments and the decimal resets to 0 (for example, 0.1–0.42, then 1.0–1.42). Reset the build number only when the primary number changes, such as 0.0 to 1.0. Do not change the fixed value.” `npm run pass:close` applies it; the scope ledger in `PLAN.md` says when.
 6. **[RECORDED]** Build 32: “Provide a very short summary when the task is done, in chat rather than in the game or codebase.”
+7. **[RECORDED]** Build 38 supersedes only the fixed value: “change the fixed version value from Fe to AE”. Use `Beta AE`, with the space. This does not advance the letter, reset the build counter or rename a historical release.
 
 ## G. Standing decisions from the older prompt history
 

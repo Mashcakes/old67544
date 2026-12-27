@@ -2,7 +2,7 @@
 
 # Numbered edit scripts · in assembly order
 
-481 scripts. `edits/assemble.py` runs them in this order. “Slots” is how many different original-HTML line numbers the script addresses; “parts” is how many other files in `edits/` it pulls in with `part()`. The note is the script’s own first comment, if it has one.
+522 scripts. `edits/assemble.py` runs them in this order. “Slots” is how many different original-HTML line numbers the script addresses; “parts” is how many other files in `edits/` it pulls in with `part()`. The note is the script’s own first comment, if it has one.
 
 | # | Script | Bytes | Slots | Parts | First comment in the script |
 | ---: | --- | ---: | ---: | ---: | --- |
@@ -441,51 +441,92 @@
 | 459 | `459-local-water.py` | 2,511 | 3 | 1 | Give water a location. The old listener used the same mono generator for every room, rain, rail and surf. Its address check started a block inland. K… |
 | 460 | `460-tire-mix.py` | 3,209 | 6 | 0 | The brake light was acting like a skid detector. Use slip and measured deceleration; a steady approach to a light is not a locked wheel. |
 | 461 | `461-cabin-sources.py` | 3,628 | 2 | 1 | A seat is a listener, not an emitter. Keep the exhaust behind the rear axle and the engine ahead of the dash as the listener looks around. |
-| 463 | `463-needs-fold.py` | 2,234 | 7 | 1 | One instrument, three views of the same mounted meters: a status line with a ten-segment strip (the default), labels, icons. No timer, drain or new n… |
-| 464 | `464-current-car.py` | 578 | 1 | 1 | Debug → Current car. The vehicle the player is in, or the nearest one outdoors. Uses the tire, body and garage records as they are; no new save field… |
-| 465 | `465-spawners.py` | 557 | 1 | 1 | Debug → Spawners. Vehicles through makeCar and the fleet register, known residents through their own records, scenes through the street-life owner. T… |
-| 466 | `466-social-console.py` | 512 | 1 | 1 | Debug → Social media. One page for Loop and Blockline, built on the feed's own audience, reaction and notice functions. No new save fields. |
-| 467 | `467-road-feel.py` | 481 | 1 | 1 | Vehicle condition → driver. energyTick already runs once per driven step of the player's own car (ordinary driving, pulling over and park assist), af… |
-| 468 | `468-limiter-governor.py` | 303 | 1 | 1 | The limiter governs the throttle. Lamps, pose, fuel and sound all read c.braking and the pedal record, so correcting those two inputs corrects what t… |
-| 469 | `469-shift-schedule.py` | 645 | 4 | 1 | Gears follow the pedal and the engine's own rev range instead of a fixed 23.6 km/h step for every vehicle. The dial reads the same crank speed the so… |
-| 470 | `470-engine-voices.py` | 2,115 | 3 | 1 | Engine sound by counterpart. The voice is rebuilt on the firing order of each layout and on crank speed from the shared drivetrain (469). Electric an… |
-| 471 | `471-road-noise.py` | 1,968 | 2 | 0 | Tire and wind noise follow speed the way they do on a road: about 9 dB for each doubling, close to nothing at walking pace, and a low rumble through… |
-| 472 | `472-steady-work.py` | 1,352 | 2 | 0 | Less repeated work when nothing is changing. 1. The vehicle voices were re-scheduled about 1,300 times a second even at a standstill. A parameter tha… |
-| 473 | `473-response-origin.py` | 3,025 | 1 | 0 | Emergency vehicles drive from where they are kept. An ambulance used to be created 58 m short of the patient and an engine 58 m short of the fire; th… |
-| 474 | `474-fold-memo.py` | 976 | 3 | 0 | Deformed bodies: reuse the folded points while the dent has not changed, and spread the one-time panel cutting over a few frames. |
-| 475 | `475-indoor-rain.py` | 690 | 1 | 1 | Rain indoors by building and by where the player stands. One voice and the existing drops; no new layers or settings. Cars and the open air are as th… |
-| 476 | `476-first-move.py` | 547 | 1 | 0 | Requested gender roles in dating: the man usually initiates. A frequency rule inside the existing in-conversation initiative; nothing is forced. |
-| 477 | `477-easy-drive.py` | 784 | 2 | 1 | The limiter becomes Easy drive: a relaxed, lawful pace with the driver's own foot, the road ahead and early gears. The hard cap from 468 stays undern… |
-| 478 | `478-drive-modes.py` | 4,616 | 11 | 1 | Right Shift: sport setting by model or by modification. Left Shift keeps the assist. Both are also in Drive controls, and Sport has an optional bindi… |
-| 479 | `479-service-desk.py` | 2,896 | 5 | 2 | Tessa Respray becomes a service desk: repair order, multi-point inspection from the car's own state, priced lines with labour and parts, bay time, an… |
-| 480 | `480-cloud-ladder.py` | 1,698 | 2 | 0 | Cloud storage plans follow the shape of the two real services they parody: a small free tier, then roughly ten, forty and four hundred times as much… |
-| 481 | `481-surf-carry.py` | 913 | 1 | 1 | The sea is heard where it would be: carried inland and thinned by distance, blocked by buildings, placed by direction, and faint through the door of… |
-| 482 | `482-power-state.py` | 2,221 | 5 | 2 | Television power is a saved state with an off screen and a standby timer; a computer's display sleeps when idle. State lives in the saved G.cool bag… |
-| 483 | `483-kerbside-valet.py` | 1,024 | 7 | 1 | Vehicle delivery is a person driving the car to you, not the car appearing. |
-| 484 | `484-walked-stairs.py` | 1,864 | 4 | 1 | Stairs under the player's own control. The 1.6 second climbing cutscene is gone; climb246 keeps its name, arguments and arrival callback but now walk… |
-| 485 | `485-clear-air.py` | 1,171 | 3 | 0 | On a clear day the world was drawn to 355 m and began to fade into the sky colour at 99 m, under one block away. Clear air now reaches about 520 m an… |
-| 486 | `486-divisions.py` | 2,964 | 2 | 1 | Tackle football by gender only; cheer squads in All-Girl and Co-ed divisions. |
-| 487 | `487-street-door.py` | 630 | 1 | 0 | Found by the interior audit: stages 475 and 481 placed indoor rain and surf by the first object of kind "door" in the room. That object is an interio… |
-| 488 | `488-no-divert-jump.py` | 1,160 | 1 | 0 | Found by originChecks473 failing about one run in four: an ambulance held up for 14 seconds was "diverted" by moving it straight to the scene. That r… |
-| 489 | `489-housemates-stairs.py` | 580 | 4 | 1 | Household members choose a floor for a reason and walk the stairs to it. |
-| 490 | `490-kerbside-cancel.py` | 1,229 | 1 | 1 | Kerbside valet: status sheet and cancellation with a refund that depends on how far the job has got. Carried from the build 27 list. |
-| 491 | `491-seat-by-door.py` | 2,384 | 4 | 1 | Rideshare and lifts: the seat is chosen by the door the player walks to. |
-| 492 | `492-vylo-pickup.py` | 1,651 | 4 | 1 | Vylo: ride PIN at the door, cancellation fees by how far the driver has come, and a no-show rule. |
-| 493 | `493-stair-feel.py` | 3,989 | 1 | 1 | Stair traversal: treads, momentum, turning, lean and footfalls, for the player (484) and household members (489). Same route and same controls. |
-| 495 | `495-door-mat.py` | 486 | 1 | 0 | The door mat was 1.5 m by 0.85 m: it ran under the door frame at the back and to the lip of the porch slab at the front. A real one is about 0.9 m by… |
-| 496 | `496-screens-playing.py` | 767 | 3 | 1 | A television left on shows a coarse, low-frame-rate picture of its channel. |
-| 497 | `497-washer-cycle.py` | 468 | 1 | 1 | The washer's porthole follows the cycle instead of a row of floating dots. |
-| 498 | `498-carry-trash.py` | 1,440 | 5 | 1 | Taking out the rubbish: pick up, carry, drop in the right cart. |
-| 499 | `499-f-follows-through.py` | 1,427 | 4 | 1 | One press of F is enough: walk round the car, brake to get out, walk the last steps to get in. |
-| 500 | `500-sport-feel.py` | 1,481 | 2 | 1 | Drive modes change how the car responds, not how much power it has. |
-| 501 | `501-named-parts.py` | 1,336 | 4 | 1 | Modifications are named parts from named makers, and the car carries a build sheet. |
-| 502 | `502-modes-by-vehicle.py` | 4,239 | 6 | 1 | Drive modes by model and fitted equipment: sixteen kinds of mode, each vehicle with its counterpart's list and names, each mode moving only the syste… |
-| 503 | `503-kerbside-live.py` | 2,200 | 3 | 2 | Kerbside: live map of the valet and the vehicle, and a valet who walks all the way back to the desk. |
-| 504 | `504-modes-corrected.py` | 3,722 | 4 | 1 | Corrections to build 34. Mode lists redone against each counterpart's real selector; the default is always "Normal"; a personal setup overrides Norma… |
-| 505 | `505-easy-drive-as-a-mode.py` | 4,126 | 4 | 0 | Easy drive and the car's own drive mode. With Easy drive on, the car's mode is set aside and the car is in its standard calibration; the instrument s… |
-| 506 | `506-us-traffic-mix.py` | 1,728 | 5 | 0 | The cars a new city is seeded with. Random civilian picks were uniform over the first eight models, or over short lists, so a full-size SUV, a wagon… |
-| 507 | `507-body-panel-scratch.py` | 2,792 | 2 | 0 | Drawing vehicles allocates memory on every frame for every body panel: a text label built from ten numbers to look the panel's shape up, a new list f… |
-| 508 | `508-easy-drive-own-foot.py` | 2,848 | 5 | 0 | Easy drive is the driver, not the car. Three corrections. 1. Gearing. The six overall ratios ran 13.68 to 3.21, so top gear was as short as a real fo… |
-| 509 | `509-hazards-by-hand.py` | 319 | 1 | 0 | After a collision that injures someone, the player's hazard lights were switched on for them. They are the driver's to switch on (the Hazards button… |
+| 509 | `509-recovered.py` | 50,704 | 63 | 36 | Net assembly recovery: stages 462–509, Beta FE 0.1A 37. No gameplay changes. Mashcakes/old67544 main at 5d1198b3b346906a4ded2f992e0a72e2b1a6791d incl… |
+| 509 | `509-service-continuity.py` | 4,922 | 7 | 1 | Build 38, review follow-up to 483/490/492/503. Run after the combined recovery. The saved order contains scalars, never a live car, actor, city or ro… |
+| 509 | `509-session-repairs.py` | 2,422 | 8 | 0 | Build 38 review follow-up: wake the actual desktop, honest estimates, brake lamps and drive labels. |
+| 509 | `509-small-displays.py` | 475 | 2 | 1 | Build 38: the 463 review exposed map directions hidden by phone notifications. |
+| 509 | `509-throttle-and-transmissions.py` | 4,400 | 8 | 2 | Follow up 468/469/477/500/504/508. Ratios, shifting, sound and drag are common to all drivers. The help key is allowed to change ONLY the driver's in… |
+| 510 | `510-evidence-before-charge.py` | 6,268 | 6 | 1 | A call, a lead, identification and a payable decision are separate facts. |
+| 511 | `511-yield-or-pursue.py` | 1,808 | 3 | 1 | Preserve the approach and the assigned officer when the city is reloaded. |
+| 512 | `512-custody-rounds.py` | 747 | 3 | 1 | An officer has access to the public side of the holding bars. A prisoner cannot walk there. Keep the same collision geometry and room fixtures. |
+| 512 | `512-scene-choices.py` | 3,179 | 4 | 1 | A collision record is not a charge. Witnesses need to see the departure and have a person or plate to link it to. The driver controls the hazards. |
+| 512 | `512-z-driver-input.py` | 4,972 | 10 | 2 | 39 · the driver's request is upstream of every vehicle response. It reads speed, never writes it, and cannot command brakes, steering or an auto shif… |
+| 512 | `512-zy-courier-retries.py` | 1,027 | 1 | 0 | 23–37 review: a nine-second queue made one failed reroute consume all three remaining attempts in three ticks. Give the curb time to clear. |
+| 512 | `512-zz-rider-contact.py` | 3,845 | 15 | 1 | 512 continued · a rider and frame can come apart. They do not pin the other vehicle to the same swept contact until both stop moving. |
+| 513 | `513-notice-priority.py` | 363 | 2 | 2 | 513 · One readable notification instead of stacking a burst over the road. Keep the existing toast API, button positions and all modal suppressions. |
+| 514 | `514-portions.py` | 2,723 | 11 | 1 | An open serving belongs to the person, not the world clock or the queue. Keep the original drink and nutrition paths. Scripted meals already have a d… |
+| 515 | `515-contact.py` | 3,360 | 9 | 1 | 515 · Short contact on foot. Ranged equipment, gestures in a vehicle and the sparring club keep their own input, distance and scoring rules. |
+| 516 | `516-motor-avenue.py` | 1,410 | 2 | 1 | 516 · Motor Ave is not a missing bridge. The channel opens EAST of the sidewalk; the old 6.4 m spring cap started 4.43 m from the street centre. Tran… |
+| 517 | `517-cruise-switch.py` | 3,002 | 10 | 2 | 517 · The city card and a switch on the steering wheel must not dispatch the same action. Preserve the contextual K shortcut, including on foot. |
+| 518 | `518-street-awareness.py` | 5,774 | 15 | 2 | 518 · The local record is not a radio wired to the resident's head. Keep the original witnesses, calls, identifications, case log and timers. Present… |
+| 519 | `519-street-frames.py` | 3,082 | 9 | 1 | 519 · Stabilise the clear-weather horizon. Keep the live renderer and all the city's geometry. Only immediate, non-reflected triangles consume a scra… |
+| 520 | `520-occupied-aisles.py` | 733 | 2 | 1 | Keep the existing room grid, static repairs and personal step budgets. Only search around people when the next step would actually enter their space. |
+| 521 | `521-statements-and-sight.py` | 4,849 | 3 | 2 | A radio report and an independent call can belong to the same incident. Neither the simulation's actor key nor a weak first description identifies an… |
+| 522 | `522-respond-at-address.py` | 3,116 | 4 | 2 | Use the address the dispatcher was given. Neither the patrol nor the officer gets a location update from entering an old report's room. |
+| 523 | `523-street-contact.py` | 6,231 | 21 | 2 | An audible instruction is a scene, not a stack of notifications or a progress meter. Keep dispatch, sightings, citations and hearings independent. |
+| 524 | `524-case-record.py` | 4,118 | 9 | 2 | A street encounter, a published description and a court order are different things. No internal priority, pursuit timer or unfiled call. |
+| 525 | `525-walk-to-car.py` | 3,508 | 2 | 1 | Retain the room, officer, assignment and walks through the handoff. No separate custody cutscene and no second instance of the patrol driver. |
+| 526 | `526-automatic.py` | 3,607 | 4 | 0 | Both forward selector ranges drive the same transmission. A released accelerator is not a manual gear hold. Keep brake/turn engine braking. |
+| 527 | `527-stair-movement.py` | 7,975 | 12 | 2 | Render the same flight either side of the room boundary. Walking, not the fallback object interaction, drives the arms. Keep camera settings. |
+| 528 | `528-build-floor.py` | 3,604 | 16 | 0 | Bind the existing Build & Buy catalog to the actual occupied home floor. An upstairs room stays in fitted262. Don't swap the household's G.room, crea… |
+| 529 | `529-coach-gaps.py` | 2,605 | 2 | 0 | A same-line pair that has bunched up can recover part of its interval at a dedicated stop. Stretch only the doors-open part of the dwell (at most 20… |
+| 530 | `530-self-defense.py` | 5,179 | 9 | 1 | Keep the attack and the immediate breakaway on the same local incident. This is not a personal immunity timer or a change to the wanted system. |
+| 531 | `531-victim-statement.py` | 3,059 | 8 | 1 | The responder is still at the scene, not a second officer or a stop of the reporting party. A short optional interview never changes the charge. |
+| 532 | `532-drive-response.py` | 2,090 | 3 | 1 | Use the actual foot, not the chosen UI mode, to distinguish a short accelerator correction from a request for a lower gear. Keep downshifts for launc… |
+| 533 | `533-route-signals.py` | 612 | 5 | 1 | Reuse the exact turn and progress chosen for the minimap. This never engages Focus, writes a route, sets a speed or touches the wheel. |
+| 534 | `534-county-and-clearance.py` | 3,250 | 7 | 1 | The two western SR 18 mouths were outside streetBlocks89's loop. The original lane guide sent cars beside a concrete abutment, on bare curb. Widen th… |
+| 535 | `535-wheel-load.py` | 2,069 | 7 | 1 | Feed the same crest, bridge or raised pavement to the tires and body. No velocity boost or separate jump command. Collisions stay on their deck. |
+| 536 | `536-accounts.py` | 10,149 | 9 | 1 | A call for help after the breakaway is not testimony about who started it. Keep the one event. Only an independent completed account can add to it. |
+| 537 | `537-return-to-case.py` | 3,734 | 3 | 0 | A treatment interruption leaves the same incident open. No clinic alert, automatic booking on discharge, teleported unit or tracking the patient. |
+| 538 | `538-axle-balance.py` | 1,970 | 3 | 1 | Keep the existing selector, pedal, speed limits and slow-speed/reverse steering. At road speed the body angle and the tire path are integrated. |
+| 539 | `539-quay-traction.py` | 2,541 | 12 | 1 | The regular park beds were solid objects across *both* bends. Keep the flowers and their collision bounds on the infield beside the scoreboard. |
+| 540 | `540-engine-voices.py` | 3,011 | 2 | 3 | The motor, instruments and sound must agree on displacement pattern, wheel radius, driven wheel speed, shifts and whether anything is firing. |
+| 541 | `541-rider-traffic.py` | 4,085 | 6 | 1 | Traffic only. The player's handlebar, hired vehicles, motorcycles and emergency services keep their existing controls. No new save fields. |
+| 542 | `542-session-cheats.py` | 3,363 | 5 | 2 | One list defines each temporary switch, both bulk operations and search. Affordability, reservations and incoming transfers still use actual cash. |
+| 543 | `543-life-tools.py` | 1,166 | 2 | 2 | Same live objects as the creator, body simulation, speech and traffic. No gender-dependent reset of a resident's existing choices. |
+| 544 | `544-live-turns.py` | 3,914 | 8 | 1 | Never silently choose the legacy pause menu because the speaker is busy, seated or out of reach. The explicit Live conversations preference remains. |
+| 545 | `545-facing-and-access.py` | 3,036 | 6 | 2 | Corrections after the mirrored plan and restroom are known. Do not reinterpret a furnished property, rebuild a player's room or reorder IDs. |
+| 546 | `546-desktop-layout.py` | 1,126 | 4 | 2 | Keep the current computer, app stack, hardware limits, tray, Fernix spaces and sticky notes. Geometry belongs to this desk, never to the phone. |
+| 547 | `547-patrol-contact.py` | 4,033 | 8 | 1 | Use the live road stop, not a second police AI or a civilian phone call. |
+| 548 | `548-personal-kit.py` | 5,377 | 10 | 3 | Keep legacy locker keys. Existing purchases, crew stock, license terms and attempts still pass through the same gear and dispatch checks. |
+| 549 | `549-proportions.py` | 3,460 | 7 | 1 | Keep every existing garment and silhouette number. The two new shape axes are neutral on a saved profile with no value. No gender lock. |
+| 550 | `550-nearby-storage.py` | 2,696 | 15 | 3 | Transfer the actual item counts. Do not make a second personal bag or a second version of a vehicle's trunk. Contents travel with a moved piece. |
+| 551 | `551-life-in-the-same-city.py` | 3,002 | 13 | 2 | A life can end without deleting the city. Saves without mortality keep the existing EMS rules. The creator and slot writer are still the originals. |
+| 552 | `552-sidewalks.py` | 3,479 | 14 | 1 | Spatial slots come from the very same transformed bench geometry as the collision mesh. Only the walkable point, never an in-seat pose, is saved. |
+| 553 | `553-juniper-cut.py` | 4,279 | 16 | 1 | Juniper follows its own survey west of the two open county intersections. Leave block enumeration and old address/road identities completely alone. |
+| 554 | `554-juniper-restore.py` | 595 | 1 | 0 | restoreRoads94 is an old coastline migration. Its half-plane is now inhabited. Only exempt the surveyed valley and the two open approaches. |
+| 555 | `555-rear-escort.py` | 4,181 | 10 | 1 | A booking car has two occupants. t.driver is the historical name of the arrested motorist (also used by 427); driverOf(c) is the actual officer. |
+| 556 | `556-mobile-callers.py` | 3,740 | 7 | 1 | An ambulance request reserves the caller for treatment, not the floor. Keep the actual lot, chair, stance and health until clinical handoff. |
+| 557 | `557-mercy-roster.py` | 9,551 | 13 | 1 | Three marked stalls at Mercy. Only a new town / pre-roster save gets the missing two trucks. A dispatch, a shift or a reload can't replace one. |
+| 558 | `558-ambulance-cabin.py` | 6,119 | 5 | 1 | Same body, measured wheel centres, door travel and cabin in all assignments. A vacant unit does not need a fake dispatch or a make-believe patient. |
+| 559 | `559-warning-panel.py` | 3,330 | 8 | 2 | One device, on the current driver only. A light or sound never confers a dispatch assignment, immunity, or the AI's right to drive the car. |
+| 560 | `560-residential-threshold.py` | 3,447 | 12 | 1 | The front door, address sheet and HUD share enterLot. Keep the safety, invitation and distance gates there. A private upper floor is not a street lot. |
+| 561 | `561-shift-schedule.py` | 1,782 | 3 | 1 | Keep one calibration for Auto, D, assisted driving and the road-trip wheel. The same resolved load feeds the converter, belt, tachometer and engine. |
+| 562 | `562-transmission-fit.py` | 4,517 | 10 | 3 | The conversion is physical equipment on a particular car, not a mode or a control preference. Keep both gearsets' installed parts across refits. |
+| 563 | `563-road-load.py` | 2,628 | 5 | 1 | Stock top speed belongs to the trim, not to a low-speed acceleration constant. The same fitted limit feeds the workshop, cruise and road. |
+| 564 | `564-constant-lenses.py` | 2,910 | 10 | 0 | No automatic dolly or focal change in the player's chase view. If a lamppost or a wall crosses the ray, cut the foreground, not the shot. |
+| 565 | `565-planted-cleats.py` | 3,075 | 4 | 2 | Sport rigs used to rotate the shoes around the waist, while the helmet stood still. Feet, the torso, the head gear and the ball need different constr… |
+| 566 | `566-diamond-possession.py` | 2,294 | 1 | 1 | Time the field exchange, not a blend between the old ball and a second unsupported ball at the same spot. Keep the scorebook and city clock. |
+| 567 | `567-time-of-flight.py` | 5,461 | 3 | 3 | A down can leave several seconds after an incompletion. The football used to take that entire variable time to bounce, or clear the posts. |
+| 568 | `568-palm-sports.py` | 2,998 | 4 | 2 | Only the feeds use a production camera. Players retain their control view; an actual seat is still the spectator's eye and the free camera stays free. |
+| 569 | `569-scene-clock.py` | 2,912 | 4 | 2 | A location change is a break between complete exchanges, not an arbitrary subtitle or percentage of the runtime. Keep the original episode IDs, the s… |
+| 570 | `570-story-cuts.py` | 2,540 | 1 | 2 | A seeded production is compiled once when a screen opens it. Keep the lineup, the advertised case, the two actors, the clock and the original release… |
+| 571 | `571-prop-coverage.py` | 1,930 | 1 | 0 | Close coverage is set up once per shot. Keep the camera on the same side of the eyeline but clear the *other* performer's extended hand. Do not hide… |
+| 572 | `572-fielding.py` | 2,617 | 2 | 0 | Prepare the pocket at the intercept, not on a ball still travelling in. Same scorebook and world path for a hands-on match, a replay and a live feed. |
+| 573 | `573-loaded-grade.py` | 1,515 | 4 | 0 | A newly opened empty trunk must drive just like an unopened empty trunk. The game's capacity units are a proxy for load, not a scale at the curb. Cou… |
+| 574 | `574-continuous-stride.py` | 3,595 | 2 | 1 | Keep the existing queue item, floor ownership checks and WASD/stick decisions. Only the interpolation through the threshold/turn changes. |
+| 575 | `575-stair-finishes.py` | 2,713 | 7 | 2 | Same run, rise and click targets. Assemble the joinery in coordinates of the LOWER floor, so even the light fittings match at the origin change. |
+| 576 | `576-juniper-survey.py` | 1,924 | 6 | 1 | Juniper is not a continuation of Orange Avenue or a frontage road. Keep the two real junctions under city signal control. After the county rail, use… |
+| 577 | `577-juniper-finishes.py` | 3,574 | 1 | 1 | Keep the old addresses, route and triangle batches. Don't put a collage of billboards or a second route over the existing county junctions. |
+| 578 | `578-juniper-service.py` | 2,708 | 1 | 0 | City Hall used a square that stopped at the old county line. Use the surveyed west edge for service, submissions and imported ticket locations. |
+| 579 | `579-floor-layouts.py` | 4,263 | 6 | 1 | All occupied floors go through the same Build & Buy grid, layout cards, purchasing and undo stack. The contractor app keeps its own drawings. |
+| 580 | `580-media-ownership.py` | 5,558 | 6 | 0 | A car has its own tuner. Pairing the phone for directions alone is not a streaming licence. Recheck on a device swap, uninstall, power loss or exit. |
+| 581 | `581-fitting-booths.py` | 3,858 | 8 | 1 | Fitting is an occupation of the store booth, not an animation performed in the aisle. Keep one visit, one payment and the regular clothes clock. |
+| 582 | `582-care-cabinet.py` | 5,788 | 6 | 3 | Care supplies use the same shelf stock, bag, order cart and personal kit as the existing pharmacy packs. Add IDs, never reassign an existing one. |
+| 583 | `583-coast-sizing.py` | 3,692 | 4 | 2 | Use the garment's cut and the wearer's actual sliders, not the wearer's gender as an admission test. Keep the existing copy IDs and alpha tags. |
+| 584 | `584-city-windows.py` | 336 | 1 | 0 | Reuse the city camera (including the player's free orbit) on the title reel. Only a remote watch cuts between Palm Sports' production mounts. |
+| 585 | `585-base-paths.py` | 3,621 | 1 | 1 | Save enough of each pitch for legs, not just ball flight. Running and returning to the dugout can straddle the chalk mark between two pitches. |
+| 586 | `586-sports-footwork.py` | 2,705 | 1 | 1 | Feet, not the centre of the player, stay put on the support half of a stride. Don't disturb the set stance, kick, bat, or loose-ball rigs. |
+| 587 | `587-formation-motion.py` | 2,718 | 1 | 1 | Keep the call window on the assembly clock. A receiver can't redeploy across the formation in the last half second before the snap. In baseball keep… |
 
-Other files in `edits/` (parts pulled in by the scripts, check scripts, images): 804 `.js`, 232 `.css`, 136 `.py`, 69 `.jpg`, 16 `.png`, 6 `.json`, 2 `.html`, 1 `.glsl`.
+Other files in `edits/` (parts pulled in by the scripts, check scripts, images): 891 `.js`, 250 `.css`, 173 `.py`, 69 `.jpg`, 16 `.png`, 6 `.json`, 2 `.html`, 1 `.glsl`.

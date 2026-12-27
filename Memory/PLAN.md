@@ -2,6 +2,161 @@
 
 What to do next, in order. Update it at the end of every session. The full list of every next step ever written down is generated in `log/NEXT-STEPS.md`; this page is the short, current view.
 
+## Release cutoff · build 51 · Beta AE 0.1A · through 587
+
+**[VERIFIED 2026-12-19]** [Checks and limits](log/release-51.md) · [stage estimates](log/stages-299-onward.md). **[INFERRED]** 770/1000 = **77% of these ten areas**, not game completion. This is recalculated, not carried over. Lower confidence for contact in crowds and re-calls than for separate camera and interface paths.
+
+**Exact next check · 588.** Run `python3 -Bu edits/formationChecks587.py` on the unchanged build first. With `G.seed=361003`, inspect the court repeat case `23|23|58|1|0|0.544` at samples 54–59. Log the runner before and after `react75`, `spacePlayers68` and `route415`. The offset blend already ended. Check for compounded separation impulses before adjusting speed. Retest calls, possession, player spacing and live/venue/replay paths without weakening the 12.6 m/s limit.
+
+**Still open.** Test booth occupancy and cancellation during shop closing, care preferences and stock across households, multiple phone swaps and upper-floor alterations with guests. Extend fit checks to individual lengths and footwear. Keep the earlier stair cutaway, interrupted rescue/force and vehicle refit checks. Finish city systems before expanding the map.
+
+## Release cutoff · build 50 · Beta AE 0.1A · through 577
+
+**[VERIFIED 2026-12-19]** [Results and limits](log/release-50.md). **[INFERRED]** 571 close-ups 88%, 572 baseball catches 85%, 573 loaded grades 75%, 574 stair entry 86%, 575 stair surroundings 68%, 576 Juniper road rules 74%, 577 road finishes 63%. Equal weight: 539/700, **77% of these checks' scope**, not whole-game completion. The friction points are coverage outside the sampled casts and vehicles, changes of floor behind the player, and the gap between the road survey and secondary maps.
+
+**Exact next check · 578.** In Juniper Motor Court, open City Hall → Service map → My location. Compare `here394()` and `pin395()` with `westLimit553`, search for Motor Court and inspect the selected station in `draw394`. At cutoff the position is correct but the road is blank, search misses the landmark and the 311 validator rejects the point. Check both gates, just outside the rim, a city address and a request after reload before extending service coverage. Keep address IDs unchanged.
+
+**Still open.** Check the reverse cutaway at the half-landing for exposed fixtures, descending sight lines and residents passing another climber. Repeat on edited floors and slower devices. Keep the interrupted-care/force check from build 47, a wider set of vehicle refits, B2 and Juniper's gathering on the existing list. Work on the city and its connections first. A wider US world is the long-term scope, not a new map in this release.
+
+## Release cutoff · build 49 · Beta AE 0.1A · through 570
+
+**[VERIFIED 2026-12-19]** [Results and limits](log/release-49.md). **[INFERRED]** 564 camera continuity 88%, 565 stance and reach 80%, 566 baseball 82%, 567 other ball paths 74%, 568 sports TV 78%, 569 speech and scene boundaries 82%, 570 story continuity 62% = 546/700, **78% of these areas only**. Fewer visible discontinuities are measurable; the quality of every story combination, device and viewing angle is not.
+
+**Exact next check · 571.** Revisit the motel close-up (`a2_0_2`) in portrait: project the prop and both actors at each speaking mark and check for a foreground prop obscuring the listener or speaker. Check both endings, a seek, and late speech at a commercial boundary. Then sample hand contact during the last out and the next pitcher’s pickup across more city seeds. Keep the grade and cargo comparison previously numbered 564 and the interrupted-care/force work open. This build addressed the reported regressions, not those checks.
+
+## Release cutoff · build 48 · Beta AE 0.1A · through 563
+
+**[VERIFIED 2026-12-19]** [Results and limits](log/release-48.md). **[INFERRED]** 560 home thresholds 88%, 561 shift schedule 86%, 562 gearbox choices 70%, 563 road load and sound 60% = 304/400, **76% of these areas**, not the whole game. The register test covered all 279 residential deeds, not every furnished path. Steady pulls and rendered audio are stronger evidence than estimates of human driving feel. Keep the force pass open.
+
+**Exact next check · 564.** Replay the same lift and tip-in at 45–70 mph on a grade with the Normal-only Voyager and the Prairie GT, empty and loaded, through Auto and D. Compare gear dwell, rpm and sound with the flat runs. Then check cooler, differential and calibration effects by driven axle, conversion refits after save and the edited-room return path. Retain the injured-resident/dispatch check previously numbered 560 below; 560–563 went to these explicit regressions, not that work.
+
+## Release cutoff · build 47 · Beta AE 0.1A · through 559
+
+**[VERIFIED 2026-12-19]** [Results and limitations](log/release-47.md). **[INFERRED]** Reassessed against the checks: 554 Juniper restore 90%, 555 custody 82%, 556 callers 78%, 557 shared dispatch 61%, 558 ambulance visuals 68%, 559 controls and audio 71% = 450/600, **75% of this group**, not the game. Crew availability and obstructed routes still need broader coverage. The force pass remains open.
+
+**Exact next check · 560.** In the existing force and injury fixtures compare an injured resident and a walker before dispatch, while waiting and after handoff. Inspect the `down` and `dead` exclusions in `contactPeople`, `candidate515` and `focusInView`. Check subsequent vehicle and other contacts against a near miss, save and reload. Keep one incident per contact, no repeated death, lost possessions or duplicate medical charges. Verify that an interrupted call releases the real unit back to its bay.
+
+**Reminders, not shipped or reordered:** Keep dispatch tied to staffed town vehicles across shifts, shortages and alternate care. Check all viewpoints for clipping, longer cabin/vehicle listening tests and remaining vehicle-specific Drive controls. Retain varied multi-room buildings and neighborhood-specific threshold mats above pavement, scheduled refuse crews, physical tow arrival and cone placement, reported potholes, speed-sensitive impacts, repairs and resurfacing. Profile the same town and detail level on slower hardware. Preserve the build 46 priorities below, including Juniper gatherings and vehicle culture, plus debug coverage at each step.
+
+## Release cutoff · build 46 · Beta AE 0.1A · through 553
+
+**[VERIFIED 2026-12-19]** [Results and limits, including previous build](log/release-46.md). **[INFERRED]** 547 patrol 80%, 548 equipment 66%, 549 fit 74%, 550 movable inventory 50%, 551 successor 78%, 552 street life 65%, 553 city edge 35% = 448/700, **64%** of these areas only. These are estimates of the requested scope, not counts of tests or total game progress. Broader coverage of persistence and NPCs is still needed.
+
+**Next check · 554.** Save on foot and in an owned car at `COURT553`. Trace `readState` through `startWorld` to the first frame. At cutoff the saved coordinates were correct but the loaded player was relocated. Compare with each west entrance and an older city save. Keep address IDs and the other county closures intact.
+
+**Recorded, not completed:** Treat paint wear and corrosion separately; carry fitment, stance, camber, rim designs, import-specific kits, wraps, boost, audio and hydraulics into the existing shop, renderer and driving model. Stage a weekly gathering with residents, a crew, build feedback, a sound event and a hop contest. Check vehicle rarity and range, including German, Japanese, exotic and lowrider builds. The court alone is not that event. Continue beyond stack transfers to individual object identity, additional usable surfaces, vehicle contents and resident possessions. Keep patrol edge cases, investigations, B2, interior actions, vocal production, interactive apps and the prior driving tests open. Include debug coverage as each is added.
+
+## Release cutoff · build 44 · Beta AE 0.1A · through 540
+
+**[VERIFIED 2026-12-19]** [Tests, outcomes and limits](log/release-44.md). **[INFERRED]** 536 incomplete accounts 78%, 537 interrupted care 70%, 538 axle balance 76%, 539 North Quay 81%, 540 powertrain sound 65% = 370/500, **74% of this group**, not campaign progress. The last two estimates distinguish controlled laps from human driving, and measured output from listening. No pass or letter change.
+
+**Exact next step · 541.** Run `start531('shove',-11,true)` with a full-view witness, a second adult arriving only at separation, and an unrelated bulletin. Vary which account is filed first, interrupt one caller, and reload at the optional interview. Check the basis for identification, the original incident, the separate bulletin and the eventual hearing against a no-identification control. Then resume the existing district, trade and investigation sequence.
+
+**Reminders, not a reordered plan.** Keep controllable slides and a sense of speed without autoplay or artificial acceleration. Replay the same North Quay turn with keyboard and stick, varied tire wear, weight and rain. Compare the stock cabin, roadside, throttle lift, boost, shift and modified sound on speakers and headphones, checking for clipping and tire masking. The attached image again shows Salt Creek; retain the B2 traffic follow-up and other standing work below.
+
+## Release cutoff · build 43 · Beta AE 0.1A · through 535
+
+**[VERIFIED 2026-12-19]** [Results and limits](log/release-43.md). **[INFERRED]** 530 defensive contact 76%, 531 victim statements 72%, 532 shifting and handling 75%, 533 route indicators 83%, 534 road and traffic clearance 69%, 535 tire load 63%: 438/600 = 73% of this group only. No change of pass or letter.
+
+**Exact next step · 536.** Use `start531('shove',-11,true)` and the same scene without a visible witness. Interpose the second adult before contact and remove them after disengagement. Compare a completed and an interrupted call, a witness who saw only the last movement, an unrelated outstanding bulletin, and a save during officer contact. Follow the original case through medical care and station intake. Check that leaving or postponing the interview cannot add suspicion, duplicate evidence or strand the escort. Preserve the district, trade and investigation order below.
+
+**Reminders retained, not a new order:**
+
+- Continue checking wrong-person searches, reported evidence, safety boundaries, genuine aggression and the distinction between arrest and taking a victim's account. The current three physical encounters are not an all-purpose justification rule. Do not present game tuning as US law.
+- Test counterpart-specific trim, automatic and CVT behavior, revs and sound, wet/dry grip, brakes, countersteer, loading and recovery on more grades and in real driving. Check GPS rerouting, missed turns and lane changes. Retain the existing manual controls and the parts follow-ups below.
+- Inspect both County Line Rd / SR 18 approaches with simultaneous large vehicles, delivery traffic, pedestrians, side streets and queues. Expand the road-scale audit to other tight lanes before changing the grid. Compare staggered parked cars, oncoming traffic and approaching cyclists. The repeated photo depicts Salt Creek; keep the longer B2 checks below.
+- Neighborhood detail includes usable backyards and varied lots, access and maintenance as well as traffic calming. Keep the existing order for household services, interior designers, prior connections, family and other standing work. No new yards or services in this pass.
+
+## Release cutoff · build 42 · Beta AE 0.1A · through 529
+
+**[VERIFIED 2026-12-19]** [Results and limits](log/release-42.md). **[INFERRED]** Recalculated from 525 escort 79%, 526 transmission and sound 82%, 527 stairs and mobility 71%, 528 upstairs building 78%, 529 coach queue 60%: 370/500 = 74% of these five areas, not the whole game. Keep the force pass open. No scope or beta letter change.
+
+**Exact next step · 530.** In the existing adult contact fixture at `lanePoint(roadLeg(-6,2,1),40)`, place a second bystander between the officer and the encounter. Compare stepping back, holstering, interrupted contact and continued aggression, then remove the obstruction. Trace what each observer could see, whether a warning was heard, whether contact actually occurred and whether force stopped on disengagement. Carry one injury and any report through care, identification, release or the 525 escort and a reload. No duplicate charges or background knowledge. Keep the planned district, trade and investigation sequence and the existing legal checks.
+
+**Owner reminders, not a reordered plan:**
+
+- Starting a life: derive a small, coherent prior history from backstory, age and starting circumstances. Connect it to real residents, reciprocal relationships, possible family or no family, employment, shared memories, contacts and a different first day. Compare two backgrounds and seeds, then verify continuity on reload and that old saves do not receive invented relatives.
+- Home services: revisit the original service brief before implementation. Maids, gardening and interior design should use real appointments, arrivals, access, work, costs and cancellation. A designer should survey the actual house, budget, retained objects, windows and routes, offer a unique generated proposal distinct from the layout presets, and require approval before any spending or installation. Keep existing notes and appliances intact. Test the Build & Buy catalog, Plumbline and the finished room together.
+- Mobility: compare busy two-way stairs, stopping mid-tread, returning through the hall, first-person views, interruptions, heels, injuries on either side and non-player mobility aids. Confirm the physical tip placement and hand grip throughout turns. Keep the elevator and interior routes in the audit.
+- Vehicles: listen to the same acceleration, lift, corner and hill recordings in stock and modified cars. Verify parts by counterpart, compatibility, drive type, condition and actual effect before extending the catalog. Recheck CVTs, hybrids and electric models without inventing stepped gear changes. Preserve the existing steering, brakes, cruise, mode and Easy drive controls.
+- Traffic: photo received, not pending. Look for spontaneous bunching on B2 leg 22 → 14 in long evening runs. Compare all four units at the stop line with a moving ambulance, stopped traffic, shared bays, riders, rain and restored saves. Keep the separate B3 trace from 41. Verify jurisdiction before changing any overtaking or police policy. Keep the island, inventory, frame-time and earlier review items below.
+
+## Release cutoff · build 41 · Beta AE 0.1A · through 524
+
+**[VERIFIED 2026-12-19]** [Results, probes and limits](log/release-41.md). **[INFERRED]** 73% of this pass only, recalculated from 520 aisles 78%, 521 evidence 78%, 522 response 70%, 523 contact 73%, 524 records 66%. The tests support the basic routes and single cases, not every group, escort or jurisdiction. Keep the force pass open; do not bump the beta letter.
+
+**Exact next step · 525.** In the `addressChecks522` fixture, use `address522('diner',1,[5,3])`. At the first order comply, track `holding384`, `beginBooking`, `scheduleTransit`, `t.staff384` and `embark384` at .05 s. Inspect both walkers between indoor custody and the curb: the officer was missing during this handoff. Replay with a save at the door and halfway to the car. Require a real exit, the same officer and cruiser, no duplicate seat or case, uninterrupted care for the injured person, one hearing and no fine before the ruling. Control: a description that fails the ID check must end in release. Then continue the existing threat, defense, district and investigation sequence.
+
+**[RECORDED]** Owner reminders, not a reordered roadmap:
+
+- Retest wanted searches after lost contact and multiple reports. Keep levels private. No witness knowledge from unfiled reports, hidden responders, countdowns or recurring toasts. Recheck long and simultaneous captions. Before changing authority, force thresholds or passing rules, identify a specific US jurisdiction and verify applicable law and agency policy for 2026. Do not present fictional tuning as law.
+- Traffic: match the pending bus picture to route, direction, stop, occupancy, elapsed time and queue. Compare B3:3 seed 771 near (−761, −1287) with and without traffic. Trace the head vehicle, opposing drivers, turn, bay, crosswalk, signals and priority before changing overtaking. Preserve physical arrivals and service; no deleting buses to clear jams.
+- World and driving: retain the island goal with multiple cities, countryside and forests large enough for sustained driving. Audit tiny slow zones and their posted transitions including Easy drive, without giving it automatic brakes. Compare simulator behavior to actual vehicle classes, wheel slip, driven axles, steering, weight transfer, handbrakes and drifting. Carry the Motor Ave, cruise equipment and frame-time regressions from 40.
+- Inventory: size, weight, fit, worn bags, hands, pockets, weapons, containers and furniture must agree with visible storage and ownership across transfers and saves. Use Project Zomboid as an interaction reference only. Keep earlier furniture, interior variety, routing, performance and inventory work below.
+
+## Release cutoff · build 40 · Beta AE 0.1A · through 519
+
+**[VERIFIED 2026-12-19]** [Checks and limits](log/release-40.md). **[INFERRED]** 74% of these five areas, not overall completion. The existing force pass continues. No beta letter change. Retain the build 39 follow-ups and [review backlog](log/review-23-37.md).
+
+**Exact next step · 520.** At the diner, start an adult NPC at `cellCenter(10,1)` and walk to `(0,0)` using `walkToward` at 2.49 m/s, stop .23, dt .05. Log re-plans by the counter near (0.64, −2.16). Repeat library (5,0) → (10,1) with a bystander at (5,1), then move them aside. Distinguish an actually closed aisle from a bad shortcut. Require clear feet, a route or a sensible wait, no pushing, private-door or holding-cell bypass. Then follow a witnessed confrontation through disengagement, surrender, identity check, care and case outcome. Compare the same scene with the view obstructed. Keep officer decisions proportional to visible behavior, not latent game state.
+
+**Owner reminders attached to the same plan, not a replacement:**
+
+- 515 (71%): check groups, officers, manual disengagement, defense, injury and follow-through. Keep the district, trade and investigation work in the existing order.
+- 516 (88%): Motor Ave specifically. Retest sidewalk, approach from the river, water audio, older saved positions and moving-camera flicker. Keep checking other crossings separately.
+- 517 (82%): validate remaining fictional equipment by counterpart and trim, including optional cruise. Keep record, cruise, keys and actual drive modes independent. No automatic braking from Easy drive.
+- 518 (72%): audit overheard speech, accidental witness knowledge, notices during captions and large text. Extend the cohesive game HUD treatment without restyling the simulated apps. Recheck the smallest screens with active orders.
+- 519 (57%): measure repeated drives on physical devices in rain and clear weather. Separate CPU and GPU stalls, fog and visible changes at distance. Never remove world detail to meet a benchmark.
+- Carry the inventory and room pass: hand use, capacity, pocket/bag/storage transfers and interrupted meals across residents and reload. Check rendered layouts, not just grid occupancy, for fixture variety, wall alignment, interaction space, and routes to stairs and elevators. Keep education, employment and previous law checks open.
+
+## Release cutoff · build 39 · Beta AE 0.1A · through 514
+
+**[VERIFIED 2026-12-19]** [Results and limitations](log/release-39.md). The build 38 order stands. Easy drive is accelerator-only; red lights, stop signs and obstacles are the player's responsibility. Maintain the current dial, indicators and bindings. Do not reintroduce a second automatic shift schedule, including indirectly through a speed override.
+
+**[INFERRED]** 76% of the four areas worked on this pass, not of the game. The force scope stays open; observation of a miss is not a combat fix. No scope or beta letter closed.
+
+| Area | Estimate | Remaining evidence or repair |
+| --- | ---: | --- |
+| Driver and vehicle response | 85% | Keep `pedalChecks508` and the lower-sign coast control. Compare wet uphill starts, real curves in traffic, hybrid reserve over long trips, manual clutch take-up and the unverified trim/axle choices. Check driver feel and sound with a person. |
+| 512 follow-ups · riders and deliveries | 72% | Repeat rider falls in moving city traffic with a second vehicle, crowded curb, helmet, side strike, deck and interrupted medical handoff. Recheck the same incident after recovery. Keep the courier reroute case intermittent until repeated seeds agree. |
+| 513 · notices | 71% | Retest long text with live speech captions and large type, a burst of receipts mixed with a short-deadline warning, resident changes and a physical phone. A shorter queue is not proof that every warning is seen. |
+| 514 · eating | 76% | Check switching residents at each bite, an interrupted pickup, seat changes and another action competing for the hands. Keep drinks and already timed breaks separate; no double payment, nutrition or discarded serving. |
+
+**Exact next step · 515, existing force pass.** Repeat the unarmed focus probe at `lanePoint(roadLeg(-6,2,1),40)` with a nearby adult at 1.1 m forward and 0.6 m either side. Compare `focusInView`, `reticle48` and `arcadeAction` on mouse and touch; include a clear miss, wall, moving target, holster and surrender. Trace an actual action from input to contact frame, separation, reaction, injury, witness and any officer decision before tuning range. Preserve a way to disengage. A generic reach pose or pulling a person through an obstacle is not contact. Continue the threat-based, non-graphic force plan below; the new reminders do not replace it.
+
+**Carried forward:** [review by build](log/review-23-37.md) plus the 38 table below, including the education, elevator, NPC route, shoreline/bridge, furniture and moving-camera checks. Keep remaining charges, ambiguous matches, stopped traffic and civil appeals open. The US 2026 setting is the target, not a claim of exact vehicle, medical or legal simulation.
+
+## Release cutoff · build 38 · Beta AE 0.1A · through 512
+
+**[VERIFIED 2026-12-19]** [Release checks](log/release-38.md) follow the [review](log/review-23-37.md) and [charge inventory](log/charge-paths-510.md). The four estimates below are **[INFERRED]** from observed cases and missing coverage, not an average of the old releases. No scope closed. Law: refusal timing demonstrated, other two criteria partial. Calm interface: narrow notice placement and duplicate suppression only. Force: not started.
+
+| Area | Estimate | Still open / acceptance check |
+| --- | ---: | --- |
+| Review follow-ups through 509 | 76% | Keep a paid order through a second save, cancelled route, vehicle failure and occupant change. Retest Vylo grace, no-show and provider refunds on the real clock. Run the workshop, PC, bins and narrow linked HUD checks from the review. Compare identical pedal traces with assistance off; retest lower signs, queues, slopes and hybrids. No manual gearbox simulation or complete model audit yet. |
+| 510 · Identification | 64% | Follow one incident to judgment and appeal after switching residents. Try two occupants or similar cars, changed clothes, a broken sightline and an old save. Body glass is an approximation; an actual tint setting and witness reliability still need work. Audit remaining NPC and civil paths against the charge inventory. |
+| 511 · Yield or pursue | 78% | Verify a queue, a slow safe shoulder, bridge exit and a second unit at several frame rates. Compare a moving refusal against the stopped control. Do not shorten the time by treating a traffic jam as flight. |
+| 512 · Collision and custody | 58% | Trace both sides of a genuine street departure and a witness who loses sight; make sure a blocked car is not recorded as gone. Verify save during the scene, aid, injury and fire together. Repeat rounds with a visitor and a blocked aisle; do not let staff cross the bars. |
+
+**Exact next step · 513.** Take the same ten-minute walk → drive → pickup → shop trip on desktop and at 320 × 568 with linked directions and captions. Log each visible notice, priority, duration, duplicates, overlap with the map, captions or controls and whether a time-critical prompt was missed. Group only repeat information; compare against that baseline before restyling. Then 514 (interruptible eating) and 515 onward (read current force systems first), in the build 37 order. Reopen any confirmed lost-money or false-charge case first.
+
+**Carried, not displaced:** river/road elevation, moving shadow and texture flicker, drawn furniture and wall overlap, NPC navigation, elevators, degree-dependent jobs, and the remaining vehicle/recognition cases have concrete checks under “Reminders” below. Older falls/belts, crutches, custody, performance, map and inventory work remains queued. Do not count a reminder, a probe or a test rewrite as a shipped feature.
+
+## Review checkpoint · builds 23–37, before 38
+
+**[VERIFIED 2026-12-19]** [Findings and remaining checks by build](log/review-23-37.md). The review did not ship a game. The snapshot is one recovered assembly, not 15 runnable releases. Old “next” numbers are historical: keep 510–515 in the order below. Reopen a case if it loses money, state, identity or input, even if an older check passed.
+
+**[INFERRED] Repair order.** Reproduce a paid Kerbside request saved before pickup, in service, after cancellation and at handover. Preserve the same car, cost, promised work and destination or settle once; no free motion on an empty tank. Check Vylo pickup clocks/fees through the same boundary. Check sleeping computer input, the workshop invoice, F braking, narrow linked HUD and the driver's pedal against the review. Correct obsolete checks to follow the actual interactions, not by dropping assertions. Then 510: enumerate charge paths before changing them; 511: measure distance as well as time and include a cooperative stop. Each issue stays open until there is a result, not just a script name.
+
+### Reminders attached to the existing queue, not a replacement · request 38
+
+**[RECORDED]** Full wording in `PROMPTS.md`. **[INFERRED]** Tests to show the difference:
+
+- **510–512 / custody.** Separate seeing a car, reading its plate, clothing colours and identifying a person. Compare clear and tinted windows, front/rear view, low light, occlusion and changing cars. No automatic recognition or police dismount just because of proximity. Measure the distance a refusal covers; separate a blocked driver from one accelerating away. In jail track a guard's intended waypoint, door access, obstacle and displacement instead of letting the walk cycle run in place. Carry other residents' reactions through the same visibility and routing checks.
+- **Driving, 468–472/477/500–508.** Record speed, pedal, rpm and shifts through launch, 20/25/35 mph, a short junction and a lower sign. Replay identical pedals with the assist off. One automatic per vehicle, never a gear range selected by Easy drive; only a manual driver may command a gear. Compare counterpart transmissions and loads before changing a ratio. Include wet pavement, hills, cruise and bikes. Preserve selected mode, legal pace and a usable takeoff.
+- **Map, rooms and drawing, 485/487/507.** Reproduce water covering roads at river crossings from both banks, at deck level and underneath. Separate wrong elevations from depth flicker; compare still and moving camera, player, sunlight and shadow passes. Recheck furniture, wall, door and object positions from the rendered mesh and interaction side as well as floor cells, including edited homes. Do not delete scenery or lower detail to make a check pass.
+- **Multi-floor play, 484/489/493.** Elevators remain in the build 28 queue. Keep stairs accessible; check call, wait, doors, passenger capacity, interrupted trips, household routing and save on another floor. No cut masquerading as an elevator.
+- **College and careers.** Trace background and earned qualifications through job listing, application, interview, promotion, pay and reload. Compare two otherwise equal candidates for a degree-required role and one with a non-degree path. Keep existing employment and saves valid.
+
 ## Release cutoff · build 37 · 508–509
 
 **[VERIFIED 2026-12-23]** See `log/release-37.md`. **[INFERRED]** 66% of the two stages. Ledger: Drive modes stays 3 of 4. New rows:

@@ -1,0 +1,20 @@
+# Build 42 · Beta AE 0.1A · checks and limits
+
+**[VERIFIED 2026-12-19]** Archive 42 holds 41 with its original note, source and offline file. The public name and save slots are unchanged. No dependency changes.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `palmera.html` | 6,683,825 | `fbe75c89080b21413823d71aa969065ec289effc37a0290fe522314ddbede167` |
+| `dist/out-on-parole.html` | 21,725,078 | `997319f1beff1408e0f582484e4b222a9889c9e746190195ba257462eb1800f4` |
+
+## Checks
+
+**[VERIFIED 2026-12-19]** Chromium with software WebGL. These are sampled runs, not hardware performance, real-world vehicle specifications or legal conclusions.
+
+- **525** `escortChecks525.py`: two approaches to six public buildings. Followed the officer and player through the real doorway to separate sides of the car. Diner reload by the door, on the street and during boarding preserved one unit and one case. Station holding, one hearing, separate medical care, unconfirmed ID released. The original dealer opposite-side trial took more than 1,000 ticks; check the long wait again with moving traffic. In the station trip a stale turn could be hundreds of metres behind the cruiser. Discarding that old local path let it reach intake. `patrolChecks384.py` regression and the selected `pursuitChecks.py` service, stop, tackle and obstruction checks passed.
+- **526** `driveChecks526.py`: a released accelerator blocked a valid upshift after a short acceleration. At .05 s in the fixed-position type 0 test, both Auto and Drive went from D1 (30.33 mph, 4,877 rpm) through D2 to D3 (26.38 mph, 1,826 rpm). 60 stepped transmission/range combinations plus P/N/R, braking and six non-stepped controls. On the road the same duration reached D3 without assistance, D2 with the lower Easy drive speed. `pedalChecks508.py` replay and `cruiseChecks517.py` passed. Engine hardware now separates stock output from fitted exhaust, intake and boost. Six transmission parts paths use existing slots. No full parts simulation or listening test claimed.
+- **527** `motionChecks527.py`: 24 round trips across two wings, three time steps and four cameras. Single change of level, no measured downward jump ascending. Held input, cancel, a manual fork with keyboard and actual touch action, a housemate and an assisted climb. 48 measured hand/handle samples per input layout, zero detached grips. The assisted walker moved 1.13 m in 1.2 s indoors despite the sprint input. Reviewed the stair, fork and mobility frames. Continue checking tip planting and foot clearance under rotations, crowding and interrupted actions.
+- **528** `floorChecks528.py`: desktop and touch bought one $48 plant on each of 2F, 3F and 4F. Each purchase, undo, redo and reload affected only that floor. Downstairs furniture unchanged, $144 total. `upstairsChecks391.py`: 432 floors, 420 layout proposals plus the separate renovation flow, desk and note, cancellation, work order and one charge. Check rentals and occupied or already renovated floors over longer saves.
+- **529** The supplied picture shows a queue with Salt Creek boards. It does not identify the save, timing, or whether an ambulance caused the queue. `coachChecks529.py` deliberately bunched the four real B2 units on the inbound leg from Motor Mile. In 41 a stopped car left the front coach about 18.4–18.6 m past the stopping reference. The fourth unit did not clear within the 54 s observation after removal. In 42 the leader stayed 1.62–2.38 m short. All four cleared within 10.34–16.55 s after removal in the blocked cases. Tested car, turned ambulance, normal signal, clear adjacent lane and varied time step; no measured overlaps in 14 trials. A closely following coach held at Motor Mile for 12.68 extra seconds with doors open. No additional hold with a normal interval or shared bus bay. This does not prove spontaneous jams are gone.
+
+**[INFERRED]** 74% of these areas only. **[UNKNOWN]** Wider crowd and traffic behavior, player perception of sound and animation, and exact cause of the owner's queue. See `../PLAN.md` for the 530 control, long-term services and backstory reminders. No priority or scope change.

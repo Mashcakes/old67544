@@ -1,0 +1,31 @@
+# One list defines each temporary switch, both bulk operations and search.
+# Affordability, reservations and incoming transfers still use actual cash.
+edit(1150,'if(cheats.rich&&v<0)G.cash=Math.max(1000000,G.cash,-v);','')
+before(1151,'if(v<0&&cheats.rich)return true;')
+edit(1475,' if(cheats.rich)G.cash=Math.max(G.cash,1000000);','')
+before(1475,part('session542.js'))
+edit(1475," player:['Player','user','Quick actions & session cheats','cash money bank bills unlimited recovery invincible skills health age fuel perks charisma xp needs'],", """ player:['Player','user','Balances, quick actions & current life','cash money bank bills 10000 100000 1000000 million recovery skills health age perks charisma xp needs'],
+ session542:['Session cheats','bolt','Temporary switches for this session',terms542,session542],""")
+edit(1475,"title=\"Go to session cheats\" ${action(()=>go('player'))}","title=\"Go to session cheats\" ${action(()=>go('session542'))}")
+edit(1475,'${active?active+\' active\':\'Session\'}','${active?active+\' active\':\'Cheats\'}')
+edit(1475,'startsWith(value))||visible[0]', '''startsWith(value))||visible.find(b=>b.textContent!=='Session cheats')||visible[0]''')
+edit(1475,'<button title="Go to session cheats"', '<button ${t===\'session542\'?\'hidden\':\'\'} title="Go to session cheats"')
+edit(1475,"v=>{cheats[key]=v;applySessionCheats();", "v=>{if(v)cheats[key]=true;else delete cheats[key];applySessionCheats();")
+edit(1475,'Switches marked Session reset on load.', 'Session cheats reset on load.')
+edit(1475," const cheat=group371('Session','',session('Unlimited fuel / charge','fuel')+session('No vehicle wear','condition'));",'')
+edit(1475,'return h+cheat\n','return h\n')
+edit(1475,'return h+cheat;','return h;')
+for title,key in [('Session · active player','Stay rested'),('Session','Keep pets cared for'),('Session','Maintain all equipment')]:
+    a=next(s for s in src[1474].splitlines() if "return h+group371('"+title+"','',session('"+key in s)
+    edit(1475,a,' return h')
+edit(1475,"+group371('Session','',session('Charge all portable devices','bag371'))",'')
+# Preserve the laundry controls and the live progress caption.
+line542=next(s for s in src[1740].splitlines() if 'Reset laundry cheats' in s)
+edit(1741,line542,line542.split('</div></div><div class="box"><h3>Session cheats')[0].replace('<div class="debug-split"><div>', '<div class="group371">')+'''</div><p>${v?esc(L[v.place].n)+' · '+phase184(v):'No load running'}</p></div>`''')
+edit(1741,'function cheats218(quick,session){','function cheats218(quick){')
+edit(1475,'html=cheats218(quick,session)','html=cheats218(quick)')
+edit(1475,'  html=`<div class="debug-split"><div><h3>Quick actions</h3><div class="cheat-quick">'+"${quick('+$10,000',()=>G.cash=Math.min(1e9,G.cash+10000),'money')}",'''  html=group371('Add cash','',`<div class="notes542">${[10000,100000,1000000].map(value=>quick('+'+money(value),()=>G.cash=Math.min(1e9,G.cash+value),'money',G.cash>=1e9)).join('')}</div>`)+`<section class="group371"><h3>Quick actions</h3><div class="cheat-quick tools542">''')
+line542=next(s for s in src[1474].splitlines() if '<h3>Session cheats</h3>' in s)
+edit(1475,line542,'   `</section>`')
+edit(1475,'</div><h3>Current life</h3>`+', '</div></section><section class="group371"><h3>Current life</h3>`+')
+edit(286,'</style>',part('session542.css')+'\n</style>')
