@@ -40,15 +40,20 @@ window.sweep587=(id,hz=12,day=4)=>{
  return [id,count,hard,+max.toFixed(2),k]
 };0'''
 def run():
+ # Report every venue, then fail. The first failure used to hide the rest.
+ bad=[]
+ def need(ok,what):
+  if not ok:bad.append(what);print('FAIL',what)
  pg,q=open_city();pg.set_default_timeout(65000)
  try:
   q(TV565);q(SET)
   for id in ['stadium','flagField','diamonds','court','pitch','icePark']:
    for rep in ['false','true']:
     a=q(f"turn587('{id}',42,{rep})");print('Call',rep,a)
-    assert a[2]<12.6 and a[4]<47 and max(a[5:10])<.00001,a
-   a=q(f"sweep587('{id}')");print('Away',a);assert a[2]<25 and a[3]<12.9,a
-   k=q('''if(liveMatch())handleKey('x');closeAll();const f=createPersonalGame('''+repr(id)+''','practice');beginLeague(f,true,false);const m=liveMatch();let a=frame54(3);handleKey('e');frame54(4);handleKey('r');let c=m.f.actions[0];let e=frame54(9);[a,e,c?.choice,m.slice.at,gl.getError()]''');assert k[:3]==[0,0,1] and not k[-1],k
+    need(a[2]<12.6 and a[4]<47 and max(a[5:10])<.00001,a)
+   a=q(f"sweep587('{id}')");print('Away',a);need(a[2]<25 and a[3]<12.9,a)
+   k=q('''if(liveMatch())handleKey('x');closeAll();const f=createPersonalGame('''+repr(id)+''','practice');beginLeague(f,true,false);const m=liveMatch();let a=frame54(3);handleKey('e');frame54(4);handleKey('r');let c=m.f.actions[0];let e=frame54(9);[a,e,c?.choice,m.slice.at,gl.getError()]''');need(k[:3]==[0,0,1] and not k[-1],k)
+  assert not bad,bad
   print('PASS · turnover, re-call, scorebook, walking and input')
  finally:pg.close()
 if __name__=='__main__':

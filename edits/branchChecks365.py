@@ -12,11 +12,11 @@ def districts():
         print('PASS · 85 names, 97 aliases, 18 product labels, 241 rooms,',a[0],'layout/mirror pairs and',a[1],'station paths, café & library shelves')
         q('''closeAll();exitLot();handUnit().data.apps.push('Orders');openMap();0''');k=q('banners.find(l=>l.retail357.partner365).id');old=q('L["'+k+'"].retail357.former365')
         page.locator('#query160').fill(old);page.locator('#query160').press('Enter');assert q("mapPick?.id")==k
-        panel.get_by_role('button',name='QuickCart').first.tap();a=q('''[current().id,current().arg.store==="'''+k+'''",!!document.querySelector('.pack365'),$('panel').innerText.includes('Stockyard partner'),fit349(),frame54()]''');assert a==['orders',True,True,True,0,0],a
+        panel.get_by_role('button',name='Vylo Eats').first.tap();a=q('''[current().id,current().arg.store==="'''+k+'''",!!document.querySelector('.pack365'),$('panel').innerText.includes('Stockyard partner'),fit349(),frame54()]''');assert a==['orders',True,True,True,0,0],a
         page.set_viewport_size({'width':320,'height':600})
         a=q('''let h=banners.find(l=>l.retail357.partner365);enter349(h.id);show('shop',{branch:h.id,id:h.template});let pos=usedSpace(G.inv),n=price('juice64',h.id);[n,stock(h.id,'juice64'),pos,fit349(),frame54()]''');panel.locator('.shelf365').filter(has_text='Brightwell').first.get_by_role('button',name='Buy').first.tap()
         b=q('''let h=L[p.lot];let n=stock(h.id,'juice64'),id=h.id,r=reload54();let delta=usedSpace(G.inv);useItem('juice64');[r,n,stock(id,'juice64'),delta,usedSpace(G.inv),G.cash,frame54()]''');assert a[3:]==[0,0] and b==[0,a[1]-1,a[1]-1,a[2]+2,a[2],8500-a[0],0],(a,b)
-        print('PASS · legacy search to current partner in Maps and QuickCart, 320px store, two-liter pack consumed after reload')
+        print('PASS · legacy search to current partner in Maps and Vylo Eats, 320px store, two-liter pack consumed after reload')
     finally:page.close()
 if __name__=='__main__':
     try:districts();assert not errors,errors

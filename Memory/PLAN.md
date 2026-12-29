@@ -2,6 +2,496 @@
 
 What to do next, in order. Update it at the end of every session. The full list of every next step ever written down is generated in `log/NEXT-STEPS.md`; this page is the short, current view.
 
+## Release cutoff · build 81 · stages 670-671
+
+See [release 81](log/release-81.md). **Exact next focus · 672.** 1. `policeChecks627`, seed 47: patrol car in Northgate off its lane. 2. First Tampa Bay district. 3. Tire change with spare and jack as items. 4. Relatives you can visit.
+
+## Release cutoff · build 80 · stages 660-669
+
+See [release 80](log/release-80.md). **Exact next focus · 670.** 1. `passChecks597` signals. 2. Rerun the open checks alone. 3. First Tampa Bay district. 4. Tire change with spare and jack.
+
+## Release cutoff · build 79 · Beta OE 0.1A · stages 654-659
+
+See [release 79](log/release-79.md). **Exact next focus · 660.** 1. Run every check listed there as not passed, alone, on builds 78 and 79, and fix what is new. 2. Help bar over buttons at 390 x 844. 3. Roadside tire change with spare and jack as items. 4. Visible work and body parts in the bay.
+
+## Release cutoff · build 78 · Beta OE 0.1A · through 653
+
+[Checks and limits](log/release-78.md) · [Inventory: done and not done](INVENTORY.md).
+
+**Progress, recalculated. [INFERRED: judgements, easily 10 points out either way]**
+- *This stage:* 652 things 85%, 653 cloth 80% = **83%**.
+- *The whole inventory vision:* **about 45%** (was 30%). Clothes, objects instead of counts, and clutter are the large parts left.
+- *Reminder backlog, builds 52 to 78:* 95 items; 31 done, 29 part done, 35 not started = **about 48%**, counting a part as half.
+- *Overall project:* still no honest single figure.
+
+**Exact next focus · 654.** Order unchanged: 1. Drive-in garage at Tessa Respray (`L.paint`, `openGarage`, `shop647`, `job479`). 2. Roadside tire change: spare and jack as objects in the trunk (`add652`, `set295`). 3. Part-by-part inspection and repair. 4. Lanes and autodrive. **Next inventory step, when chosen:** clothes split into pieces (item 1 of INVENTORY.md), or break-ins at your own home (item 5).
+
+**Still open.** `countyChecks.py`, `commuteChecks.py`, `frameChecks.py`, `cityChecks.py`, `curbChecks.py`, `cityChecks419.py`, `coverageChecks358.py`, `readingChecks364.py`.
+
+## Release cutoff · build 77 · Beta OE 0.1A · through 651
+
+[Checks and limits](log/release-77.md) · [Inventory: done and not done](INVENTORY.md).
+
+**Progress, recalculated. [INFERRED: judgements, easily 10 points out either way]**
+- *This stage:* 651 slots 85%.
+- *The whole inventory vision:* **about 30%** (places, wallet, phone and cash; not clothes, keys, cards, weight or clutter).
+- *Scope, HUD pass 3:* unchanged, about 70%.
+- *Reminder backlog, builds 52 to 77:* 93 items; 30 done, 27 part done, 36 not started = **about 47%**, counting a part as half.
+- *Overall project:* still no honest single figure.
+
+**Exact next focus · 652, order unchanged from build 76.** 1. Drive-in garage at Tessa Respray (`L.paint`, `openGarage`, `shop647`, `job479`). 2. Roadside tire change (`set295`, `V.wheels295`): the spare and the jack should be items in the trunk's slots. 3. Part-by-part inspection and repair. 4. Lanes and autodrive. Then the earlier list. **Next inventory step, when chosen:** cards and keys as objects (items 1 and 2 of INVENTORY.md).
+
+**Still open.** `countyChecks.py`, `commuteChecks.py`, `frameChecks.py`, `cityChecks.py`, `curbChecks.py`, `cityChecks419.py`, `coverageChecks358.py`, `readingChecks364.py`.
+
+## Release cutoff · build 76 · Beta OE 0.1A · through 650
+
+[Checks and limits](log/release-76.md).
+
+**Progress, recalculated. [INFERRED: judgements, easily 10 points out either way]**
+- *This stage:* stops and talk 90%, police turns 85%, notices 90%, dash and lights 75%, crashes and handling 65% = **81%**.
+- *The owner's five-part request:* parts 1 and 2 done, 3 and 5 part done, 4 (garages) not started.
+- *Scope, HUD pass 3:* **about 70%** (dash symbols, notices).
+- *Reminder backlog, builds 52 to 76:* 92 items; 30 done, 26 part done, 36 not started = **about 47%**, counting a part as half.
+- *Overall project:* still no honest single figure.
+
+**Exact next focus · 651.** 1. **Drive-in garage at Tessa Respray:** start at `L.paint`, `openGarage`, `shop647`; a bay you drive into, and cars left for work that takes hours or days (`job479`). 2. **Roadside tire change:** `set295`, `contact295`, `V.wheels295`; needs a spare, a jack and time; skill changes the time. 3. Part-by-part inspection beside the car, then repairs by skill and tools. 4. Lanes: cars stopping off their lane, and autodrive using each vehicle's own handling. Then the earlier list: driver's-seat dashboard, menus, police text wording, tied games, tow truck.
+
+**Still open.** `countyChecks.py`, `commuteChecks.py`, `frameChecks.py`, `cityChecks.py`, `curbChecks.py`, `cityChecks419.py`.
+
+## Reminders recorded in build 76
+
+1. **Garages you drive into**, for repair and modification, sometimes leaving the car. Planned, 651. Joins *Tessa Respray: a bay* of build 73.
+2. **Inspect, damage and repair part by part**, by the player too, by skill and tools; roadside tire change. Planned, 651.
+3. **Lights.** Part done. Left: other cars' beams on the road, fog lamps, tickets for high beams, dash lamps in the driver's-seat view.
+4. **Vehicle-specific handling.** Part done (burnouts, handbrake turns). Left: full 180s, tuning car by car.
+5. **Autodrive and other drivers:** handling that fits the vehicle, and staying in lane when stopping. Not started. One short sample found 3 of 8 stopped cars off their lane; too small to trust, measure again first.
+6. **"Bouncing" in collisions:** not reproduced. Ask which vehicle and place.
+
+## Release cutoff · build 75 · Beta OE 0.1A · through 648
+
+[Checks and limits](log/release-75.md).
+
+**Progress, recalculated. [INFERRED: judgements, easily 10 points out either way]**
+- *This stage:* 648 pursuits 85%, tire marks 85%, hybrid 90%, mood box 100% = **90%**.
+- *Scope, HUD pass 3:* unchanged at **about 67%**.
+- *Steps planned as 648:* 0 of 4 started; this stage went to reported faults. They move on by one number.
+- *Reminder backlog, builds 52 to 75:* 82 items; 25 done, 24 part done, 33 not started = **about 45%**, counting a part as half.
+- *Overall project:* still no honest single figure.
+
+**Exact next focus · 649.** 1. Driver's-seat dashboard (`dashDisplay`, reuse `dial644`), without showing the speed twice. Then menus. 2. Police text wording and timing. 3. A level game in the other sports. 4. A visible tow truck.
+
+**Still open.** `countyChecks.py`, `commuteChecks.py`, `frameChecks.py`, `cityChecks.py`, `curbChecks.py`, `cityChecks419.py`; one unexplained failure of `benchChecks646.py`.
+
+## Reports handled in build 75
+
+1. **Mood box too large.** Done.
+2. **Skid marks and tire effects.** Done; the owner should confirm it matches what they remember.
+3. **Wanted system.** The chase behaviour is repaired. If something else in it is broken, it was not found: ask what.
+4. **Camara XSE in one gear.** Done.
+5. **Police giving up or stopping.** Done for the cases measured. Left: faster interceptors, cutting off streets for lesser offences, helicopter or supervisor units.
+
+## Release cutoff · build 74 · Beta OE 0.1A · through 647
+
+[Checks and limits](log/release-74.md).
+
+**Progress, recalculated. [INFERRED: judgements, easily 10 points out either way]**
+- *This stage:* 647 shop policy 95%, limit sign 95% = **95%**.
+- *Scope, HUD pass 3:* **about 67%**; driver's-seat dashboard and menus left.
+- *Steps planned as 647:* 0 of 4 started; this stage went to the owner's repairs. They move on by one number.
+- *Reminder backlog, builds 52 to 74:* 77 items; 21 done, 23 part done, 33 not started = **about 42%**, counting a part as half.
+- *Overall project:* still no honest single figure.
+
+**Exact next focus · 648.** 1. Driver's-seat dashboard (`dashDisplay`, reuse `dial644`), without showing the speed twice. Then menus. 2. Police text wording and timing. 3. A level game in the other sports. 4. A visible tow truck.
+
+**Still open.** `countyChecks.py`, `commuteChecks.py`, `frameChecks.py`, `cityChecks.py`, `curbChecks.py`, `cityChecks419.py`.
+
+## Reminders recorded in build 74 · planned unless noted
+
+1. **Varied modification shops.** Body and detailing, suspension, engine, tires, audio, a dealer, a chain, a back-street garage, each serving its own neighborhood and customers. They differ in skill, price, wait, look and paperwork. Joins item 2 of build 73. **Rule: a shop's policy covers every job it does, and no stricter shop is added before there is another one that will do the work.** Add the check in `shop647`.
+2. **Car culture.** Events, meets and cruises with residents, crews and builds. Joins the weekly gathering recorded in build 46.
+3. **Speed limit easy to read.** Done (647).
+4. **Needs readout stays as it is.** Standing rule, see DEMANDS.md.
+
+## Release cutoff · build 73 · Beta OE 0.1A · through 646
+
+[Checks and limits](log/release-73.md).
+
+**Progress, recalculated. [INFERRED: judgements, easily 10 points out either way]**
+- *This stage:* 646 shop rule 95%, parts for home 75% = **85%**.
+- *Scope, HUD pass 3:* unchanged at **about 65%**; this stage was a requested repair outside it.
+- *Steps planned before this repair:* driver's-seat dashboard, menus, tied games, tow truck: 0 of 4 started. They move on by one number.
+- *Reminder backlog, builds 52 to 73:* 75 items; 20 done, 23 part done, 32 not started = **about 42%**, counting a part as half. Lower because three items were added.
+- *Overall project:* still no honest single figure.
+
+**Exact next focus · 647.** 1. Driver's-seat dashboard (`dashDisplay`, reuse `dial644`), without showing the speed twice. Then menus. 2. Police text wording and timing (reminder 1 of build 71). 3. A level game in the other sports. 4. A visible tow truck.
+
+**Still open.** `countyChecks.py`, `commuteChecks.py`, `frameChecks.py`, `cityChecks.py`, `curbChecks.py`, `cityChecks419.py`.
+
+## Reminders recorded in build 73 · planned
+
+1. **Tessa Respray: a bay you pull the car into**, with the work visible. Start at `L.paint` and `openGarage`.
+2. **More car modifications and varied shops.** Shops differ in skill, price, wait and how carefully they check who owns the car: a dealer, an independent, a chain, a back-street garage. Continues *car modifications* of build 69. `desk646` and `refuse646` are where a shop's rule would go.
+3. **Illegal vehicle registration as a game mechanic, abstract only.** Risk, cost, discovery and consequence. **Never** steps, documents, methods or anything usable for real fraud. USA 2026.
+
+## Release cutoff · build 72 · Beta OE 0.1A · needs readout restored
+
+[Checks and limits](log/release-72.md). The needs readout is **finished as it was in build 70**: it is no longer part of HUD pass 3. Other estimates, the open list, the reminders and the exact next focus (646, driver's-seat dashboard) stand as written under build 71.
+
+## Release cutoff · build 71 · Beta OE 0.1A · through 645
+
+[Checks and limits](log/release-71.md).
+
+**Progress, recalculated. [INFERRED]**
+- *This stage:* 645 needs panel 90%, speedometer 90%, mood text 90% = **90%**.
+- *Scope, HUD pass 3:* police line, car panel and needs panel done; driver's-seat dashboard and menus not started = **about 65%**.
+- *Steps planned for 645:* step 1 of 3 one third done, plus the speedometer and mood fixes; tied games and a visible tow truck not started.
+- *Reminder backlog, builds 52 to 71:* 72 items; 20 done, 23 part done, 29 not started = **about 44%**, counting a part as half.
+- *Overall project:* still no honest single figure.
+
+**Exact next focus · 646.** 1. Driver's-seat dashboard (`dashDisplay`): put the car's own dial there with `dial644`, and do not show the speed twice. Then menus. 2. A level game in the other sports: shootout, penalties, football overtime. 3. A visible tow truck.
+
+**Still open.** `countyChecks.py` (house stairs), `commuteChecks.py` (a commuter stays at the shelter instead of setting out; also on build 70), `frameChecks.py`, `cityChecks.py`, `curbChecks.py`, `cityChecks419.py`.
+
+## Reminders recorded in build 71
+
+1. **Police text, what it says and for how long.** Some lines are too general, busy or persistent. Simplify wording and timing; keep important, obvious information. Not about font or look. **Planned.** Start at `now637`, `facts637` and the times in `say637`; `knownChecks637.py` holds the rule that an ended search is never given away.
+2. **Mood text and speedometer readable.** Done (645). To be confirmed by the owner in play.
+
+## Release cutoff · build 70 · Beta OE 0.1A · through 644
+
+[Checks and limits](log/release-70.md).
+
+**Progress, recalculated. [INFERRED]**
+- *This stage:* 644 car panel **85%**; the driver's-seat dashboard is left.
+- *Scope, HUD pass 3:* police line and car panel done, needs panel and menus not started = **about 50%**.
+- *Steps planned for 644:* step 1 of 3 half done; tied games in other sports and a visible tow truck not started.
+- *Reminder backlog, builds 52 to 70:* 70 items; 19 done, 23 part done, 28 not started = **about 44%**, counting a part as half.
+- *Overall project:* still no honest single figure.
+
+**Exact next focus · 645.** 1. Needs panel (`readGauges443`, `#state443`), then the driver's-seat dashboard (`dashDisplay`, reuse `dial644`), then menus. 2. A level game in the other sports: shootout, penalties, football overtime. 3. A visible tow truck.
+
+**Still open.** `countyChecks.py` (house stairs), `frameChecks.py`, `cityChecks.py`, `curbChecks.py`, `cityChecks419.py`.
+
+## Reminders recorded in build 70 · long term, scope and order unchanged
+
+1. **A real US city behind Palmera**, 2026, renamed, parody brands, recognizable indirectly. Part done: Long Beach proposed in [CITY-REFERENCE.md](CITY-REFERENCE.md); **the owner decides**.
+2. **The places such a city has:** lower-income neighborhoods, trailer parks, malls, full parking lots. Planned, after the choice.
+3. **A much larger world, perhaps nationwide, at an adapted scale.** Already recorded in builds 50, 55 and 59; the steps outward are now in CITY-REFERENCE.md. Not started, on purpose.
+
+Build 69's reminder on *dashboards by model* is part done (644). Modifications are not started.
+
+## Release cutoff · build 69 · Beta OE 0.1A · through 643
+
+[Checks and limits](log/release-69.md).
+
+**Progress, recalculated. [INFERRED]**
+- *This pass:* 641 overtime 90%, 642 police line 90%, 643 round the bus 75% = 255/300, **85%**.
+- *Steps planned for 641:* 2 of 3 done. HUD pass 3 part done (police line); car panel, needs panel and menus not started.
+- *Reminder backlog, builds 52 to 69:* 68 items; 19 done, 21 part done, 28 not started = **about 43%**, counting a part as half. Lower than before because four items were added.
+- *Overall project:* still no honest single figure.
+
+**Exact next focus · 644.** 1. HUD pass 3: car panel first (it is also where reminder 2 below starts), then needs panel, then menus. 2. A level game in the other sports: shootout, penalties, football overtime. 3. A visible tow truck.
+
+**Still open.** `countyChecks.py` (house stairs), `frameChecks.py`, `cityChecks.py`, `curbChecks.py`, `cityChecks419.py`.
+
+## Reminders recorded in build 69 · planned unless noted
+
+1. **Police text above the lights**, small, clear, moving nothing, same meaning. Done (642).
+2. **Car modifications and dashboards by model.** Digital or analog speedometers and rev counters that suit each car and its parody counterpart. Keep and join up the existing drive modes.
+3. **Another life in the same city is a different person**: new character, background, home and circumstances. The previous character stays as a simulated NPC. Start at `branch551` and `newGame551`.
+4. **NPCs run their own households**: needs, groceries, maintenance and repairs, shaped by circumstances and money, USA 2026. Belongs with *People as individuals* (build 68, item 1).
+
+## Release cutoff · build 68 · Beta OE 0.1A · through 640
+
+[Checks and limits](log/release-68.md).
+
+**Progress, recalculated. [INFERRED]**
+- *This pass:* 634 posts 80%, 635–636 signs 85%, 637 police strip 80%, 638 lamps 90%, 639 roads and focus 70%, 640 radio 80%, project download 95% = 580/700, **83%**.
+- *Steps planned for 633:* 1 of 4 done (scanner); HUD pass 3 started. Overtime and units behind buses not started.
+- *Reminder backlog, builds 52 to 68:* 64 items; 18 done, 21 part done, 25 not started = **about 45%**, counting a part as half.
+- *Overall project:* still no honest single figure.
+
+**Exact next focus · 641.** 1. Basketball overtime: `settle141` picks a winner with no play; add periods in `boxScore`, `phaseAt` and the splits table. 2. Units behind buses. 3. HUD pass 3: car panel, needs panel, menus.
+
+**Still open.** `countyChecks.py` (house stairs), `frameChecks.py`, `cityChecks.py`, `curbChecks.py`, `cityChecks419.py`.
+
+## Reminders recorded in build 68 · planned, order unchanged
+
+1. **People as individuals.** Responses to daily events, accidents, crime and talk that follow personality, mood, background and relationships; independent lives, friendships and activities; varied homes, porches, backyards and neighborhood life, USA 2026.
+2. **Character creation, fashion and hair.** More of each; fix the motion and voice UI; randomizing keeps to the chosen clothing categories, equipment included, with coherent jobs and backgrounds. **Never** derive clothing or work from sexual orientation alone. Start at `randomProfile` and `Shuffle outfit`.
+3. **Parole and hard mode become free-play backgrounds**, with a wider range of realistic careers. Later.
+4. **Tires and crashes.** Tire sound by surface and proper mixing; working windows, damage, broken glass, seat belts, crash consequences.
+5. **Project download complete.** Done (640). Run `npm run zip:check` before each release.
+
+## Reminders recorded in builds 66 and 67
+
+1. **Reports, ambulances, towing and impound as one chain.** Part done (639). Left: a visible tow truck, injured officers, a visitable yard, reporting a wreck by phone, 2026 US practice from sources, a case where an ambulance never comes.
+2. **Police information and lights.** Done as a first version (637, 640). Left: what friends or witnesses tell you.
+3. **Poles.** County posts done (634). Left: town signs and street lamps.
+4. **Implausible placements** near junctions elsewhere in the city.
+5. **Orange HUD outline.** Done (639).
+6. **Highway: "restore the…"** Cut off in the request. Ask the owner.
+
+## Release cutoff · build 65 · Beta OE 0.1A · through 632
+
+[Checks and limits](log/release-65.md).
+
+**Progress, recalculated. [INFERRED]**
+- *This pass:* 631 HUD 85%, 632 two wheels 65% = 150/200, **75%**.
+- *Steps planned for 631:* 2 of 4 done (top left, bikes). Basketball overtime and units behind buses not started.
+- *Reminder backlog, builds 52 to 65:* 53 items; 14 done, 16 part done, 23 not started = **about 42%**, counting a part as half.
+- *Overall project:* still no honest single figure.
+
+**Exact next focus · 633.** 1. Police scanner (reminder 2 below): research first, then one item or app that hears only what is broadcast. 2. Basketball overtime. 3. Units behind buses. 4. HUD pass 3: shared shapes for the car panel, needs panel and menus.
+
+**Still open.** `countyChecks.py` (house stairs), `frameChecks.py`, `cityChecks.py`, `curbChecks.py`, `cityChecks419.py`.
+
+## Reminders recorded in build 65
+
+1. **One neon identity** across HUD and menus: pleasing, intuitive, nothing too bright, existing behaviour kept. Emergency-light accents for activity notices. Part done (631).
+2. **Police information by circumstance only.** What the character sees, hears, or gets from a scanner or police radio they actually have. **Never** stars, automatic searches or reports. Sight and hearing done (631); scanner and the radio in a patrol car planned.
+
+## Release cutoff · build 64 · Beta OE 0.1A · through 630
+
+[Checks and limits, 64](log/release-64.md) · [63](log/release-63.md).
+
+**Progress, recalculated. [INFERRED]**
+- *This pass:* 627 return 85%, 628 policy 75%, 629 hills 80%, 630 radio 75% = 315/400, **79%**.
+- *Steps planned for 627:* 2 of 4 done (unresolved checks, first police slice). HUD top left and basketball overtime not started.
+- *Reminder backlog, builds 52 to 64:* 51 items; 13 done, 14 part done, 24 not started = **about 39%**, counting a part as half. Lower than before because 12 items were added.
+- *Overall project:* still no honest single figure.
+
+**Exact next focus · 631.** 1. HUD top left, one box. 2. Motorcycles and bicycles: check lean, balance and being knocked over against reminder 2 below. 3. Basketball overtime. 4. Units behind buses.
+
+**Still open.** `countyChecks.py` (house stairs), `frameChecks.py`, `cityChecks.py`, `curbChecks.py`, `cityChecks419.py`.
+
+## Reminders recorded in build 64 · planned unless noted
+
+1. **Police AI that holds together.** Units joining pursuits done (630); other inconsistencies to be found case by case.
+2. **Handling from real counterparts.** Cars and bikes; bikes knocked over; riders leaning and balancing through turns and traffic.
+3. **Crafting.** Furniture, objects, appliances: real materials, tools and steps.
+4. **Crime with causes and consequences.** Backgrounds, circumstances and neighborhoods matter; **no outcome is automatic.** Searching downed people, pickpocketing, self-defense, recovering stolen property. USA 2026 data where available. Mature actions stay simplified; nothing teaches real wrongdoing.
+5. **Locks, alarms, anti-theft, tracking** for vehicles, homes and phones, with apps. Bypass stays abstract and non-instructional.
+
+## Reminders recorded in build 63 · planned unless noted
+
+1. **Racetracks and leisure.** Larger, varied, raceable tracks; go-karts, bumper cars, bowling, cinemas; music events with varied artists and DJs tied to radio and residents' lives.
+2. **Mountains near the farmland.** Done (629).
+3. **All sports** as simulation and careers: college and national, women's and men's leagues, real rules, no reliance on quick-time events. Part done (621, 622).
+4. **Police stuck when you drive away.** Done (627).
+5. **Consistency.** Starting jobs that fit qualifications; pause menu matching the HUD; university enrollment from chapter houses; in-game websites that look real.
+6. **Crashes and injuries.** Speed, direction, force, airbags; limbs, disability, mobility aids; varied reactions; services from real stations.
+7. **Cars and car culture.** More makes, models and years; parts, maintenance, labor; residents living the same events.
+
+## Release cutoff · build 62 · Beta OE 0.1A · through 626
+
+[Checks and limits](log/release-62.md).
+
+**Progress, recalculated. [INFERRED]**
+- *This pass:* 624 corner 80%, 625 stairs 90%, 626 households 60% = 230/300, **77%**.
+- *Steps planned for 624:* half of 1 of 4 (top right done, top left not). Basketball extras, bicycle couriers and drawing speed not started; reported faults came first.
+- *Reminder backlog, builds 52 to 62:* 39 items; 11 done, 11 part done, 17 not started = **about 42%**, counting a part as half.
+- *Overall project:* still no honest single figure.
+
+**Exact next focus · 627.** 1. Rerun `sirenChecks593`, `cruiseChecks517`, `callChecks610`, `finishChecks595` alone and fix what fails. 2. Police, first slice: response to speeding, from radar to stop, warning, citation or pursuit, with a written pursuit policy; research first. 3. HUD top left. 4. Basketball overtime.
+
+## Reminders recorded in build 62
+
+1. **Police simulation and career.** Speeding response, stops, pursuit timing, investigations, units, dispatch, use-of-force and pursuit policy, staffing and facilities sized to crime and budget. USA 2026. Planned.
+2. **Residents' lives.** Dating, breakups, marriage, children seen in town. Part done (626).
+3. **Chapters and dorms.** Larger, more varied, better furnished, from real counterparts. Planned.
+4. **HUD.** Top right done (624); top left and remaining shapes planned.
+
+## Release cutoff · build 61 · Beta OE 0.1A · through 623
+
+[Checks and limits](log/release-61.md).
+
+**Progress, recalculated. [INFERRED]**
+- *This pass:* 622 basketball 75%, 623 oddities 70% = 145/200, **73%**.
+- *Steps planned for 622:* 1 of 4 done (basketball). HUD top left, bicycle couriers and drawing speed not started.
+- *Reminder backlog, builds 52 to 61:* 35 items; 10 done, 8 part done, 17 not started = **40%**, counting a part as half.
+- *Overall project:* still no honest single figure.
+
+**Exact next focus · 624.** 1. HUD pass 2: top right and bag button first (reminder 1 below), then top left. 2. Basketball overtime, acted free throws, blocks. 3. Residents who deliver by bicycle. 4. Drawing speed at `humanoid`. Add `rosterChecks.py` to every regression.
+
+**Still open.** `countyChecks.py` (house stairs), `cityChecks.py`, `curbChecks.py`, `cityChecks419.py`.
+
+## Reminders recorded in build 61
+
+1. **UI cohesion**, especially top-right HUD, bag button and snake pattern. Later: a slot-based inventory where items, storage and usable surfaces are real, reachable objects.
+2. **University money.** Payment plans, costs, housing, utilities and the wider economy cohesive and grounded in USA 2026. Plan: ask for exact steps of the failure; then terms, aid and billing from researched figures. Longer term: acceptance rates and family life. Part done (623, selection made visible).
+3. **Session tools** covering careers, university, lifestyle and character systems, and a teleport to anywhere on the map. Part done (Juniper entry removed).
+4. **Life points** that are balanced, incremental, earned, useful and meaningful, with sensible easier or arcade-like options.
+
+## Release cutoff · build 60 · Beta OE 0.1A · through 621
+
+[Checks and limits](log/release-60.md).
+
+**Progress, recalculated. [INFERRED]**
+- *This pass:* 616 ambulance 85%, 617 land 60%, 618 farm 70%, 619 colours 60%, 620 Vylo 80%, 621 sports 25% of what was asked = 380/600, **63%**.
+- *Steps planned for 616:* 2 of 4 done (ambulance, first land). HUD top left and drawing speed not started; the owner's Vylo and sports requests took their place.
+- *Reminder backlog, builds 52 to 60:* 31 items; 10 done, 5 part done, 16 not started = **about 40%**, counting a part as half.
+- *Overall project:* still no honest single figure.
+
+**Exact next focus · 622.** 1. Basketball as a simulation: player ratings, shot chance from distance and defender, stamina and substitutions, a full box score. Start at `possession`, `coach75` and `power141`; do one sport well before the others. 2. HUD pass 2: top left. 3. Residents who deliver by bicycle, and delivery on foot. 4. Drawing speed at `humanoid`.
+
+**Still open.** `focusChecks.py`, `countyChecks.py`, `curbChecks.py` and `cityChecks419.py` untraced.
+
+## Reminders recorded in build 60
+
+1. **Sports as simulation.** EA Sports and 2K depth, but simulation first: ratings, tactics, fatigue, contracts, seasons, realistic US 2026 leagues. Part done (621).
+2. **Every career gets the same depth**, grounded in real US 2026 jobs, pay, licensing and law.
+3. **Services follow their real counterparts' rules.** Done for Vylo (620); review the other apps and jobs the same way.
+4. **Leftover old styles.** Continue HUD cohesion without hurting clarity. Part done (619).
+
+## Release cutoff · build 59 · Beta OE 0.1A · through 615
+
+[Checks and limits](log/release-59.md).
+
+**Progress, recalculated. [INFERRED]**
+- *This pass:* 613 edges 80%, 614 known faces 85%, 615 HUD identity 45% of its three passes = 210/300, **70%**.
+- *Steps planned for 613:* 2 of 3 done (edges, teammates). Drawing speed was not started; the HUD took its place.
+- *Reminder backlog, builds 52 to 59:* 28 items (HUD added; the map note extends an existing one); 8 done, 4 part done (speed, home recording, map borders, HUD), 16 not started = **about 36%**, counting a part as half.
+- *Overall project:* still no honest single figure.
+
+**Exact next focus · 616.** 1. The ambulance fault in release 59: loop `fleetChecks557.py` until it repeats and log `laneClearance`, `apron604` and `bay604`. 2. First new land: one drivable county road past the north fence with a farm to visit; start at `buildFrontier`, `solid` and `WORLD_MIN`, and list everything that assumes the edge before moving it. 3. HUD pass 2, starting with top left. 4. Drawing speed at `humanoid`.
+
+**Still open.** `focusChecks.py`, `countyChecks.py`, `curbChecks.py` and `cityChecks419.py` untraced. Items left open in build 58 keep their place.
+
+## Reminders recorded in build 59
+
+1. **Expanding the map means the actual world.** Land you can walk, drive and live in, not backdrops or map drawings. Builds on reminder 3 of build 58. Planned; 613 only repaired the edges.
+2. **HUD and menu identity.** Better looking, distinct and cohesive, fitting the world, without breaking things as an earlier attempt did. Any HUD style change carries through to every menu that shares it. Not over-engineered, not oversimplified, not unique for its own sake. **Pass 1 done in 615.** Rules: styles before structure; one change of structure at a time; `hudChecks615.py` and screenshots before shipping; phones and apps keep their own look.
+   - *Pass 2, planned:* layout. Fewer separate boxes at top left, one place for notices, the driving panel, wanted and custody states.
+   - *Pass 3, planned:* icons, and older panels that still use navy cards or small capitals.
+
+## Release cutoff · build 58 · Beta OE 0.1A · through 612
+
+[Checks and limits](log/release-58.md).
+
+**Progress, recalculated. [INFERRED]**
+- *This pass:* 611 speed 75%, 612 teammates 70%, 610 calls 78%, 604 apron 90% = 313/400, **78%**.
+- *Steps of 611 as planned:* 3 of 3 carried out.
+- *Reminder backlog, builds 52 to 58:* 27 items; 8 done (kerbs, theft notice, siren key, driveways, side patches, ambulance calls, teammates, stairs), 2 part done (speed, home recording), 17 not started = **about 33%**, counting a part as half.
+- *Overall project:* no honest single figure. The vision has no fixed end, so the backlog above is the measure to watch.
+
+**Exact next focus · 613.** 1. Map borders (build 58, reminder 3), survey only: walk and photograph all four edges, list where ground, road or horizon stops, then fix the worst edge. 2. Speed: draw cost, starting at `humanoid`. 3. Teammates: greet and talk to them by the shared history when met in the street.
+
+**Still open.** 612: opponents as residents, injuries caused in a game, a teammate asking *you* along. Items left open in build 57 keep their place.
+
+## Reminders recorded in build 58 · planned, not started
+
+1. **Juniper's Cut.** Better wooden poles, signs, and the bleached-out sign textures; then its other details.
+2. **Justice buildings and services.** Police stations, banks, courts, parole offices, jails and prisons that suit the town and resemble their 2026 US counterparts. Neighborhood and crime profiles, staffing, budgets, patrol availability, service delivery and procedure affect each other. Research first. Keep documented patterns apart from assumptions. **No neighborhood's outcome is automatic.**
+3. **Map borders.** Replace abrupt, empty edges with terrain and countryside, then farms with crops and animals, growing toward a parody state. City and surroundings first.
+4. **One free mode, many backgrounds.** Parole and hard modes become backgrounds inside free mode: a parole background and a more serious conviction background. Wider careers, families and criminal histories; arrest, courts and house arrest by plausible 2026 US procedure. Randomized details must fit together and still vary. Cite statistics; label assumptions.
+
+## Release cutoff · build 57 · Beta OE 0.1A · through 610
+
+[Checks and limits](log/release-57.md). **[INFERRED]** 604 apron 88%, 605 dirt 85%, 606 homes 80%, 607 cheats 85%, 608 broadcast 55%, 609 stairs 90%, 610 calls 70% = 553/700, **79% of these seven areas**, not the game.
+
+**Exact next focus · 611.** 1. Sample 40 ambulance calls on this build, mixing minor and urgent. 2. Speed: profile `motorStep139` and `humanoid`; 8x still misses 60 fps on the test machine. 3. Then teammates (reminder 1): start at `leagueCast`, `finishLeague` and `relation`.
+
+**Still open.** 610: a bystander calling for someone who is hurt but standing; residents' ambulance bills. 608: basketball has no replays, no studio or crowd audio pass. 605: rust and repaired panels. Earlier reminders keep their place.
+
+## Reminders recorded in build 57
+
+1. **Teammates are people.** Planned, not started. Sports players are NPCs with their own lives. Player and teammates can become friends by playing together, and NPC teammates can bond with each other, through believable moments: practice, a ride home, a bad loss, a group chat. USA, 2026.
+2. **Stairs.** Done in 609: choose to stop or continue, no turning off, same controls. Still open: how it feels to a person playing.
+
+## Release cutoff · build 56 · Beta OE 0.1A · through 603
+
+[Checks and limits](log/release-56.md). **[INFERRED]** 597 traffic 82%, 601 buses 88%, 599 make way 72%, 602 speed 60%, 603 home session 45% = 347/500, **69% of these five areas**, not the game. Lower than build 55 because two new areas joined.
+
+**Exact next focus · 604.** 1. Let one ambulance at a time use Mercy's apron (`bay557`, `rescueTick201`); repeat with `many` calls from the diner, three per city. 2. Run the scripts release 56 names as not run. 3. Then calling an ambulance (reminder 1), starting at `assist201` and `request201`. 4. Speed: `motorStep139` is the largest part of a step, `humanoid` of a picture.
+
+## Reminders recorded in build 56 · planned, not started unless noted
+
+1. **Calling an ambulance.** Allow calls short of an absolute emergency. Posture and the ability to call follow the person's condition; a bystander can call for someone who cannot. Response, charges and complications realistic for the USA in 2026. Today `assist201` offers it only below 48 health, or at injury 9 or illness 25.
+2. **Music.** Stations, songs and genres that sound distinct. One connected artist life: label, DAW, devices, instruments and plugins with real ways to get them, quirks and career effects, tied to the music generator.
+3. **Home recording.** Any-hour recording is done (603). Still to do: buying and placing studio equipment with a desktop or laptop.
+4. **Voices.** Natural tone and emotion in NPC speech; vocals that fit the song and beat. Investigate speech that sounds like mumbling or reversed words. **Not investigated yet.**
+
+## Release cutoff · build 55 · Beta OE 0.1A · through 600
+
+[Checks and limits](log/release-55.md). **[INFERRED]** 600 kerbs 85%, 598 junctions 75%, 599 make way 75%, 597 traffic 70% = 305/400, **76% of these four areas**, not the game.
+
+**Exact next focus · 601.** 1. Trace town 8 near -477,-108 (avenue queue, cars 96 and 101 from 37 s) and make `passChecks597.py 2 8` pass without raising the limit. 2. Run the scripts named in release 55 as not run, and ambulance calls up to 40. 3. Then speed (build 55, reminder 1): profile `simulate` and drawing at 8x. The white squares follow.
+
+**Idea.** Let residents keep their cars in their own driveways; `drivewayRule` calls that private, so ownership has to come first.
+
+## Reminders recorded in build 55 · planned, not started
+
+1. **Speed.** Frame rate at 2x to 8x, with speeding vehicles and elsewhere, without losing simulation depth or detail. Baseline in `Memory/log/release-55.md`.
+2. **Screens left on.** Leaving a TV or device playing is different from powering it off. Later: shows, films, live TV and sports run on it as a cheap low-poly, low-detail, low-frame-rate picture with sound and subtitles.
+3. **White squares on car side panels** that vanish when a door opens: find the cause and fix. Separately, rust and repaired panels on suitably old or damaged cars.
+4. **A wider parody USA.** Palmera stands for a larger part of the country, with parody state names. City and surroundings first, then state, then country. **Do not start the expansion yet.**
+
+## Release cutoff · build 54 · Beta OE 0.1A · through 599
+
+[Checks and limits](log/release-54.md). **[INFERRED]** 598 junctions 80%, 599 make way 65%, 597 traffic 70%, 595 finish 75% = 290/400, **73% of these four areas**, not the game.
+
+**Exact next focus · 600.** 1. Rerun `finishChecks595.py` alone, `passChecks597.py 2 8` and the 9 scripts not run. 2. Resample towns and 40+ ambulance calls on this build; name the cause of any wait over 15 s. 3. Then driveways (reminder 3): start at `drivewayRule` and `checkCurb`.
+
+## Reminders recorded in build 54 · planned, not started
+
+1. **Families.** NPCs form families, have children and carry on procedurally inside their own simulated lives.
+2. **Games.** Replace generic memory games (the arcade still sells "Flashback memory game") with varied games that suit the device, OS and place. Arcades need real arcade genres such as a fighting game. Research first.
+3. **Driveways.** No implausible parking across driveways; follow 2026 US practice.
+4. **Character creator.** Clearer layout, no overlapping or glitching buttons. Randomize must keep the player's clothing and other choices. More fashion. Never infer clothing or occupation from sexual orientation alone.
+5. **Starting lives.** Car, job, home, licence, insurance, family and background fit together, with exceptions. Cite figures; label assumptions.
+
+**Figures found, read as search extracts only.** Uninsured motorists 15.4% in 2023 (Insurance Research Council: <https://insurance-research.org/uninsured-motorists/uninsured-and-underinsured-motorists-2017-2023>). Homeownership 36.6% under 35 and 79.1% at 65 and over, 2026 (Census HVS release of 28 October 2026: <https://www.census.gov/housing/hvs/files/currenthvspress.pdf>). Households without a vehicle and licensing rates: **not found yet**.
+
+## Release cutoff · build 53 · Beta OE 0.1A · through 597
+
+[Checks and limits](log/release-53.md). **[INFERRED]** 595 finish 75%, 596 clock 90%, 597 traffic 65% = 230/300, **77% of these three areas**, not the game.
+
+**Exact next focus · 598.** 1. Run `python3 -Bu edits/passChecks597.py 2 8` and trace the 51 s halt with the full `simulate` loop; a pinned clock or skipped `streetTick` creates false jams. 2. Run the regression scripts not reached in build 53. 3. Sample 40+ ambulance calls.
+
+**Still open.** Two-lane streets have no dashed passing zones; rainy and night passing need sampling; buses and riders do not use 597; `curbChecks.py` and `cityChecks419.py` failures are untraced. Earlier reminders (family life, proposals, body realism, police radio) keep their place and are not started.
+
+## Release cutoff · build 52 · Beta OE 0.1A · through 594
+
+**[VERIFIED 2026-12-27]** [Checks and limits](log/release-52.md). **[INFERRED]** 588 crossing players 90%, 589 county cover 82%, 590 crewed cab 80%, 591 clear path 78%, 592 kerbs 93%, 593 siren and horn 80%, 594 missing cars 72% = 575/700, **82% of these seven areas**, not the whole game. Percentages from different builds measure different things; do not compare them.
+
+**Exact next focus · 595 · Injury to discharge.** This is the check first numbered 560 in build 47 and displaced since.
+1. Run 40 player calls from the clinic drive and 20 from other places in fresh cities. Count stalls (more than 60 s of `wait`). Fix a cause only after naming it.
+2. Follow an injured resident and an injured walker before dispatch, while waiting and after handoff. Read the `down` and `dead` exclusions in `contactPeople`, `candidate515` and `focusInView`.
+3. Confirm one incident per contact, no second death, no lost belongings and no duplicate bill, across a save.
+
+**Then, in order**
+
+| Stage | Work | Done when |
+| --- | --- | --- |
+| 596 | Fitting rooms at closing time and in a busy shop; care stock across a household | Booth is released, clothes and money are right, two residents do not share one razor by accident |
+| 597 | Garment lengths and footwear sizes; upper floors with guests | Length and shoe size change fit and are shown; guests keep a route |
+| 598 | Stairs: exposed fixtures in the reverse view, two people passing | Looked at from both ends in all six styles |
+| 599 | **Dispatch you can use.** A radio and onboard computer that match the service vehicle: calls, units, plates, history | On duty you can hear, read, accept and close a real incident; off duty you hear only what a scanner could |
+| 600 | **Missing cars, second half.** Owners with real diaries, the player as the owner, insurance and a police visit | The report follows from where that person actually was |
+| 601 onward | **Family and background**, below | One stage per row |
+
+### Reminders attached to the queue, not a replacement · request 52
+
+**[RECORDED]** Wording in `PROMPTS.md`. **[VERIFIED 2026-12-27, by reading the code]** Where each starts from today:
+
+- **Proposals and marriage.** Asking is one dialogue choice that succeeds at fixed trust and love of 70. The wedding costs $250 and passes in one step. NPC couples get engaged and marry by themselves, but nobody proposes to the player.
+- **Children.** Up to five, each a small record of name, age, care, bond and grade, with stages from infant to young adult. Residents have no recorded parents.
+- **Police radio.** Reports, callers and units are simulated, but there is no scanner or onboard computer to use.
+
+**[INFERRED] Staged proposal**, each with its own check and a research note where facts matter:
+
+| Step | Idea | Test |
+| --- | --- | --- |
+| A | Parents and siblings for every named resident, from existing ages and names, kept in the save | Same family after reload; no impossible ages |
+| B | Background that shows: where someone grew up, what they studied, who they call when things go wrong | Two residents answer the same question differently for a reason you can find |
+| C | Courtship by either side: hints, a ring you buy and carry, a place and a moment, a real chance of “not yet” | An NPC can propose to the player; a refusal changes the next week |
+| D | A wedding you attend: guests who come or do not, vows, a bill that fits a 2026 US budget | Playable start to finish; skipping keeps the consequences |
+| E | School days for children and teens: travel, class, friends, a parent called in | A missed pickup is noticed by a person |
+| F | Bodies: height, weight and fitness that move with food, work and age, and alter clothes, stamina and how people react | Measured from the mesh and the scales, not a slider |
+
+**Test debt.** Rerun the audit's script list before each release and write failures here. Open: `curbChecks.py` and `cityChecks419.py` (both already fail on build 51), and `layoutChecks546.py` (**Files** sometimes does not open). Several timing checks are only reliable when run alone.
+
 ## Release cutoff · build 51 · Beta AE 0.1A · through 587
 
 **[VERIFIED 2026-12-19]** [Checks and limits](log/release-51.md) · [stage estimates](log/stages-299-onward.md). **[INFERRED]** 770/1000 = **77% of these ten areas**, not game completion. This is recalculated, not carried over. Lower confidence for contact in crowds and re-calls than for separate camera and interface paths.
@@ -271,6 +761,8 @@ What to do next, in order. Update it at the end of every session. The full list 
 
 ### Scope ledger · what moves the version letter
 
+**[VERIFIED 2026-12-27]** Four rows were added in build 52. The rows from builds 27–32 were not re-examined; builds 38–51 may have moved them.
+
 **[RECORDED]** Build 32: the letter advances "after an entire pass or scope is complete, not after every build or only when the whole game is complete". A scope here is everything one request asked for; a pass is a named group of stages with an exit written down before it starts. When one closes, run `npm run pass:close` in the build that closes it and say so in that release file. The owner's judgement overrides this table.
 
 | Scope | Opened | Closes when | State |
@@ -282,6 +774,10 @@ What to do next, in order. Update it at the end of every session. The full list 
 | Kerbside | build 27 | Driven delivery, cancel, a phone app, a tow truck for cars that cannot be driven | 2 of 4 (483, 490) |
 | Rideshare | build 31 | Seat by door, pickup rules, trip sharing and safety sheet, the app drawn to each phone OS | 2 of 4 (491, 492) |
 | Screens | build 27 | Power state, sleep, a picture when left on, sound and electricity when left on, computers and phones | 3 of 5 (482, 496) |
+| Emergency care | build 47 | Every injured person is reached or visibly waiting; crews, vehicles and bills survive a save; no stall in 60 sampled calls | 1 of 3 (589; crews and bills only partly checked) |
+| Cars with owners | build 52 | Theft noticed by a person with a day of their own; the player as owner; insurance and recovery | 1 of 3 (594) |
+| Service vehicles | build 52 | Siren and horn on E; a radio and computer that match the vehicle; dispatch you can take part in | 1 of 3 (593) |
+| Family and background | build 52 | Steps A to F under build 52 above | 0 of 6 |
 
 Older requests (builds 24 to 28) each still have items not started and are listed below; they are not in the table because none is near closing.
 

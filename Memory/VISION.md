@@ -146,6 +146,12 @@ Unfinished features are switched off, not abandoned. On generated voices:
 
 **[RECORDED]** The project's notes carry this out within limits it set for itself: mature stories are optional and non-graphic, consent and boundaries are respected, and laws and figures are fictional. Those limits are listed in `DEMANDS.md`, section C. They are the project's implementation choices, written by earlier sessions, not quotes from the owner.
 
+## Added in build 52 · a life has people in it
+
+**[RECORDED]** From the build 52 request, as direction rather than the current task: parents, children, schools and backgrounds for the player and for NPCs; courtship, proposals, engagement and marriage as things you do, started by either side; bodies whose size, biology and condition matter. “cohesive, natural and interactive rather than mere cutscenes.”
+
+**[INFERRED]** The test for each: could the other person have started it, could they say no for a reason you can discover, and is something different next week because of it?
+
 ## The most recent change of direction
 
 **[RECORDED]** 2026-12-21:
@@ -160,3 +166,82 @@ Unfinished features are switched off, not abandoned. On generated voices:
 - **[UNKNOWN]** Priorities between the pillars when they compete, for example depth of simulation against frame rate.
 - **[UNKNOWN]** The owner's exact requests for stages 85–203. Only the titles of those passes were kept. Stages 204–336 are now covered by the older prompt history.
 - **[INFERRED]** Which of the many asks matter most to the owner. `REQUESTS.md` lists every ask from that history with the log's estimate beside it; the weakest are in `PLAN.md`, section 7.
+
+## Reminders recorded in build 54 · planned, not started
+
+1. **Families.** NPCs form families, have children and carry on procedurally inside their own simulated lives.
+2. **Games.** Replace generic memory games (the arcade still sells "Flashback memory game") with varied games that suit the device, OS and place. Arcades need real arcade genres such as a fighting game. Research first.
+3. **Driveways.** No implausible parking across driveways; follow 2026 US practice.
+4. **Character creator.** Clearer layout, no overlapping or glitching buttons. Randomize must keep the player's clothing and other choices. More fashion. Never infer clothing or occupation from sexual orientation alone.
+5. **Starting lives.** Car, job, home, licence, insurance, family and background fit together, with exceptions. Cite figures; label assumptions.
+
+**Figures found, read as search extracts only.** Uninsured motorists 15.4% in 2023 (Insurance Research Council: <https://insurance-research.org/uninsured-motorists/uninsured-and-underinsured-motorists-2017-2023>). Homeownership 36.6% under 35 and 79.1% at 65 and over, 2026 (Census HVS release of 28 October 2026: <https://www.census.gov/housing/hvs/files/currenthvspress.pdf>). Households without a vehicle and licensing rates: **not found yet**.
+
+
+## Reminders recorded in build 55 · planned, not started
+
+1. **Speed.** Frame rate at 2x to 8x, with speeding vehicles and elsewhere, without losing simulation depth or detail. Baseline in `Memory/log/release-55.md`.
+2. **Screens left on.** Leaving a TV or device playing is different from powering it off. Later: shows, films, live TV and sports run on it as a cheap low-poly, low-detail, low-frame-rate picture with sound and subtitles.
+3. **White squares on car side panels** that vanish when a door opens: find the cause and fix. Separately, rust and repaired panels on suitably old or damaged cars.
+4. **A wider parody USA.** Palmera stands for a larger part of the country, with parody state names. City and surroundings first, then state, then country. **Do not start the expansion yet.**
+
+
+## Reminders recorded in build 56 · planned, not started unless noted
+
+1. **Calling an ambulance.** Allow calls short of an absolute emergency. Posture and the ability to call follow the person's condition; a bystander can call for someone who cannot. Response, charges and complications realistic for the USA in 2026. Today `assist201` offers it only below 48 health, or at injury 9 or illness 25.
+2. **Music.** Stations, songs and genres that sound distinct. One connected artist life: label, DAW, devices, instruments and plugins with real ways to get them, quirks and career effects, tied to the music generator.
+3. **Home recording.** Any-hour recording is done (603). Still to do: buying and placing studio equipment with a desktop or laptop.
+4. **Voices.** Natural tone and emotion in NPC speech; vocals that fit the song and beat. Investigate speech that sounds like mumbling or reversed words. **Not investigated yet.**
+
+
+## Reminders recorded in build 57
+
+1. **Teammates are people.** Planned, not started. Sports players are NPCs with their own lives. Player and teammates can become friends by playing together, and NPC teammates can bond with each other, through believable moments: practice, a ride home, a bad loss, a group chat. USA, 2026.
+2. **Stairs.** Done in 609: choose to stop or continue, no turning off, same controls. Still open: how it feels to a person playing.
+
+
+## Reminders recorded in build 58 · planned, not started
+
+1. **Juniper's Cut.** Better wooden poles, signs, and the bleached-out sign textures; then its other details.
+2. **Justice buildings and services.** Police stations, banks, courts, parole offices, jails and prisons that suit the town and resemble their 2026 US counterparts. Neighborhood and crime profiles, staffing, budgets, patrol availability, service delivery and procedure affect each other. Research first. Keep documented patterns apart from assumptions. **No neighborhood's outcome is automatic.**
+3. **Map borders.** Replace abrupt, empty edges with terrain and countryside, then farms with crops and animals, growing toward a parody state. City and surroundings first.
+4. **One free mode, many backgrounds.** Parole and hard modes become backgrounds inside free mode: a parole background and a more serious conviction background. Wider careers, families and criminal histories; arrest, courts and house arrest by plausible 2026 US procedure. Randomized details must fit together and still vary. Cite statistics; label assumptions.
+
+
+## Recorded in build 74 · long term, not started
+
+**Modification shops as part of the city.** Different shops for body and detailing, suspension, engine and more, rooted in different neighborhoods, with their own customers, standards and paperwork. Around them a car culture: meets, events and cruises that residents take part in.
+
+
+## Recorded in build 70 · long term, not started
+
+Palmera should come to represent a real US city in 2026 through renamed, indirect references, then grow outward, perhaps to a nationwide area at an adapted scale. Proposal and steps: [CITY-REFERENCE.md](CITY-REFERENCE.md). The owner has not chosen yet.
+
+
+## Reminders recorded in build 59
+
+1. **Expanding the map means the actual world.** Land you can walk, drive and live in, not backdrops or map drawings. Builds on reminder 3 of build 58. Planned; 613 only repaired the edges.
+2. **HUD and menu identity.** Better looking, distinct and cohesive, fitting the world, without breaking things as an earlier attempt did. Any HUD style change carries through to every menu that shares it. Not over-engineered, not oversimplified, not unique for its own sake. **Pass 1 done in 615.** Rules: styles before structure; one change of structure at a time; `hudChecks615.py` and screenshots before shipping; phones and apps keep their own look.
+   - *Pass 2, planned:* layout. Fewer separate boxes at top left, one place for notices, the driving panel, wanted and custody states.
+   - *Pass 3, planned:* icons, and older panels that still use navy cards or small capitals.
+
+
+## Reminders recorded in build 60
+
+Sports as deep simulation; careers of equal depth; services that follow real US 2026 rules (Vylo done); leftover old UI styles. Details and order: `PLAN.md`.
+
+## Reminders recorded in build 61
+
+Top-right HUD, bag button and snake pattern, then slot-based inventory; university money and the wider economy; fuller session tools with teleport; meaningful life points. Details: `PLAN.md`.
+
+## Reminders recorded in build 62
+
+Police simulation and career by USA 2026 practice; residents with real relationships and children; larger, varied chapters and dorms; further HUD polish. Details: `PLAN.md`.
+
+## Reminders recorded in builds 63 and 64
+
+Racetracks, leisure and music events; every sport as simulation; consistent jobs, menus and websites; crash and injury simulation; car variety and culture; coherent police; handling from real counterparts, bikes included; crafting; crime with causes and consequences; locks, alarms and tracking kept abstract. Details: `PLAN.md`.
+
+## Reminders recorded in build 65
+
+One calm neon identity across HUD and menus, with emergency-light accents. Police information only as the character could know it: sight, hearing, a scanner or radio they have. No stars, no automatic reveal of searches or reports. Details: `PLAN.md`.

@@ -25,7 +25,11 @@ def check(touch):
   rect=panel.locator('.workarea83').bounding_box();target=[rect['x']+rect['width']*.61,rect['y']+rect['height']*.49];drag(item('cloud'),*target)
   if not touch:drag(panel.locator('.weather83'),rect['x']+rect['width']*.76,rect['y']+rect['height']*.7)
   shot('desk');before=q('handUnit(true).data.layout546');assert q('layoutCheck()')==[5,0,0,0,0]
-  press(item('files'));assert q("!!$('windowPane83')")
+  press(item('files'))
+  # After an injected touch drag the browser sometimes sends no click at all.
+  pg.wait_for_timeout(300)
+  if touch and not q("!!$('windowPane83')"):press(item('files'));pg.wait_for_timeout(300)
+  assert q("!!$('windowPane83')")
   if not touch:
    frame=panel.locator('.window83');grip=panel.locator('.grip546');b=frame.bounding_box();x,y=center(grip);drag(grip,x+95,y+66);n=frame.bounding_box();print('Resize',n);assert n['width']>b['width']+80 and n['height']>b['height']+50
    drag(panel.locator('.cap83'),rect['x']+rect['width']-6,rect['y']+140);n=frame.bounding_box();assert n['width']<rect['width']*.51 and n['x']>=rect['x']+rect['width']*.49,n

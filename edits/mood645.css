@@ -1,0 +1,4 @@
+/* Mood: the box is its earlier size again (648). Text is half a pixel larger
+   and lighter, no more. */
+#hud #mood strong{font-size:13.5px;color:color-mix(in srgb,var(--moodcolor,#80dbb0) 62%,#fff6ea)}
+#hud #mood small{font-size:11.5px;line-height:1.3;color:#f1e8ee}

@@ -28,12 +28,14 @@ const GROUPS = [
   ['src/', 'the hosted page that mounts the game', 'src'],
   ['art/', 'source art', 'art'],
   ['Memory/', 'handoff, plan, requests, decisions and the long-term log', 'Memory'],
-  ['Older Builds/', 'only the original HTML that every edit is applied to', 'Older Builds/pre build 0.1a'],
+  ['Older Builds/', 'the original HTML that every edit is applied to, and the text note of each kept build', 'Older Builds/pre build 0.1a'],
+  ['Latest Build (standalone)/', 'the text note of this build; the game itself is rebuilt', null],
 ]
 const LEFT_OUT = [
   'node_modules/ · run npm install',
   'dist/ and the standalone HTML · npm run release rebuilds both',
-  'Superseded builds and the repo archive',
+  'Superseded builds as HTML (their text notes are included) and the repo archive',
+  'uploads/ · screenshots attached to requests, never read by the build',
   'Caches and files written by the hosting platform',
 ]
 
@@ -63,8 +65,11 @@ const read = rel => onHost && snap[rel] != null ? Buffer.from(snap[rel]) : fs.re
 
 // Only project metadata belongs in the archive, never local platform or device dotfiles.
 const rootFiles = [...new Set([...fs.readdirSync(root).filter(n => (!n.startsWith('.') || ['.gitattributes', '.vercelignore', '.gitignore'].includes(n)) && n !== 'vercel.json' && !SKIP_ROOT.has(n) && fs.statSync(path.join(root, n)).isFile()), ...NEED.filter(n => snap[n] != null)])].sort()
-const groups = GROUPS.map(([name, what, dir]) => ({ name, what, list: dir ? walk(dir) : rootFiles }))
-groups.find(g => g.name === 'Older Builds/').list.push(...['Older Builds/README.md'].filter(f => fs.existsSync(path.join(root, f))))
+const notes = dir => walk(dir).filter(f => /\.(txt|md)$/i.test(f))
+const LATEST = 'Latest Build (standalone)'
+const groups = GROUPS.map(([name, what, dir]) => ({ name, what, list: dir ? walk(dir) : name === LATEST + '/' ? notes(LATEST) : rootFiles }))
+const older = groups.find(g => g.name === 'Older Builds/')
+older.list = [...new Set([...older.list, ...notes('Older Builds')])].sort()
 
 let label = 'unknown', stage = 0
 try {
@@ -104,7 +109,7 @@ This is the loose-file build environment the game is made from, with the Memory 
 ${pack.note}
 ${files.toLocaleString('en')} files, ${mb(unpacked)} unpacked.
 
-${summary.map(s => `  ${s.name.padEnd(14)} ${String(s.files).padStart(5)} files  ${mb(s.bytes).padStart(8)}  ${s.what}`).join('\n')}
+${summary.map(s => `  ${s.name.padEnd(28)} ${String(s.files).padStart(5)} files  ${mb(s.bytes).padStart(8)}  ${s.what}`).join('\n')}
 
 To build the game from it:
   npm install            Node 20.19 or newer. Installs the tools, including the two that assembly needs.

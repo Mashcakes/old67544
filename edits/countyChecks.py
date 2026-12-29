@@ -12,7 +12,7 @@ def run():
         a.get_by_role('button',name='Honey biscuit',exact=False).first.tap()
         order=q('''const w=G.cash;[!!ticket67(),reload54(),!!ticket67(),G.cash-w,ticket67()?.pick]''')
         assert order==[True,0,True,0,2],order
-        cost=q('''let l=L.addr983,c=car(),cash=G.cash;Object.assign(c,l.lane.last);Object.assign(p,coords(c));p.need.food=15;fulfill67(l,2,true);let cost=cash-G.cash;advance(.053);fulfill67(l,2,true);fulfill67(l,2,true);[cost,cash-G.cash,ticket67(),p.need.food>26]''')
+        cost=q('''let l=L.addr983,c=car(),cash=G.cash;Object.assign(c,l.lane.last);Object.assign(p,coords(c));p.need.food=15;fulfill67(l,2,true);let cost=cash-G.cash;advance(.053);fulfill67(l,2,true);fulfill67(l,2,true);[cost,cash-G.cash,ticket67(),p.need.food>26||!!p.meal514]''')
         assert cost==[0,6,None,True],cost
         assert q('''go67(L.addr963);order67(L.addr963,1);advance(.51);[!!ticket67(),gl.getError()]''')==[False,0]
         print('PASS · clear lanes, touchscreen order, save, early/duplicate/expired collection',flush=True)

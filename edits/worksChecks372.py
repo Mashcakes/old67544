@@ -19,7 +19,7 @@ def check():
         a=q('''handUnit().data.charge=0;open372();let blocked=$('panel').innerText.toLowerCase().includes('charge required');closeAll();handUnit().data.charge=50;show('contacts',{tab:'services'});[blocked,$('panel').innerText.includes('Palm Current'),fit349()]''');assert a==[True,True,0],a
         tap('Palm Current');tap('Report interruption');panel.locator('.links372').get_by_text('Network').tap();shot('network');a=q('''let e=ticket372(yard),end=e.end;report372(yard,e);[online372(),here84(current().arg).section,$('panel').querySelectorAll('.row372').length,e.filed,end<worksEnd,e.end===end,fit349(),frame54(),reload54(),ticket372(yard).filed,outage114()]''');assert a==[True,'network',12,True,True,True,0,0,0,True,1],a
         a=q('''let end=ticket372(yard).end;advance(.4);let shot=frame54();advance(end-now()+2);clock372();[shot,serviceOpen(L.bodega),outage114(),reload54(),G.works372.log.length,!!G.works372.log[0].mins,G.town.orders.length,G.bank===paid372,G.carry.shelf.water,frame54()]''');assert a==[0,True,0,0,1,True,0,True,1,0],a
-        print('PASS · 12 fenced yards, intercom, cancel, timed vandalism, district interruption, frozen QuickCart payment, report, restoration and delivery across reloads')
+        print('PASS · 12 fenced yards, intercom, cancel, timed vandalism, district interruption, frozen Vylo Eats payment, report, restoration and delivery across reloads')
     finally:page.close()
 
 

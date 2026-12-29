@@ -1,0 +1,29 @@
+/* 671 · fixed places for the light ahead and the warning lamps */
+.mid671{position:relative}
+.signal671{position:absolute;left:0;bottom:-3px;width:42px;height:27px;text-align:center;pointer-events:none}
+.signal671 span{display:grid;justify-items:center;gap:1px}.signal671 svg{display:block}
+#hud #speed .signal671 small{font:700 11px/12px City,Arial,sans-serif;color:var(--cream615);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mid671 .read644:not(.k-center):not(.k-one){padding-left:42px;justify-content:center}
+#hud #speed .read644 small{white-space:nowrap}
+#hud #speed .mid671 .read644:not(.k-center):not(.k-one) .long671{font-size:28px}
+.mode645 .hurt671{color:#ffd08a}.mode645 .hurt671.low645{color:#ff9a90}
+#hud #speed .foot645{height:47px}.foot645 .info645{align-content:start;grid-template-columns:minmax(0,1fr);gap:1px;line-height:14.5px}
+.mode645{min-height:14.5px}.mode645 .road671{color:#bfe9d8}.mode645 .key671{color:#ff9a90;font-weight:750}
+.tells671{display:flex;align-items:center;gap:2px;height:15px;overflow:hidden}.lamp671{display:block;line-height:0}.lamp671 svg{width:15px;height:15px;stroke-width:2.3}
+.tells671 b{font:750 11px/15px City,Arial,sans-serif;color:var(--gold)}
+@media(prefers-reduced-motion:no-preference){.flash671{animation:flash671 .7s steps(1) infinite}@keyframes flash671{50%{opacity:.25}}}
+@media(max-width:710px),(max-height:555px){
+ .signal671.signal671,.mid671:has(.k-center,.k-one) .signal671{width:34px;height:24px;bottom:-1px}.signal671 svg{width:29px;height:12px}#hud #speed .signal671 small{font-size:9.5px;line-height:11px;letter-spacing:-.03em}
+ #hud #speed .mid671 .read644{padding-left:35px;align-items:center;justify-content:flex-start}
+ #hud #speed .read644 small{display:grid;line-height:12px;text-align:left}#hud #speed .read644 small i{display:none}
+ #hud #speed .foot645{height:36px}#hud #speed .foot645 .info645{gap:0;line-height:12px}.mode645{min-height:12px}.tells671{height:12px}.lamp671 svg{width:13px;height:13px}
+}
+@media(max-height:555px) and (orientation:landscape){
+ .touching #hud #quick #speed:not([hidden]):not(:has(+#cruise517:not([hidden]))){width:137px;max-width:137px;padding:5px 7px 4px;min-height:53px;line-height:1.1;border-bottom:1px solid #ffffff24}
+ .signal671.signal671,.mid671:has(.k-center,.k-one) .signal671{height:20px;bottom:-1px}.signal671 svg{height:10px}#hud #speed .signal671 small{font-size:9px;line-height:9px}
+ .touching #hud #quick #speed .read644 small{font-size:9.5px;line-height:10px}
+ .touching #hud #quick #speed .foot645{height:26px}.touching #hud #quick #speed .info645{position:relative}
+ .touching #hud #quick #speed .tells671:not(:empty){position:absolute;left:0;bottom:0;background:#1f1926}.touching #hud #quick #speed .info645:has(.tells671:not(:empty)) .mode645{visibility:hidden}
+}
+@media(min-width:711px) and (min-height:556px){.mid671:has(.k-center,.k-one) .signal671{left:-7px;bottom:-7px;width:auto;height:11px}.mid671:has(.k-center,.k-one) .signal671 span{display:flex;align-items:center;gap:2px}.mid671:has(.k-center,.k-one) .signal671 svg{width:25px;height:10px}#hud #speed .mid671:has(.k-center,.k-one) .signal671 small{font-size:10px;line-height:11px;letter-spacing:-.02em} #hud #speed .read644:is(.k-center,.k-one) small{transform:translateX(9px)}}
+@media(max-height:555px) and (orientation:landscape){.touching #hud:not(.in-dialogue) #quick:has(#cruise517:not([hidden])){grid-template-columns:137px 67px}}

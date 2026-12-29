@@ -1,0 +1,3 @@
+/* 639 · Keyboard focus: a thin warm-white line in the HUD's own shape. */
+button:focus-visible,input:focus-visible,select:focus-visible{outline:1.5px solid #f3e6d6;outline-offset:2px}
+#hud button:focus-visible{outline-offset:-2px}

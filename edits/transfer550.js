@@ -30,6 +30,11 @@ function move550(o,side,k){
  const n=Math.min(max,o.batch==='all'?Infinity:o.batch==='half'?Math.ceil((from?.bin[k]||0)/2):1);
  if(!n)return toast('Not enough space or out of reach.');
  // Both endpoints and the available room were read again at release.
+ ship550(o,side,target,from,to,k,n);
+ o.result=`${ITEMS[k][0]} × ${n} → ${to.name}`;hudTimer=0;saveTimer=39;
+ useHands('packUp');Sound.play('action');redraw(true)
+}
+function ship550(o,side,target,from,to,k,n){
  from.bin[k]-=n;to.bin[k]=(to.bin[k]||0)+n;
  if(to.store)to.store(to.bin);
  if(to.id==='ground')o[target]='spot:'+addSpot550(p,p.lot,to.bin).id;
@@ -41,8 +46,6 @@ function move550(o,side,k){
   const reports=o.reports??={};if(!reports[from.id]){reports[from.id]=true;changeHeat(1,'Theft of personal belongings')}
   if(from.a?.id&&G.people[from.a.id]===from.a)changeRel(from.a,-Math.min(12,3*n))
  }
- o.result=`${ITEMS[k][0]} × ${n} → ${to.name}`;hudTimer=0;saveTimer=39;
- useHands('packUp');Sound.play('action');redraw(true)
 }
 function icon550(k){return ['water','soda','tea','coffee'].includes(k)?'water':k==='parts'||k==='kit'?'tool':k==='med'?'heart':['meal','snack','fruit','groceries','fish'].includes(k)||k.startsWith('ing_')?'food':'box'}
 function pane550(o,side,list){

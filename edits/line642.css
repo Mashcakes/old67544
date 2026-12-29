@@ -1,0 +1,18 @@
+/* 642 · Police text is one small line in the margin over the lights. It takes
+   no room of its own, so nothing moves when it comes or goes. */
+#hud{--top642:max(var(--gap),23px)}
+#hud #status,#hud #tr{top:var(--top642)}#hud #rate{top:calc(var(--top642) + var(--high631,92px))}
+#hud #tr #wanted:not(:empty),#hud #tr #wanted:empty{position:absolute;right:0;bottom:calc(100% + 4px);top:auto;margin:0}
+#hud #tr #wanted:not(:empty){display:flex;flex-direction:row;align-items:center;gap:9px;width:max-content;min-width:0;max-width:calc(100vw - 2*var(--gap));height:17px;padding:0 7px 0 5px;border-radius:5px;background:#17121de0;box-shadow:none;white-space:nowrap}
+#hud #tr #wanted:not(:empty)+.cash518{border-top-right-radius:var(--radius615)}
+#hud #tr #wanted .now637,#hud #tr #wanted .know637{gap:5px;padding:0;min-width:0}
+#hud #tr #wanted .now637+.know637{padding-left:9px;border-left:1px solid #ffffff38}
+#hud #tr #wanted b{font:680 11.5px/17px City,Arial,sans-serif;overflow:hidden;text-overflow:ellipsis}#hud #tr #wanted small{font:600 11.5px/17px City,Arial,sans-serif}
+#hud #tr #wanted svg,#hud #tr #wanted .now637 svg{display:block;width:13px;height:13px;filter:none}
+@media(max-width:710px){
+ #hud #tr #wanted .now637+.know637{display:none;border:0;padding:0}
+ #hud #tr #wanted[data-turn641="1"] .now637{display:none}#hud #tr #wanted[data-turn641="1"] .now637+.know637{display:flex}
+}
+@media(max-width:364px){#hud #tr:has(#wanted:not(:empty)) .loadout52 #equip{display:flex}#hud #tr #wanted b,#hud #tr #wanted small{font-size:10.5px}#hud #tr #wanted:not(:empty){padding:0 5px 0 4px;right:calc(4px - var(--gap));max-width:calc(100vw - 8px)}}
+@media(max-height:555px) and (orientation:landscape){#hud #helpbar{top:var(--top642)!important}#hud #radar-wrap #state443{top:calc(var(--top642) + var(--high631,81px) + 31px)}#hud:not([hidden],[inert],.match-active)~#toast{top:23px}}
+@media(max-width:364px){#hud #tr #wanted[data-state=said] b{font-size:10px;letter-spacing:-.025em}}

@@ -1,0 +1,4 @@
+.load652{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;align-items:baseline;margin:10px 0 14px;font-size:13.5px}.load652 small{text-align:right;color:#d8cdd4;font-size:12px}.load652 .meter{grid-column:1/-1}
+.pay652{margin-top:10px;display:grid;gap:4px}.pay652 .field{margin:0}.pay652 small{color:#dccbc4;font-size:12px}
+.sum652{width:128px}.sum652 .field{margin:0}
+.wear651 .on651{background:#ff9b572e;outline:1px solid #ffb071}

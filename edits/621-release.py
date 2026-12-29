@@ -1,0 +1,12 @@
+def swap621(old,new,count=1):
+    hit=[n for n,row in enumerate(src) if old in row];assert len(hit)==1 and src[hit[0]].count(old)==count,(hit,old[:80])
+    src[hit[0]]=src[hit[0]].replace(old,new)
+before(2423,part('release621.js'))
+edit(286,'</style>',part('release621.css')+'\n</style>')
+swap621("+(manual?(good?.12:.025):0)+(call?.space||0)-","+(manual?(good?.12:.025):0)+(call?.space||0)+(call?.time||0)-")
+swap621("(power141(f,side)+(call?.space||0)*.8+","(power141(f,side)+(call?.space||0)*.8+(call?.time||0)+")
+swap621("(k==='e'||k==='r')){easeCall75(m);","(k==='e'||k==='r')){const was=m.f.actions[s.index],pickNow=k==='e'?0:1;if(!s.pitch&&was?.time!=null)return true;if(!s.pitch&&was?.choice===pickNow){release621(m,s);return true}easeCall75(m);")
+swap621(":tactics[decision]+' · Called':s.cue;",":s.pitch?tactics[decision]+' · Called':f.actions[s.index].time==null?tactics[decision]+' · Press again on green':tactics[decision]+grade621(f.actions[s.index],!(v.offense??v.side)):s.cue;")
+swap621("decision,open,late,m.playing,","decision,f.actions[s.index]?.time,open,late,m.playing,")
+swap621("<div class=\"match-progress\"><i></i></div>${m.playing?`<div class=\"play-options\">","<div class=\"match-progress\"><i></i></div>${meter621(m,s)}${m.playing?`<div class=\"play-options\">")
+swap621(" m.slice=phaseAt(m.f,m.start+(1-m.start)*frac);\n"," m.slice=phaseAt(m.f,m.start+(1-m.start)*frac);sweep621();\n")

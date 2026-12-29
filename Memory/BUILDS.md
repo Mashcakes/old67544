@@ -1,8 +1,48 @@
 # Builds register
 
+**[RECORDED 2026-12-29] Build 81** · stages 670-671 · folder 79 preserves build 80. See `log/release-81.md`.
+
+**[RECORDED 2026-12-29] Build 79** · stages 654-659 · folder 77 preserves build 78. See `log/release-79.md`.
+
 Every build we can point to. The game's own line comes first, newest to oldest; files outside that line follow. "Stage" is the highest numbered edit a build contains.
 
 ## Builds held in this workspace
+
+**[VERIFIED 2026-12-29] Build 78.** Through 653. Folder 76 preserves build 77 through 651. See `log/release-78.md`.
+
+**[VERIFIED 2026-12-29] Build 77.** Through 651. Folder 75 preserves build 76 through 650. See `log/release-77.md`.
+
+**[VERIFIED 2026-12-29] Build 76.** Through 650. Folder 74 preserves build 75 through 648. See `log/release-76.md`.
+
+**[VERIFIED 2026-12-29] Build 75.** Through 648. Folder 73 preserves build 74. See `log/release-75.md`.
+
+**[VERIFIED 2026-12-29] Build 74.** Through 647. Folder 72 preserves build 73. See `log/release-74.md`.
+
+**[VERIFIED 2026-12-29] Build 73.** Through 646. Folder 71 preserves build 72. See `log/release-73.md`.
+
+**[VERIFIED 2026-12-29] Build 72.** Needs readout restored to build 70. Folder 70 preserves build 71. See `log/release-72.md`.
+
+**[VERIFIED 2026-12-28] Build 71.** Through 645. Folder 69 preserves build 70 through 644. See `log/release-71.md`.
+
+**[VERIFIED 2026-12-28] Build 70.** Through 644. Folder 68 preserves build 69 through 643. See `log/release-70.md`.
+
+**[VERIFIED 2026-12-28] Build 69.** Through 643. Folder 67 preserves build 68 through 640. See `log/release-69.md`.
+
+**[VERIFIED 2026-12-28] Build 68.** Through 640. Folder 66 preserves build 65 through 632 (standalone and note). Builds 66 and 67 were internal and never released. See `log/release-68.md`.
+
+**[VERIFIED 2026-12-28] Build 65.** Through 632. Folder 65 preserves build 64 through 630. See `log/release-65.md`.
+
+**[VERIFIED 2026-12-28] Build 64.** Through 630. Folder 64 preserves build 63; its standalone file was rebuilt from the saved source, not copied from the live site. See `log/release-64.md`.
+
+**[VERIFIED 2026-12-28] Build 63.** Through 629. Folder 63 preserves build 62 (standalone file only). See `log/release-63.md`.
+
+**[VERIFIED 2026-12-28] Build 62.** Through 626. Folder 62 preserves build 61 through 623. See `log/release-62.md`.
+
+**[VERIFIED 2026-12-28] Build 61.** Through 623. Folder 61 preserves build 60 through 621. See `log/release-61.md`.
+
+**[VERIFIED 2026-12-28] Build 60.** Through 621. Folder 60 preserves 59 through 615; its `palmera.html` was reassembled and matches the recorded SHA-256. See `log/release-60.md`.
+
+**[VERIFIED 2026-12-27] Build 52.** 529 numbered edits through 594, 1,948 files in `edits/`. Folder 52 preserves 51 through 587. First build labelled `Beta OE`. See `log/release-52.md`. Builds 39–44 and 46–51 can be reassembled byte for byte from the numbered edits up to their last stage ([audit](AUDIT-2026-12-27.md), section 4); 38 also needs the later `512-z*` parts left out.
 
 **[VERIFIED 2026-12-19] Build 51.** 522 numbered edits through 587. Folder 51 preserves 50 through 577. Same public filename and save slots. See `log/release-51.md`.
 
@@ -34,7 +74,10 @@ Every build we can point to. The game's own line comes first, newest to oldest; 
 
 | # | Build | Where | Stage | Form | Bytes | SHA-256 (first 16) | Sure? |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
-| **Latest** | Beta AE 0.1A 44 | `Latest Build (standalone)/out-on-parole Beta AE 0.1a 44.html` and `dist/out-on-parole.html` | 540 | Single offline HTML | 21,765,107 | `271a53526b864307` | **[VERIFIED 2026-12-19]** See `log/release-44.md` |
+| **Latest** | Beta OE 0.1A 52 | `Latest Build (standalone)/Beta OE 0.1A 52.html` and `dist/out-on-parole.html` | 594 | Single offline HTML | 22,048,297 | `4da83310612594dd` | **[VERIFIED 2026-12-27]** |
+| same | Hosted source | `palmera.html` | 594 | 529 numbered scripts | 7,007,044 | `ad085fb6f6713f23` | **[VERIFIED 2026-12-27]** Assembled |
+| 52 | Beta AE 0.1A 51 | `Older Builds/52 - Beta AE 0.1A 51 (stages to 587)/` | 587 | Single offline HTML and note | 22,032,421 | `60a4c85f540a1ac1` | **[VERIFIED 2026-12-27]** |
+| 45 | Beta AE 0.1A 44 | Folder 45 in an earlier workspace, not here | 540 | Single offline HTML | 21,765,107 | `271a53526b864307` | **[VERIFIED 2026-12-19]** See `log/release-44.md` |
 | same | Hosted source | `palmera.html` | 540 | 475 numbered scripts | 6,723,854 | `ef20144b8513c054` | **[VERIFIED 2026-12-19]** Assembled |
 | 44 | Beta AE 0.1A 43 | `Older Builds/44 - Beta AE 0.1A 43 (stages to 535)/` | 535 | Single offline HTML and note | 21,744,924 | `832726e00ead484c` | **[VERIFIED 2026-12-19]** See `log/release-43.md` |
 | same | Hosted source | Folder 44 `palmera.html` | 535 | 470 numbered scripts | 6,703,671 | `1754b2b0d7c20447` | **[VERIFIED 2026-12-19]** Preserved |

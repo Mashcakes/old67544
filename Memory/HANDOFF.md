@@ -1,3 +1,115 @@
+# Handoff · Beta OE 0.1A 78 · 652–653
+
+[Checks and limits](log/release-78.md) · [next focus](PLAN.md) · [INVENTORY.md](INVENTORY.md). A new single thing is `add652({t,at,…})` plus its name, icon, weight and a line in `restore652`. Afford checks use `purse607()`, which may include the bank; use `cash607()` where the bank is added separately. Cloth: `hang652` in `pt`, set only while the torso's clothes are drawn.
+
+# Handoff · Beta OE 0.1A 77 · 651
+
+[Checks and limits](log/release-77.md) · [next focus](PLAN.md) · [INVENTORY.md](INVENTORY.md). **Change counts, never places:** alter `G.inv` or a container's bin and let `kit651` / `box651` follow. Cash in the wallet is `G.cash` minus loose notes, so never store it twice.
+
+# Handoff · Beta OE 0.1A 76 · 649–650
+
+[Checks and limits](log/release-76.md) · [next focus](PLAN.md). Stops, talk and U-turns: `edits/stop649.js`; buses, dash lamps, beams, burnouts, notices: `edits/drive650.js`; wiring: `edits/649-stops-and-turns.py`. Beams are two shader uniforms, `lamp650` and `cast650`. Police may only use `last649`, which is filled from sight or from a call: never give a unit the player's real position.
+
+# Handoff · Beta OE 0.1A 75 · 648
+
+[Checks and limits](log/release-75.md) · [next focus](PLAN.md). Pursuits: `edits/pursuit648.js`; tire marks: `edits/tires648.js`; hybrids: `edits/hybrid648.js`. **Compare a reported regression with the archived `palmera.html` files first:** link `edits`, `node_modules` and `public` beside an old copy and run the same script in both. A check that only asserts new behaviour will not notice that it is worse: `policeChecks627.py` passed while chases were being dropped in plain view.
+
+# Handoff · Beta OE 0.1A 74 · 647
+
+[Checks and limits](log/release-74.md) · [next focus](PLAN.md). Shop policy: `edits/647-one-policy.py`; every shop job asks `shop647`, never `c.own`. New jobs go into the table in `benchChecks646.py`.
+
+# Handoff · Beta OE 0.1A 73 · 646
+
+[Checks and limits](log/release-73.md) · [next focus](PLAN.md). Shop rule and home parts: `edits/bench646.js`, `edits/646-one-shop-rule.py`. Anything offered at a shop must use `desk646` for place and `keys646` before work starts; do not write a second distance rule.
+
+# Handoff · Beta OE 0.1A 72
+
+[Checks and limits](log/release-72.md). **Do not hide, shorten or rearrange the needs, or move the minimap, unless the owner asks.** To prove a panel is unchanged, run `needsChecks645.py --dump file.json` in two builds and compare; the older copy needs the fonts from `public/` in its `dist/`.
+
+# Handoff · Beta OE 0.1A 71 · 645
+
+[Checks and limits](log/release-71.md) · [next focus](PLAN.md). Needs: `edits/645-needs-and-mood.py`, `edits/needs645.css`. The car panel's second pass is in `dials644.js` and `dials644.css`. Look at a new panel at real size, not only enlarged: that is how build 70's crowding was missed.
+
+# Handoff · Beta OE 0.1A 70 · 644
+
+[Checks and limits](log/release-70.md) · [next focus](PLAN.md). Car panel: `edits/dials644.js` (`faces644` and `skins644` say which car has what) and `edits/dials644.css`. Give a new car type a row there and in `plants469`. The panel keeps its parts and moves only the hands; do not go back to replacing its whole markup. City proposal: `CITY-REFERENCE.md`, undecided.
+
+# Handoff · Beta OE 0.1A 69 · 641–643
+
+[Checks and limits](log/release-69.md) · [next focus](PLAN.md). Overtime: `edits/overtime641.js`; police line: `edits/line642.css`; buses: `edits/643-round-the-bus.py`. The top row of the HUD hangs from `--top642`; use it instead of `--gap` for anything level with it.
+
+# Handoff · Beta OE 0.1A 68 · 634–640
+
+[Checks and limits](log/release-68.md) · [next focus](PLAN.md). Radio: `edits/radio640.js`; clearing roads: `edits/clear639.js`; police strip: `edits/known637.js`; posts: `edits/posts634.js`. **Write records and deploy as soon as the focused checks pass:** builds 66 and 67 were lost to long regression runs. Failures in a shared run often pass alone (`trafficChecks356`, `sirenChecks593`, `cruiseChecks517`, `vaultChecks`). Run `npm run zip:check` after the build.
+
+# Handoff · Beta OE 0.1A 65 · 631–632
+
+[Checks and limits](log/release-65.md) · [next focus](PLAN.md). HUD senses: `edits/senses631.js`. Two wheels: `edits/lean632.js`. `browserChecks.py` and `tradeChecks.py` do not exist; leave them out of regression lists. `callChecks610.py` needs up to five minutes alone.
+
+# Handoff · Beta OE 0.1A 64 · 627–630
+
+[Checks and limits](log/release-64.md) · [next focus](PLAN.md). Police behaviour: `edits/police627.js`, `edits/radio630.js`. Run `policeChecks627.py` and `radioChecks630.py` after police or traffic changes. Write records before deploying: 63 went out without them.
+
+# Handoff · Beta OE 0.1A 62 · 624–626
+
+[Checks and limits](log/release-62.md) · [next focus](PLAN.md). Start with the four checks listed there.
+
+# Handoff · Beta OE 0.1A 61 · 622–623
+
+[Checks and limits](log/release-61.md) · [next focus](PLAN.md). Basketball lives in `edits/hoops622.js`. Run `rosterChecks.py` after any sports change.
+
+# Handoff · Beta OE 0.1A 60 · 616–621
+
+[Checks and limits](log/release-60.md) · [next focus](PLAN.md). `/tmp` does not survive between sessions: keep nothing there that is needed later. Rules for Vylo work live in `edits/eats620.js`; land in `edits/tule617.js`.
+
+# Handoff · Beta OE 0.1A 59 · 613–615
+
+[Checks and limits](log/release-59.md) · [next focus](PLAN.md). The identity lives in `edits/identity615.css`, loaded last; change its variables rather than adding colours elsewhere.
+
+# Handoff · Beta OE 0.1A 58 · 611–612
+
+[Checks and limits](log/release-58.md) · [next focus](PLAN.md). Look at a screenshot of every new panel. Teammate data lives in `G.mates612`, keyed by walker number, and survives the walker becoming a contact.
+
+# Handoff · Beta OE 0.1A 57 · 604–610
+
+[Checks and limits](log/release-57.md) · [next focus](PLAN.md). Ship and record before starting another stage: build 57 sat unshipped for a session.
+
+# Handoff · Beta OE 0.1A 56 · 601–603
+
+[Checks and limits](log/release-56.md) · [next focus](PLAN.md). Always run a new check against the previous build too: the first bus check passed on both.
+
+# Handoff · Beta OE 0.1A 55 · 600
+
+[Checks and limits](log/release-55.md) · [next focus](PLAN.md). Never release a junction because a driver inside it has stalled. Rerun a failed check alone before trusting it.
+
+# Handoff · Beta OE 0.1A 54 · 598–599
+
+[Checks and limits](log/release-54.md) · [next focus](PLAN.md). 599 has had targeted checks only, no town or ambulance sample.
+
+# Handoff · Beta OE 0.1A 53 · 595–597
+
+[Checks and limits](log/release-53.md) · [next focus](PLAN.md). Test traffic only with full `simulate`. The town halt case is still failing.
+
+# Handoff · Beta OE 0.1A 52 · 588–594
+
+**[VERIFIED 2026-12-27]** [Checks and limits](log/release-52.md) · [next focus](PLAN.md). Same `out-on-parole.html`, save slots and pass.
+
+- **Next: 595, injury to discharge.** Start by sampling ambulance calls; steps are in `PLAN.md`.
+- An incident never creates a Mercy vehicle. Only a county crew may join, after the wait, by road.
+- A witness must have a reason to think a car is stolen. Owners report a plate, never a face.
+- E at the wheel gives way to any other action shown for E. X is still the short horn.
+- Paint is drawn on the kerb, but `curbPaint` keeps the parking zone's position. Do not merge the two.
+- `edits/vocals103.py` is restored, so `edits/` holds everything the repository had at `8a09beb`.
+
+# Handoff · resync of 2026-12-27 · still Beta AE 0.1A 51
+
+**[VERIFIED 2026-12-27]** This workspace was rebuilt from repository commit `8a09beb` ("Beta AE 0.1A 51"). No game change, no new stage, no version bump. `npm run env:check -- --full` passed: `palmera.html` and the standalone match the hashes in [release 51](log/release-51.md).
+
+- The repository does not hold `package.json`, `package-lock.json`, `vite.config.ts`, the `tsconfig` files, `eslint.config.js` or `vercel.json`. They come from this environment; the npm scripts were written again from `README.md`. `fflate` 0.8.2 and `esbuild` 0.28.2 are pinned.
+- `index.html` keeps this environment's hosting scripts. Only its title, colour, font preload and entry line follow the repository.
+- **[UNKNOWN]** One file in `edits/` is missing: the index counts 173 helper `.py` files and 172 were found. No assembly script needs it. Compare the folder with the repository when it can be reached directly.
+- There is no `Repo Archive/` and no numbered archive folders in this checkout. The next step is unchanged and follows below.
+
 # Handoff · Beta AE 0.1A 51 · 578–587
 
 **[VERIFIED 2026-12-19]** [Checks and limits](log/release-51.md) · [next check](PLAN.md). Folder 51 preserves 50. Same `out-on-parole.html`, save slots and pass. Keep the summary to one line.

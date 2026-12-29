@@ -4,6 +4,14 @@ Why things are the way they are. Newest first. Add an entry whenever you choose 
 
 Each entry: **Decision** · **Why** · **Rejected** · **Evidence** · **Revisit if**.
 
+## Build 52 · Who knows what, and when
+
+- **Outside help over a spare vehicle.** Rejected: spawning a Mercy ambulance, as before build 47, or sending patients straight to the ward. A county crew keeps the shared fleet honest and still reaches people. Revisit if shortages last for hours.
+- **Suspicion over proximity.** A stranger cannot tell whose car you are getting into. Rejected: lowering the old call chance, which keeps the wrong reason. Revisit when residents have diaries.
+- **An owner's report is a bulletin, not a chase.** They saw an empty space, so there is no search until a patrol reads the plate.
+- **Real time for tap and hold.** Counting game frames turned long presses into taps on a slow machine.
+- **Add all pushes, then move.** Limiting speed would have hidden the crossing-players fault and made runners lag.
+
 ## Build 44 · What people can see and drivers can feel
 
 - Separate a call for assistance from testimony about the start of an incident. After care, require fresh recognition rather than tracking a patient. Recheck disputed identifications at 541.

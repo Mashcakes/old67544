@@ -4,6 +4,10 @@ This folder is the project's memory: what the game is meant to be, what the owne
 
 **You do not need to read the log.** Read `HANDOFF.md`, then only what your task needs.
 
+**[VERIFIED 2026-12-27] Beta OE 0.1A 52.** Audit repairs, painted kerbs, siren and horn, missing cars. [Checks and limits](log/release-52.md) · [Next focus](PLAN.md) · [Audit of 38–51](AUDIT-2026-12-27.md).
+
+**[VERIFIED 2026-12-19] Beta AE 0.1A 51.** Juniper service, home layouts, audio, clothes, care and sports. [Checks and limits](log/release-51.md).
+
 **[VERIFIED 2026-12-19] Beta AE 0.1A 50.** Screen coverage, baseball contact, loaded grades, stair movement and Juniper. [Checks and limits](log/release-50.md) · [Next check](PLAN.md).
 
 **[VERIFIED 2026-12-19] Beta AE 0.1A 48.** Home access, stairs, shifting and drivetrain response. [Checks and limits](log/release-48.md) · [Next check](PLAN.md).
@@ -96,6 +100,8 @@ This folder is the project's memory: what the game is meant to be, what the owne
 | --- | --- | --- |
 | Pick up the work right now | `HANDOFF.md` | 1 page |
 | Know what to do next | `PLAN.md` | 1–2 pages |
+| See which real city Palmera may refer to (a proposal) | `CITY-REFERENCE.md` | 2 pages |
+| Work on items, pockets, bags or containers | `INVENTORY.md` | 1 page |
 | Understand what the game is meant to be | `VISION.md` | 2 pages |
 | Not break a standing rule | `DEMANDS.md` | 2 pages |
 | See exactly what the owner asked, in their words | `PROMPTS.md` | long, searchable |

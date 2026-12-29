@@ -1,0 +1,20 @@
+def swap655(old,new,count=1):
+    hit=[n for n,row in enumerate(src) if old in row];assert sum(src[n].count(old) for n in hit)==count,(hit,old[:90])
+    for n in hit:src[n]=src[n].replace(old,new)
+before(2423,part('handling655.js'))
+swap655(" const pressure=hand532?mix("," const over655=hand532?force655(c,fw):0;\n const pressure=(1-.88*over655)*(hand532?mix(")
+swap655("&&old>2.5?.5:1):brake?12.3:controls.brake||opposite?9.8:exiting499?4.85:0;","&&old>2.5?.5:1):brake?12.3:controls.brake||opposite?9.8:exiting499?4.85:0);")
+swap655("-cos(ang)*c.s*dt,da);if(c.laid512)return;\n burn650(","-cos(ang)*c.s*dt,da);if(c.laid512)return;\n turned655(c,hand532);wear655(c,dt);\n burn650(")
+swap655("listenPedal439(c,brake||key[' ']||fw*c.s<0?0:effort,d);","listenPedal439(c,brake||key[' ']&&!force655(c,fw)||fw*c.s<0?0:effort,d);")
+swap655("drive=c.braking?0:cl(fw,0,1),power=","drive=c.braking&&!(hand&&force655(c,fw))?0:cl(fw,0,1),power=")
+swap655("(1-.5*lock)*((.69+","(1-.94*lock)*((.69+")
+swap655(".25:.95))*lock+.14*slide);",".25:.95))*lock+(limiterOn()?1:1.35)*lock*cl(abs(rack)*7,0,1)*(high?.62:1)+.14*slide);")
+swap655("*Math.exp(-h*(1-speed)*10),-.78,.78);","*Math.exp(-h*(1-speed)*10),-Math.max(.78,hand?2.9:abs(beta)),Math.max(.78,hand?2.9:abs(beta)));")
+# Burnouts: any car strong enough, Easy drive included; a pair of tires pays.
+# Once round, the car rolls on backwards; the turn finishes on its own momentum.
+swap655(" const desired=cl(yaw,-cap,cap)*(1+cl(slide*.84,0,.38))+drift*cl(c.s/9,-1,1);"," const after655=c.s<0&&worldTime-(d.spin655??-9)<1.3;\n const desired=after655?0:cl(yaw,-cap,cap)*(1+cl(slide*.84,0,.38))+drift*cl(c.s/9,-1,1);")
+swap655("const counter=(c.slip||0)*yaw<0,follow=counter?13:","const counter=(c.slip||0)*yaw<0,follow=after655?4.5:counter?13:")
+swap655("const on=hand&&fw>.6&&abs(c.s)<1.2&&!isOpenRide(c)&&!limiterOn()&&pull>=(axle==='RWD'?14:18)&&c.fuel>0","const on=hand&&fw>.6&&abs(c.s)<13&&!isOpenRide(c)&&force655(c,fw)>.3&&c.fuel>0")
+swap655(" if(!front&&abs(lr)>.15){\n  const da=lr*dt*1.15"," if(!front&&abs(lr)>.15&&abs(c.s)<2.4){\n  const da=lr*dt*1.35")
+swap655("bank[i].life=Math.max(8,bank[i].life-dt*.9);","bank[i].life=Math.max(3,bank[i].life-dt*2.4*(dry?1:.35));c.service=Math.max(0,(c.service??100)-dt*.12);")
+swap655(" return cl(Math.max(s.idle,turn,launch)+"," const burn655=c===car()&&d?.burn650>.2?s.red*(.68+.1*sin(worldTime*9))*d.burn650:0;\n return cl(Math.max(s.idle,turn,launch,burn655)+")

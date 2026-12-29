@@ -1,0 +1,22 @@
+/* 631 · Top left joins up like the top right does. */
+#hud #status{border-radius:var(--radius615) var(--radius615) 0 0;box-shadow:0 6px 20px #0a061052,var(--edge615)}
+#hud #rate{top:calc(var(--gap) + var(--high631,92px));width:var(--wide631,234px);box-sizing:border-box;padding:3px 7px 4px;gap:2px;justify-content:space-between;border-radius:0 0 var(--radius615) var(--radius615);background:#1a1521f2;border-top:1px solid var(--seam615);box-shadow:0 8px 18px #0a061052}
+#hud #rate button{flex:1 1 auto;min-width:0;padding-inline:3px}#hud #rate [data-cam]{flex:0 0 auto;padding-inline:4px}
+/* Every mood sits at the same calm strength; the hue still tells them apart. */
+#hud #mood{--soft631:color-mix(in srgb,var(--moodcolor,#80dbb0) 76%,#a2949f)}
+#hud #mood strong{color:var(--soft631)}
+#hud #mood .face svg{color:var(--soft631);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--moodcolor) 42%,transparent))}
+#hud #wanted svg{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--sign624) 60%,transparent))}
+#hud #tr #wanted[data-state=hear]{--sign624:#d8c4a8}
+/* The light bar over the cash: on only while such lights are in view. */
+#hud #tr .cash518{position:relative}
+#hud #tr .cash518:before,#hud #tr .cash518:after{content:"";position:absolute;top:0;height:4px;width:calc(50% - 5px);opacity:0;transition:opacity .25s;pointer-events:none}
+#hud #tr .cash518:before{left:0;border-radius:var(--radius615) 0 0 0;background:#6aa8ff;box-shadow:0 0 9px #4d8dffb0}
+#hud #tr .cash518:after{right:0;border-radius:0 var(--radius615) 0 0;background:#ff6a72;box-shadow:0 0 9px #ff4d5ab0}
+#hud #tr[data-lights631=medical] .cash518:before{background:#f4ead9;box-shadow:0 0 8px #f4ead980}
+#hud #tr:is([data-lights631=police],[data-lights631=medical]) .cash518:is(:before,:after){opacity:.95}
+@media(prefers-reduced-motion:no-preference){
+ #hud #tr:is([data-lights631=police],[data-lights631=medical]) .cash518:before{animation:bar631 1.1s linear infinite}
+ #hud #tr:is([data-lights631=police],[data-lights631=medical]) .cash518:after{animation:bar631 1.1s linear -.55s infinite}
+ @keyframes bar631{0%,46%{opacity:1}52%,96%{opacity:.22}100%{opacity:1}}
+}

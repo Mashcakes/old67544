@@ -23,7 +23,7 @@ def check(touch):
   assert q('G.cash')==1118500
   panel.get_by_label('Cash',exact=True).fill('481');hit('Cheats');shot('session');assert q('current().arg.tab')=='session542'
   count=q('switches542.length');assert count==18 and panel.locator('.pairs542 input[type=checkbox]').count()==count
-  click(panel.get_by_text('Freeze money',exact=True));r=q("let l=G.ledger.length;applySessionCheats();let a=G.cash;[a,spend(100,'Market'),G.cash,G.ledger.length-l,transact(50,'Pay'),G.cash,spend(80,'Club'),G.cash]")
+  click(panel.get_by_text('Freeze money · buy anything',exact=True));r=q("let l=G.ledger.length;applySessionCheats();let a=G.cash;[a,spend(100,'Market'),G.cash,G.ledger.length-l,transact(50,'Pay'),G.cash,spend(80,'Club'),G.cash]")
   assert r==[481,True,481,0,True,531,True,531],r
   hit('Enable all cheats');assert q('Object.values(cheats).filter(Boolean).length===18&&G.cash===531')
   hit('Disable all cheats');assert q("!Object.keys(cheats).length&&spend(12,'Shop')&&G.cash===519")

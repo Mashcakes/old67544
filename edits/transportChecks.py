@@ -23,15 +23,17 @@ def call():
    a.get_by_role('button',name='Request alternate access').first.click()
    a.get_by_role('button',name='Take detour').first.click()
    assert q('rate=0;myCall201()?.q.chart319.divert')
-  r=q('''rescueTick201(31,false);frame54(0);let m=careOf(p),a=G.cash,k=reload54();let b=careOf(p);[m?.stay>0,!!myCall201(),p.lot,k,8500-a===m?.cost,a===G.cash,b?.review220,planItems(b).filter(x=>x[0].includes('Ambulance')).length]''');assert r==[True,False,'clinic',0,True,True,True,1],r
+  r=q('''rescueTick201(31,false);frame54(0);let m=careOf(p),a=G.cash,k=reload54();let b=careOf(p);[m?.stay>0,!!myCall201(),p.lot,k,8500-a===m?.cost-share610(m),a===G.cash,b?.review220,planItems(b).filter(x=>x[0].includes('Ambulance')).length]''');assert r==[True,False,'clinic',0,True,True,True,1],r
   print('PASS · same crew across assessment, loading, transport, bay camera and reload; one ward handoff and bill')
  finally:a.close()
 def shift():
  a,q=city((909,637))
  try:
   r=q(setup+'''const c=G.cars.find(c=>c.type===11&&!c.response);p.ride=c.id;c.loan=true;c.s=0;const rows=[stop316(c,L.gym,false),stop316(c,L.clinic,true)];startTask({type:'medical',n:'Mercy response',ride:c.id,steps:rows,time:185,fee:440});
-  window.pullUp316=()=>{let c=car(),s=stepGoal();Object.assign(c,coords(s));Object.assign(p,coords(s));c.s=0;return active316(c).a.f.name};let patient=pullUp316();for(let i=0;i<42;i++)taskTick(.05);c.s=4;taskTick(.1);const hold=G.task.hold316;c.s=0;for(let i=0;i<61;i++)taskTick(.05);let e=frame54(0);[hold,patient,e,reload54(),G.task?.i,!!car(),G.task.hold316]''');assert r[0]==0 and r[2:6]==[0,0,0,True] and r[6]>2.9,r
-  t=q('''let a=pullUp316();for(let i=0;i<61;i++)taskTick(.05);let s=G.task,ph=active316(car()).q.phase;pullUp316();for(let i=0;i<52;i++)taskTick(.05);let n=frame54(0);for(let i=0;i<47;i++)taskTick(.05);let k='gems'+s.serial273,m=careOf(k);let cash=G.cash;[a,ph,n,!!G.task,G.stat.medical,!!m?.ambulance201,recordOf(k)?.name,cash>8500,reload54(),!!careOf(k),cash===G.cash]''');assert t==[r[1],3,0,False,1,True,r[1],True,0,True,True],t
+  window.pullUp316=()=>{let c=car(),s=stepGoal();Object.assign(c,coords(s));Object.assign(p,coords(s));c.s=0;return active316(c).a.f.name};window.till595=f=>{let n=0;while(!f()&&n++<1500)taskTick(.05);return n<1500};
+  let patient=pullUp316();for(let i=0;i<42;i++)taskTick(.05);c.s=4;taskTick(.1);const hold=G.task.hold316;c.s=0;for(let i=0;i<61;i++)taskTick(.05);let e=frame54(0);[hold,patient,e,reload54(),G.task?.i,!!car(),G.task.hold316]''');assert r[0]==0 and r[2:6]==[0,0,0,True] and r[6]>2.9,r
+  # Stage 595 replaced the six-second timer: assess, answer, load, drive, hand over.
+  t=q('''let a=pullUp316();const ok=[till595(()=>ask595())];answer595(G.task.serial273%2?1:0);ok.push(till595(()=>G.task.i===1));let s=G.task,ph=active316(car()).q.phase;pullUp316();for(let i=0;i<52;i++)taskTick(.05);let n=frame54(0);ok.push(till595(()=>!G.task));closeAll();let k='gems'+s.serial273,m=careOf(k);let cash=G.cash;[a,ph,n,!!G.task,G.stat.medical,!!m?.ambulance201,recordOf(k)?.name,cash>8500,reload54(),!!careOf(k),cash===G.cash,ok.every(Boolean)]''');assert t==[r[1],3,0,False,1,True,r[1],True,0,True,True,True],t
   print('PASS · interrupted pickup, shift reload, same patient to Mercy, one paid run and NPC admission')
  finally:a.close()
 if __name__=='__main__':

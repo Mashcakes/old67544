@@ -36,7 +36,7 @@ def run(report=False):
    # Save a separate stopped run within 20 m. The speed trial deliberately
    # leaves the scene and must not restore a caller standing at the curb.
    q(setup.replace('i<38','i<11'))
-   saved=q('''rideTest512();car().s=0;Object.assign(p,coords(car()));let k=cycleKey,id=cycleID,name=actorFor(k).f.name,a=reload54(),b=G.cars.find(c=>c.id===id),w=actorFor(k);let keep=[a,!!b?.laid512,b?.hp,w?.f.name===name,!!w?.down,!!G.accident,walkers.filter(a=>personKey(a)===k).length,gl.getError()];if(G.accident)reportCrash();[keep,!!recordOf(k)?.rescue201,!!G.accident,frame54(0)]''');print('save, 911',saved,flush=True)
+   saved=q('''rideTest512();car().s=0;Object.assign(p,coords(car()));let k=cycleKey,id=cycleID,name=actorFor(k).f.name,a=reload54(),b=G.cars.find(c=>c.id===id),w=actorFor(k);let keep=[a,!!b?.laid512,b?.hp,w?.f.name===name,!!w?.down,!!G.accident,walkers.filter(a=>personKey(a)===k).length,gl.getError()];if(G.accident)reportCrash();const queued=pending557.has(k)&&!recordOf(k)?.rescue201;let n=0;while(!recordOf(k)?.rescue201&&n++<900)simulate(.05);[keep,queued&&!!recordOf(k)?.rescue201,!!G.accident,frame54(0)]''');print('save, 911',saved,flush=True)
    q(setup)
    if not report:assert saved[0][:2]==[0,True] and saved[0][3:]==[True,True,True,1,0] and saved[1:]==[True,False,0],saved
  assert not errors,errors

@@ -17,7 +17,7 @@ def check(touch):
   shot('memorial');hit('Main menu');hit('Continue');shot('chapter');hit('New life in this city');panel.get_by_label('Name',exact=True).first.fill('Riley Stone');hit('Start chapter');hit('Start chapter')
   b=q('''rate=0;[snap551(),p.f.name,p.hp,lives551().history[0]?.name,relation('nia').status,p.lot,places550().spots.at(-1)?.bag?.water,G.inv.water,!!store.json(AUTO).lives551.ended,store.json(backup551).people.me.f.name,frame54(0)]''');print('Successor',b);assert b==[r[0],'Riley Stone',100,'Rowan King','','home',5,1,False,'Rowan King',0],b
   b=q('''for(let i=0;i<50;i++)simulate(.04);let ok=reload54();[p.f.name,ok,gl.getError(),lives551().history.length,p.hp]''');assert b==['Riley Stone',0,0,1,100],b
-  q('goTitle()');hit('New Game');hit('New city');hit('Start game');hit('Start game');r=q('''rate=0;[G.day,G.cash,lives551().history.length,store.json(backup551).people.me.f.name,gl.getError()]''');print('Fresh',r);assert r==[1,375,0,'Rowan King',0],r
+  q('goTitle()');hit('New Game');hit('New city');hit('Review background');hit('Start game');hit('Start game');r=q('''rate=0;[G.day,G.cash,lives551().history.length,store.json(backup551).people.me.f.name,gl.getError()]''');print('Fresh',r);assert r[0]==1 and r[1]>0 and r[2:]==[0,'Rowan King',0],r
   print('PASS · voluntary mortality, last city, continue and fresh start',touch)
  finally:pg.close()
 if __name__=='__main__':

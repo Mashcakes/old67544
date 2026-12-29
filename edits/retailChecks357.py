@@ -12,7 +12,7 @@ def retail():
          [chains.length,new Set(chains.map(l=>l.n)).size,grocers.length,new Set(grocers.map(l=>l.retail357.name)).size,
           new Set(grocers.map(l=>l.retail357.layout)).size,list.length,added.length,added.every(k=>own(ITEMS,k)&&list.some(id=>orderCatalog(L[id]).includes(k))),list.every(id=>shopSite(L[id])&&orderCatalog(L[id]).length),grocers.every(l=>publicStop(l)&&serviceOpen(l,openHour352(l)+3.9)&&serviceSearch(l).includes(l.retail357.alias)),frame54(),new Set(grocers.map(l=>l.retail357.key)).size,new Set(grocers.map(plan365)).size]''')
         assert x==[448,448,32,12,3,60,24,True,True,True,0,8,8],x
-        print('PASS · 448 distinct branches, 32 grocery branches, 12 banners, 8 formats & plans, 3 legacy layouts, hours, products, aliases and 60 QuickCart stores')
+        print('PASS · 448 distinct branches, 32 grocery branches, 12 banners, 8 formats & plans, 3 legacy layouts, hours, products, aliases and 60 Vylo Eats stores')
         x=q('''window.basket357=()=>[price('riceBox',ware.id),stock(ware.id,'riceBox'),G.cash,days357(),G.inv.riceBox||0,fit349(),frame54()];enter349(ware.id);show('shop',{id:ware.template,branch:ware.id});basket357()''')
         click('Join for $15');click('Cancel');assert q('basket357()')==x
         click('Join for $15');click('Join · $15');click('Buy $');b=q('basket357()')

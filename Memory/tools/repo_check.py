@@ -22,6 +22,10 @@ ARCH = ROOT / 'Repo Archive'
 CLONE = 'old67544 @ 111860e'          # change these two lines after a resync
 MANIFEST = 'MANIFEST.tsv'
 MIRROR = ARCH / CLONE
+if not (ARCH / MANIFEST).is_file():
+    # The clone is kept only in some checkouts. Say so instead of crashing.
+    print('Repo Archive/ is not in this checkout, so there is nothing to compare with. Not a fault in the project.')
+    sys.exit(0)
 rows = [l.split('\t') for l in (ARCH / MANIFEST).read_text(encoding='utf-8').splitlines()[1:] if l]
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 listing = '--list' in sys.argv

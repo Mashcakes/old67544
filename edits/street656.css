@@ -1,0 +1,21 @@
+/* 656 */
+#hud #speed[data-skin=ember]{--mark644:#ffd9c2;--lit644:#ff9d5c;--hand644:#ff4d2e}
+#hud #speed[data-skin=blue]{--mark644:#cfe3ff;--lit644:#6fb1ff;--hand644:#ff5a4a}
+#hud #speed[data-skin=ruby]{--mark644:#fff3f1;--lit644:#ff7a7a;--hand644:#ff3344}
+#hud #speed[data-skin=moss]{--mark644:#e2efc8;--lit644:#b9d67a;--hand644:#ffb347}
+#hud #speed[data-skin=ice]{--mark644:#f1f7ff;--lit644:#bfe0ff;--hand644:#ffffff}
+#hud #speed[data-skin=gold]{--mark644:#ffe9b0;--lit644:#ffd05c;--hand644:#ffad2b}
+#hud #speed[data-skin=teal]{--mark644:#d8f3ef;--lit644:#5fd6c6;--hand644:#ff8046}
+#hud #speed[data-skin=violet]{--mark644:#eadfff;--lit644:#b79bff;--hand644:#ff6a6a}
+#hud #speed[data-tone=hot]{--hand644:#ff5a5a;--lit644:#ff9a72}#hud #speed[data-tone=calm]{--lit644:#9ed8ff}
+#hud #speed[data-tone=easy]{--mark644:#c4f5da;--lit644:#6fe0a4;--hand644:#6fe0a4}
+.row656{display:flex;justify-content:space-between;gap:2px;margin:0 0 3px}
+.tell656{display:grid;place-items:center;min-width:27px;height:26px;border-radius:4px;color:#ffffff4d;cursor:pointer}
+.tell656:hover{background:#ffffff14;color:#ffffffa8}.tell656:focus-visible{outline:2px solid var(--gold);outline-offset:-1px}
+.tell656.on656.low656{color:#7fe3a4}.tell656.on656.high656{color:#77b4ff}.tell656.on656.haz656{color:#ff6b61}.tell656.on656.turn656{color:#7ff08f}
+@media(prefers-reduced-motion:no-preference){.tell656.on656:is(.turn656,.haz656){animation:tick656 .8s steps(1) infinite}@keyframes tick656{55%{opacity:.25}}}
+.touching .tell656{min-width:30px;height:32px}
+.autos656{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.autos656 .btn{gap:6px}
+.autos656 i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--c656);color:#141723;font:900 11px/1 Arial,sans-serif;margin-right:5px}
+@media(max-width:710px),(max-height:555px){.row656{margin:0 0 -1px}.tell656,.touching .tell656{min-width:23px;height:19px;position:relative}.tell656:after{content:'';position:absolute;inset:-8px 0 -3px}.tell656 svg{width:17px;height:17px}}
+#hud #speed .ahead656{justify-content:center}

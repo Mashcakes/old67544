@@ -30,8 +30,8 @@ def run(mobile):
    v=q(f"pan568('{id}')");print('Track',v);assert v[3]==0 and v[4]==0,v
    if id in ('diamonds','stadium'):
     t=q('''let id="'''+id+'''",f=dayFixture(id),b=boxScore(f).plays;let v=b.find(v=>v.kick==='field'||v.pitches?.some(p=>p.label==='Ground out'))||b[1],pt=v.pitches?.find(p=>p.label==='Ground out')||v.pitches?.[0];air565(id,v.i,pt?pt.from75+clock566(pt).contact+1.9:v.snap75+v.release75+1)''');assert not any(t[1:]),t;shot('cut'+id)
-  for expected in ['Track ball','Wide','Broadcast']:
-   press('v');a=q("[frame54(0),$('match-hud').querySelector('.mode568').innerText.trim()]");assert a==[0,expected],a
+  # Stage 608: no viewer camera. The key does nothing and there is no button.
+  assert not pg.locator('#match-hud [data-key="v"]').count()
   press('h');assert pg.locator('#match-hud .reveal410').is_visible();press('h');press('t');assert q('liveMatch().speed')==2
   press('x');assert q('!liveMatch()');print('PASS ·',mobile,'TV rigs, clock, controls and clean feed')
  finally:pg.close()

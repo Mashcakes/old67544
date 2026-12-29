@@ -1,0 +1,17 @@
+/* 619 · What pass 1 missed. The same ink everywhere the game itself speaks.
+   Banners keep their own accent, mixed into the ink instead of into navy. */
+:root{--fill615:linear-gradient(168deg,#2b2331f5,#1a1521f7);--edge615:inset 0 1px 0 #ffeed81f}
+#hud #dialogue,#hud #directions286,#hud #mixer294,#hud #radio430,#hud #incoming,#incoming,#incoming.in-danger,#incoming.account536,#street-caption,#hud #quick #cruise517:not([hidden]),#hud #quick+#helpbar.voice523,#banner.arrival,#banner.arrival.show,.score-ribbon,.match-bar,.bug568,.desk568,.booth568,#match-hud .call369,#cover #spectator,#spectator,#alerts283 .preview272{background:var(--fill615)!important;box-shadow:0 6px 20px #0a061061,var(--edge615);border-color:#ffe9d01f}
+#hud #quick #cruise517[aria-pressed=true]{background:linear-gradient(168deg,#2f4238,#1c2a25)!important}
+#hud #queue button,#hud #queue button[data-finish],#hud.performing #queue [data-key]{background:#241d2bf5}
+.booth568 strong,#match-hud .call369 strong{background:#e4682f;color:#24111a}
+.match-bar button,.desk568 button{background:#3a2f40;border-color:#ffe9d024}
+#touch-buttons button{background:#241d2bcf;border-color:#ffe9d033}
+#hud #dash{background:linear-gradient(#37303c,#1f1a26)}
+#hud #car-dials,#hud #console44{background:linear-gradient(#2a2430,#16121b)}
+#hud #dashwheel:after,#hud #dashwheel:before{background:#332b38}
+#hud.room448:not(.linked389) #radar-wrap #radar-btn{background:var(--fill615)}
+#panel:not([data-screen=map],.jot228,.phone,.vylo106,.film190,.quick214,.drive287,.shade225,.optic121,.room98,.wave49,.service135) :is(.stat,.quick-filter,.portrait,.ride-detail,.device-slab,.machine-frame,.gear-model,.unit300,.link212,.records259,.dial182,.register386,.tabs224,.bin550,.bin550 header,.head241,.wear184,.kerb503,.fit-strip,.fit-circle,.ride-focus,.floor-model,.mindhero,.emotion-line,.life551,.all181,.cart231,.filter180,.next128,.modes262,.clip582){background:#ffeed80d;border-color:#ffe9d01f}
+#panel:not([data-screen=map],.jot228,.phone,.vylo106,.film190,.quick214,.drive287,.shade225,.optic121,.room98,.wave49,.service135) :is(select,input:not([type=range],[type=checkbox],[type=radio],[type=color]),textarea){background-color:#15111b;border-color:#ffe9d02b}
+#panel:not([data-screen=map],.jot228,.phone,.vylo106,.film190,.quick214,.drive287,.shade225,.optic121,.room98,.wave49) :is(.deed-banner,.city-id,.job-letter,.permit-banner,.fuel-banner,.bag-load,.bureau-head,.campus-cover,.poster53,.court67,.kit141,.mast128){background:linear-gradient(112deg,#2d2433,color-mix(in srgb,var(--key615) 15%,#241c2a));border-color:#ffc79a33}
+#panel:not([data-screen=map],.jot228,.phone,.vylo106,.film190,.quick214,.drive287,.shade225,.optic121,.room98,.wave49) .civic-head{background:linear-gradient(108deg,#2a2231,color-mix(in srgb,var(--signal) 27%,#231b29));border-color:color-mix(in srgb,var(--signal) 34%,transparent)}

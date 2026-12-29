@@ -1,0 +1,15 @@
+def swap608(old,new,count=1):
+    hit=[n for n,row in enumerate(src) if old in row];assert len(hit)==1 and src[hit[0]].count(old)==count,(hit,old[:70])
+    src[hit[0]]=src[hit[0]].replace(old,new)
+before(2179,part('truck608.js'))
+swap608("function matchScreen(m){\n const s=m.slice||phaseAt(m.f,0),","function matchScreen(m){\n const s=tape608(m,m.slice||phaseAt(m.f,0)),")
+swap608("else if(onAir568(m)&&!m.track)feed568(m,s,ball);else{","else if(onAir568(m)&&!m.track)feed568(m,s,ball,null,teams);else{")
+swap608("function feed568(m,s,ball,look){","function feed568(m,s,ball,look,teams){")
+swap608(" const high=Math.max(ball.y-1.85,0);\n if(id==='diamonds'){\n  const change="," const high=Math.max(ball.y-1.85,0);\n if(m.tape608)return mount608(m,s,ball,fixed);\n if(m.iso608&&teams){const a=teams[v.offense??v.side][0];return fixed('iso'+s.index,{x:l.x-31,y:5.4,z:mix(l.z,a.z,.6)},{x:a.x,z:a.z,y:1.25},7.2,6)}\n if(id==='diamonds'){\n  const change=")
+swap608(" if(onAir568(m)&&(k==='h'||k==='v'||k==='c')){\n  if(k==='h')m.clean410=!m.clean410;\n  else{\n   m.view568=m.track?2:m.view568===2?0:1;m.track=m.view568===1;\n   m.operator568=null;m.tick68=null;m.x=null\n  }\n  hudTimer=0;matchHUD();return true\n }"," if(onAir568(m)&&(k==='h'||k==='v'||k==='c')){\n  if(k==='h'){m.clean410=!m.clean410;hudTimer=0;matchHUD()}\n  return true\n }")
+swap608("${b('v',ic('camera',16)+mode,'Change camera · '+mode,'mode568')}","")
+swap608("const live=!m.repeat&&!m.fromStart,mode=m.track?'Track ball':m.view568===2?'Wide':'Broadcast';","const live=!m.repeat&&!m.fromStart;")
+swap608("s.cue,m.speed,m.track,m.view568,m.clean410,","s.cue,m.speed,m.tape608||'',m.clean410,")
+swap608("<div class=\"strip568\">${esc(mark)}</div></div>","<div class=\"strip568\">${esc(mark)}</div></div>${m.tape608?`<div class=\"tape608\" aria-label=\"Instant replay\"><i></i>Replay</div>`:''}")
+edit(286,'</style>',""".tape608{position:absolute;right:max(22px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));background:#f4c664;color:#141a2c;font:italic 800 17px/1 Drive,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;padding:9px 14px 8px 12px;border-radius:5px;display:flex;gap:8px;align-items:center;animation:wipe608 .34s cubic-bezier(.2,.8,.2,1)}.tape608 i{width:9px;height:9px;border-radius:50%;background:#b3202c}@keyframes wipe608{from{transform:translateX(42px);opacity:0}}@media(max-width:600px){.tape608{top:auto;bottom:max(118px,env(safe-area-inset-bottom));right:12px;font-size:14px}}@media(prefers-reduced-motion:reduce){.tape608{animation:none}}
+</style>""")

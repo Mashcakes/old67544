@@ -6,7 +6,7 @@ SETUP='''
 window.mount351=()=>{const c=G.cars.find(c=>c.id===G.task.ride);sitIn(c);taskTick(.05);return [G.task.i,car()===c]};
 window.stop351=()=>{const c=car(),s=stepGoal();c.km+=dist(c,s)/1000;Object.assign(c,{x:s.x,z:s.z,s:0,a:s.a});Object.assign(p,coords(c));taskTick(.05);return [G.task.i,whyStop351(G.task),frame54()]};
 window.get351=kind=>{const c=car()||G.cars[0];let v=offers351(c).find(v=>v.kind===kind);take351(v,c);return G.task?.partner351?.seed===v?.seed&&!!G.task};
-Object.assign(residentCard(),{license:33});
+Object.assign(residentCard(),{license:33});(board351().check??={})[p.id]=0;
 '''
 
 def drive(mobile):
@@ -19,8 +19,8 @@ def drive(mobile):
   if '--shots' in sys.argv:page.wait_for_timeout(320);page.screenshot(path='.tmp/'+n+('T' if mobile else '')+'.png')
  try:
   assert q(SETUP+'''openRides();[current().id,fit349()]''')==['rides',0];hit('Drive');shot('offers351')
-  x=q('''const c=G.cars[0],o=offers351(c),a=o.map(v=>[v.kind,v.seed,v.base]);return351:{[o.map(t=>t.kind),JSON.stringify(a)===JSON.stringify(offers351(c).map(v=>[v.kind,v.seed,v.base])),issue351('ride',c),fit349(),Math.max(...o.map(v=>v.eta))<45]}''');assert x==[['meal','parcel','ride'],True,'Passenger endorsement required.',0,True],x
-  hit('View credentials');assert q('current().id')=='credentials';q('back()');hit('Earnings');assert panel.get_by_text('Recent trips').is_visible();hit('Offers')
+  x=q('''const c=G.cars[0],o=offers351(c),a=o.map(v=>[v.kind,v.seed,v.base]);return351:{[o.map(t=>t.kind),JSON.stringify(a)===JSON.stringify(offers351(c).map(v=>[v.kind,v.seed,v.base])),issue351('ride',c),fit349(),Math.max(...o.map(v=>v.eta))<45]}''');assert x==[['meal','parcel','ride'],True,'',0,True],x
+  hit('Earnings');assert panel.get_by_text('Recent trips').is_visible();hit('Offers')
   b=panel.locator('article').first.get_by_role('button',name='Accept',exact=False);b.tap() if mobile else b.click()
   x=q('''const seed=G.task.partner351.seed,g=reload54(),m=mount351(),why=whyStop351(G.task);nextStep();return351:{[g,m,!!why,stop351(),G.task.partner351.seed===seed,cityRate63()===cityMinutes105(1)/60,G.task.i]}''');assert x==[0,[1,True],True,[1,'',0],True,True,1],x
   x=q('''let t=G.task,c=car();c.s=1;transfer351(t,true);c.s=0;let name=prompts().find(v=>v[1]==='Pick up');name[2]();[t.i,fit349(),number351(t.partner351)]''');assert x[0:2]==[1,0],x

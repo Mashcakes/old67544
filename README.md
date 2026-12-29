@@ -6,10 +6,10 @@
 | --- | --- |
 | **The latest build** (one file, open it in a browser) | `Latest Build (standalone)/` |
 | **Older builds** | `Older Builds/` (a note in the folder says what each one is) |
-| **A separate clone of the repo**, kept as a reference copy for recovery and resync | `Repo Archive/` (not the working environment; never edit) |
+| **A separate clone of the repo**, kept as a reference copy for recovery and resync (not in every checkout) | `Repo Archive/` (not the working environment; never edit) |
 | **The current working environment** | This folder itself: `edits/`, `palmera.html`, `scripts/`, `public/`, `src/` and the config files. Described below. `ENVIRONMENT-MANIFEST.tsv` lists every file with its size and hash |
 | **Build output** | `dist/`, written by `npm run build`: the hosted page and `out-on-parole.html`, the same file as the latest build |
-| **The project as one download** | In the game: debug menu, **Project**. Two zips, everything (41 MB) or build essentials (17 MB), each checked before it is saved. An unzipped copy rebuilds the game with `npm install` and `npm run release` |
+| **The project as one download** | In the game: debug menu, **Project**. Two zips, everything (44 MB) or build essentials (20 MB), each checked before it is saved. An unzipped copy rebuilds the game with `npm install` and `npm run release` |
 | **All of the above from the preview window** | Open `/workspace/` on the site or the live preview. It lists the standalone, the working environment, the output and `Memory/`, and returns each file byte for byte |
 | **What is going on, what to do next, and the project's history** | `Memory/` — start with `Memory/HANDOFF.md` |
 
@@ -76,13 +76,52 @@ The repo's own `edits/assemble.py` expects the original HTML in this folder. It 
 | `npm run bump` | Adds one to the build number in the title-screen version label (`edits/version337.json`). Run it once for each build you ship |
 | `npm run memory` | Rebuilds the generated indexes in `Memory/log/`. Not part of the game build |
 | `npm run env:check` | Confirms the working environment is complete and that `palmera.html` and the standalone in `Latest Build (standalone)/` are the same build, by packaging one and unpacking the other in a scratch folder. Rewrites `ENVIRONMENT-MANIFEST.tsv` (working files, `dist/` and the standalone, with sizes and hashes). Add `-- --full` to also reassemble from the original HTML |
+| `npm run zip:check` | Compares both project downloads with the files on disk, looks for secrets, then unpacks each alone and rebuilds the game from it. `--quick` skips the rebuild |
 | `npm run repo:check` | Confirms `Repo Archive/` is complete, lists which working files differ from the repo or are missing or truncated, and checks `edits/` for damaged files |
 
 Run from this folder. `edits/assemble.py` and `portable.mjs` use relative paths.
 
 After editing anything under `edits/`: `npm run release`. After editing only `public/` assets or `scripts/`: `npm run build`, or `npm run standalone` if you only want the single file.
 
-## Current release · Version Beta AE 0.1A 51
+## Current release · Version Beta OE 0.1A 81 ([checks and limits](Memory/log/release-81.md))
+
+Previous:
+
+## Current release · Version Beta OE 0.1A 80 ([checks and limits](Memory/log/release-80.md))
+
+Previous:
+
+## Current release · Version Beta OE 0.1A 79 (stages 654-659, [checks and limits](Memory/log/release-79.md))
+
+Previous:
+
+## Current release · Version Beta OE 0.1A 78 (stages 652–653, [checks and limits](Memory/log/release-78.md))
+
+Previous: Version Beta OE 0.1A 77 (stage 651, [checks and limits](Memory/log/release-77.md))
+
+Previous: Version Beta OE 0.1A 76 (stages 649–650, [checks and limits](Memory/log/release-76.md))
+
+Previous: Version Beta OE 0.1A 75 (stage 648, [checks and limits](Memory/log/release-75.md))
+
+Previous: Version Beta OE 0.1A 74 (stage 647, [checks and limits](Memory/log/release-74.md))
+
+Previous: Version Beta OE 0.1A 73 (stage 646, [checks and limits](Memory/log/release-73.md))
+
+Previous: Version Beta OE 0.1A 72 (needs readout restored, [checks and limits](Memory/log/release-72.md))
+
+Previous: Version Beta OE 0.1A 71 (stage 645, [checks and limits](Memory/log/release-71.md))
+
+Previous: Version Beta OE 0.1A 70 (stage 644, [checks and limits](Memory/log/release-70.md))
+
+Previous: Version Beta OE 0.1A 69 (stages 641–643, [checks and limits](Memory/log/release-69.md))
+
+Previous: Version Beta OE 0.1A 68 (stages 634–640, [checks and limits](Memory/log/release-68.md))
+
+Previous: Version Beta OE 0.1A 65 (stages 631–632, [checks and limits](Memory/log/release-65.md)); previous: Version Beta OE 0.1A 64 (stage 630, [checks and limits](Memory/log/release-64.md)); previous: Beta OE 0.1A 63 (stages 627–629, [checks and limits](Memory/log/release-63.md)); previous: Version Beta OE 0.1A 62 (stages 624–626, [checks and limits](Memory/log/release-62.md)); previous: Version Beta OE 0.1A 61 (stages 622–623, [checks and limits](Memory/log/release-61.md)); previous: Version Beta OE 0.1A 60 (stages 616–621, [checks and limits](Memory/log/release-60.md)); previous: Beta OE 0.1A 59 (stages 613–615, [checks and limits](Memory/log/release-59.md)); previous: Beta OE 0.1A 58 (stages 611–612, [checks and limits](Memory/log/release-58.md)); previous: Beta OE 0.1A 57 (stages 604–610, [checks and limits](Memory/log/release-57.md)); previous: Beta OE 0.1A 56 (stages 601–603, [checks and limits](Memory/log/release-56.md)); previous: Beta OE 0.1A 55 (stage 600, [checks and limits](Memory/log/release-55.md)); previous: Beta OE 0.1A 54 (stages 598–599, [checks and limits](Memory/log/release-54.md)); previous: Beta OE 0.1A 53 (stages 595–597, [checks and limits](Memory/log/release-53.md)); previous: Beta OE 0.1A 52
+
+**[VERIFIED 2026-12-27]** Shared ambulances with county cover, players crossing in sports, painted kerbs, siren and horn on E, and car thefts noticed by people rather than by proximity. Same public `dist/out-on-parole.html` (22,048,297 bytes). Folder 52 preserves 51. See `Memory/HANDOFF.md` and `Memory/log/release-52.md`.
+
+## Previous release · Version Beta AE 0.1A 51
 
 **[VERIFIED 2026-12-19]** Juniper service map, upper-floor layouts, car audio, fitting rooms, care products, sizing and sports. Same public `dist/out-on-parole.html` (22,032,421 bytes). Folder 51 preserves 50. See `Memory/HANDOFF.md` and `Memory/log/release-51.md` for checks and limits.
 

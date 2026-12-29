@@ -45,7 +45,7 @@ def run(touch):
    a=q(f'let state=steps527({n-last});[state,frame54(0)]');last=n;assert not a[1],a
    if '--shots' in sys.argv:pg.screenshot(path=f'.tmp/qa42/step{n}-{touch}.png')
   assert a[0][:2]==['addr931Up',None],a
-  quick=q('''house527();key.s=true;let x=steps527(275);key.s=false;steps527(4);let out=[x,frame54(0),dist(p,door)];out''');print('held',touch,quick);assert quick[0][:2]==['addr931Up',None] and not quick[1],quick
+  quick=q('''house527();key.s=true;let x=steps527(200);key.s=false;x=steps527(60);if(p.q[0]?.live?.manual484)handleKey('e');x=steps527(120);let out=[x,frame54(0),dist(p,door)];out''');print('held',touch,quick);assert quick[0][:2]==['addr931Up',None] and not quick[1],quick
   reverse=q('''house527();key.s=true;let on=steps527(68);key.s=false;let still=steps527(18);cancel159(0);let reverse=steps527(135);[on,still,reverse,frame54(0)]''');assert reverse[0][1]=='up' and reverse[2][:2]==['addr931',None] and not reverse[3],reverse
   a=q('''house527('addr931',1);joy.y=1;steps527(40);joy.y=0;steps527(9);[frame54(0),$('queue').innerText,typeof options527]''');print('fork',a);assert not a[0] and 'Downstairs' in a[1],a
   if '--shots' in sys.argv:pg.screenshot(path=f'.tmp/qa42/fork-{touch}.png')

@@ -6,7 +6,12 @@ CHECK='''window.care44=(side=0,t=4,save='',who=true)=>{
  while(j++<140&&scene?.stage!=='settled')simulate(.05);
  let a=G.people.nia,e=scene.event,id=e.id,missing=0;
  const read=()=>{missing+=reload54();e=G.local.log.find(x=>x.id===id);a=G.people.nia};
- hurtCivilian(a,105);jump44(135);rescueTick201(370,true);
+ hurtCivilian(a,105);jump44(135);
+ // Build 52: this street fixture holds no Mercy vehicle. The call has to
+ // queue, then be covered by an actual county crew, before the hospital.
+ const kin=personKey(a),call=()=>runs201.get(kin);if(call()||!pending557.has(kin))throw Error('expected a queued call');
+ let w=0;while(!call()&&w++<900)simulate(.05);if(!call()?.c.county589)throw Error('no county cover');
+ rescueTick201(620,true);
  if(save==='ward')read();let ward=!!careOf(a)?.stay,early=0;
  for(let n=0;n<32&&careOf(a)?.stay;n++){advance(1);if(detained(a))early++}
  const at=coords(a),l=localPoint(a,side,t),u=unit521(l,angle(l,a));

@@ -19,7 +19,7 @@ def run(touch):
   window.arrive560=()=>{let n=0;while(n++<460&&!ui.length&&(p.q.length||auto484))simulate(.05);return [L[p.lot]?.level246,p.q.length,frame54(0),n]};
   [homeLot().floors246.length,frame54(0),prompts().slice(0,3).some(r=>r[2]===enter560)]''');assert a==[4,0,True],a
   press('o');assert q('arrive560().slice(0,3)')==[0,0,0];shot('entry');climb(1,1);shot('return');climb(-1,0)
-  q('''camYaw=0;Object.assign(p,door);frame54(0)''');pg.keyboard.down('s');q('''for(let i=0;i<20;i++)simulate(.05);0''');pg.keyboard.press('v');q('''for(let i=0;i<10;i++)simulate(.05);0''');pg.keyboard.up('s');a=q('arrive560()');assert a[:3]==[1,0,0],a
+  q('''camYaw=0;Object.assign(p,door);frame54(0)''');pg.keyboard.down('s');q('''for(let i=0;i<20;i++)simulate(.05);0''');pg.keyboard.press('v');q('''for(let i=0;i<10;i++)simulate(.05);0''');pg.keyboard.up('s');a=q('arrive560()');assert a[:3]==[1,1,0],a;pg.keyboard.press('e');a=q('arrive560()');assert a[:3]==[1,0,0],a
   a=q('''let loaded=reload54();closeAll();const f=freeIndoor(-4,-1,p.lot);Object.assign(p,f);[loaded,frame54(0),dist(p,door)]''');assert a[:2]==[0,0] and a[2]>2,a
   down=pg.locator('#prompts [data-key="@down560"]');down.tap() if touch else down.click()
   a=q('arrive560()');assert a[:3]==[0,0,0],a

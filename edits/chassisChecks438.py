@@ -111,7 +111,7 @@ def service(touch=True):
         r=q('''let c=$('spin437');[!!current().arg.orbit,!c.hidden,c.parentElement.clientWidth<=c.parentElement.parentElement.clientWidth,fit349(),frame54(0)]''');assert r==[True]*3+[0,0],r
         tap('Front');tap('Refit');tap('Cancel');assert q('G.cash===8500&&!!mine438().panels290[0]')
         tap('Refit');tap('Fit parts');r=q('''let a=work438(),c=mine438();[a,G.cash<8500,c.panels290[2]>20,!c.panels290[0],!brokenLight290(c,false,-1),alignment435(c)>.55,!!c.rubber295[0].leak,fit349(),frame54(0)]''');assert r==[True]*7+[0,0],r
-        tap('Align ·');tap('Fit parts');r=q('''let a=work438(),c=mine438(),x=c.hp,ok=reload54();c=mine438();show('garage',{id:c.id});[a,!ok,x===c.hp,!alignment435(c),!!c.rubber295[0].leak,c.panels290[2]>20,fit349(),frame54(0)]''');assert r==[True]*6+[0,0],r
+        tap('Align ·');tap('Fit parts');r=q('''let a=work438(),c=mine438(),x=c.hp,ok=reload54();c=mine438();{const e=freeFoot(L.paint.entry);Object.assign(p,e,{lot:'',ride:0});Object.assign(c,{x:p.x+5,z:p.z,s:0})}show('garage',{id:c.id});[a,!ok,x===c.hp,!alignment435(c),!!c.rubber295[0].leak,c.panels290[2]>20,fit349(),frame54(0)]''');assert r==[True]*6+[0,0],r
         tap('Repair $');tap('Approve ·');assert q('!!p.q.length&&!!mine438().panels290&&work438()')
         r=q('''const c=mine438();[c.hp===100,!c.panels290,!c.skin435,!c.bag385,!!c.rubber295[0].leak,!reload54(),!mine438().skin435,frame54(0)]''');assert r==[True]*7+[0],r
         print('PASS ·', 'touch' if touch else 'desktop','· turntable, cancel, front repair, separate mount, three reloads and Tessa; tire still leaks',flush=True)

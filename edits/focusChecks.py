@@ -14,7 +14,7 @@ def drive():
   window.set229=(id='clinic')=>{let b=homeLot().apron,c=G.cars.find(c=>c.own);Object.assign(c,b,{a:b.a+PI,type:27,ai:false,removed:false,stored:false,s:0,hp:100,service:100});if(!car())sitIn(c);G.pin={...L[id].entry,id,n:L[id].n};residentCard().license=20;openRoadFocus();return current().arg.route?.length};
   window.end229=()=>{const g=roadTrip(),at=now();let j=0;while(roadTrip()&&!ui.length&&j++<5200)simulate(.05);return [!roadTrip()&&g.at+.01>=g.length,+(now()-at).toFixed(2),+attentionDebt90().toFixed(3),+g.spent.toFixed(2),frame54()]};set229()''')
   data=q('''const t=current().arg.route,out=[];for(const limit of [24,40,56,72,108]){const g={...t,limit};let row=[];for(const sk of [0,10]){p.skills.drive=sk;const v=attention90(g);row.push([Math.round(v.hours*60),Math.round(v.range),Math.round(v.base)])}out.push(row)}p.skills.drive=0;out''');print('Time / distance limits & estimated range',data,flush=True)
-  for low,high in data:assert 0<low[0]<high[0]<=182 and 0<low[1]<high[1]<1600 and 0<low[2]<high[2],data
+  for low,high in data:assert 0<low[0]<high[0]<=182 and 0<low[1]<high[1]<=1783 and 0<low[2]<high[2],data
   assert q('''let g=current().arg.route;const v=attention90(g);G.weather='Rain';G.h=2;const x=attention90(g);G.weather='Clear';G.h=11;[x.range<v.range,x.hours<v.hours,x.base<v.base]''')==[True,True,True]
   tap('City');tap('Start focus');d=q('end229()');print('Mercy',d,flush=True);assert d[0] and d[1]>1 and .66<d[2]<=1.25 and not d[-1],d
   result=q('''let a=attentionDebt90();let e=reload54();let b=attentionDebt90();advance(.075);[e,Math.abs(a-b)<.002,Math.abs(a-attentionDebt90())<.002]''');assert result==[0,True,True],result

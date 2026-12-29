@@ -26,11 +26,11 @@ def incident():
         assert all(trial[0]),trial
         trail=q('''scene515();let c=makeCar(12345,8,p.x,p.z-9,0,'#336699');police=[c];G.heat=2;
         const cue=()=>{updateHUD();return [noticed518(c),$('wanted').innerText.toLowerCase()]};let z=[cue()];camYaw=PI;z.push(cue());camYaw=0;G.cars.push(makeCar(12346,18,p.x,p.z-5,0,'#262626'));z.push(cue());z''')
-        assert trail==[[True,'patrol in sight'],[False,''],[False,'']],trail
+        assert trail==[[True,'police car nearby'],[False,''],[False,'']],trail
         notice=q('''scene515();const stack=$('toast');stack.replaceChildren();toast('Paid at the counter');toast('Paid at the counter');let x=[stack.children.length===1,!stack.lastElementChild.wait513.length];
         toast('Wipers · slow');toast('Wipers · fast');let queued=stack.lastElementChild.wait513;
         x.push(queued.length===1,queued[0]?.m.textContent==='Wipers · fast',!fresh518(queued[0],performance.now()+1600),!fresh518({...queued[0],owner:G.people.nia},performance.now()));
-        toast('Officer: “Stay here.”','var(--red)');toast('Paid at the counter');x.push(stack.children.length===1,stack.lastElementChild.textContent.startsWith('Officer:'),stack.lastElementChild.getAttribute('role')==='alert');
+        toast('Officer: “Stay here.”','var(--red)');toast('Paid at the counter');readStreet518();x.push(stack.children.length===1,$('wanted').textContent.startsWith('Officer:'),$('wanted').getAttribute('role')==='alert');lines637=[];
         scene515();let e=changeHeat(1,'Assault',{statements:[]});x.push(!e.reported,!caseHistory().includes('No eyewitness report'),!V.reports({tab:'alerts'}).includes('Assault'),!gl.getError());x''')
         assert all(notice),notice
         print('PASS · sightline, turned back, bus occlusion, phone, hidden unfiled and visible filed event, no witness, queue and officer warning')

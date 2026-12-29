@@ -1,0 +1,21 @@
+def swap662(old,new,count=1):
+    hit=[n for n,row in enumerate(src) if old in row];assert sum(src[n].count(old) for n in hit)==count,(hit,old[:90])
+    for n in hit:src[n]=src[n].replace(old,new)
+before(2423,part('force662.js'))
+swap662(" const item=moves[k],q=hit?.a||p,pulse=pulse515(k);\n if(pulse)heard548();"," const item=moves[k],q=hit?.a||p,pulse=pulse515(k);\n if(pulse){heard548();shot662=worldTime;if(hit&&(minor662(hit.a)||!hit662(k,hit)))hit=null}")
+swap662("  hurtCivilian(q,pulse?parts548[k].impact:k==='fists'?12:17);q.flee=","  if(!pulse)hurtCivilian(q,k==='fists'?12:17);q.flee=")
+swap662("  changeHeat(pulse?3:k==='fists'?1:2,pulse?'Assault with a firearm':item.slot!=null?'Illegal equipment assault':'Assault',{victim:q});","  const e662=changeHeat(pulse?q.dead?5:4:k==='fists'?1:2,pulse?q.dead?'Fatal shooting':'Assault with a firearm':item.slot!=null?'Illegal equipment assault':'Assault',{victim:q.dead?undefined:q});if(pulse)settle662(q,e662);else if(!q.down&&!busy662(q)&&q.f&&!minor662(q)){const h=respond662(q,false);if(h==='fight'||h==='draw')act662(q,h,false)}")
+swap662("  if(!q.down){\n   if(!callerBusy(q)){q.react='hands';","  if(!q.down&&!busy662(q)){\n   if(!callerBusy(q)){q.react='hands';")
+swap662("  if(act==='ready'&&f===p?.f&&parts548[armedWeapon()])hold548(armedWeapon(),side,elbow,hand,should);","  if(act==='ready'&&f===p?.f&&parts548[armedWeapon()])hold548(armedWeapon(),side,elbow,hand,should);else if(act==='aim662')aim662(side,elbow,hand,should);")
+swap662("'leap','limp','jump','reach652',","'leap','limp','jump','reach652','aim662',")
+swap662("o.motion||0,0,1,o.down?'down':o.order?'reach':'');","o.motion||0,0,1,o.down?'down':foes662.has(o)?'aim662':o.order?'reach':'');")
+swap662("tick661();tick662(dt);","tick661();tick662(dt);due663();")
+swap662("prompt658(list);","prompt658(list);prompt662(list);")
+# pickpocketing
+swap662("  const success=Math.random()<cl(.37+p.skills.body*.013+(p.headspace.poise-52)*.002,.2,.67);\n  const value=success?civilSpend(key,int(rnd(6,26))):0;\n  if(value){const s=kit651();add652({t:'wallet',n:a.f.name,cash:value,cards:['ID','Bank card'],at:me652(live651('pocket:3')?'pocket:3':'pocket:0')})}\n  const e=changeHeat(1,value?'Pickpocketing':'Attempted theft',{victim:a});e.victimKey=key;","  const success=Math.random()<lift662(a).v,took662=success?wallet662(a):null,value=took662?Math.max(1,took662.cash):0;\n  // Nobody reports what nobody noticed. The owner finds out later.\n  if(took662){hudTimer=0;saveTimer=39;G.cool['pick52_'+p.id]=now()+1.5;r.grace=now()+20;practice51(p,0,.3);toast('You have '+shortName(a)+'’s wallet. They haven’t noticed.','var(--gold)');after663.push({at:worldTime+14+Math.random()*12,run:()=>{if(a.gone||a.down||sceneLot(a)!==p.lot||dist(a,p)>26)return;a.shout='My wallet’s gone!';a.react='talk';a.reactUntil=worldTime+3;if(dist(a,p)<7&&Math.random()<.35)changeHeat(1,'Pickpocketing',{victim:a})}});return}\n  const e=changeHeat(1,'Attempted theft',{victim:a});e.victimKey=key;")
+swap662("  if(known){personalFallout(p,a);moodlet('worried',a.shout,7,51,a,true)}\n  G.rep=","  if(known){personalFallout(p,a);moodlet('worried',a.shout,7,51,a,true)}caught662(a);\n  G.rep=")
+swap662("${choice('Attempt pickpocketing',busy?'Not ready for another encounter':'May fail · illegal',","${choice('Attempt pickpocketing',busy?'Not ready for another encounter':lift662(a).notes.join(' · ')+' · '+(lift662(a).v>.6?'good chance':lift662(a).v>.35?'even odds':'poor chance')+' · illegal',")
+# people on the ground
+swap662("filter(a=>a!==p&&a.down&&!a.dead&&!a.unit&&!a.gone&&!a.inCare&&!a.ward&&!a.ride&&inReach550(a,2.18))","filter(a=>a!==p&&a.down&&!a.unit&&!a.gone&&!a.inCare&&!a.ward&&!a.ride&&!(a.dead&&list661().some(s=>s.key===personKey(a)&&s.phase>1))&&inReach550(a,2.18))")
+swap662("   const m=pockets550(a);if(m)list.push({...m,id:'person:'+personKey(a),a,icon:'user',name:a.f.name+' · Pockets',private:!m.home})","   const m=pockets550(a);if(m){if(!m.home)body662(a);list.push({...m,id:'person:'+personKey(a),a,icon:'user',name:a.f.name+' · Pockets',private:!m.home})}")
+swap662("rows.push(['r','Check belongings',()=>show('transfer550')])","rows.push(['r','Search '+shortName(bodies550()[0])+'’s pockets',()=>show('bag',{box:'person:'+personKey(bodies550()[0])})])")

@@ -1,0 +1,9 @@
+/* 664 */
+.reach664{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:5px;margin:4px 0 8px;max-height:178px;overflow:auto}
+.reach664 button{display:flex;align-items:center;gap:8px;text-align:left;padding:7px 9px;border-radius:4px;background:#ffffff0d;color:var(--cream615,#f3e6d6);min-height:42px}
+.reach664 button:hover{background:#ffffff1c}.reach664 button:focus-visible{outline:2px solid var(--gold);outline-offset:-1px}
+.reach664 .on664{background:#ff8a3d2b;box-shadow:inset 3px 0 0 #ff8a3d}
+.reach664 span{min-width:0;display:grid}.reach664 b{font-size:13.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.reach664 small{font-size:12px;color:#cdc0ca;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:710px){.reach664{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(128px,max-content);max-height:none;overflow:auto hidden;padding-bottom:4px}}
+/* 660 · On phones the hint sits under the buttons, however tall they are. */
+@media(max-width:710px) and (min-height:511px){.touching #hud #quick:has(#speed:not([hidden]))+#helpbar{top:max(368px,calc(var(--end660,358px) + 10px))!important}}

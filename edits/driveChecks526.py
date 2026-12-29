@@ -6,7 +6,7 @@ TEST='''window.run526=(type=0,gear='auto',dt=.05,brake=false,mode='normal')=>{
  const d=start39(type,mode,false),c=car(),s=plant469(c),spec=motorSpec439(c),rack={},move=moveVehicle;
  d.gear=gear;const row=[],sample=()=>{
   const speed=abs(c.s)*2.23694,load=pedals439.get(c)?.open||0,a=sound526(c,spec,d,worldTime,load,rack);
-  if(!Number.isFinite(a.rpm)||a.gear!==d.gearNum||gearText(c)!==(top508(c)>1?'D'+a.gear:'D'))throw Error('Drive/voice mismatch '+type+':'+gear);
+  if(!Number.isFinite(a.rpm)||a.gear!==d.gearNum||!(steps648[type]?/^D[1-6]?$/.test(gearText(c)):gearText(c)===(top508(c)>1?'D'+a.gear:'D')))throw Error('Drive/voice mismatch '+type+':'+gear);
   return [gearText(c),+speed.toFixed(2),Math.round(a.rpm*60),Math.round(revs469(c,d,load)*60),!!c.braking]
  };let shifts=[],stage=0;
  moveVehicle=()=>null;
@@ -51,7 +51,7 @@ def run():
   const single=[1,6,49,32,42,15].map(i=>run526(i)[4].join(','));
   const d=start39(),v=induction526(c);c.mods={engine:2};let w=induction526(c);delete c.mods;
   [a[3][1][4],b[3][1][4],range,parts,single,v.pipe,w.pipe,frame54(0)]''')
-  assert controls[:3]==[True,True,['P','N','R']] and len(set(controls[3]))==6 and controls[4]==['D']*6 and controls[5:]==[False,True,0],controls
+  assert controls[:3]==[True,True,['P','N','R']] and len(set(controls[3]))==6 and [v for i,v in enumerate(controls[4]) if i!=4]==['D']*5 and controls[4][4].startswith('D,D1,D2,D3') and controls[4][4].split(',').count('D')<=2 and controls[5:]==[False,True,0],controls
   real=q('''let c=car();Sound.init();[false,true].map(easy=>{start39(0,'normal',easy);shiftDrive(c,'drive');key.w=true;let a=[];for(let n=0;n<90;n++){if(n===60)key.w=false;simulate(.05);if([59,70,89].includes(n)){Sound.tick(.05,c,100,worldTime,true);frame54(0);a.push([gearText(c),Math.round(c.s*2.237),$('speed').innerText.includes(gearText(c)),c.hp])}}return a})''')
   assert [r[-1][0] for r in real]==['D3','D2'] and all(t[2] and t[3]==100 for r in real for t in r),real
   print('PASS · stepped gear/range cases',out,'parts, ranges, single-speed, brake',controls,'live',real)

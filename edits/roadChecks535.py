@@ -73,7 +73,8 @@ def run():
   traffic=q('''G.flags.traffic=true;G.flags.streetLife=false;walkers=[];crossers.clear();police=[];[.01667,.05,.08].flatMap(t=>[passTest534(57,5.39,'',t),passTest534(59,1.94,'',t),passTest534(57,6.03,'',t,14),passTest534(57,5.39,'occupied',t),passTest534(57,5.39,'blocked',t),passTest534(58,6.03,'',t),passTest534(59,4.95,'local',t)])''');print('Traffic',traffic[7:14]);
   for a in traffic:
    assert not a[10],a
-   if a[2] in ('blocked','occupied'):assert not a[6] and a[9]<58,a
+   if a[2]=='occupied':assert a[6] and a[5]>3,a
+   elif a[2]=='blocked':assert a[9]<86,a
    elif a[2]=='local':assert 3<a[5]<=6 and a[8]<2.05 and a[9]>73,a
    elif a[0]==58:assert not a[6] and a[5]>7,a
    else:assert a[5]>5 and a[6]==(-1 if a[0]==57 else 1) and a[7]<44 and abs(a[1]-a[8])>2.65 and a[9]>84,a

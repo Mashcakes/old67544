@@ -2,7 +2,7 @@
 
 # Numbered edit scripts · in assembly order
 
-522 scripts. `edits/assemble.py` runs them in this order. “Slots” is how many different original-HTML line numbers the script addresses; “parts” is how many other files in `edits/` it pulls in with `part()`. The note is the script’s own first comment, if it has one.
+590 scripts. `edits/assemble.py` runs them in this order. “Slots” is how many different original-HTML line numbers the script addresses; “parts” is how many other files in `edits/` it pulls in with `part()`. The note is the script’s own first comment, if it has one.
 
 | # | Script | Bytes | Slots | Parts | First comment in the script |
 | ---: | --- | ---: | ---: | ---: | --- |
@@ -528,5 +528,73 @@
 | 585 | `585-base-paths.py` | 3,621 | 1 | 1 | Save enough of each pitch for legs, not just ball flight. Running and returning to the dugout can straddle the chalk mark between two pitches. |
 | 586 | `586-sports-footwork.py` | 2,705 | 1 | 1 | Feet, not the centre of the player, stay put on the support half of a stride. Don't disturb the set stance, kick, bat, or loose-ball rigs. |
 | 587 | `587-formation-motion.py` | 2,718 | 1 | 1 | Keep the call window on the assembly clock. A receiver can't redeploy across the formation in the last half second before the snap. In baseball keep… |
+| 588 | `588-spacing-order.py` | 889 | 1 | 0 | Each pair used to push from wherever the pairs before it had just left the runners. Three converging players compounded that in a fixed order, and a… |
+| 589 | `589-county-cover.py` | 3,221 | 4 | 1 | Nobody is left on the pavement because Mercy's three vehicles are out. |
+| 590 | `590-crewed-cab.py` | 659 | 2 | 1 | Since the roster of build 47 the crewed-ambulance prompt could not appear. |
+| 591 | `591-step-clear.py` | 2,739 | 1 | 0 | Three ways an ambulance could wait for good beside Mercy or a parked car. |
+| 592 | `592-painted-kerb.py` | 1,058 | 1 | 0 | The asphalt ends 7.5 m from the road line. Every painted strip was drawn from 7.09 to 7.50, on the road in front of the kerb it was meant to colour.… |
+| 593 | `593-siren-key.py` | 1,589 | 7 | 1 | The held tone and an ordinary car's horn use the same speaker voice. |
+| 594 | `594-missing-car.py` | 1,177 | 1 | 1 | — |
+| 595 | `595-call-finish.py` | 3,621 | 1 | 1 | The player's shift: shared crew, stretcher, camera and three real phases. |
+| 596 | `596-one-clock.py` | 781 | 0 | 0 | Within 98 m of a live game the city clock ran at the match's own pace: at 8x the streets raced while the clock gained a third of a minute a second, e… |
+| 597 | `597-go-around.py` | 1,120 | 1 | 1 | Working free of a jam stopped 145 m from the player and clearing one began at 205 m. Anything stuck between the two stayed there, holding its junctio… |
+| 598 | `598-clear-junction.py` | 1,305 | 0 | 0 | 1. Two drivers making way: the one behind took the one in front, already at the kerb, for a parked car, steered back out and hit it. Only a car that… |
+| 599 | `599-make-way.py` | 1,267 | 0 | 0 | 1. A driver with a free lane beside them changes into it at road speed. The slow way round (597) is for when that smooth change is not possible. |
+| 600 | `600-kerb-manners.py` | 751 | 1 | 1 | A driver pulled over in the very space the ambulance needed, and each waited for the other. Within 45 m of its stop, or once blocked, traffic drives… |
+| 601 | `601-beside-bus.py` | 1,506 | 0 | 0 | A car changing lanes beside a bus was stopped by the bus's side, and the bus by the margin it kept from the car. Each held the other for 40 s or more… |
+| 602 | `602-fast-steps.py` | 1,164 | 0 | 0 | 8x ran eight 1/60 s steps for every picture. The same time now passes in steps of up to 1/20 s: what a slower computer already runs, and what every c… |
+| 603 | `603-home-session.py` | 531 | 0 | 0 | Only Palm FM closes. A computer or a portable interface records at any hour; a session that runs past midnight counts for the day it ends. |
+| 604 | `604-one-apron.py` | 2,226 | 0 | 0 | Two ambulances reached Mercy together. The second drove up behind the first while it was reversing into its bay, and neither could move again. One at… |
+| 605 | `605-road-dirt.py` | 895 | 0 | 0 | Road dirt was six tan blocks standing off the side of a car, drawn only while that side's door was shut. The paint already carries the dust. The sill… |
+| 606 | `606-own-front-door.py` | 1,269 | 0 | 0 | Homes were handed out by distance alone, so a stranger could be registered at the player's own address and walk out of it before work. Sunset Apartme… |
+| 607 | `607-session-cheats.py` | 3,014 | 1 | 1 | Freeze money: nothing is too dear, anywhere a price is checked. |
+| 608 | `608-production-truck.py` | 2,581 | 2 | 1 | — |
+| 609 | `609-keep-climbing.py` | 1,679 | 0 | 0 | Reaching a middle floor with the key still held counted as leaving the stairs: the character turned round and walked out of the door. Now a held dire… |
+| 610 | `610-not-an-emergency.py` | 6,107 | 1 | 1 | Who may call: anyone outside the hospital, from the 911 screen or Health. |
+| 611 | `611-far-traffic.py` | 1,116 | 0 | 0 | About 200 cars are always driving, and usually fewer than ten are within sight. A car more than 260 m away saves up its time and moves in steps of up… |
+| 612 | `612-teammates.py` | 2,120 | 2 | 1 | Friends keep meeting in the same place after a reload. |
+| 613 | `613-county-edge.py` | 1,385 | 0 | 1 | Haze was one pale colour, lighter than the sky a ridge stands against, so far cliffs and towers turned white. Above the ground it now takes the sky's… |
+| 614 | `614-known-faces.py` | 785 | 1 | 1 | — |
+| 615 | `615-one-identity.py` | 1,242 | 1 | 1 | Styles, plus the paint of the name labels drawn over the world. No element, key, position or behaviour changes, so nothing the HUD does can break. Lo… |
+| 616 | `616-swing-round.py` | 631 | 1 | 1 | — |
+| 617 | `617-tule-flats.py` | 5,877 | 2 | 2 | Extent: the outer wall, vehicles, people, saves, pins. |
+| 619 | `619-same-ink.py` | 191 | 1 | 1 | Colours only, loaded after pass 1. Phones, streaming, ride apps, maps and transit keep the look of the companies that made them. |
+| 620 | `620-vylo-by-the-book.py` | 4,153 | 1 | 1 | A bicycle is a delivery vehicle too: food only, short hops, no registration. |
+| 621 | `621-release.py` | 1,419 | 2 | 2 | — |
+| 622 | `622-basketball.py` | 5,779 | 2 | 2 | Result |
+| 624 | `624-one-corner.py` | 763 | 2 | 2 | — |
+| 625 | `625-your-stairs.py` | 3,270 | 0 | 0 | Downstairs took you one floor, then walked you out into it. From a prompt it now stops on the landing: go on, turn back or step in. Pressing it again… |
+| 626 | `626-households.py` | 1,015 | 1 | 1 | — |
+| 627 | `627-police-return.py` | 3,432 | 1 | 1 | An officer who cannot reach the door on foot must not walk on the spot for good. |
+| 630 | `630-one-radio.py` | 1,119 | 1 | 1 | — |
+| 631 | `631-senses.py` | 337 | 2 | 2 | — |
+| 632 | `632-two-wheels.py` | 1,690 | 1 | 1 | Motorcycles go down too. They are heavier, so it takes a harder knock. |
+| 634 | `634-roadside.py` | 7,058 | 1 | 1 | --- 633: the farm road stops where the city's crossing starts, as Juniper's does. |
+| 637 | `637-known.py` | 1,784 | 2 | 2 | What the character knows of the police: one strip over the light bar. |
+| 639 | `639-clear-roads.py` | 610 | 2 | 2 | Wrecks and abandoned cars are cleared; HUD buttons let go of focus after a click. |
+| 640 | `640-live-radio.py` | 895 | 1 | 1 | Live radio in the Safety app, and the full police radio in a patrol car. |
+| 641 | `641-overtime.py` | 2,273 | 1 | 1 | Basketball overtime, played rather than drawn by lot. |
+| 642 | `642-one-line.py` | 125 | 1 | 1 | Police text sits in the margin over the light bar and moves nothing. |
+| 643 | `643-round-the-bus.py` | 2,119 | 1 | 0 | Units go round a standing bus the way they already go round a stopped car. The lane check named the bus but not where it was, so no pass was planned. |
+| 644 | `644-dials.py` | 1,140 | 2 | 2 | The car panel: instruments that suit the car, and a US speed limit sign. |
+| 645 | `645-mood.py` | 203 | 1 | 1 | Mood text is larger and lighter. The needs readout is left exactly as it was: its 645 version was taken out again in 646 at the owner's request. |
+| 646 | `646-one-shop-rule.py` | 2,693 | 1 | 1 | The shop has one rule for where the car is; parts can be ordered and fitted at home. |
+| 647 | `647-one-policy.py` | 2,734 | 1 | 0 | One policy for all work at a shop: any car you bring, whoever it belongs to. There is no second shop to go to yet, so nothing is refused for its pape… |
+| 648 | `648-regressions.py` | 4,978 | 1 | 3 | Pursuits, tire marks, the hybrid's stepped ratios and the mood box. |
+| 649 | `649-stops-and-turns.py` | 5,629 | 2 | 3 | Traffic stops driven and talked through, U-turns, buses, dash lamps, beams. |
+| 651 | `651-slots.py` | 3,137 | 2 | 2 | Hands, pockets, bag cells, drawers and table tops as slots over the counts. |
+| 652 | `652-things.py` | 7,604 | 2 | 2 | Individual objects, burglary, card payment, weight; cloth that hangs. |
+| 654 | `654-controls.py` | 2,010 | 1 | 1 | Q is the horn and siren at the wheel. Looking left keeps an action of its own. |
+| 655 | `655-handling.py` | 2,454 | 1 | 1 | Burnouts: any car strong enough, Easy drive included; a pair of tires pays. Once round, the car rolls on backwards; the turn finishes on its own mome… |
+| 656 | `656-street.py` | 2,394 | 2 | 2 | map |
+| 658 | `658-bay.py` | 1,821 | 2 | 2 | Menus redraw the city about twice a second. The bay is something you turn. |
+| 659 | `659-care.py` | 3,991 | 1 | 1 | A wrap is only seen where someone put one. |
+| 661 | `661-units.py` | 2,408 | 1 | 1 | A death on the road is the same kind of scene. |
+| 662 | `662-force.py` | 4,294 | 1 | 1 | pickpocketing |
+| 664 | `664-objects.py` | 3,241 | 2 | 2 | the glove box |
+| 667 | `667-lives.py` | 5,732 | 1 | 1 | --- the creator: a life first, a record as one possible past |
+| 669 | `669-title.py` | 2,290 | 0 | 0 | 669 · The title is one word. Same letter shapes as before, one line, with the sun going down through it: cream sky above, a waterline, orange below. |
+| 670 | `670-kerb.py` | 1,548 | 1 | 1 | — |
+| 671 | `671-dash.py` | 1,893 | 2 | 2 | the reminder: a bell, a buzzer in old cars, soft tones in new ones |
 
-Other files in `edits/` (parts pulled in by the scripts, check scripts, images): 891 `.js`, 250 `.css`, 173 `.py`, 69 `.jpg`, 16 `.png`, 6 `.json`, 2 `.html`, 1 `.glsl`.
+Other files in `edits/` (parts pulled in by the scripts, check scripts, images): 941 `.js`, 268 `.css`, 220 `.py`, 69 `.jpg`, 16 `.png`, 6 `.json`, 2 `.html`, 1 `.glsl`.

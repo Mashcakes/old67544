@@ -4,6 +4,182 @@ Newest first. **Paste every new request at the top of its section before startin
 
 Everything quoted here is **[RECORDED]**. Notes outside the quotes are the assistant's and are labelled.
 
+## Build 78 · request (word for word)
+
+> Continue developing the new slot-based inventory into a cohesive, immersive system across the game, inspired by Project Zomboid and grounded in real-life USA 2026. Every item should eventually be an individual object, with slots for surfaces, storage, clothing, pockets, hands and worn equipment, and realistic carrying capacity and weight. Worn items and bags should be movable like other items. Wallets, cards, IDs, cash and car keys should be removable items; allow selecting cash amounts and provide an optional automatic way to use cards and cash in an equipped wallet. Connect this system to theft and break-ins so wallets, furniture, appliances and other objects can be taken instead of using a generic valuables action.
+
+> Also investigate objects, clothing or sports gear glitching during sports and other animations, especially when characters bend over, and fix what can be identified and tested. Continue using the reference Markdown system to guide the work. Implement and test a focused step, preserve working features, and document what remains rather than claiming the entire system is finished.
+
+## Build 77 · request (word for word)
+
+> Work toward a realistic, item-based slot inventory system within the existing game. Everything should eventually be interactable and pickup-able, including clutter, and usable surfaces and storage should have independently accessible slots. Clothing, character equipment, pockets, wallets and their contents should also use slots: for example, money can be an item inside a wallet inside a pocket. Keep convenient shortcuts for items such as a phone when it is available in the player's inventory, while allowing those items to be managed in the inventory. Use Project Zomboid's inventory system as inspiration for this specific system, without copying the game, and aim for deeper simulation.
+
+> Review the current implementation and make a focused incremental step toward this vision without breaking existing features. Record what is implemented and what remains in the reference files.
+
+## Build 76 · request (word for word; the standing instructions are summarized)
+
+> Fix and improve these issues in focused stages without breaking features that already work. Prioritize restoring the reported police and UI regressions, test each change, and record anything not yet implemented in the reference Markdown files:
+
+> - During a traffic stop, driving away should use the normal driving controls rather than a conversation button, with a believable officer response. Presenting documents and talking to the officer should use a cohesive two-way conversation interface.
+> - Investigate police circling the player, failing to make U-turns or engage in pursuits, and restore capable, realistic pursuit behavior. Wanted-system toast notifications overlap the minimap; fix their placement without breaking the wanted system.
+> - Investigate the right-facing play-like symbol on the speedometer and remove it if it is not a real vehicle indicator. Develop realistic warning lights and vehicle lighting, including low and high beams and their differing brightness and use.
+> - Develop interactive mechanic and modification garages where cars can be driven in and sometimes left for time-consuming work. Provide part-by-part inspection, damage and repairs, including player-performed inspection and repairs appropriate to their skill and tools, such as changing a roadside tire.
+> - Fix unrealistic bouncing and lack of damage when colliding with vehicles such as buses. Improve vehicle-specific handling, including 180-degree turns and burnouts where appropriate. Improve autodrive and NPC driving so handling reflects the vehicle and cars stay in their lanes when stopping.
+
+## Build 75 · request (word for word; the standing instructions are summarized)
+
+> Investigate and fix these reported regressions, comparing with earlier working revisions where possible and preserving working features:
+
+> The mood box became too large. Restore its earlier size and make only a small readability adjustment to the text. Do not change the needs HUD or what it displays.
+
+> Restore skid marks and tire effects that used to work.
+
+> Investigate what broke in the wanted system and restore its working behavior without an unnecessary redesign.
+
+> A car named something like the Camry XSE with a supercharger modification appears to stay in one gear. Identify the in-game car and modification, investigate and fix its shifting realistically.
+
+> Police sometimes abandon pursuits, stop in the road or give up even with the player in sight. Investigate and improve pursuit, backup and disengagement behavior based on realistic circumstances.
+
+Note: test these scenarios and related systems; continue the staged plan; report progress and limits honestly.
+
+## Build 74 · request (word for word)
+
+> Continue the next focused stage using the reference Markdown files. Investigate the new gearbox restriction and inconsistent shop behavior: shops that require registration should apply their policy consistently across modifications, while shops that do not require it should be consistent too. If alternative shops are not being implemented now, remove the restriction rather than leaving players without a practical way to modify their cars. Test gearboxes and other parts against the same shop rules.
+
+> Record the longer-term vision for varied modification shops, including body detailing and suspension work, shops serving different neighborhoods, and car-culture events and cruises. Also address the speed-limit display being hard to read in the speedometer HUD, while preserving the existing needs display and other working UI. Keep these reminders in the plan without losing the current scope.
+
+## Build 73 · request (word for word; the standing instructions are summarized)
+
+> Investigate why gearbox work at Tessa Respray says the player must stand next to their car or use a garage, while other parts can still be installed. Fix the inconsistency in a realistic and immersive way, including ordering parts and installing them yourself when the character has the appropriate knowledge and facilities. Explain the cause in the change summary if it can be verified.
+
+> Record these reminders for the existing vision and stages: improve Tessa Respray with a place to pull in a car for repairs; expand car modification and add varied shops with realistic differences in ownership verification. Include illegal vehicle-registration possibilities as abstract game mechanics without simulating how to commit real-world fraud. Ground the systems in the USA in 2026.
+
+Note: continue the next focused work; test; report limits, estimates and their uncertainty honestly.
+
+## Build 72 · request (word for word)
+
+> Revert the needs HUD changes from the latest update. Restore all needs and their previous visibility, behavior and layout relative to the minimap; I liked how it worked before and did not ask to hide or simplify any needs. Compare with the preceding revision and preserve unrelated changes, including the wanted-status work. Test that every need displays and works as before without intruding further on the minimap.
+
+## Build 71 · request (reminders word for word; the standing instructions are summarized)
+
+> Review the police-status text at the top of the HUD. Some messages feel too general, busy or persistent; simplify their wording and timing where appropriate while keeping important, obvious information available. This reminder concerns what the text says and how long it stays, not a request to change its font or appearance.
+
+> Make mood text more readable. The speedometer needs further work: elements overlap, it feels too busy, and the speed limit and other information are hard to read. Aim for a cohesive, intuitive and realistic display.
+
+Note: continue the next focused stage without changing the focus; test; report limits and estimates honestly.
+
+## Build 70 · request (reminder word for word; the standing instructions are summarized)
+
+> The first city should eventually represent a real US city in 2026, with recognizable indirect references to its geography, layout, housing and neighborhoods, but with renamed places and parody brands in an alternate-universe USA. Research a suitable real-city reference if one has not already been chosen, and record it as a proposal. Eventually include the kinds of lower-income neighborhoods, trailer parks, malls, full parking lots and other places that exist in the chosen real city. Plan for the playable world to branch out over time into a much larger, potentially nationwide area at a reduced or adapted scale. These are future goals, not a request to redesign the map during the current pass.
+
+Note: continue the next focused stage without changing scope; test; report limits, uncertainty and estimates honestly.
+
+## Build 69 · request (reminder points word for word; the standing instructions are summarized)
+
+> Police update text should appear above the emergency lights in a small, clear, readable style without moving the HUD when it appears. Do not change its meaning. A box is optional if it looks better; inspect the result.
+
+> Expand car modifications and vehicle-specific dashboard HUDs, including appropriate digital or analog speedometers and rev counters, based on each car's model and parody counterpart. Preserve and integrate the existing drive modes.
+
+> Starting another life in the same city should create a different character and background, not reuse the old character's house and circumstances. The previous character should remain a simulated NPC.
+
+> NPCs should live independently with needs, groceries, maintenance and repairs, shaped by their circumstances and finances, in a detailed simulation grounded in the USA in 2026.
+
+Note: continue the current pass in focused stages without changing the focus; test; report limits and estimates honestly.
+
+## Build 68 · request (reminder points word for word; the standing instructions are summarized)
+
+> NPCs should respond like individuals to everyday events, accidents, crime and interactions, based on personality, mood, background and relationships. They should have independent lives, friendships and activities, with varied homes, porches, backyards and neighborhood life reflecting the USA in 2026.
+
+> Expand character creation, fashion and hairstyles. Fix the motion and voice UI, and make randomization respect the selected clothing categories, including equipment, while keeping jobs and backgrounds coherent. Do not assume sexual orientation alone determines someone's clothing or occupation.
+
+> Eventually move parole and hard mode into varied free-play backgrounds, with a wider range of realistic careers.
+
+> Improve tire sounds for different surfaces and realistic mixing; plan for functional windows, vehicle damage, broken glass, seat belts and crash consequences.
+
+> Check the developer build ZIP available from the debug or cheat menu. Verify that it includes the complete relevant project and build environment, including reference and memory files, structural changes and older-build TXT files; fix omissions without including unrelated device files or secrets.
+
+Note: continue in focused stages without switching the current focus; test; report limits and estimates honestly.
+
+## Builds 66 and 67 · requests (summary, not verbatim)
+
+Poles at Juniper's Cut and the motorway that can be knocked over; the junction glitch in the screenshot; sign textures and low-detail garage prices. Police information over the lights, in simple text, based on what the character saw, read or witnessed; lights that change with the number of cops; the wanted system unchanged. "Fix the highway problems: restore the…" (cut off). The intrusive orange outline on HUD controls. People and vehicles left in the road: join reports, ambulances, towing and impound.
+
+## Build 65 · request (summary, not verbatim)
+
+Bring back the emergency-light look for notifications, perhaps above the money, fitting the neon design; some mood icons too bright; cohesive identity. Police HUD may show more, but only what the character could realistically know, such as through a scanner; no stars or automatic reveals. Reminders, priorities unchanged.
+
+## Build 64 · request (summary, not verbatim)
+
+Police failing to join pursuits; realistic handling including bikes; extensive crafting; resident crime with context, searching, pickpocketing, self-defense, recovery; locks, alarms and tracking. Reminders, priorities unchanged; mature actions simplified, bypass non-instructional.
+
+## Build 63 · request (summary, not verbatim)
+
+Racetracks, activities, music events; mountains near the farmland; all sports as simulation; police stuck when the player drives away; job, menu and website consistency; crashes and injuries; traffic and car variety. Reminders, priorities unchanged.
+
+## Build 62 · request (summary, not verbatim)
+
+Stairs that stop at the second floor; HUD polish (mood icon, police elements, cash and bag shape, interior minimap); police simulation and career; unrelated families at the front door, coherent resident lives, larger chapters and dorms.
+
+## Build 61 · request (summary, not verbatim)
+
+Continue the staged plan. Reminders: UI cohesion (top-right HUD, bag button, snake pattern) and later slot-based inventory; broken payment-plan selection and a cohesive 2026 economy; wider session tools, Juniper GPS entry removed, teleport; balanced life points.
+
+## Build 60 · requests (summary, not verbatim)
+
+1. Some HUD and UI elements still have old styles or colours that clash; keep improving cohesion.
+2. Better sports gameplay, like EA Sports and 2K but more simulation based, with the other careers to match. Vylo rides should not need 21; delivery driving should belong to the Uber Eats counterpart; follow real US 2026 rules. Reminders and guidelines; continue the staged plan.
+
+## Build 59 · request (summary, not verbatim)
+
+Reminders: expanding the map means the actual world being created; the HUD needs to look more pleasing, unique and cohesive, carried through to every menu that shares its style, carefully, since an earlier attempt broke things. Continue the staged plan; track estimates and recalculate each build.
+
+## Build 58 · request (summary, not verbatim)
+
+Continue the staged plan. Reminders without changing priorities: Juniper's Cut poles and signs; justice buildings and services with data and no automatic outcomes; map borders, countryside and farming; free mode as the base for generated backgrounds including parole and serious conviction. Track progress for scope, pass, steps and project.
+
+## Build 57 · requests (summary, not verbatim)
+
+1. Fix setting time backward and the session cheats; broadcaster-run cameras for TV sports, main menu unchanged; strangers leaving the player's house; rectangular patches on car sides (screenshot).
+2. Reminders: teammates as people who form friendships; staircases that let the player stop or continue. Continue the staged plan.
+
+## Build 56 · request (summary, not verbatim)
+
+Continue the staged plan. Reminders without changing priorities: ambulance calls beyond absolute emergencies, distinct procedural radio and an artist-life simulation, home recording at any hour with placed equipment, and natural NPC voices and vocals.
+
+## Build 55 · request (summary, not verbatim)
+
+Continue the staged plan. Reminders without changing priorities: frame rate at fast time scales, devices left on versus powered off, white squares on car side panels and later rust, and a wider parody USA after the city is right.
+
+## Build 54 · request (summary, not verbatim)
+
+Continue the staged plan. Reminders for vision and scope: NPC families, device-appropriate games, driveway parking, character creator and clothing, plausible starting lives with cited US statistics. Leave unimplemented reminders as planned work.
+
+## Build 53 · request
+
+> Continue the next focused stage from the reference Markdown files, without letting these reminders derail the current scope. Investigate and address where feasible: faster time-scale settings speed up the world but not the clock; the EMS pickup routine has no finish; and NPC vehicles get stuck behind parked vehicles or never overtake slow drivers. Improve these realistically and immersively for a 2026 USA setting, including traffic behavior. Record any issues not addressed as future work rather than claiming they are fixed.
+
+## Build 52 · continued request, 2026-12-27
+
+> Continue updating, fixing, improving and expanding the game based on the next changes listed in the reference Markdown files. Review the references and consider how the simulation, logic, tests, UI, performance, gameplay, AI, interconnectedness, immersion, animation, sound, style, satire, real-world references and consequences could be improved realistically and cohesively. Work in focused stages, testing and polishing each stage thoroughly. Update the reference files with what is done, what remains, ideas, plan, scope, vision and the exact next focus; recalculate completion estimates with each build rather than assuming previous estimates are accurate. Record any testing limitations honestly.
+
+## Build 52 · first request, 2026-12-27
+
+**[VERIFIED 2026-12-27]** Work on this request was interrupted after stages 588–591, before anything was recorded or shipped. Build 52 answers both.
+
+> For the next build, first change the fixed version value from AE to OE. Read the reference and memory Markdown files, including the audit of builds 38–51, then implement the polishing, fixes and improvements identified there and continue the existing plan from where the resynced build left off. Work in focused stages: test and polish each stage thoroughly, track what is done and still needed, recalculate progress estimates rather than assuming them, and record the exact next focus in the reference MD files. Do not claim untested work or completion.
+>
+> Record the following as reminders and demands for the vision, scope and future plan, not as a reason to abandon or change the current focus: painted curbs sometimes sit beside the road rather than on the curb; stolen-vehicle reports should depend on when the owner or a witness realistically notices, based on their simulated life; in vehicles, E should tap-toggle an appropriate service-vehicle siren, hold temporarily change the siren mode while on, or hold the horn while the siren is off. Horns, sirens, dispatch and usable radio or onboard computers should match the service vehicle, with accessible police dispatch. Expand believable family life and backgrounds for player characters and NPCs, including parents, children, schools and meaningful relationships. Develop actual gameplay for relationships, marriage, engagement and proposals, with initiative from both sides and nuanced personalities, moods and backgrounds. Improve realistic body sizes, biology, physicality and appearance and their consequences. Ground systems in real-life USA in 2026, researching where needed, and make them cohesive, natural and interactive rather than mere cutscenes.
+>
+> Use the reference files to keep existing priorities and next steps straight while considering simulation, gameplay, UI, AI, interconnectedness, animation, performance, sound, detail, satire, consequences and realism. Update the relevant Markdown records with the reminders, progress, remaining work, estimates and staged plan. Implement and test the selected current stage rather than attempting to implement every reminder at once.
+
+## Audit of builds 38–51 · request, 2026-12-27
+
+**[RECORDED]** Asked for a check of the resync, a review and play-test of builds 38–51, and a report with no code changes. The answer is `AUDIT-2026-12-27.md`.
+
+## Resync to build 51 · request
+
+> Replace the current Ecosystem Game working project with the latest Out on Parole — Palmera City build and project files from https://github.com/Mashcakes/old67544/tree/main. We moved away from the ecosystem idea; the repository is the current build. Use the repository snapshot to resync the working files, including its Memory and reference Markdown system and workflow. Preserve device-only, system and hidden files needed by this environment, as well as files unrelated to the web app; do not wipe the entire workspace. Keep the repository project paths intact and make sure the updated app builds and runs in this environment.
+
 ## Build 51 · request
 
 > EDIT MODE — you are CONTINUING a deliverable you ALREADY BUILT in this workspace. Apply ONLY the requested change as a MINIMAL, targeted edit to the existing file(s), then re-run the build to regenerate the SAME deliverable (same format, same filename) and ship it the way you shipped it before: a deployed site only changes when you call deploy_to_vercel again, a published deck only when you call build_slides again. Do NOT start over, re-plan, or rebuild the deliverable from scratch. Do NOT use web_search unless THIS change genuinely needs new external facts — a structural change (removing, renaming, or reordering a section, column, or slide) needs none. Finish with a one-line summary.

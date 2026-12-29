@@ -1,0 +1,11 @@
+before(2842,part('notice594.js'))
+edit(2842,"if(c.type!==8&&c.type!==11)return changeHeat(1,'Unowned vehicle');","if(c.type!==8&&c.type!==11)return taken594(c);")
+def swap594(old,new):
+    hit=[n for n,row in enumerate(src) if old in row];assert len(hit)==1,(hit,old[:60])
+    src[hit[0]]=src[hit[0]].replace(old,new)
+swap594("  let call=!!(off||direct||staff||Math.random()<","  if(opt.odd594&&Math.random()>=opt.odd594(a,!!off))return;\n  let call=!!(off||direct||staff||Math.random()<")
+swap594("if(e.player===p.id&&!detained(p)&&!p.ward){\n  openSearch(b,e,false)","if(e.player===p.id&&!detained(p)&&!p.ward&&!e.cold594){\n  openSearch(b,e,false)")
+swap594("function processReports(dt=0){","function processReports(dt=0){\n theftTick594(!dt);")
+swap594("follow521:e.follow521===true&&e.reported===true","cold594:e.cold594===true,follow521:e.follow521===true&&e.reported===true")
+swap594("'county589','hot342'])c[k]=!!v[k];","'county589','hot342'])c[k]=!!v[k];\nif(v.theft594&&c.stolen){const t=read594(v.theft594,g);if(t)c.theft594=t}")
+swap594(" if(c.mercy557)Object.assign(v,{mercy557:"," if(c.theft594)v.theft594=c.theft594;\n if(c.mercy557)Object.assign(v,{mercy557:")

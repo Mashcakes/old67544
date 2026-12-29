@@ -11,6 +11,8 @@ CHECK='''window.turn574=(id,index,method,dt,offset,crutch=false)=>{
  let prev=null,clock=0,zero=0,over=0,step=0,swaps=0,low=10,angle=0,entry=0,turn=0,peak=0,old=null;
  for(;step<46/dt;step++){
   const last=p.lot;simulate(dt);const q=p.q[0],v=q?.live;
+  // Stage 609: a held key would carry on to the next floor. Choose this one.
+  if(v?.manual484&&method!=='auto'&&p.lot===dest&&v.seg!=='in'&&v.t<.8&&!v.auto){key.s=false;joy.y=0;resume527(v,0)}
   if(!v?.manual484){if(p.lot===dest)break;if(step>4/dt)throw Error('no entrance '+[p.lot,method,p.x,p.z]);continue}
   const a=pose484(p,q),k=v.enter527?'entry':v.seg;
   if(k==='entry')entry++;

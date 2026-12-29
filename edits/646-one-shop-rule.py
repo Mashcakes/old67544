@@ -1,0 +1,18 @@
+# The shop has one rule for where the car is; parts can be ordered and fitted at home.
+def swap646(old,new,count=1):
+    hit=[n for n,row in enumerate(src) if old in row];assert sum(src[n].count(old) for n in hit)==count,(hit,old[:80])
+    for n in hit:src[n]=src[n].replace(old,new)
+before(2423,part('bench646.js'))
+swap646("function atWorkshop(c){return !unsafe289(c)","function atWorkshop(c){return !!c?.own&&!inOtherUse(c)&&desk646(c)||!unsafe289(c)")
+swap646("function fitPart(c,label,price,commit){\n if(!atWorkshop(c)||purse607()<price)return;","function fitPart(c,label,price,commit){\n if(!atWorkshop(c)||purse607()<price||!keys646(c))return;")
+swap646("  if(!G.cars.includes(c)||purse607()<price)return back();","  if(!G.cars.includes(c)||purse607()<price||!keys646(c))return back();")
+swap646("!estimate437(c,i))return back();","!estimate437(c,i)||!keys646(c))return back();")
+swap646("allowed=atWorkshop(c);\n const label=(swapped","shop=o.shop||desk646(c),allowed=shop&&desk646(c)&&c.own&&!inOtherUse(c);\n const label=(swapped")
+swap646("  if(!atWorkshop(c)||purse607()<price||!!fitted562(c)!==swapped)return redraw();","  if(!allowed||purse607()<price||!!fitted562(c)!==swapped)return redraw();")
+swap646("  if(o.shop)return job479(c,o,label,price,apply,note);\n","  job479(c,o,label,price,apply,note)\n")
+swap646("  confirmBox(label+'?',`${CAR[c.type].n} · ${money(price)} · 20 city minutes. ${note}`,()=>{if(!!fitted562(c)===swapped)fitPart(c,label,price,apply)},'Approve · '+money(price))\n","")
+swap646("(!allowed?'<div class=\"note\">Stand beside your parked car or use your home garage.</div>':purse607()<price?","(!shop?`<div class=\"note\">Tessa Respray fits it for ${money(price)}, labor included. Or order the kit and fit it at home.</div>`:!allowed?`<div class=\"note\">${refuse646(c)}</div>`:purse607()<price?")
+swap646("+' more.</div>':''),`<div class=\"actions\">${btn('Back',back)}${btn((swapped?'Refit factory':'Install manual')+' · '+money(price),install,'primary grow',!allowed||purse607()<price,'tool')}</div>`","+' more.</div>':'')+(c.own?benchLink646(c):''),`<div class=\"actions\">${btn('Back',back)}${shop?btn((swapped?'Refit factory':'Install manual')+' · '+money(price),install,'primary grow',!allowed||purse607()<price,'tool'):btn('Map · Tessa Respray',()=>openMap('paint'),'grow',false,'pin')}</div>`")
+swap646("${kitLink562(c,false)}${customParts(c)","${kitLink562(c,o.shop)}${c.own?benchLink646(c):''}${customParts(c)")
+swap646("if(raw.radio640)g.radio640=read640(raw.radio640);","if(raw.radio640)g.radio640=read640(raw.radio640);if(raw.parts646)g.parts646=read646(raw.parts646);")
+swap646(" checkReplies()\n}"," checkReplies();mail646()\n}")

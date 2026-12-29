@@ -1,0 +1,17 @@
+def swap654(old,new,count=1):
+    hit=[n for n,row in enumerate(src) if old in row];assert sum(src[n].count(old) for n in hit)==count,(hit,old[:90])
+    for n in hit:src[n]=src[n].replace(old,new)
+before(2423,part('controls654.js'))
+# Q is the horn and siren at the wheel. Looking left keeps an action of its own.
+swap654("else atWheel()?press593():toast('Move closer to a marked location or object.')","else toast('Move closer to a marked location or object.')")
+swap654("if(G.rideJob&&['h','b','n','f','e',' ',","if(k==='q'&&atWheel()&&!deciding()&&!liveQuestion()){press593();return}\nif(G.rideJob&&['h','b','n','f','e',' ',")
+swap654("['escape','e','v','f','c','shift','b','x',","['escape','e','q','v','f','c','shift','b','x',")
+swap654("['q','Look left / campus']","['q','Horn / siren at the wheel · campus on foot'],['@left654','Look left']")
+swap654("['e','Interact / siren or horn at the wheel']","['e','Interact']")
+swap654("['E','Interact with your surroundings · at the wheel, horn, or tap for the siren and hold for its second tone in a service vehicle']","['E','Interact with your surroundings'],['Q','At the wheel: horn. In a service vehicle, tap for the siren and hold for its second tone']")
+swap654(" if(k==='@driveSport')return switchSport478();"," if(k==='@left654')return;\n if(k==='@driveSport')return switchSport478();")
+swap654("if(key.q&&(!enrolled()||!inCampusBounds()))camYaw-=dt*2.15;","if(key['@left654'])camYaw-=dt*2.15;")
+swap654("&&!hold593.kit&&!!key.e;","&&!hold593.kit&&!!key.q;")
+swap654(" if(!key.e){\n  hold593=null;"," if(!key.q){\n  hold593=null;")
+swap654(" const at=a.findIndex(v=>v[0]==='e'),on=manual559(c)?.tone;\n if(at>=0){if(a[at][1]!=='Stop in the aisle')return a;a.splice(at,1)}\n a.push(['e',on?"," const on=manual559(c)?.tone;if(a.some(v=>v[0]==='q'))return a;\n a.push(['q',on?")
+swap654(" const pitch=c.engine289?.882:c.type===11?1.029:1;"," const own654=siren654(c,type,t,d);if(own654)return own654;\n const pitch=c.engine289?.882:c.type===11?1.029:1;")

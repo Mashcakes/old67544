@@ -1,0 +1,56 @@
+/* 615 · One identity, taken from the title screen: warm ink, a slanted key,
+   highway numerals. Text is City. Numbers and keys are Drive. Nothing is
+   outlined unless it can be pressed. Phones, maps and apps keep their own look. */
+:root{--ink615:#1b1622;--ink-hi615:#2a2230;--cream615:#fff3df;--quiet615:#c9bfca;--seam615:#ffe9d01f;--key615:#ff8046;--radius615:5px;--panel:#211a28;--bg:#120f18;--muted:#c3b9c4}
+#hud .glass,#hud .cash518,#hud #equip,#hud #state443,#incoming.glass{background:linear-gradient(168deg,#2b2331f0,#1a1521f2 72%);border:0;box-shadow:0 6px 20px #0a061061,inset 0 1px 0 #ffeed81f;border-radius:var(--radius615)}
+#hud #equip{border-radius:0 0 var(--radius615) var(--radius615);box-shadow:0 8px 18px #0a061052;background:#1a1521f2;border-top:1px solid var(--seam615)}
+#hud .cash518{border-radius:var(--radius615) var(--radius615) 0 0}
+#hud #status .loc svg{color:var(--key615)}
+#hud #status .loc{font-weight:780;letter-spacing:-.012em}
+#hud .clock,#hud .clock b,#hud #rate button,#hud kbd,#hud #speed small,#hud #wanted{font-family:City,Arial,sans-serif;font-variant-numeric:tabular-nums}
+#hud .clock{color:var(--quiet615)}
+#hud .clock b{font:italic 800 1.42em/1 Drive,Impact,sans-serif;letter-spacing:.02em;color:var(--cream615)}
+#hud #status .tiny,#hud #size443 b{letter-spacing:.02em;text-transform:none;font-size:12px;font-weight:650;color:var(--quiet615)}
+#hud #status .meter{height:4px;border-radius:0;background:#ffeed81c}
+#hud #status .meter>i,#hud #vitals .meter,#hud #vitals .meter>i{border-radius:0}
+#hud #rate button{font-size:12px;font-weight:700;border-radius:3px;color:var(--quiet615)}
+#hud #rate button:hover{background:#ffeed817;color:var(--cream615)}
+#hud #rate button.on{background:var(--key615);color:#26141a;transform:skewX(-9deg)}
+#hud #radar-btn{border:0;box-shadow:0 0 0 3px #211a28,0 0 0 4px #ffe9d03d,0 8px 22px #0a061070}
+#hud #mood{border:0;border-radius:var(--radius615)}
+#hud #mood .face{background:color-mix(in srgb,var(--moodcolor,#70e0b2) 17%,transparent);border-radius:4px}
+#hud #mood strong{font-weight:760;letter-spacing:-.01em}
+#hud #shortcuts button{border-radius:var(--radius615);background:linear-gradient(168deg,#2b2331f0,#1a1521f2);border:0;box-shadow:0 5px 15px #0a061052,inset 0 1px 0 #ffeed81f}
+#hud #shortcuts button:hover,#hud #sneak52:hover{background:#3b303f}
+#hud #shortcuts kbd{background:#120f18;border:0;color:var(--quiet615);border-radius:3px}
+#hud #prompts .prompt{background:linear-gradient(168deg,#2b2331f5,#1a1521f7);border:0;border-radius:var(--radius615);box-shadow:0 6px 18px #0a061066,inset 0 1px 0 #ffeed824;font-weight:680;color:var(--cream615);transition:background .14s}
+#hud #prompts .prompt:hover{background:#3b303f}
+#hud #prompts .prompt kbd{font:italic 800 16px/1 Drive,Impact,sans-serif;background:linear-gradient(105deg,#ffa15a,#ff793f 60%,#ff6a39);color:#28131a;border:0;border-radius:3px;transform:skewX(-9deg);min-width:25px;padding:3px 6px}
+#hud #helpbar{font-size:13px;color:#eee1d6}
+#hud #helpbar kbd{border:0;background:#ffeed81f;color:var(--cream615);border-radius:3px;font-weight:700}
+#hud #queue button{border:0;background:#1f1926f5;box-shadow:inset 0 1px 0 #ffeed81f;border-radius:var(--radius615)}
+#hud #speed small{color:var(--quiet615)}
+#toast>*{border-radius:var(--radius615)!important}
+#banner span{font-family:City,Arial,sans-serif;font-weight:650;letter-spacing:0}
+#hud button:focus-visible,#panel :focus-visible{outline:1.5px solid #f3e6d6;outline-offset:2px}
+@media(min-width:900px) and (min-height:560px) and (hover:hover){#hud #rate{width:234px;justify-content:space-between}#hud #rate button{flex:1 0 auto;padding-inline:5px}}
+/* Shared menus: same ink, same corner, seams in place of boxes. */
+#panel{background:linear-gradient(160deg,#2a2231,#1a1521 62%);border:0;border-radius:9px;box-shadow:0 30px 110px #07040ed0,inset 0 1px 0 #ffeed826}
+.head{background:#241d2bf7;border-bottom:1px solid var(--seam615)}
+.foot{background:#1d1724f7;border-top:1px solid var(--seam615)}
+.btn{border-radius:var(--radius615);border-color:#ffe9d026;background:#ffeed80d}
+.btn:hover:not(:disabled){background:#ffeed81c;border-color:#ffc79a66}
+.btn.primary{border:0;background:linear-gradient(105deg,#ffa15a,#ff793f 60%,#ff6a39);color:#28131a}
+.box,.tile{border-radius:6px;border-color:#ffe9d01a;background:#ffeed808}
+.tile:hover:not(:disabled){background:#ffeed814;border-color:#ffc79a4d}
+#hud:not([hidden],[inert],.match-active)~#toast .toast,#toast .toast{border:0!important;border-radius:var(--radius615)!important;background:linear-gradient(168deg,#2b2331f5,#1a1521f7);color:var(--cream615);box-shadow:0 6px 18px #0a061066,inset 0 1px 0 #ffeed81f}
+#toast .toast i{border-radius:3px}
+#hud.room448 #radar-btn,#hud #map448{border-radius:var(--radius615)}
+#hud.room448 #radar-btn{background:linear-gradient(168deg,#2b2331f0,#1a1521f2);box-shadow:0 5px 15px #0a061052,inset 0 1px 0 #ffeed81f}
+#dialogue{border:0;border-radius:8px;background:linear-gradient(168deg,#2b2331f7,#1a1521fa);box-shadow:0 14px 44px #0a061080,inset 0 1px 0 #ffeed826}
+#dialogue kbd{border:0;border-radius:3px}
+#banner span{background:#1a1521ed;color:#ffc98f}
+#panel.options180,#panel.debug-tools.console371{background:linear-gradient(160deg,#2a2231,#1a1521 62%);border:0}
+#panel.options180 .head,#panel.options180 .foot,#panel.options180 nav,#panel.console371 .head,#panel.console371 .foot,#panel.console371 aside{background:#211a28}
+#panel.options180 .group180,#panel.console371 .group371,#panel.console371 .debug-split .box{background:#ffeed80a;border-color:#ffe9d01f;border-radius:7px}
+#panel.console371 .seek371,#panel.console371 .editor-grid input{background:#15111b;border-color:#ffe9d026}

@@ -1,0 +1,47 @@
+/* 644 · Instruments by car. Colours come from the car's skin and drive mode. */
+#hud #speed{--mark644:#efe6ee;--hand644:#ff8046;--lit644:#efe6ee}
+#hud #speed[data-skin=classic]{--mark644:#f3dfb6;--lit644:#f3dfb6;--hand644:#ff6f45}
+#hud #speed[data-skin=amber]{--mark644:#ffbf78;--lit644:#ffbf78;--hand644:#ff7a4a}
+#hud #speed[data-skin=cool]{--mark644:#cfe0ff;--lit644:#a9c8ff}
+#hud #speed[data-skin=volt]{--mark644:#c9f3ea;--lit644:#7fe3d0}
+#hud #speed[data-tone=hot]{--hand644:#ff5a5a;--lit644:#ff9a72}#hud #speed[data-tone=calm]{--lit644:#9ed8ff}
+.dials644{display:flex;justify-content:center;gap:5px;margin:1px 0 0;line-height:0}.dials644 svg{display:block;overflow:visible;flex:none}
+.dials644 path{fill:none;stroke:var(--mark644);stroke-width:1;vector-effect:non-scaling-stroke}
+.dials644 .rim644{stroke-width:1.3;opacity:.5}.dials644 .tick644{opacity:.85}.dials644 .red644{stroke:#ff5a5a;stroke-width:3}
+.dials644 text{color:var(--mark644);fill:currentColor;font:700 10px/1 City,Arial,sans-serif;text-anchor:middle;letter-spacing:0}
+.dials644 .hand644{stroke:var(--hand644);stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 0 2px var(--hand644))}.dials644 .hub644{fill:var(--hand644)}
+.bar644{height:7px;margin:4px 0 3px;border-radius:2px;background:repeating-linear-gradient(90deg,#ffffff1f 0 4px,transparent 4px 6px)}
+.bar644 i{display:block;height:100%;background:repeating-linear-gradient(90deg,transparent 0 4px,#1f1926 4px 6px),linear-gradient(90deg,var(--lit644) 74%,#ffb35c 74% 90%,#ff5a5a 90%)}
+.power644{position:relative;height:6px;margin:5px 0 2px;border-radius:3px;background:linear-gradient(90deg,#7fe3a42e 25%,#ffffff1f 25%);overflow:hidden}
+.power644 i{position:absolute;inset-block:0;background:var(--lit644)}.power644 i.back644{background:#7fe3a4}
+.ends644{display:flex;justify-content:space-between;font:600 10px/1.2 City,Arial,sans-serif;color:var(--quiet615)}
+.dials644:is(.k-bar,.k-power){display:block}.dials644.k-none{display:none}
+.slim644{display:none}
+.slim644.shift645{display:block}
+/* 645 · Number, then one row: the sign on its own ground, fuel beside it. */
+.read644{display:flex;align-items:baseline;justify-content:center;gap:7px;line-height:1}
+#hud #speed .read644 strong{font-size:36px;line-height:36px}#hud #speed .read644 small{font-size:12.5px;font-weight:650;color:#e6dde6}
+.read644:is(.k-center,.k-one){flex-direction:column;align-items:center;gap:0;margin-top:-37px}#hud #speed .read644:is(.k-center,.k-one) strong{font-size:33px;line-height:35px}
+.foot645{display:flex;align-items:center;gap:10px;margin-top:8px;text-align:left}
+.info645{flex:1;min-width:0;display:grid;gap:3px;font:650 12.5px/1.25 City,Arial,sans-serif;color:var(--cream615);font-variant-numeric:tabular-nums}
+.fuel645{display:flex;align-items:center;gap:6px}.fuel645>i{flex:1;height:4px;background:#ffffff26;border-radius:2px;overflow:hidden}.fuel645>i>i{display:block;height:100%;background:var(--cream615)}.fuel645 b{font-weight:700}
+.fuel645.low645,.mode645 .low645{color:#ff9a90}.fuel645.low645>i>i{background:#ff7d73}
+.mode645{display:flex;justify-content:space-between;gap:6px;min-height:1.25em;white-space:nowrap}.mode645 span{color:#ffc79a;overflow:hidden;text-overflow:ellipsis}.mode645 .easy645{color:#a6eacb}.mode645 b{font-weight:650;color:#ffd08a;margin-left:auto}
+/* A US speed limit sign, black on white. */
+#hud #speed .road-limit{float:none;display:inline-grid;grid-template-rows:auto auto;align-content:center;justify-items:center;width:42px;height:47px;margin:0 0 0 1px;border:2px solid #17151b;border-radius:4px;background:#fbf7ee;color:#17151b;box-shadow:0 0 0 1px #fbf7ee;font:800 27px/26px City,Arial,sans-serif;letter-spacing:-.03em;flex:none}
+#hud #speed .road-limit:before{content:"LIMIT";font:800 11px/12px City,Arial,sans-serif;letter-spacing:0}
+#hud #speed .road-limit.three647{font-size:20px}
+#hud #speed .road-limit.bad{color:#a4161a!important;box-shadow:0 0 0 1px #fbf7ee,0 0 0 4px #ff4d4d}
+@media(prefers-reduced-motion:no-preference){.dials644 .hand644{transition:transform .1s linear}.bar644 i{transition:clip-path .1s linear}.power644 i{transition:width .12s linear,left .12s linear}}
+/* Phones: the number, a rev line and the same row, no dial. */
+@media(max-width:710px),(max-height:555px){
+ #hud #speed .dials644:not(.k-bar):not(.k-power),#hud #speed .ends644{display:none}#hud #speed .slim644{display:block}
+ #hud #speed .bar644{height:4px;margin:2px 0}#hud #speed .power644{height:4px;margin:2px 0}
+ #hud #speed .read644{flex-direction:row;align-items:baseline;margin-top:0;gap:5px}#hud #speed .read644 strong{font-size:28px!important;line-height:28px!important}#hud #speed .read644 small{font-size:11.5px}
+ #hud #speed .foot645{margin-top:4px;gap:7px}#hud #speed .info645{font-size:11px;gap:1px}#hud #speed .fuel645>i{display:none}#hud #speed .fuel645{justify-content:space-between}
+ #hud #speed .road-limit{width:34px;height:36px;font-size:21px;line-height:20px;margin:0 0 0 1px;border-width:1.5px}#hud #speed .road-limit:before{font-size:9.5px;line-height:10px}#hud #speed .road-limit.three647{font-size:16px}
+}
+@media(max-height:555px) and (orientation:landscape){
+ .touching #hud #quick #speed .read644 strong{font-size:20px!important;line-height:20px!important}.touching #hud #quick #speed .road-limit{width:29px;height:24px;margin:0 0 0 1px;font-size:18px;border-width:1.5px}.touching #hud #quick #speed .road-limit.three647{font-size:14px}.touching #hud #quick #speed .road-limit:before{content:none}
+ .touching #hud #quick #speed .foot645{margin-top:2px}.touching #hud #quick #speed .info645{font-size:10px}.touching #hud #quick #speed .dash77{min-height:0}
+}

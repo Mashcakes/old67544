@@ -5,7 +5,29 @@ Status of everything in this file: **[RECORDED]**. It is the project's own notes
 Find a pass without reading this file: `Memory/log/INDEX.md`. Stage ledger: `Memory/log/STAGES.md`.
 
 <!-- verbatim below this line -->
-### Current pass · Build 51 · Juniper service, home layouts, audio, clothes, care and sports
+### Current pass · Build 52 · Audit repairs, kerbs, sirens and missing cars
+
+**[VERIFIED 2026-12-27]** See `release-52.md`. Per-area estimates are **[INFERRED]**, worked out again from what was tested.
+
+| Stage | Estimate | Verified here | Still open |
+| --- | ---: | --- | --- |
+| 588 · Crossing players | 90% | Six sports, re-calls, spacing. | Contested contact and fast playback. |
+| 589 · County cover | 82% | Wait, drive, reload, handoff, exit, player call. | Two calls at once; very long shortages. |
+| 590 · Crewed cab | 80% | Prompt, cancel, theft, requeue, locked states. | Medics who resist; dispatch reacting by radio. |
+| 591 · Clear path | 78% | Driveway and boxed-in kerb cases. | A large sample of the final version. |
+| 592 · Painted kerbs | 93% | Every strip, rules, overlaps, seven views. | Curved and frontage streets by eye. |
+| 593 · Siren and horn | 80% | Keys, touch, sound, traffic, red light. | Junctions, NPC sirens, listening on speakers. |
+| 594 · Missing cars | 72% | Bystanders, owner, save, patrol, return, recovery. | Real diaries, the player as owner, insurance. |
+
+**[INFERRED]** 575/700 = 82% of these seven areas, not of the game.
+
+**Exact next step · 595.** Sample 40 ambulance calls in fresh cities, then trace one injured resident and one walker from injury to discharge. See `../PLAN.md`.
+
+### Resync · 2026-12-27 · repository commit `8a09beb`, no stage
+
+GitHub could not be reached from the shell, so files came one at a time from the jsDelivr mirror pinned to the commit, using names from `EDIT-FILES.md`, `part()` calls and GitHub API listings. Git tree hashes match for `Memory/` (before these notes), `Older Builds/`, `art/`, `public/`, `scripts/` and `src/`, and blob hashes for the root files. `edits/` does not match: one helper `.py` was not identified. Assembly, packaging and unpacking are byte for byte. New Game started and ran on the hosted desktop page and the offline touch page. `campusChecks.py` and `version:test` passed. The other check scripts were not run, including `formationChecks587.py`, which release 51 records as failing.
+
+### Previous pass · Build 51 · Juniper service, home layouts, audio, clothes, care and sports
 
 **[VERIFIED 2026-12-19]** See `release-51.md` for test evidence and the failed court check. Per-area estimates are **[INFERRED]**.
 

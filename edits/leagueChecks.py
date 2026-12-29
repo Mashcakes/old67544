@@ -32,7 +32,7 @@ def watch():
   q('''G.flags.biology=G.flags.motives=G.flags.traffic=false;Object.assign(p,L.home.entry);enterLot('home');closeAll();window.watch63=(id,frac=.11,tape=false)=>{closeAll();let f=dayFixture(id);G.h=f.hour+f.hours*frac;watchLeague(f,false,tape);let m=liveMatch();if(!m)throw Error('did not start '+id+': '+current()?.id);let start=m.slice.elapsed;handleKey('v');let err=frame54(31);return [m.slice.timer,m.slice.elapsed-start,err,m.track,m.start,m.speed]};''')
   for n in ['pitch','icePark','flagField','diamonds','court','stadium']:
    live=q(f"watch63('{n}')")
-   assert abs(live[1]-1.55)<.002 and live[2]==0 and live[3] and abs(live[4]-.11)<.0001 and live[5]==1,live
+   assert abs(live[1]-1.55)<.002 and live[2]==0 and not live[3] and abs(live[4]-.11)<.0001 and live[5]==1,live
    assert q("handleKey('t');let speed=liveMatch().speed;handleKey('x');[speed,!liveMatch(),!!p.q.length]")==[2,True,False]
    tape=q(f"watch63('{n}',.66,true)")
    assert tape[4]==0

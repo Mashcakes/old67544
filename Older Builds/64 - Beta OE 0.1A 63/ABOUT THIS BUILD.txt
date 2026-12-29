@@ -1,0 +1,10 @@
+An older build of Out on Parole - Palmera City.
+
+File      Beta OE 0.1A 63.html   (in this folder, beside this note)
+Size      22,173,081 bytes
+SHA-256   9bd52dca871a0c8eba18c09f7ed16d3a38e9436c297304120b6de6d696a26b1b
+Label     Version Beta OE 0.1A 63   (bottom corner of the title screen)
+Stages    to 629
+
+palmera.html (7,131,828 bytes, SHA-256 4728a1689dbca6df...) is its hosted source.
+This note was missing and was written later, on 2026-12-28, from the two files in this folder.
