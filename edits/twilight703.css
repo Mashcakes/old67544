@@ -1,0 +1,44 @@
+/* Light emitted by the ink, not by the rim. The sun and all the readouts
+   share one curve. Keep the hues, warning states and font metrics intact. */
+.clear689 :is(#hud,#touch){
+ --dark703:calc(var(--night703,0)*100%);
+ --gold:color-mix(in oklab,#e0ad64,#ffbd45 var(--dark703));
+ --orange:color-mix(in oklab,#df9455,#ff9036 var(--dark703));
+ --green:color-mix(in oklab,#61bc9a,#32ffba var(--dark703));
+ --blue:color-mix(in oklab,#76b1d7,#38cbff var(--dark703));
+ --red:color-mix(in oklab,#df786d,#ff485a var(--dark703));
+ --key615:var(--gold);--shine703:calc(var(--night703,0)*.52);
+ --mist703:color-mix(in srgb,currentColor calc(var(--shine703)*100%),transparent);
+ --smoke689:linear-gradient(148deg,rgba(20,34,46,.36),rgba(9,17,28,.49));
+ --deep689:linear-gradient(158deg,rgba(15,29,41,.5),rgba(8,15,26,.62));
+ --halo703:0 0 9px rgb(33 255 170 / var(--shine703));
+}
+.clear689 #hud :is(#shortcuts button,#speed,#equip,#sneak52,#mood,#state443,#status,#rate,.prompt,#cruise517,#queue button,#directions286),.clear689 #hud #tr .loadout52 #equip,.clear689 #touch #touch-buttons button{border-color:transparent}
+.clear689 #hud #status{box-shadow:inset 0 1px #b9d4df32,inset 1px 0 #b3cdd720,inset -1px 0 #b3cdd720,0 -1px 6px #07111f23}
+.clear689 #hud #rate{box-shadow:inset 0 -1px #adcad724,inset 1px 0 #b3cdd720,inset -1px 0 #b3cdd720,0 3px 6px #07111f36}
+.clear689 #hud #rate button.on,.clear689 #touch #touch-buttons button.main{color:color-mix(in oklab,#fff0d9,var(--gold) var(--dark703));background:color-mix(in srgb,var(--gold) 23%,#14243855);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 35%,transparent);text-shadow:var(--ink689),0 0 7px rgb(255 181 42 / var(--shine703))}
+.clear689 #hud #status .grade675>b{color:color-mix(in srgb,var(--green) 86%,#eefff6);text-shadow:var(--ink689),var(--halo703)}
+.clear689 #hud #status .grade675 svg:first-child{filter:drop-shadow(0 1px 1px #0a1727cc) drop-shadow(0 0 4px rgb(255 166 48 / var(--shine703)))}
+.clear689 #hud #status .meter{background:#07142780;box-shadow:0 0 0 1px #08152338,0 0 7px rgb(255 182 36 / calc(var(--shine703)*.52))}
+.clear689 #hud #status .grade675,.clear689 #hud #status .meter>i,.clear689 #hud #state443 .level443,.clear689 #hud #radar-wrap #state443 #needs443 .rail443>i,.clear689 #hud #mood .face{filter:none}
+.clear689 #hud #mood{--accent703:var(--moodcolor);--soft631:color-mix(in srgb,var(--accent703) 86%,#f8e7cc)}
+.clear689 #hud #mood .face svg,.clear689 #hud #mood strong{color:var(--soft631)}
+.clear689 #hud #mood strong{filter:saturate(calc(.94 + .64*var(--night703)));text-shadow:var(--ink689),0 0 8px color-mix(in srgb,var(--accent703) calc(100% * var(--shine703)),transparent)}
+.clear689 #hud #mood .face svg{color:var(--accent703);filter:saturate(calc(.98 + .65*var(--night703))) drop-shadow(0 1px 1.2px #071321e8) drop-shadow(0 0 4px color-mix(in srgb,var(--accent703) calc(var(--shine703)*130%),transparent))}
+.clear689 #hud #radar-wrap #state443 .level443{--lamp703:color-mix(in srgb,var(--tint443),#132632 calc(12% - var(--night703)*12%));--beam703:color-mix(in srgb,var(--lamp703) calc(var(--shine703)*115%),transparent)}
+.clear689 #hud #state443 .level443 svg{color:var(--lamp703);filter:saturate(calc(1.05 + var(--night703)*.85)) drop-shadow(0 1px 1px #091625) drop-shadow(0 0 3px var(--beam703))}
+.clear689 #hud #state443 .level443 .rail443{background-color:#07162885;box-shadow:inset 0 1px #07102152,0 1px #c1dddf16;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--lane443) calc(80% * var(--shine703)),transparent))}
+.clear689 #hud #state443 .level443:is([data-alert='2'],[data-alert='3']){--lane443:var(--red);--tint443:color-mix(in oklab,var(--red) 82%,white)}
+.clear689 #hud #state443 .level443[data-need=stress][data-alert='0']{--lane443:color-mix(in oklab,#9293c6,#a5a1ff var(--dark703))}
+.clear689 #hud #state443 #vitals .level443 b,.clear689 #hud #state443 #gauges443 .level443:not([data-alert='0']) b{color:color-mix(in srgb,var(--tint443) 84%,#eefbf5);text-shadow:var(--ink689),0 0 6px var(--beam703)}
+.clear689 #hud #quick #speed{--lit703:color-mix(in oklab,var(--lit644),#142332 calc(9% - var(--night703)*9%));--dial703:color-mix(in srgb,var(--lit644) calc(100% * var(--shine703)),transparent);--needle703:color-mix(in srgb,var(--hand644) calc(100% * var(--shine703)),transparent)}
+.clear689 #hud #quick #speed .read644 strong{color:var(--lit703);text-shadow:var(--ink689),0 0 8px var(--dial703)}
+.clear689 #hud #speed .dials644{filter:saturate(calc(.95 + .64*var(--night703))) drop-shadow(0 0 4px var(--dial703))}
+.clear689 #hud #speed .hand644{filter:drop-shadow(0 0 3px var(--needle703))}
+.clear689 #hud #speed .mode645 span:not(.easy645,.low645){color:color-mix(in oklab,var(--orange) 80%,#fff1d9)}
+.clear689 #hud #speed .easy645{color:var(--green)}
+.clear689 #hud #speed .fuel645:not(.low645)>i>i{background:var(--lit703)}
+.clear689 #hud #quick #speed .mode645 span{text-shadow:var(--ink689),0 0 7px color-mix(in srgb,currentColor calc(100% * var(--shine703)),transparent)}
+.clear689 #panel:is(.options180,.console371,.slotPanel651) :is(.box,button:not(.primary,.selected,.on651,.on664),input,select):not(:hover,:focus-visible,[aria-pressed=true]){border-color:#a2bdd222}
+.clear689 #overlay #panel.bay658 :is(.tabs658,.row658,.foot){box-shadow:inset 0 1px #cedee721}
+.clear689 :is(#hud,#panel,#cover) :is(button,input,select,textarea,[tabindex]):focus-visible{outline-color:#e6b777}

@@ -1,0 +1,6 @@
+@media(orientation:portrait), (max-width:970px) and (min-height:501px){
+ .touching #hud.in-dialogue:has(.safety771)~#touch #stick{bottom:calc(18px + var(--chat772,258px) + env(safe-area-inset-bottom));width:86px;height:86px;left:max(12px,env(safe-area-inset-left));background:#15172430}
+ .touching #dialogue:has(.safety771){bottom:max(10px,env(safe-area-inset-bottom));scroll-padding-bottom:8px}
+}
+#dialogue:has(.safety771) footer button:hover{border-color:#efbf89b8}
+#dialogue:has(.safety771) footer button:focus-visible{outline:2px solid #ffcb8c;outline-offset:1px}

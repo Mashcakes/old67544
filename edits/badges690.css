@@ -1,0 +1,52 @@
+/* The full-page handset and the desktop's inner window share a map sheet.
+   Paint a foreground with each surface. Do not inherit a device's text fill. */
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160{
+ --badge690:#e7effa;--tone690:#193f70;--radius690:7px;--badge-weight690:630;
+ --map-good690:#075b46;--map-alert690:#7c4304;--map-high690:#932419
+}
+:is(#panel.atlas361,#panel .atlas361).day361.arc160 .sheet160{
+ --badge690:#dfefeb;--tone690:#154d49;--radius690:16px;--badge-weight690:660
+}
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 :is(.selected-dest,.passport-note,.coast-card,.zone-legend,.districts-list,.job160,#matches311,#places,.tag),
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 :is(.selected-dest,.passport-note,.coast-card,.zone-legend,.districts-list,.job160,#matches311,#places) :is(b,small,span,p,strong){-webkit-text-fill-color:currentColor;text-shadow:none}
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 .selected-dest{color:var(--ink361);background:#fff;border:1px solid var(--edge160)}
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 .spotTitle361 strong,
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 :is(.crew-dest .between,.layer-legend,.work160,.zone-row) b{color:var(--ink361)!important}
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 :is(.zone-row,.work160,.layer-legend){background:var(--navrow160);color:var(--ink361)}
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 .tag{color:var(--tone690);background:var(--badge690);font-weight:750;border-color:transparent;letter-spacing:.025em;border-radius:var(--radius690)}
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 .tag.good{background:#d9f4e8;color:var(--map-good690)!important}
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 small.gold{color:var(--map-alert690)!important}
+/* Daytime forecourt livery: dark lettering on sunlit enamel. Night signs
+   keep their illuminated letters. Only the map, not the pump checkout. */
+:is(#panel.atlas361,#panel .atlas361).day361 .pump-detail{--sign690:#ffeddf;--price690:#623011}
+:is(#panel.atlas361,#panel .atlas361).day361 [data-brand690="1"]{--sign690:#d9f6ef;--price690:#084c48}
+:is(#panel.atlas361,#panel .atlas361).day361 [data-brand690="2"]{--sign690:#fff1c9;--price690:#493612}
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 .pump-detail .fuel-banner.brief{color:#102336;background:linear-gradient(112deg,var(--sign690),#fff 112%);border-color:var(--edge160);border-radius:min(13px,var(--radius690));padding-right:20px}
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 .pump-detail .fuel-banner.brief b{color:#102336;letter-spacing:.01em;line-height:1.08;text-wrap:balance}
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 .pump-detail .fuel-banner.brief :is(span,small){color:var(--price690);font-weight:710;line-height:1.46}
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 .pump-detail .between small{color:var(--tone690);font-weight:620;font-variant-numeric:tabular-nums}
+/* Right column: prices, availability, distances, list labels. A selected
+   entry keeps its contrast through hover, keyboard focus and touch. */
+:is(#panel.atlas361,#panel .atlas361).day361 #places .choice{gap:8px;color:var(--ink361);align-items:center;min-height:43px}
+:is(#panel.atlas361,#panel .atlas361).day361 #places .choice>span{color:var(--ink361);min-width:0;display:flex;align-items:center;line-height:1.32}
+:is(#panel.atlas361,#panel .atlas361).day361 #places .choice .bullet{flex:none;margin-left:2px;margin-top:0;box-shadow:inset 0 0 0 1px #07203317}
+:is(#panel.atlas361,#panel .atlas361).day361 #places .choice>small{display:block;flex:none;max-width:47%;color:var(--tone690);font:var(--badge-weight690) 11.5px/1.34 City,system-ui,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums;text-wrap:balance;opacity:1}
+:is(#panel.atlas361,#panel .atlas361).day361 #places .choice:has([data-fuel690])>small{padding:4px 7px;background:var(--badge690);border-radius:var(--radius690)}
+:is(#panel.atlas361,#panel .atlas361).day361 #places .choice:has([data-here690]){background:var(--navrow160);border-radius:var(--radius690);padding-inline:8px;box-shadow:inset 0 0 0 1px var(--edge160)}
+:is(#panel.atlas361,#panel .atlas361).day361 #places .choice:has([data-here690])>small{background:var(--active361);color:#fff;padding:4px 8px;border-radius:var(--radius690)}
+:is(#panel.atlas361,#panel .atlas361).day361 #places .choice:focus-visible{outline:2px solid var(--active361);outline-offset:-2px}
+/* Do not paint daylight body copy over illustrations or use night pin
+   colours for small text. The coast's illustration stays behind the type. */
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 .coast-card{background:linear-gradient(115deg,#12384d,#15555f);color:#fff}
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 .coast-card>svg{mask-image:linear-gradient(90deg,transparent,#000 67%)}
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 .coast-card>div{max-width:76%;text-shadow:0 1px 3px #001721}
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 .coast-card :is(b,span,small){color:white;text-shadow:0 1px 3px #001721}
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 .coast-card small{color:#bcfff5}
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 .passport-note{color:var(--ink361);background:linear-gradient(136deg,#f0e9fc,#fcf5ef);border:1px solid #47397822;border-radius:var(--corn361)}
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 .passport-note p{color:#47405e}
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 .passport-note strong{color:#302744;font-size:15px}
+:is(#panel.atlas361,#panel .atlas361).day361 .sheet160 .passport-note .tag{color:#543881!important;background:#e4d7fa}
+:is(#panel.atlas361,#panel .atlas361).day361 .zone-legend{gap:5px;flex-wrap:wrap}
+:is(#panel.atlas361,#panel .atlas361).day361 [data-level690]{font:670 11.5px/1.35 City,system-ui,sans-serif;letter-spacing:0;border-radius:var(--radius690);padding:4px 7px;color:var(--map-good690)!important;background:#dcf4e8}
+:is(#panel.atlas361,#panel .atlas361).day361 [data-level690="Moderate"]{color:var(--map-alert690)!important;background:#fff0cd}
+:is(#panel.atlas361,#panel .atlas361).day361 [data-level690="Elevated"]{color:var(--map-high690)!important;background:#ffebe7}

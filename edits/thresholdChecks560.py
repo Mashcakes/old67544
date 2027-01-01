@@ -15,7 +15,11 @@ def run(touch):
   else:pg.mouse.click(*pt[:2])
   got=q('arrive560()');assert got[:3]==[floor,0,0] and 100<got[3]<455,got
  try:
-  a=q('''startWorld(newState(profile({age:39}),'free',opt.flags,false,8257));closeAll();rate=0;
+  # Select the required shape explicitly: the starting draw changes as houses are added.
+  a=q('''const g=newState(profile({age:39}),'free',opt.flags,false,8257);
+  const l=parcels.find(a=>a.parcel.type==='house'&&a.apron&&a.floors246?.length===4);
+  g.property.home=l.id;g.property.deeds[l.id]='house';furnish246(g,l);moveInParking(g);
+  startWorld(g);closeAll();rate=0;
   window.arrive560=()=>{let n=0;while(n++<460&&!ui.length&&(p.q.length||auto484))simulate(.05);return [L[p.lot]?.level246,p.q.length,frame54(0),n]};
   [homeLot().floors246.length,frame54(0),prompts().slice(0,3).some(r=>r[2]===enter560)]''');assert a==[4,0,True],a
   press('o');assert q('arrive560().slice(0,3)')==[0,0,0];shot('entry');climb(1,1);shot('return');climb(-1,0)
@@ -24,16 +28,31 @@ def run(touch):
   down=pg.locator('#prompts [data-key="@down560"]');down.tap() if touch else down.click()
   a=q('arrive560()');assert a[:3]==[0,0,0],a
   press('e');assert q('''visitAt(homeLot());frame54(0);[p.lot,prompts()[0][1]]''')==['','Enter home'];press('e');assert q('p.lot===homeId()')
+  a=q('''camYaw=0;key.s=true;for(let n=0;n<16;n++)simulate(.05);key.s=false;for(let n=0;n<40;n++)simulate(.05);
+  [p.q[0]?.live?.seg,prompts().find(r=>r[0]==='e')?.[2]===exitLot,prompts().some(r=>r[0]==='g'),frame54(0)]''');assert a==['in',True,True,0],a
+  pg.locator('[data-stair527][data-key="e"]').tap() if touch else press('e')
+  assert q("p.lot===''&&canStand(p,.31)")
   if not touch:
    a=q('''exitLot();let counts=[0,0,0],bad=[];G.flags.approaches=false;
    for(let l of parcels.filter(l=>l.parcel.type==='house')){
-    G.property.home=l.id;G.property.deeds[l.id]='house';applyTitles();visitAt(l);let o=prompts().find(r=>r[0]==='o');o?.[2]();counts[0]++;
+    G.property.home=l.id;G.property.deeds[l.id]='house';applyTitles();furnish246(G,l);visitAt(l);let o=prompts().find(r=>r[0]==='o');o?.[2]();counts[0]++;
     if(p.lot!==l.id||!hasAccess(l))bad.push(l.id+' entry');
+    if(pathProblems(G.room.fs).cut||!footSegment(door,cellCenter(5,6),l.id))bad.push(l.id+' floor');
     const can=!!prompts().find(t=>t[2]===up246);counts[1+Number(can)]++;
     if(can!==(l.floors246.length>1))bad.push(l.id+' levels');if(p.lot)exitLot();closeAll()
-   }[counts,bad.slice(0,5)]''');print('House register',a);assert a==[[279,78,201],[]],a
+    if(!l.apron)continue;
+    Object.assign(p,freeFoot(l.apron));garageDoor212();handleKey('e');
+    if(p.lot||!atShutter70()||!prompts().some(r=>r[2]===enter560))bad.push(l.id+' garage exit');
+    garageDoor212();garageDoor212(true);if(p.lot!==l.id)bad.push(l.id+' garage entry');exitLot()
+   }[counts,bad.slice(0,5)]''');print('House register',a);assert a==[[294,93,201],[]],a
   r=q('''closeAll();exitLot();G.property.home='home';applyTitles();visitAt(homeLot());G.h=.25;frame54(0);handleKey('e');let inFlat=p.lot;handleKey('e');returnFlat=[inFlat,p.lot,frame54(0)]'''.replace('returnFlat=',''));assert r==['home','',0],r
-  print('PASS ·',touch,'curb O, doorstep E, stairs in both directions, handover while walking, upstairs after reload and late apartment entry')
+  q('''window.pace786=()=>{Object.assign(p,coords(L.pierBays));p.bio.stamina=p.need.energy=100;stride113=null;camYaw=PI/2;
+  for(let i=0;i<8;i++)simulate(.05);const a=coords(p);for(let i=0;i<10;i++)simulate(.05);return [dist(p,a),p.bio.stamina]};0''')
+  kb=pg.keyboard;kb.down('w');jog=q('pace786()');kb.down('Shift');sprint=q('pace786()');kb.up('Shift')
+  kb.down('CapsLock');kb.down('CapsLock');kb.up('CapsLock');walk=q('pace786()');kb.down('ShiftRight');fast=q('pace786()');kb.up('ShiftRight');kb.up('w')
+  assert 0<walk[0]<jog[0]<sprint[0] and abs(fast[0]-jog[0])<.01 and fast[1]>sprint[1],(walk,jog,fast,sprint)
+  assert q('[reload54(),p.f.footPace749]')==[0,'walk'];kb.press('CapsLock');assert q("p.f.footPace749==='jog'")
+  print('PASS ·',touch,'walk/jog/sprint, front entrance, stair hall, garage, upstairs after reload and late apartment entry')
  finally:pg.close()
 
 if __name__=='__main__':

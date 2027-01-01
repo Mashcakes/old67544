@@ -12,8 +12,8 @@ def keys(touch):
    assert q(f'at593({kind})') is True,name
    pr=q("prompts().find(a=>a[0]==='q')?.[1]");assert pr and pr.startswith('Siren'),pr
    if touch:
-    pg.wait_for_timeout(500);pg.locator('#prompts [data-key=e]').tap();pg.wait_for_timeout(500);a=q('s593()');assert a[:2]==[2,'wail'],a
-    pg.wait_for_timeout(500);pg.locator('#prompts [data-key=e]').tap();pg.wait_for_timeout(500);b=q('s593()');assert b[:2]==[2,''],b
+    pg.wait_for_timeout(500);pg.locator('#prompts [data-key=q]').tap();pg.wait_for_timeout(500);a=q('s593()');assert a[:2]==[2,'wail'],a
+    pg.wait_for_timeout(500);pg.locator('#prompts [data-key=q]').tap();pg.wait_for_timeout(500);b=q('s593()');assert b[:2]==[2,''],b
     print(name,'touch tap on/off',a,b);continue
    hold('q',700);h=q('s593()');pg.keyboard.up('q');pg.wait_for_timeout(500);h2=q('s593()')
    assert h[1]=='' and h[3] and h2[1]=='' and not h2[3] and not h2[5],(h,h2)
@@ -28,8 +28,12 @@ def keys(touch):
    q('at593(22);log593.length=0;0');hold('q',500);a=q('s593()');pg.keyboard.up('q');assert not a[5] and q('log593.length')==1,a
    z=q("closeAll();p.ride=0;handleKey('q');[!!hold593,frame54(0)]");assert z==[False,0],z
    print('car horn held, bicycle bell once, nothing on foot')
-  y=q("(()=>{at593(8);const c=car();const l=lotAround(c,2);G.accident={...coords(p),reported:false,t:0};let r;try{r=prompts().find(a=>a[0]==='q')?.[1]}finally{G.accident=null}return r})()")
-  assert y=='Call emergency services',y
+  # Stage 654 split E (interact) from Q (horn/siren). Check both actual actions.
+  y=q("at593(8);rate=0;G.accident=window.crash593={...coords(p),reported:false,t:0};updateHUD();['e','q'].map(k=>prompts().find(a=>a[0]===k)?.[1])")
+  assert y[0]=='Call emergency services' and y[1].startswith('Siren'),y
+  if touch:pg.locator('#prompts [data-key=e]').tap()
+  else:pg.keyboard.press('e')
+  assert q('crash593.reported&&!G.accident&&!hold593&&!s593()[1]')
  finally:pg.close()
 def voice():
  from voiceChecks540 import Path,HOOK,setup

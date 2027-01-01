@@ -41,7 +41,7 @@ def layout(touch):
     pg,q=open_city(touch)
     try:
         q(DRIVE)
-        q('''const d=mapUnit160();d.mount=d.project389=true;d.charge=93;pinLocation(L.orchard);closeAll();frame54(2);
+        q('''const d=mapUnit160();d.paired287=[key287(car())];d.project389=true;d.charge=93;pinLocation(L.orchard);closeAll();frame54(2);
         window.layout518=(cam=0)=>{camMode=cam;frame54(0);$('toast').replaceChildren();toast('You left your lights on. Check the battery before you start the car.','var(--gold)');
         const e=$('toast').firstElementChild;e.style.animation='none';const overlaps=[],r=a=>a?.getBoundingClientRect(),t=r(e);
         for(let id of ['status','rate','tr','helpbar','maneuver389','trip389','radar-btn','speed','cruise517','nav','stick','touch-buttons','state443','shortcuts','mood','street-caption']){

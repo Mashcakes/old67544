@@ -1,0 +1,8 @@
+.slotPanel651 .scale779{display:flex;align-items:center;justify-content:space-between;font:600 10px/1.5 var(--ui,system-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--secondary707);margin:8px 0 5px}
+.slotPanel651 .surface779{grid-auto-rows:clamp(42px,6vh,58px);gap:3px;padding:4px;border:1px solid #a9987842;border-radius:10px;background:linear-gradient(25deg,#362e29b8,#4b4641a1)}
+#panel.slotPanel651 .surface779 .thing707{padding:2px;gap:1px;background:#7697aa32}
+#panel.slotPanel651 .surface779 :is(.thing707,.hole707){border-radius:5px}
+#panel.slotPanel651 .surface779 .thing707.on651{background:#eeaf5459;border-color:#ffd092}
+#panel.slotPanel651 .surface779 .thing707:not(.multi707) svg{width:19px;height:20px}
+#panel.slotPanel651 .surface779 .thing707 b{font-size:10px}
+#panel.slotPanel651 .surface779 .permanent779{font-size:10px;padding:0 2px;background:#d5ba8150;border:1px dashed #e9b98855;border-radius:4px;min-width:0;overflow:hidden}

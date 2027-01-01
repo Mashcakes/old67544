@@ -1,0 +1,18 @@
+/* Extend the console's own controls. No device or game menu selectors. */
+#panel.console371 .main371 .jump685{margin:0 0 15px;gap:6px}
+#panel.console371 .jump685 .btn{flex:1 0 auto;justify-content:center;color:#f5e8dc}
+#panel.console371 .pair685{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 13px;margin:9px 0}
+#panel.console371 .pair685 .field,#panel.console371 .pair685 .listrow{margin:0;min-width:0}
+#panel.console371 .pair685>:only-child{grid-column:1/-1}
+#panel.console371 .pair685 select{min-height:37px;font-size:13px;padding-inline:9px}
+#panel.console371 .result685{color:#9ce6ce;font-size:13px;line-height:1.45;margin-top:9px}
+#panel.console371 .row685{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;font-size:13px;font-weight:650;border-top:1px solid #ffffff16;overflow-wrap:anywhere}
+#panel.console371 .row685 small{display:block;color:#c4b9cb;margin-top:3px;font-size:12px;font-weight:500}
+#panel.console371 .row685 .btn{max-width:55%;white-space:normal;overflow-wrap:anywhere}
+#panel.console371 .meter685{background:#0d0c1599;border-radius:4px;height:6px;margin-bottom:8px;overflow:hidden}
+#panel.console371 .meter685>i{display:block;height:100%;background:linear-gradient(90deg,#47af9b,#9eedcd)}
+#panel.console371 .pair685 .listrow{gap:6px}
+#panel.console371 .group371 .fact-row{gap:8px;flex-wrap:wrap;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#panel.console371 .group371 .fact-row strong{max-width:100%}
+#panel.console371 .group371 .pay652{margin:10px 0}
+@media(max-width:575px){#panel.console371 .pair685{grid-template-columns:minmax(0,1fr)}#panel.console371 .main371>header>div:not(.mark371){min-width:0}#panel.console371 .row685{flex-wrap:wrap;gap:7px}#panel.console371 .row685 .btn{max-width:100%}}

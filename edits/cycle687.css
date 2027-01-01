@@ -1,0 +1,5 @@
+#panel.console371 .month687{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:12px 0}
+#panel.console371 .month687 button{--hue687:#f8a7ae;color:var(--hue687);background:color-mix(in srgb,var(--hue687) 10%,#191621);border:1px solid color-mix(in srgb,var(--hue687) 25%,transparent);font:690 13px City,sans-serif;min-height:34px;padding:2px;border-radius:5px;font-variant-numeric:tabular-nums}
+#panel.console371 .month687 button[data-stage="1"]{--hue687:#9fe1cf}#panel.console371 .month687 button[data-stage="2"]{--hue687:#ffcb8c}#panel.console371 .month687 button[data-stage="3"]{--hue687:#c7bffa}
+#panel.console371 .month687 button:hover{border-color:var(--hue687)}#panel.console371 .month687 button[aria-pressed=true]{color:#201824;background:var(--hue687);box-shadow:0 0 0 1px #fff}
+@media(max-width:420px){#panel.console371 .month687{gap:3px}}

@@ -2,7 +2,7 @@
 
 # Numbered edit scripts · in assembly order
 
-590 scripts. `edits/assemble.py` runs them in this order. “Slots” is how many different original-HTML line numbers the script addresses; “parts” is how many other files in `edits/` it pulls in with `part()`. The note is the script’s own first comment, if it has one.
+657 scripts. `edits/assemble.py` runs them in this order. “Slots” is how many different original-HTML line numbers the script addresses; “parts” is how many other files in `edits/` it pulls in with `part()`. The note is the script’s own first comment, if it has one.
 
 | # | Script | Bytes | Slots | Parts | First comment in the script |
 | ---: | --- | ---: | ---: | ---: | --- |
@@ -596,5 +596,72 @@
 | 669 | `669-title.py` | 2,290 | 0 | 0 | 669 · The title is one word. Same letter shapes as before, one line, with the sun going down through it: cream sky above, a waterline, orange below. |
 | 670 | `670-kerb.py` | 1,548 | 1 | 1 | — |
 | 671 | `671-dash.py` | 1,893 | 2 | 2 | the reminder: a bell, a buzzer in old cars, soft tones in new ones |
+| 672 | `672-handset-pairing.py` | 3,121 | 7 | 3 | Cable ownership is not a connection. Remember wireless consent on this device, and a physical plug only for this trip, even across save / reload. |
+| 673 | `673-handset-power.py` | 4,207 | 15 | 2 | Physical outlets, spare devices and public counters are still usable. Airplane mode, a lost phone, a stored phone and zero battery are not the same f… |
+| 674 | `674-live-pace.py` | 5,434 | 3 | 2 | A police heat flag is not a button press. Keep the driver's selected assistance until actual intervention, vehicle condition or a manual input. |
+| 675 | `675-pocket-hud.py` | 2,198 | 7 | 2 | Keep the two system rows mounted and the needs renderer untouched. There is one place for a street: the projection, or the handset beside the map. |
+| 676 | `676-map-stations.py` | 205 | 1 | 1 | The day sheets set dark ink for the page, including every b and small. The selected forecourt sign is a permanently dark field in both themes. |
+| 677 | `677-free-life.py` | 2,531 | 8 | 2 | The score is a separate touch target, not a remap of the City Record command or cruise. The native phone, planner and rewards keep their owners. |
+| 678 | `678-signal-column.py` | 1,974 | 2 | 1 | Replace the one side-by-side exception. The column is always reserved, even on a clear road. Its origin and width match the posted limit below. Draw… |
+| 679 | `679-map-readings.py` | 757 | 3 | 1 | The transparent phone shortcut keeps its old hit area and grid track. No changes to the needs panel, map position, clock source or GPS gates. |
+| 680 | `680-receipt-spacing.py` | 1,624 | 3 | 0 | Build 81: --gap + 155 = --gap + 104 (case) + 33 (controls) + 18. Preserve its exact inset at every desktop width, including the 23px safe top. Measur… |
+| 681 | `681-handset-alerts.py` | 3,730 | 5 | 1 | Only the ordinary game notices wear HUD colours. Phone previews and alarm controls belong to the device. Use its native app rule for Auto as well. |
+| 682 | `682-compact-navigation.py` | 2,495 | 3 | 0 | Update projection before choosing where to show the turn. Keep turn audio independent and hand the cue back as soon as projection stops. |
+| 683 | `683-free-life-boundary.py` | 1,754 | 6 | 0 | Free Life is the resident's planner, not another doorway to county records. Keep the standard device navigation. Remove the actions, not just the ico… |
+| 684 | `684-standing-fit.py` | 1,471 | 3 | 0 | The middle-width card is 27px narrower than the desktop card. Fit 100% without changing the frame or the position of the controls and receipts. Keep… |
+| 685 | `685-inventory-console.py` | 1,599 | 3 | 2 | Carry the live slot model into the console. The old quantities, nearby transfer screen and single-object editors remain separately accessible. |
+| 686 | `686-device-console.py` | 1,572 | 2 | 1 | An item put down by the player isn't at Lost & Found, even after the active line moves to a spare. Report the same place in all device lists. |
+| 687 | `687-cycle-console.py` | 843 | 2 | 2 | One character's actual offset and care record, including the existing Identity editor. Do not infer a body setting from a pronoun or a voice. |
+| 688 | `688-mod-console.py` | 920 | 1 | 1 | Use the workshop's existing equipment, levels and fitments. This is a debug path, not a new shop, tire service or change to road handling. |
+| 689 | `689-transparent-hud.py` | 1,833 | 4 | 2 | A single opt-in class at the end of the HUD cascade. Turn it off in Play & HUD for the unmodified previous surface. The choice belongs to browser set… |
+| 690 | `690-map-labels.py` | 1,389 | 1 | 1 | Day and night belong to the map surface, not the shell behind it. Keep the actual prices, colours on the map and place keys for search. |
+| 691 | `691-restore-handsets.py` | 964 | 2 | 0 | A fresh state's default handset is not the owner's device table. Validate stored phones against the restored devices, not just the starter FruitPhone. |
+| 692 | `692-running.py` | 5,721 | 2 | 1 | A stride is still driven by displacement. The supporting shoe and leg are below the hip joint, not children of the swaying trunk. The same cycle runs… |
+| 693 | `693-live-footwork.py` | 4,030 | 1 | 1 | Real movement on the existing tactical routes. Don't fork the match clock, the broadcast or the seeded odds evaluated by the scorebook. |
+| 694 | `694-game-clock.py` | 6,040 | 3 | 2 | Leave fixed speeds, spectators, the fixture book and city hours intact. Auto is a presentation speed on a played match, never a jump in its clock. |
+| 695 | `695-palmera-glass.py` | 1,352 | 1 | 2 | Carry the HUD materials into in-world menus, not into someone's device OS. Keep the original wordmark outlines and the title controller / live camera… |
+| 696 | `696-offline.py` | 2,620 | 1 | 0 | Unavailable is a statement about access, not a remote locator. Mask the handset tracks only, never the needs it shares a grid with. |
+| 697 | `697-creator.py` | 3,624 | 2 | 2 | Keep numeric voice / clothing IDs compatible with earlier lives. Locale codes are implementation details of the optional local speech synthesizer onl… |
+| 698 | `698-people.py` | 4,028 | 2 | 1 | Family stays part of the shared city, not duplicate actors in the contact directory. Stored separately from the sixteen introductions / lives slots. |
+| 699 | `699-slot-storage.py` | 10,171 | 2 | 2 | A storage action always opens the same two-sided grid. Keep the old stack-to-stack helper available as an optional batch tool for counted goods. |
+| 700 | `700-keys.py` | 1,618 | 2 | 2 | One ignition check for street entry, home garage, and inventory changes at the wheel. Bypass is a purely fictional rhythm cue, not a real procedure. |
+| 701 | `701-open-workshops.py` | 4,404 | 1 | 3 | Cut actual doorways in the two existing buildings. The player's vehicle is always the road entity. Only the inspection camera and preview materials c… |
+| 702 | `702-work-orders.py` | 7,068 | 2 | 2 | Queue an explicit, saveable part specification rather than a callback over a menu, player, damaged panel or a build object from a previous life. |
+| 703 | `703-sunlit-hud.py` | 3,918 | 1 | 1 | The game glass owns these seams. Don't mute the whole HUD or change the native palettes of a phone, the map, a TV, or the contrast of a road sign. |
+| 704 | `704-playback.py` | 7,788 | 2 | 2 | Sitting quietly is not driving. Only subscription review gets the same single, settled, unarmed seat exception as watching on a handset. |
+| 705 | `705-local-lives.py` | 5,429 | 0 | 2 | One wheel owner even when the stage canvas is temporarily inside the preview. Don't recreate the native color dialog while it is being used. |
+| 706 | `706-wearable-containers.py` | 9,175 | 1 | 1 | Equip the same copy the wardrobe, dye shop, wear and wash cycles already own. An unworn garment has a location; its pockets travel with that copy. |
+| 707 | `707-pack-layout.py` | 3,913 | 1 | 5 | Replace only the old counted-only presentation. All original transfer rules, world objects, save records and checkout paths remain authoritative. |
+| 708 | `708-quiet-instruments.py` | 2,013 | 1 | 1 | The loadout occupies one row. The width of the cash and alert rows must not hold an empty column between these two controls. |
+| 709 | `709-stride.py` | 2,497 | 0 | 1 | Same distance integrator in the creator, the street and NPC locomotion. Retain the established walk, quiet step, sports, crutch and landing rigs. |
+| 710 | `710-service-interiors.py` | 8,804 | 1 | 2 | Entry is a threshold operation like the home garage. The booking belongs to the original car, never a preview or the drive-in animation. |
+| 711 | `711-wardrobe-grid.py` | 6,301 | 1 | 1 | Wardrobes are existing mirror fixtures. Location, money, copy IDs and pocket contents are the same records that already back every other transaction. |
+| 712 | `712-shop-counters.py` | 4,246 | 1 | 3 | Keep the catalog, fitting-room curtain, preview renderer, style services and receipt book. Only the creator offers all appearance controls together. |
+| 713 | `713-vehicle-storage.py` | 5,221 | 1 | 4 | Z, the bag, the garage inspector and the vehicle page point to the same endpoints. Use the actual bumper, not the local +forward (hood) point. |
+| 714 | `714-cupboards.py` | 4,244 | 1 | 2 | The upper cabinets already have a model and an on/off switch. Give each a third, separate compartment; pins 0 and 1 keep their existing meaning. |
+| 715 | `715-drive-sets.py` | 5,134 | 2 | 2 | Keep the existing clutch/selector, automatic shift schedule, governor, grade hold, audio and tachometer. D is NOT the index into a reduction set. |
+| 716 | `716-specialists.py` | 3,669 | 2 | 2 | Reuse three industrial units with no existing deed. Retain their address, door index and footprint. No move or renumbering of homes, cars or pins. |
+| 717 | `717-coachwork.py` | 5,543 | 2 | 3 | Style parts use the existing work orders, vehicle save, tire contact model, body renderer and the same 3D camera for the shop and console previews. |
+| 718 | `718-calibration.py` | 5,883 | 2 | 3 | Independent maps per car. Leave all neutral values, the ready-made stage upgrades and the selector alone. The shop commits through its existing queue. |
+| 719 | `719-start-file.py` | 4,358 | 1 | 2 | These are actual workplaces. The same indexed rows supply vacancies, promotion, starting pay, shifts and parents' routes after creation. |
+| 720 | `720-body-and-gear.py` | 4,059 | 1 | 3 | Use the in-world model once per change of clothes. The main scene and the character creator retain ownership of their camera and canvas. |
+| 721 | `721-palm-sports.py` | 1,381 | 2 | 2 | Retain fixture identities (including saved scores, bets and replays). The title broadcast and in-game feed draw from the same clock and club colors. |
+| 722 | `722-entry-records.py` | 3,534 | 2 | 3 | Only the game's rhythm and emblem puzzles change. Dispatch, drivers and cargo remain separate: a temporary opening never changes ownership. |
+| 723 | `723-spectator-ink.py` | 598 | 1 | 1 | Both the broadcast desk and the stand use the same HUD glass. The score, count and timing still come directly from the live match. |
+| 724 | `724-first-records.py` | 1,776 | 0 | 1 | Seed the ordinary municipal and contract records only at a new start. Both manual creator choices and rolled assets have to agree with the file. |
+| 725 | `725-bay-lens.py` | 942 | 0 | 1 | Frame the same rolling car from the apron and then from inside the bay. The retail orbit camera and the player's selected perspective are unchanged. |
+| 726 | `726-carried-dressings.py` | 4,759 | 0 | 1 | Keep pain, permanent injuries, mobility supports, treatment and recovery. A dressing is now a single inventory transaction shared by the bag, the bod… |
+| 727 | `727-modular-layers.py` | 12,926 | 2 | 4 | Separates are unique things, not a second wardrobe. Keep the old numbered sets, shoe rack, linings, accessories, store till and fitting-room clock. |
+| 728 | `728-indoor-radar.py` | 527 | 1 | 2 | The radar is a shared square canvas. Leave its unused rows transparent and put the rim on the floor plan itself, not on the phone-sized tap target. |
+| 729 | `729-shop-custody.py` | 4,205 | 1 | 1 | Interior lift coordinates are NOT a street position. The missing-vehicle return trip could overwrite them while the car still occupied the lift. Keep… |
+| 730 | `730-lock-stages.py` | 6,946 | 2 | 3 | The game uses emblems and beats, not device operations. Only an actual key still grants normal ownership, shop authority and service access. |
+| 731 | `731-lotraq.py` | 2,215 | 2 | 2 | Authorized installation belongs to the real service desk, order and car. Only the game pieces, fictional puzzles and social standing affect removal. |
+| 732 | `732-servicing.py` | 5,398 | 2 | 4 | Use the existing purchase, handover, titled property, household move, calendar, messages and bank. c.loan still means a temporary work vehicle. |
+| 733 | `733-recovery.py` | 2,128 | 2 | 4 | One saved owner per financed car, and household IDs from the town calendar. Dispatch work is paid for a verified, uncontested handoff, never for entr… |
+| 734 | `734-bay-driver.py` | 14,777 | 2 | 1 | Same ride on both sides of the shutter. A bay is hidden from street traffic but remains a valid seat, including when loading a save made while browsi… |
+| 735 | `735-facade-stability.py` | 7,649 | 0 | 0 | Stable outdoor projection. Fog and visibility still follow weather and frame pacing. Don't re-quantize every building when only the fog distance chan… |
+| 736 | `736-parked-keys.py` | 5,193 | 1 | 1 | A door state belongs to the parked car, not the person standing next to it. A spare is a single physical item in the existing inventory, not a title. |
+| 737 | `737-vehicle-console.py` | 3,517 | 3 | 2 | Existing spawner and garage, plus one shared vehicle record editor. |
+| 738 | `738-console-and-gear.py` | 3,576 | 1 | 1 | Keep the challenge, its bindings, and the existing item IDs and timing. |
 
-Other files in `edits/` (parts pulled in by the scripts, check scripts, images): 941 `.js`, 268 `.css`, 220 `.py`, 69 `.jpg`, 16 `.png`, 6 `.json`, 2 `.html`, 1 `.glsl`.
+Other files in `edits/` (parts pulled in by the scripts, check scripts, images): 1013 `.js`, 309 `.css`, 232 `.py`, 69 `.jpg`, 16 `.png`, 6 `.json`, 2 `.html`, 1 `.glsl`, 1 `.svg`.

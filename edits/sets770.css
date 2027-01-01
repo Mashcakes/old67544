@@ -1,0 +1,51 @@
+/* Cabinet finishes, scoped so a phone, computer or the HUD never inherits a TV bezel. */
+#overlay #panel.set770{
+ --case770:#111317;--mat770:#070b13;--rim770:#3f464b;--accent770:#77f3d9;
+ --paper770:radial-gradient(ellipse at 17% -15%,#133d42,#0c1c28 49%,#070e18 91%);
+ --chin770:linear-gradient(#393f44 0,#191c1f 18%,#101214 75%,#08090b 100%);
+ background:var(--mat770) var(--paper770) !important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;opacity:1!important;
+ border:8px solid var(--case770)!important;border-bottom-width:4px!important;border-radius:12px!important;
+ box-shadow:0 0 0 1px var(--rim770),0 0 0 3px #07090a,0 28px 62px -9px #000b,inset 0 0 0 2px #000!important;
+ isolation:isolate;overflow:hidden;--tvcolor:var(--accent770)
+}
+#overlay #panel.set770.vista770{--case770:#12161b;--rim770:#89969a;--accent770:#a3ddff;--paper770:radial-gradient(ellipse at 80% 0%,#1f2a58,#101831 52%,#080c19);border-width:6px 6px 3px!important;border-radius:8px!important}
+#overlay #panel.set770.metro770{--case770:#303237;--rim770:#74787d;--accent770:#f1c282;--paper770:linear-gradient(150deg,#242934,#111822 72%);--chin770:linear-gradient(#52575b,#363b40 33%,#292b2d 94%,#60656a);border-width:13px 14px 4px!important}
+#overlay #panel.set770.tube82{--case770:#55392a;--rim770:#94654e;--accent770:#c8f99f;--paper770:radial-gradient(ellipse at 50% 44%,#182d32,#071518 89%);--chin770:linear-gradient(#472b20,#704d38 16%,#493126 92%);border-width:17px 23px 6px!important;border-radius:32px!important;box-shadow:0 0 0 2px #38251e,0 0 0 4px #231512,0 30px 66px #0009,inset 0 0 0 5px #040609,inset 0 0 24px 5px #000!important}
+#overlay #panel.set770.tube82:after{content:'';position:absolute;inset:0 0 30px;border:4px solid #0d1213;box-shadow:inset 0 0 24px #0009,0 0 0 13px #151718;border-radius:5%/7%;z-index:5;pointer-events:none;background:repeating-linear-gradient(to bottom,#00000012 0 1px,transparent 1px 3px)}
+#overlay #panel.screen82.set770{display:flex;flex-direction:column;max-height:94dvh;width:min(990px,94vw)}
+#overlay #panel.screen82.set770 .content{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#69889970 transparent;background:transparent!important;box-shadow:none!important}
+#overlay #panel.screen82.set770 .bar82{flex:none;position:relative;z-index:3;border:0;border-radius:0;border-bottom:1px solid #ffffff1c;background:var(--mat770)!important;color:#f4f7fc}
+#overlay #panel.set770 .bar82>strong svg{color:var(--accent770)}
+#overlay #panel.set770.tube82 .bar82{padding-left:30px;padding-right:30px;--mat770:#102024;color:#ceefb9}
+#overlay #panel.screen82.set770 .bar82 .btn.small{display:inline-flex;align-items:center;justify-content:center;text-align:center;width:auto;min-width:0;min-height:32px;padding:.42em .9em;background:#202c39!important;color:#eff3fb;border:1px solid #394553;border-radius:6px;font-weight:600;box-shadow:none}
+#overlay #panel.set770 .bar82 .leave770{display:flex;flex:none;justify-content:flex-end}
+#overlay #panel.set770 .bar82 button:hover,#overlay #panel.set770 .bar82 button:focus-visible{background:#35455c!important}
+#overlay #panel.set770 button:focus-visible{outline:3px solid var(--accent770)!important;outline-offset:-3px}
+#overlay #panel.set770 .apps82 button{border:1px solid #ffffff1e;box-shadow:inset 0 1px 1px #ffffff12;transition:transform .17s}
+#overlay #panel.set770 .apps82 button:hover{transform:translateY(-2px);border-color:var(--accent770)}
+#overlay #panel.set770 .rail770{position:relative;z-index:6;background:var(--chin770);height:23px;flex:none;display:flex;justify-content:center;align-items:center;gap:4%;border-top:2px solid #070809;user-select:none;box-shadow:0 0 0 6px var(--case770)}
+.rail770 b{color:#c3c8cd;font:700 9px/1 system-ui;letter-spacing:.29em;text-transform:uppercase;text-shadow:0 1px 1px #020203}
+.rail770 i{width:24%;height:6px;background:radial-gradient(circle,#08090b 1px,transparent 1.2px) 0 0/4px 3px;box-shadow:inset 0 0 4px #0005}
+.rail770 em{position:absolute;right:5%;border-radius:4px;width:5px;height:4px;background:#92e9cf;box-shadow:0 0 4px #80efd475}
+#overlay #panel.tube82 .rail770{height:32px}
+#overlay #panel.tube82 .rail770 i{height:13px;background:repeating-linear-gradient(to right,#251712 0 2px,#453125 2px 4px)}
+#overlay #panel.tube82 .rail770 b{font:bold italic 13px Georgia,serif;color:#f8daac;letter-spacing:.06em;text-transform:none}
+#overlay #panel.set770.off482{background:#0b0e11!important}
+#overlay #panel.set770 .glass482.content{background:radial-gradient(ellipse at 20% 0%,#232a31,#0a0c11 70%)!important}
+#overlay #panel.set770.off482 .rail770 em{background:#f35545;box-shadow:0 0 4px #ed4039ad}
+@media(max-width:720px),(max-height:540px){
+ #overlay #panel.screen82.set770{width:min(94vw,960px);max-height:95dvh;border-width:5px 5px 2px!important;border-radius:10px!important}
+ #overlay #panel.screen82.set770.tube82{border-width:7px 9px 2px!important;border-radius:18px!important}
+ #overlay #panel.screen82.set770.tube82:after{inset:0 0 17px;border-width:2px;border-radius:10px;box-shadow:inset 0 0 12px #0005}
+ #overlay #panel.screen82.set770 .bar82{gap:6px;padding:9px 10px}
+ #overlay #panel.screen82.set770 .bar82 .btn.small{font-size:11px;padding:4px 7px}
+ #overlay #panel.screen82.set770 .rail770{height:17px}
+ #overlay #panel.set770 .rail770 b{font-size:8px}
+}
+@media(max-width:440px){
+ #overlay #panel.screen82.set770 .bar82{flex-wrap:wrap}
+ #overlay #panel.screen82.set770 .bar82>strong{font-size:13px;flex:1 0 auto}
+ #overlay #panel.screen82.set770 .bar82>strong svg{display:none}
+ #overlay #panel.screen82.set770 .bar82>div:first-of-type:not(:empty){order:5;flex:1 0 100%;justify-content:center}
+ #overlay #panel.screen82.set770 .bar82>div:first-of-type button{flex-grow:1}
+}

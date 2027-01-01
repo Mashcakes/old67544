@@ -1,0 +1,17 @@
+# Authorized installation belongs to the real service desk, order and car.
+# Only the game pieces, fictional puzzles and social standing affect removal.
+before(2423,part('lotraq731.js'))
+edit(286,'</style>',part('lotraq731.css')+'\n</style>')
+unique690("case 'ecu718':rig(c).open718=true;break;", "case 'guard731':change731(c,k,true);break;\n  case 'ecu718':rig(c).open718=true;break;")
+unique690("case 'ecu718':return v===1;", "case 'guard731':return [1,2,4].includes(v);\n  case 'ecu718':return v===1;")
+unique690('const bench={ecu718:125,','const bench={guard731:k===1?55:k===2?90:140,ecu718:125,')
+unique690("const lift702=j=>!['paint','finish'", "const lift702=j=>!['guard731','paint','finish'")
+unique690("if(k==='service')return t<.54?'Fluid change':'Filter service';", "if(k==='guard731')return t<.54?'Fitting protection':'Alert test';\n if(k==='service')return t<.54?'Fluid change':'Filter service';")
+unique690('${cultureLink716()}${recordLink722()}', '${cultureLink716()}${guardLink731()}${recordLink722()}')
+unique690("+market718()+tile('file','Service desk'", "+guardLink731(c)+market718()+tile('file','Service desk'")
+unique690('${ecuLink718(c)}${market718()}<h3>Estimate', '${ecuLink718(c)}${guardLink731(c)}${market718()}<h3>Estimate')
+unique690('html+=desk729(id)+market718()', 'html+=(sites731.includes(id)?guardLink731(here?nearLift710():null):\'\')+desk729(id)+market718()')
+unique690("facadeType(0,3.84,h+.08,'RECEPTION',2.65,.36,rib,.53);", "facadeType(0,3.84,h+.08,'RECEPTION',2.65,.36,rib,.53);\n if(sites731.includes(l.id))facadeType(0,4.38,h+.1,'LOTRAQ',2.31,.293,'#6effdc',.8);")
+unique690('takeVehicle(s,c);c.takenUntil=now()+2.5;', 'takeVehicle(s,c);c.takenUntil=now()+(tracked722(c)?.75:2.5);alert731(c,s.event);')
+unique690(' const e=G.local.log.find(v=>v.id===c.claim);\n return `<div class="note"><b>', ' const e=G.local.log.find(v=>v.id===c.claim);\n return (tracked722(c)&&c.pilot?btn(\'LoTraq · Last position\',()=>ping731(c),\'small\',!phone361(),\'pin\'):\'\')+`<div class="note"><b>')
+unique690("if(crewOf()===c)return choice('Talk crew business',c.name,()=>show('crew',{}));", "if(crewOf()===c)return choice('Talk crew business',c.name,()=>show('crew',{}))+intro731(c,a);")

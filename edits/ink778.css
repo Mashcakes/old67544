@@ -1,0 +1,4 @@
+.inks778{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;margin:12px 0}
+#panel .inkpiece778{display:flex;flex-direction:column;gap:5px;justify-content:center;align-items:center;padding:8px 4px;min-height:70px;font-size:11px;text-align:center;line-height:1.16;color:var(--text,#eee);background:#ffffff09;border:1px solid #f3eee024;border-radius:8px}
+#panel .inkpiece778[aria-pressed=true]{border-color:#f3bf73;background:#f3bf731c;color:#ffcf95}
+.inkpiece778 svg{height:33px;width:34px;fill:none;stroke:currentColor;stroke-width:.6;stroke-linecap:round;stroke-linejoin:round}

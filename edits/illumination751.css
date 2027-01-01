@@ -1,0 +1,71 @@
+/* Reuse the face's own ink and existing warning colors. No new panel,
+   border, animation, mode, or changes to the adjacent speed limit sign. */
+#hud .store751{display:inline-flex;align-items:center;flex:none;height:14px;line-height:0;color:inherit}
+#hud .store751 svg{display:block;width:20px;height:14px;overflow:visible}
+#hud .low645 .store751{color:#ffb452}
+#hud #car-dials :is(i,em){font-style:normal}
+#hud #car-dials small{display:flex;gap:3px;align-items:baseline;white-space:nowrap}
+#hud #car-dials small i{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#hud #car-dials .supply751{display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
+#hud #car-dials .store751{color:inherit}
+#hud #car-dials .store751 svg{width:17px;height:12px}
+#hud #car-dials .low645{color:#ff9a90}
+#hud #car-dials .low645 .store751{color:#ffb452}
+/* A first-person cluster without the cruise switch has less space. Keep
+   the outside lamps and the range within the original instrument face. */
+@media(min-width:711px) and (min-height:556px){
+ #hud.has-dash #speed:has(+#cruise517[hidden]) .tell656{min-width:0;flex:1}
+ #hud.has-dash #speed:has(+#cruise517[hidden]) .mid671 .read644:not(.k-center,.k-one){gap:3px}
+}
+@media(max-width:445px) and (orientation:portrait){
+ .touching #hud.has-dash #car-dials small{flex-direction:row-reverse;justify-content:flex-end}
+}
+/* Clear the in-cab display without moving either touch pedal. On a tiny
+   windshield leave space for guidance and the projected map first. */
+@media(max-height:555px) and (orientation:landscape){
+ .touching #hud.has-dash:not(.in-dialogue) #nav:has(#prompts:not(:empty)){bottom:61px}
+}
+@media(max-width:625px) and (max-height:555px) and (orientation:landscape){
+ .touching #hud.has-dash:is(.linked389,:has(#directions286:not([hidden]))) #nav:has(#prompts:not(:empty)){bottom:var(--gap)}
+}
+@media(min-height:501px) and (max-height:555px) and (orientation:landscape){
+ .touching #hud.has-dash:not(.in-dialogue) #nav:has(#prompts:not(:empty)){bottom:95px}
+}
+@media(max-width:710px),(max-height:555px){
+ #hud #speed .fuel645:has(.store751){gap:4px}
+ #hud #speed .fuel645:has(.store751)>i{display:block;height:3px}
+ #hud #speed .store751,#hud #speed .store751 svg{height:12px;width:16px}
+}
+#hud[data-lit751] :is(#speed,#dash){
+ --light751:calc(var(--night703,0)*100%);
+ --led751:color-mix(in srgb,var(--lit644,var(--dashaccent)) 77%,#fff);
+ --wash751:calc(var(--night703,0)*68%);
+ --beam751:color-mix(in srgb,var(--led751) var(--wash751),transparent)
+}
+#hud[data-lit751] #speed .read644 small span,#hud[data-lit751] #speed.digital751 .read644 small,
+#hud[data-lit751] #car-dials .range751,#hud[data-lit751] #dash.digital751 #car-dials .unit751{
+ color:color-mix(in srgb,#e6dde6,var(--led751) var(--light751));
+ text-shadow:var(--ink689,0 1px 2px #060c17),0 0 3px var(--beam751),0 0 7px var(--beam751)
+}
+#hud[data-lit751] #quick #speed.digital751 .read644 strong,#hud[data-lit751] #dash.digital751 #car-dials b{
+ text-shadow:var(--ink689,0 1px 2px #060c17),0 0 6px var(--beam751)
+}
+#hud[data-lit751] #speed .tells671{overflow:visible}
+#hud[data-lit751] #speed .lamp671{min-width:0}
+#hud[data-lit751] #speed .lamp671 svg{max-width:100%}
+#hud[data-lit751] #speed .lamp671,#hud[data-lit751] #speed .tell656.on656 svg,#hud[data-lit751] #speed .store751 svg,#hud[data-lit751] #car-dials .store751 svg{
+ --shine751:color-mix(in srgb,currentColor var(--wash751),transparent);
+ filter:saturate(calc(1 + var(--night703)*.46)) brightness(calc(1 + var(--night703)*.1)) drop-shadow(0 0 1.6px var(--shine751)) drop-shadow(0 0 3.8px var(--shine751))
+}
+#hud[data-lit751] #speed .fuel645:not(.low645) .store751,#hud[data-lit751] #car-dials .supply751:not(.low645) .store751{color:color-mix(in srgb,var(--cream615),var(--led751) var(--light751))}
+#hud[data-lit751] :is(#speed.digital751 .fuel645,#dash.digital751 .supply751){
+ --fill751:color-mix(in srgb,var(--cream615),var(--led751) var(--light751));
+ --halo751:color-mix(in srgb,var(--fill751) var(--wash751),transparent);
+ color:var(--fill751);text-shadow:var(--ink689,0 1px 2px #060c17),0 0 3px var(--halo751),0 0 7px var(--halo751)
+}
+#hud[data-lit751] :is(#speed.digital751 .fuel645,#dash.digital751 .supply751).low645{--fill751:color-mix(in srgb,#ff9a90,#ff8166 var(--light751))}
+#hud[data-lit751] #speed.digital751 .fuel645>i{overflow:visible;box-shadow:0 0 4px color-mix(in srgb,var(--halo751) 32%,transparent)}
+#hud[data-lit751] #speed.digital751 .fuel645>i>i{border-radius:inherit;background:var(--fill751);box-shadow:0 0 3px var(--halo751),0 0 6px var(--halo751)}
+#hud[data-lit751] #speed .tells671 b{color:var(--gold);text-shadow:0 0 4px color-mix(in srgb,currentColor var(--wash751),transparent)}
+#hud[data-lit751] #car-dials .range751,#hud[data-lit751] #dash.digital751 #car-dials .unit751{flex:none}
+#hud[data-lit751] #car-dials small{overflow:visible}

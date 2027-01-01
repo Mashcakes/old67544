@@ -1,0 +1,13 @@
+# Beta AE 0.1B 94 · audit through 738
+
+[Request](../PROMPTS.md#build-94--parked-vehicle-access-and-debug-audit). The earlier build-81 passes remain on hold. Folder 92 preserves build 93's source, standalone and note. No new dependencies or public filename.
+
+- **736 · Parked cars.** The game rolls once for each eligible unattended car. Higher-security models are less likely to be left unlocked. A glove-box spare is rarer and can also be inside a locked car. Unlocking the cabin does not grant a start, a title, or immunity from witnesses. A found key is one inventory object for that car. Door state, storage location and the decision not to reroll persist in the save.
+- **737 · Vehicle debug controls.** Spawn unlocked leaves an unowned car with a key in its glove box. Plates & keys accepts an available local number or generates one, registers an eligible car to the active resident, and moves the key or changes the door lock separately. A plate edit preserves the vehicle ID, existing reports and paired devices. An active lien blocks a debug transfer. Remove placed does not remove a registered vehicle.
+- **738 · Readability and equipment.** Updated the access dialog, bulk controls, disabled actions and small-screen footer. Existing equipment IDs, prices and saves remain valid. Only one missing gear prompt appears on a challenge. The inputs remain fictional symbols and timing, not real-world procedures.
+
+**[VERIFIED]** `accessChecks736.py` exercised the fixed city, keyboard and touch controls, invalid and duplicate plates, key transfers, cleanup, boarding with the motor off, starting with a recovered key, theft state and persistence. `consoleChecks371.py` covered all 42 panels; `systemChecks689.py`, `cheatChecks607.py`, `theftChecks594.py` and `workshopChecks734.py` passed during the audit. A build-93 save retained the resident, cash, fleet, existing key location, temporary entry and three renamed inventory items. The same parked cars and spares persisted through a second load.
+
+**Limits.** The probabilities are game balance, not measured crime rates. The workshop follow-up compared two visibility distances at each of 15 angles in Chromium WebGL. No pixels differed by 18 or more color levels at the same angle. This is not a physical mobile GPU test or a claim that all motion shimmer is gone.
+
+**[VERIFIED] Packaging.** `Memory/tools/env_check.py --full` reproduced the assembled source from 657 edits and matched the standalone byte for byte. Desktop and offline touch runs reached the city; the offline run made no external requests. The hosted download used `out-on-parole.html` and matched the standalone.

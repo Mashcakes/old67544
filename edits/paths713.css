@@ -1,0 +1,4 @@
+.slotPanel651 .paths713{display:grid;gap:5px;margin-top:6px}
+.slotPanel651 .paths713 button{display:flex;align-items:center;min-width:0;gap:6px;padding:7px 9px;color:var(--ink707);background:var(--soft707);border:1px solid var(--rim707);border-radius:7px;line-height:1.3;font-size:12px;text-align:left}
+.paths713 b{font-weight:600;flex:1}.paths713 span{color:var(--secondary707);font-size:11px}.paths713 svg{flex:none;color:var(--warm707)}
+.slotPanel651 .paths713 button:focus-visible,.slotPanel651 .paths713 button:hover{background:#9bc6dd27;border-color:#acf0e140}

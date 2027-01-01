@@ -1,0 +1,17 @@
+# One saved owner per financed car, and household IDs from the town calendar.
+# Dispatch work is paid for a verified, uncontested handoff, never for entry.
+unique690('const jobs350=Object.keys(local350);',part('career733.js')+'\nconst jobs350=Object.keys(local350);')
+unique690("if(id==='drivingSchool'&&!qualified('D'))docs.push('Class D license');", "if((id==='drivingSchool'||id==='foundry')&&!qualified('D'))docs.push('Class D license');\n if(id==='foundry'&&p.f.age<18)docs.push('Age 18+');")
+unique690("L[id]&&(!area||j[1]===area)&&(age>=21", "L[id]&&(id!=='foundry'||age>=18)&&(!area||j[1]===area)&&(age>=21")
+unique690("if(!watching)stock727(things652());", "if(!watching){stock727(things652());portfolio733()}")
+unique690('restore729(g,raw);read732(g,raw);','restore729(g,raw);read732(g,raw);read733(g,raw.recovery732);')
+unique690('function next732(){\n for(const q of [...trust732().cars])due732(q);','function next732(){\n townDay733();\n for(const q of [...trust732().cars])due732(q);')
+unique690('  if(q.local&&late732(q)<grace732+5)continue;', '  if(q.local&&(late732(q)<grace732+5||assigned733()===q))continue;')
+unique690("personal732(c);delete parkingBook().parked[c.id];", "if(c.own)personal732(c);delete parkingBook().parked[c.id];")
+unique690("if(id==='union')add('job','Apply for a career'", "if(id==='foundry')add('car','Foundry Recovery','Agent desk · orders and paid field visits',()=>show('field733'));\nif(id==='union')add('job','Apply for a career'")
+unique690('return `<div class="box"><div class="between"><strong>${d[5][j.level]}</strong>${tag(\'Rank \'+', 'return fieldLink733()+`<div class="box"><div class="between"><strong>${d[5][j.level]}</strong>${tag(\'Rank \'+')
+unique690('${lotLinks729()}${accountsLink732()}', '${lotLinks729()}${accountsLink732()}${fieldLink733()}')
+unique690('h+=debug732(quick);','h+=debug732(quick)+fieldDebug733(quick);')
+unique690("if(tab==='gigs')body=entry351()+browse352()+", "if(tab==='gigs')body=entry351()+fieldLink733(true)+browse352()+")
+before(2423,part('residents733.js')+'\n'+part('field733.js'))
+edit(286,'</style>',part('field733.css')+'\n</style>')

@@ -1,0 +1,59 @@
+/* 695 · Brass, milk glass and sea glass. The skyline stays live. */
+.clear689{--rim695:inset 0 1px 0 #fff9e829,inset 0 0 0 1px #d6eef638,0 6px 19px #070f1b26;--sand695:#f3d3a3;--tide695:#b4e2db;--film695:linear-gradient(140deg,#28415185,#121f30a8 74%);--button695:linear-gradient(160deg,#e5faff14,#bbdce30a)}
+#cover #wordmark{filter:drop-shadow(0 7px 5px #07101b61);pointer-events:none}
+.clear689 #cover:not(.classic) #shade{background:linear-gradient(90deg,#061625ca,#10243273 26%,#1726371a 52%,transparent 73%),linear-gradient(0deg,#091726ae,transparent 22%,transparent 84%,#0d223241)}
+.clear689 #cover #grain{opacity:.17}
+.clear689 #cover:not(.classic) #cinema #view{filter:saturate(1.07) contrast(1.04)}
+.clear689 #cover #spectator,.clear689 #cover #tools button,.clear689 #cover #guide196,.clear689 #cover #return-city{--fill615:var(--film695);background:var(--film695)!important;backdrop-filter:blur(15px);border-color:#fff3dc36;box-shadow:var(--rim695);color:#fff7e8;text-shadow:0 1px 3px #081e2b7a}
+.clear689 #cover #spectator{border-radius:15px}
+.clear689 #cover #tools button{border-radius:11px}
+.clear689 #cover #tools button:hover,.clear689 #cover #spectator button:hover{background-color:#e7feff2b!important;border-color:#fff2d478}
+.clear689 #cover #tools button svg,.clear689 #cover .live-mark{color:var(--sand695)}
+.clear689 #cover .live-mark i{background:#f1b37d;box-shadow:0 0 0 3px #e6a26324}
+.clear689 #cover #title-hints{color:#fff8e3cf;text-shadow:var(--ink689)}
+.clear689 #cover #title-hints kbd{background:#14243665;border-color:#fff5d963;box-shadow:inset 0 -1px #fff6}
+.clear689 #cover #menu-list .menu-btn{color:#fffaf1;text-shadow:0 1px 4px #0a1429b3;transform:none;padding-inline:6.5% 5.6%;gap:1.1em;border-radius:11px;transition:color .15s}
+.clear689 #cover #menu-list .menu-btn:before{border-radius:inherit;transform:none;background:linear-gradient(108deg,#20334285,#1c314158 60%,#1f354566);border:1px solid #f0faff4a;box-shadow:0 4px 12px #0a172430,inset 0 1px 0 #fffcf010;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+.clear689 #cover #menu-list .menu-btn.active{color:#102738;text-shadow:none}
+.clear689 #cover #menu-list .menu-btn.active:before{background:linear-gradient(115deg,#fff4dbf7,#f2d0a7df);border-color:#fff5d8a1;box-shadow:0 7px 24px #08141c32,inset 0 1px #fff7}
+.clear689 #cover #menu-list .menu-btn span{font-style:normal;letter-spacing:.045em;font-weight:740}
+.clear689 #cover .menu-btn:not(.active)>svg{color:#f8deb5}
+.clear689 #cover #menu-list .menu-btn b svg{width:1.64em}
+.clear689 #cover .menu-btn:focus-visible{outline:2px solid #fff7e8;outline-offset:3px}
+@media(orientation:landscape){.clear689 #cover #wordmark{width:100%;margin-left:-2%;margin-bottom:clamp(14px,3.1dvh,41px)}.clear689 #cover #menu-list{width:64%;margin-left:1.2%}.clear689 #cover #menu{top:47.5%}}
+@media(orientation:portrait){.clear689 #cover #menu,.clear689 #cover #menu.has-save{bottom:max(14%,78px);width:min(88vw,53dvh)}.clear689 #cover #menu.has-save{bottom:max(12.6%,76px)}.clear689 #cover #wordmark{margin-bottom:2dvh}.clear689 #cover #menu-list{width:87%;margin-inline:auto}.clear689 #cover #tools{top:auto;bottom:max(4.6%,25px);align-items:center}.clear689 #cover #spectator{top:max(16px,env(safe-area-inset-top))}}
+@media(orientation:portrait) and (max-height:590px){.clear689 #cover #menu.has-save .menu-btn{height:clamp(32px,6.3dvh,36px)}.clear689 #cover #menu-list{gap:6px}}
+@media(max-height:560px) and (orientation:landscape){.clear689 #cover #menu-list{width:77%;gap:1.2dvh}.clear689 #cover #wordmark{margin-bottom:2dvh}.clear689 #cover #menu-list .menu-btn{border-radius:7px;font-size:clamp(10px,2.7dvh,14px);gap:.78em}}
+/* The game's window frame. Exclude OS apps, projection and live preview stages. */
+.clear689 #overlay:not(.converse):not(:has(.bay658,.reflection207,#finder121)){background:#06142047;backdrop-filter:blur(6px) saturate(.95)}
+.clear689 #overlay #panel:not(.phone,.handheld,.pc482,.bay658,.reflection207,.navigator160,.atlas361,.workspace83,.app305,.lens224,.optic121,.appstore230,.window83,.computer,.drive287,.quick214,.shade225,.vylo106,.film190,.wave49,.room98,.service135,[data-screen=map]){--orange:#efbf8b;--gold:#f3d3a3;--muted:#c1cdd5;--line:#ddecfa29;--text:#fff8eb;--cream615:#fdf4e3;--key615:#eac699;--quiet615:#d3dce3;--seam615:#e3f0ff30;--fill615:var(--film695);--base695:#0a182a4d;background:linear-gradient(130deg,#243d50d4,#15283ac9 55%,#162638d9);border-radius:15px;box-shadow:var(--rim695),0 22px 72px #07101a59;backdrop-filter:blur(23px);-webkit-backdrop-filter:blur(23px)}
+.clear689 #overlay #panel:not(.phone,.navigator160,.pc482,.atlas361,.bay658,.reflection207,.app305,.drive287,.optic121,.computer,.workspace83,.quick214,.shade225,.wave49,.room98,.service135,[data-screen=map]){
+ &>.head,&>.foot,&.options180 nav,&.console371 aside,&.options180 .head,&.options180 .foot{background:var(--base695);border-color:#eef6ff24}
+ & .head h1 svg,& .head svg,& .tile>svg{color:var(--sand695)}
+ &>.head .iconbtn,& .btn:not(.primary,.selected,.danger),& .box,& .tile,& .group371,& .group180,& .summary-card{background:var(--button695);border-color:#d3e0e738;border-radius:8px}
+ & .btn.primary{background:linear-gradient(130deg,#fae6c2ed,#eac799ef);border-radius:7px;color:#172638;box-shadow:inset 0 1px #fff7;text-shadow:none}
+ & :is(.btn,.tile,.iconbtn):hover:not(:disabled){background-color:#e7f9ff14;border-color:#deefff87}
+ & .btn.primary:hover:not(:disabled){background:#f9e3bc}
+ & :is(button,.btn,.tile).selected,&.console371 aside nav button[aria-pressed=true],&.options180 nav button[aria-pressed=true]{background:#fed49b20;color:#ffe5bf;border-color:#fed49b85}
+ & :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea),&.console371 .seek371,&.console371 .editor-grid input,& details{background-color:#06172869;border-color:#d8e9f632;color:#fff7ec}
+ & option{background:#1b3041;color:#fff7ec}
+ & :is(.label,.tiny,.field>span,.box small,.tile small){color:#d7e0e5}
+ & :is(.note,.stat,.slab,.listrow,.portrait,.life551,.emotion-line){background-color:#11253654;border-color:#d8edfb26}
+ & input::placeholder{color:#bccbd7}
+ & #preview{background:radial-gradient(ellipse at 50% 50%,#b8dbdb30,#1523304f),linear-gradient(155deg,#637e8d2e,#09192752);border-color:#e6f4ff2e}
+}
+/* HUD: raised keys are touchable, status text is floating and never gets a slab. */
+.clear689 #hud,.clear689 #touch{--key615:#f0d4ac;--orange:#edc292;--gold:#f0ce9b;--green:#a8deca;--red:#e69c94;--blue:#a7cce4;--moodcolor:#bddfda}
+.clear689 #hud #rate button.on,.clear689 #hud #prompts .prompt kbd,.clear689 #touch-buttons button.main{color:#fff6de;background:#f8d9a935;box-shadow:inset 0 0 0 1px #ffe6c378,inset 0 1px #fff8e91c;text-shadow:var(--ink689);transform:none;border-radius:4px}
+.clear689 #hud #rate button.on{background:#ffe0af40;color:#fff1cc}
+.clear689 #hud #prompts .prompt kbd{font:700 12px/1 City,sans-serif;color:#f8f8f8;letter-spacing:.025em;background:#152a3b52;box-shadow:inset 0 0 0 1px #f1fcff67}
+.clear689 #hud #prompts .prompt,.clear689 #hud #tr .loadout52 button,.clear689 #hud #shortcuts button{border-radius:var(--radius615);background:var(--smoke689);box-shadow:var(--rim689)}
+.clear689 #hud #radar-wrap #state443 #needs443 .rail443>i,.clear689 #hud :is(.grade675,.meter>i,#state443 .level443,#mood .face){filter:saturate(.72)}
+.clear689 #hud #tr #sneak52{justify-self:end;padding:6px 9px;gap:5px;min-width:38px}
+.clear689 #hud #tr #sneak52 b,.clear689 #hud #tr #equip .bag695{display:none}
+.clear689 #hud #tr .loadout52 #equip{justify-self:end;justify-content:center;gap:6px;padding-inline:9px;font-variant-numeric:tabular-nums}
+.clear689 #hud #tr .cash518{min-width:0;gap:7px;padding-inline:5px;justify-content:flex-end}
+.clear689 #hud #tr .cash518 .divider695{position:absolute;left:0;right:0;top:8px;height:1px;background:linear-gradient(90deg,#eafaff42,#f8ffffaf,#eafaff42);display:none;pointer-events:none;box-shadow:0 1px 1px #040e1c47}
+.clear689 #hud #tr:is([data-lights631=police],[data-lights631=medical]) .cash518 .divider695{display:block}
+.clear689 #hud #tr:is([data-lights631=police],[data-lights631=medical]) .cash518>:is(svg,#money){transform:translateY(3px)}
+@media(max-width:710px),(max-height:555px){.clear689 #hud #tr #sneak52{padding:5px;min-width:30px}.clear689 #hud #tr .loadout52 #equip{gap:4px;padding-inline:6px}.clear689 #hud #tr .cash518{gap:4px}}

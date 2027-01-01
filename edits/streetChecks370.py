@@ -7,8 +7,11 @@ def street():
         a=q('''rate=0;const plates=[...FACE87.values()].flat().filter(f=>f.l.plate370),bad=plates.filter(f=>{const a=f.l.plate370;return !(a.wide+.08<2*f.w&&a.high>.45&&a.bottom>3.22&&a.bottom+a.high+.065<f.h-.24)});
         let signs=blocks.filter(l=>l.retail357),test=signs.filter((l,i)=>signs.findIndex(t=>t.template===l.template&&t.front185?.face===l.front185?.face)===i);
         let render=test.every(l=>{visitAt(l);return !frame54()});[plates.length,plates.filter(f=>f.l.retail357).length,signs.every(l=>l.plate370),bad.length,render,test.length]''')
-        assert a[:5]==[562,453,True,0,True],a
-        print('PASS · 562 fascia bounds, all 453 retail signs,',a[5],'template/face render checks')
+        # The workshops now draw dedicated shopfronts instead of generic fascia.
+        assert a[:5]==[560,453,True,0,True],a
+        bays=q('''shops646.filter(id=>L[id].bay701?.doors.length===2&&citySigns.some(s=>s.id===id)&&!L[id].plate370)''')
+        assert set(bays)=={'paint','service','addr245','addr365','addr433'},bays
+        print('PASS · 560 fascia bounds, 5 workshop fronts, all 453 retail signs,',a[5],'template/face render checks')
         a=q('''let good=0;const x=center(L.park.i),z=center(L.park.j);visitAt(L.park);for(let i of [-1,1])for(let j of [-1,1]){
          const a=seatPose370(x,z,i,j);tr(a.x,a.z,a.yaw);const [bx,,bz]=pt(0,0,.33),[fx,,fz]=pt(0,0,-1.19),[endX,,endZ]=pt(1.34,0,0);tr();
          if((a.x-bx)*(x-a.x)+(a.z-bz)*(z-a.z)>3&&solid(a.x,a.z,.15)&&solid(endX,endZ,.15)&&!solid(fx,fz,.28))good++

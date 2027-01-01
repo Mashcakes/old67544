@@ -1,0 +1,18 @@
+The latest build of Out on Parole - Palmera City.
+
+File      Beta AE 0.1A 22.html   (in this folder, beside this note)
+Size      21,506,923 bytes
+SHA-256   784478684f013d1b8ceafcbcc4fdbf5fb604bc9d587f149b44d13f20f97a39f5
+Label     Version Beta AE 0.1A 22   (bottom corner of the title screen)
+Stages    to 461
+
+One file. Open it in a browser; it needs nothing else and no network.
+
+It was packaged from the working environment in the folder above this one:
+palmera.html (6,465,670 bytes, SHA-256 5f1f165ef869d4f2...) plus the assets in public/.
+"npm run env:check" confirms the two still correspond and rewrites this note.
+
+If this note is visible but the HTML file is not, the file browser is hiding
+large files; the file is 20.5 MB. The same file can always be fetched
+from the site: open /workspace/ for the whole workspace, or /out-on-parole.html
+for this build alone.

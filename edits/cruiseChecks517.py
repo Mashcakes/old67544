@@ -32,13 +32,13 @@ def check(touch):
   assert q(BOOT)==['',0,'false',True,0]
   for active in [False,True]:
    if active:assert press('#cruise517')==['',47.52,'true',True,0]
-   row=press('#status');assert row==['file',47.52 if active else 0,str(active).lower(),True,0] and 'City record' in pg.locator('#panel').inner_text().title().replace('Record','record'),row
+   row=press('#status');assert row==['free677',47.52 if active else 0,str(active).lower(),True,0] and 'Free Life' in pg.locator('#panel').inner_text(),row
    press('Escape')
   assert press('[')[1]==45.9107 and press(']')[1]==47.52
   assert press('k')==['',0,'false',True,0] and press('k')[1]==47.52
   bad=[]
   for linked in [False,True]:
-   if linked:q('''let d=mapUnit160();d.mount=d.project389=true;d.charge=93;pinLocation(L.orchard);closeAll();frame54(0)''')
+   if linked:q('''let d=mapUnit160();d.mount=d.project389=true;d.charge=93;d.paired287=[key287(car())];pinLocation(L.orchard);closeAll();frame54(0)''')
    for w,h in sizes:
     pg.set_viewport_size({'width':w,'height':h});pg.wait_for_timeout(149)
     for m in [0,1]:

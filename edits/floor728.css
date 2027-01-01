@@ -1,0 +1,8 @@
+/* No plate behind a floor plan, including the former portrait City map tile.
+   Keep the full hit area, original grid tracks, power and projection states. */
+#hud.room448:not(.linked389) #radar-wrap:not(.asleep673) #radar-btn:not(.off673){background:none;box-shadow:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible;border-radius:0;padding:0}
+#hud.room448:not(.linked389) #radar-wrap #radar-btn #radar{display:block;width:100%;height:auto;aspect-ratio:1;background:none;border:0;box-shadow:none;border-radius:0}
+#hud.room448:not(.linked389) #radar-wrap #map448{display:none}
+#hud.room448:not(.linked389) #radar-wrap:not(.asleep673) #radar-btn::before,#hud.room448:not(.linked389) #radar-wrap:not(.asleep673) #radar-btn::after{display:none}
+/* Only the turn arrows and the two beam controls share the dusk dimmer. */
+.clear689 #hud #speed .tell656:is(.turn656,.low656,.high656) svg{--glow728:color-mix(in srgb,currentColor calc(var(--shine703) * 140%),transparent);filter:saturate(calc(1 + var(--night703)*.85)) brightness(calc(1 + var(--night703)*.14)) drop-shadow(0 0 1.7px var(--glow728)) drop-shadow(0 0 4px var(--glow728))}

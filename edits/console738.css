@@ -1,0 +1,29 @@
+/* Same ink and brass as the city's game panels, including the native dialog. */
+#royal-gate{margin:auto;padding:24px;width:min(386px,92vw);max-height:94dvh;color:#fff8eb;border:1px solid #bbd6df45;border-radius:15px;background:#172a3d;box-shadow:inset 0 1px #e8faff12,0 19px 66px #030e2173;color-scheme:dark}
+.clear689 #royal-gate{background:linear-gradient(130deg,#253f53ec,#15283ae0 65%,#162739e6);backdrop-filter:blur(18px) saturate(1.1)}
+#royal-gate::backdrop{background:#06142066;backdrop-filter:blur(7px)}
+#royal-gate header{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:740;letter-spacing:-.03em;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #c2dfee26}
+#royal-gate header span{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#f6d3a3;background:#f0ca9217;border:1px solid #f6d3a33b}
+#royal-gate label{display:block;font-size:15px;font-weight:600;line-height:1.4;margin-bottom:10px}
+#royal-gate input{font:500 16px City,sans-serif;width:100%;height:46px;padding:0 13px;border:1px solid #b4cfdf4a;background:#0615238a;color:#fff9ee;caret-color:#ffdaa3;border-radius:8px}
+#royal-gate input::placeholder{color:#b9ccd7}
+#royal-gate input:focus{outline:0;border-color:#f4d29e;box-shadow:0 0 0 3px #f6d6a523}
+#royal-gate footer{margin-top:20px;display:flex;gap:9px;justify-content:flex-end}
+#royal-gate .btn{min-height:41px;padding-inline:18px;border-radius:8px;background:#deefff10;border:1px solid #bdd4e036;color:#fff7e9}
+#royal-gate .btn:hover{background:#deefff20}
+#royal-gate .btn:focus-visible{outline:2px solid #ffdcaf;outline-offset:2px}
+#royal-gate .btn.primary,#overlay #panel.console371 .mass542 .btn.primary:not(:disabled){background:linear-gradient(128deg,#fae6c2,#eac799);color:#162838;text-shadow:none;border-color:#ffedcf66;box-shadow:inset 0 1px #fff7}
+#royal-gate .btn.primary:hover,#overlay #panel.console371 .mass542 .btn.primary:hover:not(:disabled){background:#ffe7c2}
+#overlay #panel.console371 .mass542 .btn:not(.primary,:disabled){color:#fff7eb;border-color:#e1efff47;background-color:#9cc6d415}
+#overlay #panel.console371 .mass542 .btn:not(.primary,:disabled):hover{background-color:#abcce532}
+#overlay #panel.console371.debug-tools .btn:disabled{background:#0c1d2d66;border-color:#bfd4e023;color:#adbfcd;opacity:1;box-shadow:none;text-shadow:none;cursor:not-allowed}
+#panel.console371 .pairs542 .listrow{color:#f8f8f3}
+#panel.console371 .pairs542 .listrow:has(:checked){color:#bbf6e4}
+.gear738{display:flex;gap:7px;align-items:center;font-size:13px;font-weight:620;margin:10px 0 13px}
+#panel[data-screen=tools718] .listrow small{display:block;font-size:12px;margin-top:3px;line-height:1.35}
+#overlay #panel[data-screen=tools718] .listrow .btn:disabled,#overlay #panel.narrow:has(.strip730) :is(.btn,.tile):disabled{background:#13233491;border-color:#c7d9e22e;color:#bfced9;opacity:1;box-shadow:none;text-shadow:none}
+#overlay #panel.narrow:has(.strip730) .tile:disabled :is(b,small){color:#bfced9}
+#panel[data-screen=guard731] .btn+p{margin-top:12px}
+@media(max-width:390px){.strip730 span:last-child{max-width:113px}#royal-gate{padding:19px}}
+@media(max-width:365px){#panel.console371 .foot .flex{flex-wrap:nowrap}#panel.console371 .foot .btn{height:38px;padding-inline:6px;flex:auto;justify-content:center}#panel.console371 .foot .btn svg{display:none}}
+@media(max-height:380px){#royal-gate{padding-block:14px}#royal-gate header{margin-bottom:10px;padding-bottom:9px}#royal-gate footer{margin-top:12px}}

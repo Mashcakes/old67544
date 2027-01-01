@@ -1,0 +1,10 @@
+/* OS surfaces keep their own scroll behavior. In-world sheets use a thin,
+   translucent warm thumb. Never paint an opaque gutter over the city. */
+.clear689 #overlay #panel:not(.phone,.handheld,.pc482,.native305,.computer,.navigator160,.atlas361),
+.clear689 #overlay #panel:not(.phone,.handheld,.pc482,.native305,.computer,.navigator160,.atlas361) :is(.content,.main371,.split371 nav,.side371,.topics59,.scroll,.list371,#main180,#hits180,[data-pane707],#places,#ride-list,.body,.pane,.list,.scrollable),
+.clear689 :is(#dialogue .topics59,#catalog){scrollbar-width:thin;scrollbar-color:rgba(232,227,206,.58) transparent;color-scheme:dark}
+.clear689 #overlay #panel:not(.phone,.handheld,.pc482,.native305,.computer):hover{scrollbar-color:rgba(242,224,192,.79) transparent}
+@supports not (scrollbar-color:auto){
+.clear689 #overlay #panel::-webkit-scrollbar,.clear689 #overlay #panel .content::-webkit-scrollbar{width:7px;height:7px}
+.clear689 #overlay #panel::-webkit-scrollbar-thumb,.clear689 #overlay #panel .content::-webkit-scrollbar-thumb{background:#ffe4be99;border:1px solid transparent;background-clip:padding-box;border-radius:16px}
+.clear689 #overlay #panel::-webkit-scrollbar-track,.clear689 #overlay #panel .content::-webkit-scrollbar-track{background:transparent}}

@@ -1,3 +1,71 @@
+# Handoff · Beta AE 0.1B 106 · device themes and TV scrolling
+
+**[VERIFIED]** [Release 106](log/release-106.md) · `CHECK_TIMEOUT=82500 python3 -B edits/displayChecks794.py` checks Vylo under both HUD skins and scroll, season, remote and Back controls on Palm TV and VistaView. `screenChecks.py` covers the live channel guide. Folder 104 preserves build 105. Next unused edit: 795. Earlier build-81 passes remain on hold.
+
+# Handoff · Beta AE 0.1B 105 · voices, layered laundry and inventory mosaic
+
+**[VERIFIED]** [Release 105](log/release-105.md) · `CHECK_TIMEOUT=84000 python3 -B edits/careChecks791.py` checks closet space, pocket safety, washing, drying and reloads. `cutChecks569.py` and `cityChecks349.py` check broadcast timing and inventory privacy. Folder 103 preserves build 104. Next unused edit: 793. Earlier build-81 passes remain on hold.
+
+# Handoff · Beta AE 0.1B 104 · vehicle freezes across reloads
+
+**[VERIFIED]** [Release 104](log/release-104.md) · `CHECK_TIMEOUT=78000 python3 -B edits/meetChecks788.py` covers the outdoor car-meet routing crash and saves. Folder 102 preserves build 103. Next unused edit: 789. Earlier build-81 passes remain on hold.
+
+# Handoff · Beta AE 0.1B 103 · walking and home entrances
+
+**[VERIFIED]** [Release 103](log/release-103.md) · `CHECK_TIMEOUT=83000 python3 -B edits/thresholdChecks560.py` covers Caps Lock, Shift, the stair hall and both home entrances. Folder 101 preserves [build 102](log/release-102.md). Next unused edit: 788. Earlier build-81 passes remain on hold.
+
+# Handoff · Beta AE 0.1B 101 · empty clothing stack
+
+**[VERIFIED]** [Release 101](log/release-101.md) · `CHECK_TIMEOUT=64000 python3 -B edits/cityChecks349.py` covers the inventory and manual wardrobe paths. Folder 99 preserves build 100. Next unused edit: 777. Earlier build-81 passes remain on hold.
+
+# Handoff · Beta AE 0.1B 100 · audit only
+
+**[RECORDED]** [Release 100](log/release-100.md) · [Audit](PLAN.md). Folder 98 preserves build 99. Next unused edit: 776. The deployment reminder stopped feature work at 775. Earlier build-81 passes remain on hold.
+
+# Handoff · Beta AE 0.1B 99 · audit only
+
+**[VERIFIED]** [Release 99](log/release-99.md) · [Audit](PLAN.md). Folder 97 preserves build 98. Next unused edit: 769. Earlier build-81 passes remain on hold.
+
+# Handoff · Beta AE 0.1B 98 · audit only
+
+**[VERIFIED]** [Release 98](log/release-98.md) · [Audit](PLAN.md). Try Club Velvet → Dance floor → One song, Debug → Interiors, and Town lives → Locate home. Folder 96 preserves build 97. Next unused edit: 763. Earlier build-81 passes remain on hold.
+
+# Handoff · Beta AE 0.1B 97 · audit only
+
+**[RECORDED]** [Release 97](log/release-97.md) · [Audit](PLAN.md). Check Debug → Teleporter, Crime life, Gang life and Economy. In creation try Appearance → Layers and Your life → Edit history. Folder 95 preserves build 96. Next unused edit: 759. Earlier build-81 passes remain on hold.
+
+# Handoff · Beta AE 0.1B 96 · audit only
+
+**[VERIFIED]** [Release 96](log/release-96.md) · [Audit](PLAN.md). Run `CHECK_TIMEOUT=66000 python3 -B edits/motionChecks749.py` after assembly. Try **Motion & voice**, **Driving** and **Play & HUD** for movement, wheel and instrument checks. Folder 94 preserves build 95. Next unused edit: 752. The [build-81 passes remain on hold](PLAN.md#earlier-passes-on-hold).
+
+# Handoff · Beta AE 0.1B 94 · audit only
+
+**[VERIFIED]** [Release 94](log/release-94.md) · [Audit](PLAN.md). Run `CHECK_TIMEOUT=60000 python3 -B edits/accessChecks736.py` after assembly. Debug → Spawners → Spawn unlocked places an unowned car. Plates & keys controls registration, plate, door and key location separately. Folder 92 preserves build 93. Next unused edit: 739. The [build-81 passes remain on hold](PLAN.md#earlier-passes-on-hold).
+
+# Handoff · Beta AE 0.1B 93 · audit only
+
+**[VERIFIED]** [Release 93](log/release-93.md) · [Audit](PLAN.md). Run `CHECK_TIMEOUT=50000 python3 -B edits/workshopChecks734.py` after assembly. Inspect the active driver under Car mods → Workshop bays and the mesh counts in the frame statistics. Build 92 is preserved in folder 91. Next unused edit: 736. The [build-81 passes remain on hold](PLAN.md#earlier-passes-on-hold).
+
+# Handoff · Beta AE 0.1B 86 · audit only
+
+**[VERIFIED]** [Release 86](log/release-86.md) · [Audit](PLAN.md). Use `mapChecks690.py` for light-mode place sheets and the two-resident phone handoff, `playChecks694.py` for gait, game clocks and playable controls. The console now exposes **Devices → Map appearance**, **Identity & voice → Preview run**, and **Sports → Match setup**. Auto pace is optional. The solid HUD remains available under **Play & HUD**.
+
+**[RECORDED]** Next unused edit: 695. Keep [debug coverage](DEMANDS.md#debug-coverage--build-85-onward) in sync. The [build-81 passes remain on hold](PLAN.md#earlier-passes-on-hold) until the owner separately requests them.
+
+# Handoff · Beta AE 0.1B 85 · audit only
+
+**[VERIFIED]** [Release 85](log/release-85.md) · [Audit](PLAN.md). Stages 685–689 extend the existing debug console and trial translucent controls. Switch off **Translucent HUD** under **Play & HUD** or **Debug → HUD & alerts** to restore the original surfaces. The browser remembers the choice. Build 84 is preserved in folder 83.
+
+**[RECORDED]** The [earlier passes remain on hold](PLAN.md#earlier-passes-on-hold). When adding a system, include its [debug controls in the same build](DEMANDS.md#debug-coverage--build-85-onward). Register the section or extend an existing one in `modules371`, reuse live actions, and test keyboard, touch and persistence with `consoleChecks371.py` and `systemChecks689.py`. Next unused edit: 690.
+
+# Handoff · Beta AE 0.1B 84 · audit only
+
+**[VERIFIED]** [Release and checks](log/release-84.md) · [Audit plan](PLAN.md). Build 83 was packaged through 682; 84 fixes its standing-width failure and removes both City record actions from Free Life. Keep the county record in Fines & reports. Use the assembled result after `683-free-life-boundary.py` and `684-standing-fit.py`, not the earlier parts alone. Next unused edit: 685. The build 81 passes are [still on hold](PLAN.md#earlier-passes-on-hold) until requested separately.
+
+# Handoff · Beta AE 0.1B 82 · audit only
+
+**[RECORDED]** Stages 672–677 are the phone and driving audit, not the previous queue. See [release and tests](log/release-82.md) and [the separate hold](PLAN.md#earlier-passes-on-hold). The build 81 passes are **not authorized**. Do not start them unless the owner separately asks to resume them. [Build 81 release notes](log/release-81.md) · [Owner requests](PROMPTS.md).
+
 # Handoff · Beta OE 0.1A 78 · 652–653
 
 [Checks and limits](log/release-78.md) · [next focus](PLAN.md) · [INVENTORY.md](INVENTORY.md). A new single thing is `add652({t,at,…})` plus its name, icon, weight and a line in `restore652`. Afford checks use `purse607()`, which may include the bank; use `cash607()` where the bank is added separately. Cloth: `hang652` in `pt`, set only while the torso's clothes are drawn.

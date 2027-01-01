@@ -23,7 +23,7 @@ def dressing():
     try:
         panel=page.locator('#panel')
         assert q("[private349(),!!blocked349(),enter349('home'),private349()]")==[False,True,'home',True]
-        q('openLook()');panel.locator('.baseRow349').tap();assert q('fit349()')<=0
+        q("show('bag',{page707:'more'})");panel.locator('.baseRow349').tap();assert q('fit349()')<=0
         panel.get_by_role('button',name='Set aside',exact=False).tap()
         x=q('''let copy=worn96(p),n=rack96().look.length;drain349();let a=[base349(),setAside335(p),frame54(),block328>0];[a,reload54(),base349(),worn96(p)===copy,rack96().look.length===n,block328>0]''')
         assert x==[[True,True,0,True],0,True,True,True,True],x
@@ -34,6 +34,40 @@ def dressing():
         print('PASS · equivalent rules for four identities, real officer sight line, interrupted warning, one civil ticket')
     finally:page.close()
 
+def stack776(touch):
+    page,q=open_city(touch)
+    try:
+        panel=page.locator('#panel')
+        # Observe the real wardrobe mesh and mask, not just an inventory label.
+        q('''enter349('home');show('bag',{box:'shelf',page707:'gear',layers727:true});
+        const copy=worn96(p),body=core334,shirt=torso727;let whole=0,top=0;
+        core334=(...args)=>{if(args.at(-1)&&veil304===-4)whole++;return body(...args)};
+        torso727=(...args)=>{top++;return shirt(...args)};
+        window.same776=()=>worn96(p)===copy;
+        window.test776=preview=>{
+          whole=top=0;if(preview){cache720=null;draw720()}else frame54(0);
+          return [base349(),baseLayer706(p)===p.f,whole>0,top,gl.getError()]
+        };0''')
+        slots=['look','shoes','baseTop','socks','underwear']
+        for i,slot in enumerate(slots if touch else reversed(slots)):
+            if touch:
+                panel.locator('[data-to651="wear706:'+slot+'"]').first.tap()
+                panel.get_by_role('button',name='Take off',exact=True).tap()
+            else:
+                q("const s='"+slot+"',v=equipped727(p)[s];move651(current().arg,v?'obj:'+v.id:'gear706:'+s,'box')")
+            assert q('base349()')==(i==len(slots)-1),slot
+        wanted=[True,True,True,0,0]
+        assert q('[test776(true),fit349(),Object.keys(equipped727(p)).length,layer182(p).warmth]')==[wanted,0,0,0]
+        assert q('closeAll();[test776(false),reload54(),test776(false)]')==[wanted,0,wanted]
+        assert q('''handleKey('8');const o=current().arg;
+        const t=things652().objs.find(v=>v.k==='undershirt'&&v.own===p.id);
+        move651(o,'obj:'+t.id,'wear706:baseTop');let a=[current().id,base349(),equipped727(p).baseTop===t];
+        move651(o,'obj:'+t.id,'box');const b=test776(true);
+        const set=stored706('look',piece97(p,worn96(p)));move651(o,'obj:'+set.id,'wear706:look');
+        [a,b,same776(),!!equipped706('look'),base349(),!!G.dress349,G.cash,frame54(0),block328]''')==[['bag',False,True],wanted,True,True,False,False,8500,0,0]
+        print('PASS · last piece, mosaic, avatar, reload, layer and outfit with pockets ·', 'touch' if touch else 'desktop')
+    finally:page.close()
+
 if __name__=='__main__':
-    try:dressing();assert not errors,errors
+    try:dressing();stack776(False);stack776(True);assert not errors,errors
     finally:browser.close();pl.stop()

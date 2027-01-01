@@ -1,0 +1,45 @@
+/* Ink follows the glyphs, never the rectangular hit area. Keep a shadow
+   fallback for engines without stroke-first painting on HTML text. */
+#hud #radar-wrap #pocket675{background:none;backdrop-filter:none;box-shadow:none;color:#fffaf2}
+@media(max-width:710px),(max-height:555px){#hud #status .grade675{gap:4px}}
+#hud.linked389 #radar-wrap #radar-btn{border-bottom-left-radius:10px;border-bottom-right-radius:10px}
+#pocket675 .read675{color:#fffaf2;font-weight:720;text-shadow:1px 0 1px #0d0b15,-1px 0 1px #0d0b15,0 -1px 1px #0d0b15,0 1px 1px #0d0b15,0 2px 4px #070810}
+@supports (paint-order:stroke fill){
+ #pocket675 .read675{paint-order:stroke fill;-webkit-text-stroke:2.4px #100d18ed;text-shadow:0 1px 2px #090610,0 2px 4px #080810d9}
+}
+#pocket675 .read675 svg{flex:none;filter:drop-shadow(0 0 1px #070610) drop-shadow(0 1px 1px #070610)}
+#pocket675 .time675,#pocket675 .away675 strong{font-family:Drive,City,sans-serif;font-style:italic;font-weight:800;letter-spacing:.02em;color:#fff9ef}
+#pocket675 .date675,#pocket675 .place675 small,#pocket675 .away675 small{color:#f1eefa;font-weight:650}
+#pocket675 .place675{border:0;padding-top:0;align-items:flex-start;gap:4px}
+#pocket675 .place675 b{font-weight:770;color:#fff}
+#pocket675 .place675 :is(b,small){padding-inline:2px;margin-inline:-2px;overflow-wrap:normal;text-overflow:ellipsis}
+#pocket675 .place675 svg{color:#ffab73;stroke-width:2.6}
+#pocket675 .power675:not(.low675,.active675){color:#b6ffea}
+#pocket675 .temp675{color:#ffe5b6}
+#pocket675 .temp675 svg{stroke-width:2.5}
+@container (min-height:117px){
+ #pocket675 .read675{justify-content:center;gap:4px;padding:2px 3px}
+ #pocket675 .time675{font-size:21px;line-height:1.16}
+ #pocket675 .temp675 svg,#pocket675 .power675 svg:first-child,#pocket675 .place675 svg{width:17px}
+ #pocket675 .place675{margin-top:4px;gap:5px}
+ #pocket675 .date675{margin-bottom:3px}
+}
+@container (min-height:146px){
+ #pocket675 .read675{font-size:13px;gap:5px}
+ #pocket675 .time675{font-size:23px}
+ #pocket675 .date675{font-size:12px;margin-bottom:5px}
+ #pocket675 .place675{margin-top:6px}
+ #pocket675 .place675 small{font-size:11.5px}
+}
+@container (min-height:60px) and (max-width:103px) and (max-height:116px){
+ #pocket675 .read675{padding:2px 3px}
+ #pocket675 .time675{font-size:17px;line-height:1.06}
+ #pocket675 .temp675 svg{width:17px}
+}
+@container (max-width:72px) and (min-height:87px){
+ #pocket675 .place675 b{font:italic 800 12.5px/1.1 Drive,City,sans-serif}
+}
+@container (max-height:86px){
+ #pocket675 .read675{-webkit-text-stroke-width:2px}
+ #pocket675 .place675 b{display:block;white-space:nowrap}
+}

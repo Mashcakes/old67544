@@ -1,0 +1,49 @@
+/* Native device surfaces: Fruit glass, Droid tinted material. Never let
+   an inherited HUD fill override only one half of an ink/paper pair. */
+.fruit272{--paper681:#f3f6fcf5;--text681:#171921;--sub681:#484b56;--accent681:#075dc0;--rim681:17px}
+.fruit272.dark681{--paper681:#202127f7;--text681:#fff;--sub681:#d1d2da;--accent681:#93c9ff}
+.droid272{--paper681:#eff5fcfa;--text681:#132137;--sub681:#384861;--accent681:#005f58;--rim681:12px}
+.droid272.dark681{--paper681:#192930fa;--text681:#f2fbff;--sub681:#c9dee5;--accent681:#96f2da}
+#alerts283 .preview272,#wake292{background:var(--paper681);color:var(--text681);border:1px solid color-mix(in srgb,var(--text681) 14%,transparent);border-radius:var(--rim681);font-family:system-ui,City,sans-serif;line-height:1.25;backdrop-filter:blur(16px);box-shadow:0 4px 16px #050a1738}
+#alerts283 .preview272 strong,#wake292 b{color:var(--text681);font-weight:680}
+#alerts283 .preview272 :is(small,time,span),#wake292 time{color:var(--sub681);opacity:1}
+#alerts283 .preview272.droid272 small,#wake292 svg{color:var(--accent681)}
+#alerts283 .preview272 time{font-weight:500;white-space:nowrap}
+#alerts283 .preview272 .logo151{background:var(--icon681,#fff)}
+#alerts283 .preview272.droid272 .logo151{border-radius:50%}
+#wake292 button{color:var(--paper681);background:var(--accent681);border-radius:calc(var(--rim681) - 5px)}
+#wake292 button:last-child{color:var(--text681);background:color-mix(in srgb,var(--text681) 12%,transparent)}
+#wake292 button small{color:inherit}
+@media(max-width:840px),(max-height:590px){
+ #alerts283 .preview272 .logo151{display:block;width:21px;height:21px;border-radius:6px}
+ #alerts283 .preview272.droid272 .logo151{border-radius:50%}
+}
+@media(max-width:333px){
+ #hud #tr #sneak52{margin-right:4px}
+ #hud #tr .loadout52 #equip{padding-inline:6px}
+}
+@media(max-width:710px) and (min-height:511px) and (orientation:portrait){
+ #hud #tr :is(#alerts283,#wake292){width:min(44vw,210px);max-width:calc(100vw - 183px)}
+ #hud:has(#speed:not([hidden])) #tr :is(#alerts283,#wake292){top:calc(var(--end660,282px) - var(--top642) + 6px)}
+ #hud:has(#wake292:not([hidden])) #quick:has(#speed:not([hidden]))+#helpbar{visibility:hidden}
+ #alerts283 .preview272{padding:7px 9px}
+ #alerts283 .preview272 strong{font-size:12.5px}
+ #alerts283 .preview272 span{font-size:10.5px}
+}
+/* Short displays use the space beside the bag. Neither the gauge nor the
+   touch paddles move when a message arrives. Keep room for a receipt. */
+@media(max-height:405px) and (orientation:landscape),(min-width:711px) and (min-height:556px) and (max-height:620px){
+ #hud #tr :is(#alerts283,#wake292){top:0;right:calc(100% + 10px);width:clamp(150px,34vw,232px);max-width:calc(100vw - 100% - 2*var(--gap) - var(--wide631,207px) - 22px)}
+ #hud:has(#alerts283:not(:empty),#wake292:not([hidden])) #helpbar:not(.voice523){visibility:hidden}
+}
+@media(min-width:711px) and (min-height:621px) and (max-height:750px){
+ .touching #hud #tr :is(#alerts283,#wake292){top:0;right:calc(100% + 10px)}
+ .touching #hud:has(#alerts283:not(:empty),#wake292:not([hidden])) #helpbar:not(.voice523){visibility:hidden}
+}
+@media(max-height:405px) and (orientation:landscape){
+ #hud:not([hidden],[inert],.match-active):has(#alerts283:not(:empty),#wake292:not([hidden]))~#toast{top:89px;left:calc(50% - 10px);width:min(calc(100vw - 418px),330px);transform:translateX(-50%)}
+ #hud:not([hidden],[inert],.match-active):has(#speed[hidden]):has(#alerts283:not(:empty),#wake292:not([hidden]))~#toast{top:101px}
+ #alerts283 .preview272{padding:3px 9px}
+ #alerts283 .preview272 strong{line-height:14px}
+ #alerts283 .preview272 span{line-height:12px}
+}

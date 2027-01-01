@@ -1,0 +1,76 @@
+/* Keep the reserve for the system controls the same with or without data. */
+#hud #status{height:48px;padding:8px 13px 6px;box-sizing:border-box}
+#hud #status .meter{height:3px;margin-top:6px;overflow:hidden}
+.grade675{display:flex;align-items:center;gap:8px;height:23px;font:720 14px/1 City,sans-serif;letter-spacing:-.02em;color:#f9f0ed;white-space:nowrap}
+.grade675 span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.grade675>b{margin-left:auto;color:#8ee6c5;font:italic 800 20px/1 Drive,sans-serif;font-variant-numeric:tabular-nums}
+.grade675 svg{flex:none;color:var(--key615)}.grade675 svg:last-child{color:#d1bfce}
+#hud #radar-wrap{--circle675:min(177px,calc(var(--wide443) - 102px));--pad675:10px;--bar675:28px}
+.touching #hud #radar-wrap{--circle675:116px}
+#hud:not(.linked389) #radar-wrap{width:var(--wide443);grid-template-columns:var(--circle675) minmax(0,1fr);column-gap:var(--pad675)}
+#hud #radar-wrap #state443{grid-column:1/-1}
+#hud:not(.linked389) #radar-wrap #radar-btn{position:relative;width:100%;height:var(--circle675);aspect-ratio:1;max-width:100%;margin:0}
+#hud #radar-wrap #pocket675{align-self:stretch;justify-self:stretch;min-width:0;min-height:0;padding:0;display:grid;container-type:size;box-sizing:border-box;pointer-events:auto;text-align:left;overflow:hidden;border:0}
+#pocket675 .read675{height:100cqh;width:100cqw;padding:clamp(6px,8cqi,13px) clamp(5px,9cqi,13px);display:flex;flex-direction:column;justify-content:space-evenly;align-items:flex-start;gap:2px;box-sizing:border-box;font:620 12px/1.15 City,sans-serif;letter-spacing:-.012em;font-variant-numeric:tabular-nums;color:#e0d6e0;white-space:nowrap}
+#pocket675:hover{filter:brightness(1.09)}#pocket675:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+#pocket675 .time675,.away675 strong{font:750 18px/1.17 City,sans-serif;letter-spacing:-.028em;color:#fff4e9}
+#pocket675 .date675{color:#d8c9d8;font-size:11px}.date675 i{font-style:normal}
+#pocket675 .power675,#pocket675 .temp675,#pocket675 .place675{display:flex;gap:5px;align-items:center}
+#pocket675 .power675{color:#abe3d4}#pocket675 .power675.active675{color:#78f6b7;gap:2px}#pocket675 .power675.low675{color:#ff9c85}
+#pocket675 .temp675{color:#ffd6a8}
+#pocket675 .place675{width:100%;gap:3px;border-top:1px solid #eadcea36;padding-top:7px;margin-top:2px;white-space:normal;align-items:flex-start}
+.place675 svg{color:var(--key615);flex:none}.place675 span{min-width:0;flex:1}.place675 b,.place675 small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.place675 b{font-weight:700;color:#fff2e9}.place675 small{font-size:10.5px;font-weight:540;line-height:1.2;margin-top:2px;color:#d7c6d5}
+#pocket675 .away675{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;white-space:normal;text-align:center;gap:6px;color:#ffb787}
+#pocket675 .away675 small{font-size:11px;font-weight:530;color:#e2dbe1}
+@container (max-height:145px){#pocket675 .read675{font-size:11.5px;padding:5px 7px;gap:1px}#pocket675 .time675{font-size:18px}#pocket675 .place675{padding-top:5px}.place675 small{-webkit-line-clamp:1}}
+@container (max-width:99px){.date675 i{display:none}#pocket675 .read675{padding-inline:6px}#pocket675 .place675 svg{display:none}}
+@container (max-height:116px) and (min-width:104px){#pocket675 .read675{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto;align-items:center;font-size:11px;padding:5px 7px;column-gap:3px}#pocket675 .away675,#pocket675 .place675{grid-column:1/-1}#pocket675 .away675{grid-row:1/-1}.date675 i{display:none}#pocket675 .power675 svg{width:15px}#pocket675 .temp675{gap:3px}#pocket675 .time675{font-size:16px}}
+@container (max-height:116px) and (max-width:103px){#pocket675 .read675{font-size:11px;gap:1px;padding:4px 6px}#pocket675 .time675{font-size:16px}#pocket675 .date675{font-size:10px}#pocket675 .place675{padding-top:3px;margin:0;line-height:1.09}#pocket675 .place675 small{display:none}#pocket675 .temp675 svg{width:12px;height:12px}#pocket675 .power675 svg{width:17px;height:10px}#pocket675 .power675 svg+svg{width:10px}#pocket675 .away675{gap:3px}#pocket675 .away675 small{font-size:10px}#pocket675 .away675 strong{font-size:16px}}
+@container (max-height:86px){#pocket675 .read675{font-size:10px;line-height:1.03;padding:3px 5px}#pocket675 .time675{font-size:14px}#pocket675 .place675{padding-top:2px}.place675 b{font-size:9.5px}}
+@container (max-height:86px) and (max-width:100px){#pocket675 .away675 small{display:none}#pocket675 .away675 strong{font-size:14px}}
+/* Projection owns the location. Fit a one-line device status into its old
+   height, not a second street name on top of the dashboard. */
+#hud.linked389 #radar-wrap{width:var(--wide443);grid-template-columns:minmax(0,1fr)}
+#hud.linked389 #radar-wrap #radar-btn{height:calc(var(--area389) + var(--trip389) - var(--bar675));border-radius:0;width:100%;position:relative}
+#hud.linked389 #radar-wrap #radar{height:calc(var(--area389) - var(--bar675));object-position:50% 57%}
+#hud.linked389 #radar-wrap.asleep673 #radar-btn{height:calc(var(--area389) + var(--trip389) + var(--top389) - var(--bar675));border-radius:14px 14px 0 0}
+#hud.linked389 #radar-wrap #pocket675{height:var(--bar675);border-radius:0 0 11px 11px;box-shadow:var(--edge615);background:#211c29f7}
+#hud.linked389 #pocket675 .read675{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:3px;font-size:11px;padding:0 9px}
+#hud.linked389 #pocket675 .time675{font-size:15px}#hud.linked389 #pocket675 .date675{font-size:10.5px}#hud.linked389 #pocket675 .date675 i{display:none}
+#hud.linked389 #pocket675 .temp675,#hud.linked389 #pocket675 .power675{gap:3px}#hud.linked389 #pocket675 .away675{flex-direction:row;white-space:nowrap}
+#hud.linked389 #pocket675 .away675 strong{font-size:14px}
+@container (max-width:244px){#hud.linked389 #pocket675 .away675 small{display:none}}
+@container (max-width:202px){#hud.linked389 #pocket675 .read675{font-size:10px;padding-inline:5px;gap:2px}#hud.linked389 #pocket675 .time675{font-size:13px}#hud.linked389 #pocket675 .power675 svg{width:15px}#hud.linked389 #pocket675 .power675 svg+svg{display:none}#hud.linked389 #pocket675 .temp675 svg{display:none}}
+@media(max-width:940px),(max-height:650px){#hud #radar-wrap{--circle675:min(140px,calc(var(--wide443) - 98px));--pad675:8px;--bar675:24px}#hud.linked389 #pocket675 .read675{font-size:10px;padding:0 6px}#hud.linked389 #pocket675 .temp675 svg{display:none}}
+@media(max-width:710px),(max-height:555px){#hud #status{height:40px;padding:5px 9px}#hud #status .meter{margin-top:4px}.grade675{height:21px;gap:6px;font-size:12.5px}.grade675 b{font-size:17px}.grade675 svg:first-child{width:15px}#hud #speed .row656{gap:0;justify-content:space-around}#hud #speed .tell656{min-width:0;flex:1}}
+@media(max-width:710px) and (orientation:portrait),(max-width:710px) and (min-height:556px){
+ #hud #radar-wrap,.touching #hud #radar-wrap,#hud.linked389 #radar-wrap,.touching #hud.linked389 #radar-wrap{--circle675:clamp(76px,calc(var(--wide443) - 87px),96px);--pad675:6px;--bar675:21px;top:102px;width:var(--wide443)}
+ #hud #radar-wrap #state443{order:0;margin:7px 0 0}
+ #hud.room448:not(.linked389) #radar-wrap #radar-btn{position:relative;top:auto;left:auto;max-width:none;width:var(--circle675);height:var(--circle675);border-radius:11px}
+ #hud.room448 #radar-wrap #map448{display:grid;justify-items:center;width:100%;height:100%;align-content:center}#hud.room448 #map448 svg{width:22px;height:22px}
+ #hud.linked389 #pocket675 .read675{padding:0 5px;gap:1px;font-size:10px}#hud.linked389 #pocket675 .time675{font-size:13.5px}#hud.linked389 #pocket675 .date675{font-size:10px}#hud.linked389 #pocket675 .power675 svg{width:15px}#hud.linked389 #pocket675 .power675 svg+svg{display:none}
+ #hud #quick,#hud.linked389 #quick{top:102px}#hud:not(.in-dialogue) #quick:has(#speed:not([hidden]))+#helpbar,.touching #hud:not(.in-dialogue) #quick:has(#speed:not([hidden]))+#helpbar{top:calc(var(--end660,311px) + 7px)!important;padding-block:5px}
+}
+@media(max-width:366px) and (orientation:portrait){#hud.linked389 #radar-wrap,.touching #hud.linked389 #radar-wrap{--area389:66px}#hud.linked389 #pocket675 .read675{font-size:9.5px;padding-inline:4px;letter-spacing:-.035em}#hud.linked389 #pocket675 .date675{font-size:9px}#hud.linked389 #pocket675 .time675{font-size:11.5px}#hud.linked389 #pocket675 .power675{gap:1px}#hud.linked389 #pocket675 .power675 svg{width:12px}}
+@media(max-height:555px) and (orientation:landscape){
+ #hud:not(.linked389) #radar-wrap,#hud.linked389 #radar-wrap{--wide443:180px;--circle675:86px;--pad675:7px;--bar675:21px;width:180px;top:auto;bottom:var(--gap)}
+ #hud:not(.linked389) #radar-wrap #state443,#hud.linked389 #radar-wrap #state443{position:static;width:180px;margin-top:5px}
+ #hud.linked389 #pocket675 .time675{font-size:13px}
+ /* The thumbstick occupies the lower-left corner. On short touch screens
+    use the space between the controls and vitals rather than covering it. */
+ .touching #hud:not(.linked389) #radar-wrap{width:78px;grid-template-columns:78px;--circle675:78px}
+ .touching #hud.linked389 #radar-wrap{left:125px;width:clamp(104px,calc(29vw - 133px),165px);--bar675:0px}
+ .touching #hud #status{height:32px;padding:3px 8px}.touching #hud #status .meter{margin-top:2px}
+ .touching #hud #radar-wrap #pocket675{position:fixed;left:var(--gap);top:84px;height:40px;width:180px;border-radius:8px}
+ .touching #hud #pocket675 .read675,.touching #hud.linked389 #pocket675 .read675{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:1fr 1fr;gap:0 6px;align-items:center;justify-content:space-between;padding:2px 6px;font-size:10.5px}
+ .touching #hud #pocket675 .temp675{justify-self:center}.touching #hud #pocket675 .time675{font-size:14px}.touching #hud #pocket675 .date675{grid-area:2/1;align-self:center}.touching #hud #pocket675 .power675 svg{width:15px}.touching #hud #pocket675 .power675 svg+svg{width:9px}
+ .touching #hud #pocket675 .place675{grid-column:2/-1;margin:0;overflow:hidden;padding:0;border:0;white-space:nowrap;display:block;color:#fff;text-align:right}.touching #hud #pocket675 .place675 b{display:block;text-overflow:ellipsis;font-size:10.5px;overflow:hidden}.touching #hud #pocket675 .place675 svg,.touching #hud #pocket675 .place675 small{display:none}
+ .touching #hud.linked389 #pocket675 .date675{grid-column:1/-1;text-align:center}.touching #hud.linked389 #pocket675 .date675 i{display:inline}
+ .touching #hud #pocket675 .away675{grid-area:1/1/-1/-1;flex-direction:row;flex-wrap:wrap}.touching #hud #pocket675 .away675 small{display:none}
+ .touching #hud:not(.linked389) #radar-wrap #state443,.touching #hud.linked389 #radar-wrap #state443{position:fixed;left:var(--gap);top:129px;margin:0}
+}
+@media(max-height:350px) and (orientation:landscape){
+ .touching #hud #status{height:29px;padding-block:2px}.touching #hud #radar-wrap #pocket675{top:81px;height:33px}.touching #hud:not(.linked389) #radar-wrap #state443,.touching #hud.linked389 #radar-wrap #state443{top:116px}
+ .touching #hud #quick:has(#speed:not([hidden])){top:92px;bottom:auto;gap:4px}.touching #hud #quick #shortcuts .iconbtn{height:30px;min-height:30px;max-height:30px}
+}

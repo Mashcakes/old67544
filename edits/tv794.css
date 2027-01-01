@@ -1,0 +1,20 @@
+/* Single vertical viewport. Horizontal carousels keep their own snap and
+   scroll offsets. The guide has a fixed remote bar and speaker rail. */
+#overlay #panel.set770:not(.screen82),#panel.film190,#windowPane83.film190{
+ overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;
+ scroll-padding-block-end:16px;scrollbar-color:#646b7b transparent
+}
+#overlay #panel.set770:not(.screen82){scrollbar-width:thin}
+#overlay #panel.screen82.set770>.content{overflow-x:hidden;scroll-padding-block:10px;scrollbar-width:thin;scrollbar-color:#7894a6 transparent}
+#panel .beacon190 .tiles190{touch-action:pan-x pan-y pinch-zoom;overscroll-behavior-y:auto}
+#panel .beacon190 :is(.choose190,.filters190) select{background:#1e212b;color:#f5f5fa;border:1px solid #ffffff38;color-scheme:dark}
+#panel .beacon190 :is(select,option){color:#f5f5fa;background-color:#1e212b}
+#panel .beacon190 .search190 input::placeholder{color:#b9bdca;opacity:1}
+#panel .beacon190 .search190 input{background:transparent;caret-color:var(--accent190);outline:none}
+#panel .beacon190 .search190:focus-within{box-shadow:0 0 0 2px #f5f5fa}
+#panel .airCard100 small i,#panel .window172 b{color:#fff;background:#c32e38}
+#overlay #panel.set770 .play190:focus-visible{outline-color:#125d58!important}
+#overlay #panel.set770:is(.wave49,.tv369){scroll-padding-block:82px 64px;color:#eff3fa;--muted:#bdcad8}
+#overlay #panel.set770:is(.wave49,.tv369)>:is(.head,.foot){background:var(--mat770);border-color:#ffffff20}
+#overlay #panel.set770:is(.wave49,.tv369)>.head h1 svg{color:var(--accent770)}
+@media(max-width:625px){#panel.film190.phone190{scroll-padding-block-start:116px}}

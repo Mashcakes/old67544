@@ -1,0 +1,5 @@
+.counter712 .purchase712{line-height:1.4;margin-top:12px;padding:12px 14px;background:rgba(10,26,37,.38);border:1px solid #accaee1f;border-radius:10px}
+.counter712 .purchase712>.between{gap:8px;margin-bottom:5px}.purchase712 .between:first-child{font-size:1.04em}.counter712 .purchase712 strong{color:#94ddc0}.purchase712 small{color:#d0dce0}
+.counter712 #preview .id{max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#panel:has(.counter712)>.foot{gap:7px;flex-wrap:wrap}#panel:has(.counter712)>.foot .btn{min-width:0}
+@media(max-width:535px){#panel:has(.counter712)>.foot{padding:10px;gap:5px}#panel:has(.counter712)>.foot .btn{font-size:12px;line-height:1.25;flex:1 1 28%;padding:9px 4px;white-space:normal}#panel:has(.counter712)>.foot .btn:first-child{flex:0 1 18%}#panel:has(.counter712)>.foot .btn svg{display:none}.counter712 .purchase712{padding:8px 10px;margin-top:6px}}

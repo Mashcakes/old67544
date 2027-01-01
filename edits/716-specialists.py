@@ -1,0 +1,27 @@
+# Reuse three industrial units with no existing deed. Retain their address,
+# door index and footprint. No move or renumbering of homes, cars or pins.
+before(2423,part('district716.js'))
+unique690("const shops646=['paint','service'];","const shops646=['paint','service',...Object.keys(units716)];")
+unique690("const inShop710=()=>p?.lot==='paint'||p?.lot==='service';", "const inShop710=()=>!!p?.lot&&shops646.includes(p.lot);")
+unique690("(lot==='paint'||lot==='service')&&obstacle710", "shops646.includes(lot)&&obstacle710")
+unique690("if(l.id==='paint'||l.id==='service'){\n // Preserve the district", "if(shops646.includes(l.id)){\n convert716(l);\n // Preserve the district")
+# The two containers (and the separate corrugation mesh) across each apron
+# used to block both garage entrances. Still consume the generator's draws.
+unique690("for(let offset of cargoRow){let X=x+offset,Z=z+24;box(", "for(let offset of cargoRow){if(own(units716,entrances.at(-1)?.id)){r();continue}let X=x+offset,Z=z+24;box(")
+unique690('for(let offset of cargoRow){let X=x+offset;for(let f=0;f<7;f++)', 'for(let offset of cargoRow){if(Object.keys(units716).some(id=>L[id]?.i===i&&L[id]?.j===j))continue;let X=x+offset;for(let f=0;f<7;f++)')
+unique690("if(l.id==='paint')return 'custom656';","if(l.id==='paint'||own(units716,l.id))return 'custom656';")
+unique690("l.wash||l.storefront?.stock||['paint','dealer','service'].includes(l.id)", "l.wash||l.storefront?.stock||l.id==='dealer'||shops646.includes(l.id)")
+unique690("if(id==='paint'||id==='service'){const v658=waiting647();", "if(shops646.includes(id)){const v658=waiting647();")
+unique690(" const {x,z,w,d}=l.bounds,h=d*.5,u=w*.5,custom=l.id==='paint',ink=custom?'#183943':'#253a58',rib=custom?'#f4d9ad':'#dbe5e7',stripe=custom?'#dc6547':'#efae40'", " const ext=units716[l.id],{x,z,w,d}=front716(l,face),h=d*.5,u=w*.5,custom=l.id==='paint'||ext?.paint,ink=ext?.ink||(custom?'#183943':'#253a58'),rib=custom?'#f4d9ad':'#dbe5e7',stripe=ext?.stripe||(custom?'#dc6547':'#efae40')")
+unique690("const letter=custom?'TESSA RESPRAY':'PALMERA SERVICE';", "const letter=ext?ext.name.toUpperCase():custom?'TESSA RESPRAY':'PALMERA SERVICE';")
+unique690("b=L[id].bay701,paint=id==='paint',{ink,rib,stripe}=b", "b=L[id].bay701,ext=units716[id],paint=id==='paint'||ext?.paint,{ink,rib,stripe}=b")
+unique690("paint?'TESSA':'HARBOR',4.6,.811", "ext?ext.brand:paint?'TESSA':'HARBOR',4.6,.811")
+unique690("paint?'COLOR STUDIO':'AUTO SERVICE',4.18,.324", "ext?ext.sign:paint?'COLOR STUDIO':'AUTO SERVICE',4.18,.324")
+unique690("if(gap>.01){box(x,.014,6.89,5.83,4.78,.12,daylight710(),.6);flat(x,.004,6.486,5.84,2.754,'#757675')}","if(gap>.01)street716(x,id,n)")
+unique690("let mins=Math.max(base.mins,bench[t]||45);", "let mins=Math.max(base.mins,bench[t]||45);\n if(units716[shop]?.skills.includes(t))mins*=.7;")
+unique690(" if(!open)html+=waitForOpening(l);\n return panel(n[0]", " html+=cultureLink716(id);if(!open)html+=waitForOpening(l);\n return panel(n[0]")
+unique690("${tile('cycle','Dealers & bike shops'", "${cultureLink716()}${tile('cycle','Dealers & bike shops'")
+unique690(" if(shop647(c))open658(c,id==='paint'?'paint':'service');return", " if(shop647(c))open658(c,units716[id]?.tab||(id==='paint'?'paint':'service'));return")
+unique690("btn('Back',back,'grow')+(here?btn('Leave on foot'", "btn('Back',back,'grow')+(!here?btn('GPS',()=>pinLocation(l),'small',!phone361(),'pin'):'')+(here?btn('Leave on foot'")
+unique690("'vehicle car modifications ratios stepped automatic", "'vehicle car culture meets fitment alignment custom mod shops modifications ratios stepped automatic")
+edit(286,'</style>',part('studio716.css')+'\n</style>')

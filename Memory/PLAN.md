@@ -2,6 +2,83 @@
 
 What to do next, in order. Update it at the end of every session. The full list of every next step ever written down is generated in `log/NEXT-STEPS.md`; this page is the short, current view.
 
+## Build 101 · empty clothing stack and wardrobe base
+
+**[VERIFIED]** [Request](PROMPTS.md#build-101--empty-clothing-stack-and-wardrobe-base) · [Checks](log/release-101.md). Stage 776 connects the empty inventory stack to the original wardrobe base and mosaic. No other audit work resumed. Next unused edit: 777. [Earlier build-81 passes](#earlier-passes-on-hold) remain on hold.
+
+## Build 100 · encounters, firearms, televisions and homes audit
+
+**[RECORDED]** [Request](PROMPTS.md#build-100--encounters-firearms-televisions-homes-and-occlusion-audit) · [Checks and open work](log/release-100.md). Stages 769–775. Next unused edit: 776. Open: Coral Keys floor access, residential backyards and streets, broader world occlusion, and the previously recorded traffic and device checks. [Earlier build-81 passes](#earlier-passes-on-hold) remain on hold.
+
+## Build 99 · traffic and full-scale roads audit
+
+**[VERIFIED]** [Request](PROMPTS.md#build-99--traffic-and-full-scale-roads-audit) · [Results and limits](log/release-99.md). Stages 763–768. Open: mixed traffic at Salt Creek, local passing indicators and the existing park sign and physical mobile checks. Next unused edit: 769. [Earlier build-81 passes](#earlier-passes-on-hold) remain on hold.
+
+## Build 98 · dance floors and county edges audit
+
+**[VERIFIED]** [Request](PROMPTS.md#build-98--dance-floors-and-county-edges-audit) · [Results and limits](log/release-98.md). Stages 759–762. Next audit check: pedestrian clearance around park entrance signs and the south Juniper Cut marker. Physical mobile GPU checks remain open. Next unused edit: 763. [Earlier build-81 passes](#earlier-passes-on-hold) remain on hold.
+
+## Build 97 · teleporter, parking, life histories and fashion audit
+
+**[RECORDED]** [Request](PROMPTS.md#build-97--teleporter-parking-life-histories-and-fashion-audit) · [Audit notes](log/release-97.md). Stages 753–758. Next unused edit: 759. Physical mobile GPU checks and further hair and accessory styles remain open. [Earlier build-81 passes](#earlier-passes-on-hold) remain on hold.
+
+## Build 96 · walking, wheel motion and night instruments audit
+
+**[VERIFIED]** [Request](PROMPTS.md#build-96--walking-wheel-motion-and-night-instruments-audit) · [Results and limits](log/release-96.md). Stages 749–751 cover character movement, wheel travel, steering and night instruments. The found-key audit covered household handoff, recovery and an accepted title after reload.
+
+**[RECORDED]** Next audit check: compare wheel travel and workshop trim during a slow pan on a physical mobile GPU. Next unused edit: 752. The [build-81 passes](#earlier-passes-on-hold) remain on hold pending a separate request.
+
+## Build 94 · parked vehicle access and debug audit
+
+**[VERIFIED]** [Request](PROMPTS.md#build-94--parked-vehicle-access-and-debug-audit) · [Checks and limits](log/release-94.md). An unlocked door permits boarding, not ignition or ownership. Glove-box keys, plate changes and registration survive reload. Spawners and Plates & keys use the existing debug console. Tool prompts still lead only to memory and timing games.
+
+**[RECORDED]** Next audit check: follow a found key through a household handoff, vehicle recovery and a change of title. The workshop pan was sampled in Chromium; a physical mobile GPU comparison is still pending. Next unused edit: 739. [Build-81 passes](#earlier-passes-on-hold) remain on hold.
+
+## Build 93 · workshop occupancy and exterior rendering audit
+
+**[VERIFIED]** [Request](PROMPTS.md#build-93--workshop-seats-and-exterior-stability-audit) · [Checks and limits](log/release-93.md). The driver stays seated through both shutters, previews and estimates. Review, cancel, manual exit, work authorization and pickup are separate actions. The rendering audit covers changing view distance, facade depth and repeated LOD switches.
+
+**[RECORDED]** Next audit check: compare a slow pan past reflective trim on physical mobile GPUs with the fixed-camera regression. Next unused edit: 736. [Build-81 passes](#earlier-passes-on-hold) remain on hold pending separate approval.
+
+## Build 86 · map badges, movement and sports audit
+
+**[VERIFIED]** [Request](PROMPTS.md#build-86--map-badges-sports-and-movement-audit) · [Results and limits](log/release-86.md). Stages 690–694 correct the light-mode place sheets, fix the two-resident storage and reload case from 85, and update running, landings, on-field movement, timing and match pace. The device, identity and sports editors cover these changes.
+
+**[RECORDED]** The audit continues. Next unused edit: 695. The [earlier build-81 passes](#earlier-passes-on-hold) remain paused pending a separate request. No version-letter pass closed.
+
+## Build 85 · audit, debug tools and reversible HUD trial
+
+**[VERIFIED]** [Request](PROMPTS.md#build-85--audit-debug-coverage-and-reversible-hud-trial) · [Results and limits](log/release-85.md). Inventory, Devices, Cycle care, Car mods and HUD & alerts are in the existing debug menu. Repacking respects occupied hands, and a deliberately stored phone is no longer reported as lost by the camera or charging screen. To compare with build 84, turn off **Settings → Play & HUD → Translucent HUD**. No save change is required.
+
+**[RECORDED]** Keep [debug coverage](DEMANDS.md#debug-coverage--build-85-onward) with future system changes. The [build 81 passes remain on hold](#earlier-passes-on-hold). This audit is ongoing, not a new version-letter pass. Next unused edit: 690. For the next audit check, compare phone handoff and storage across two household members with a full bag, before and after reload.
+
+## Build 84 · Free Life and the phone / driving audit
+
+**[VERIFIED]** [Owner request](PROMPTS.md#build-84--audit-follow-up-and-free-life) · [Results and limits](log/release-84.md). The checks listed for 678–682 below passed on 84 after the standing fix. This is a follow-up, not the end of a new pass.
+
+- **683 · Free Life.** Removed both record actions, including the second one below the daily wishes. Search for City records or City fines finds Fines & reports, not Free Life. The original record, payments, CaseLink, K on foot and cruise controls stay separate.
+- **684 · Card fit.** Reproduced cropped standing at 900×557 and a cropped large score at 320×568. Both now fit without moving the controls. The app always shows the exact score.
+
+**[RECORDED]** The [build 81 passes remain on hold](#earlier-passes-on-hold). The post-81 audit is not a claim of coverage of every change in builds 52–81. The next unused edit is 685.
+
+## Build 83 · phone and driving audit follow-up
+
+**[RECORDED]** [Owner's request](PROMPTS.md#build-83--audit-follow-up-only). Continue only the audit. This is a correction to build 82, not the start or close of another pass.
+
+1. **678 · Instruments.** Stack the traffic light, stop or yield symbol above its distance, centered within the posted limit's width. Check all faces, both units and the no-turn legend. No movement when the sign changes.
+2. **679 · Minimap.** Compact clock, weather, battery and location, legible on the moving scene without a dark tile. Preserve the phone shortcut, power and watch rules and the ten needs.
+3. **680 · Receipts.** Restore build 81's gap below the playback controls, not its absolute screen position.
+4. **681 · Handset notifications.** Keep OS-specific type, colors, contrast and clock, independent of game HUD colors.
+5. **682 · Build 82 retests.** Fit optional waypoint guidance around touch controls in both cameras, with and without projection. Verify separate emergency-call and siren inputs against the current bindings.
+
+## Release cutoff · build 82 · Beta AE 0.1B · audit stages 672–677
+
+**[RECORDED]** The owner authorized the audit plan only. [Build 82](log/release-82.md) covers the phone, driving, HUD, station signs and Free Life. The new fixed value is `AE`. Closing this scoped update advances A to B, not the decimal or any previous pass.
+
+## Earlier passes on hold
+
+**[RECORDED]** The build 81 queue below is still paused. Only a separate request to resume those passes releases it. Its old next-stage number is historical. Do not overwrite the audit edits. The current authorization is for the audit alone.
+
 ## Release cutoff · build 81 · stages 670-671
 
 See [release 81](log/release-81.md). **Exact next focus · 672.** 1. `policeChecks627`, seed 47: patrol car in Northgate off its lane. 2. First Tampa Bay district. 3. Tire change with spare and jack as items. 4. Relatives you can visit.
@@ -653,6 +730,7 @@ Build 69's reminder on *dashboards by model* is part done (644). Modifications a
 
 | Scope | Opened | Closes when | State |
 | --- | --- | --- | --- |
+| Phone and driver audit | after build 81 | Per-car connection and power, chase continuity, live Panic, HUD, map signs and Free Life implemented and stage tested | 6 of 6 delivered · 82 · see release log for residual QA issues |
 | Law that needs evidence | build 37 | Every charge traced to an identification; drivers and the player may leave a collision with consequences that follow from who was identified; a refused stop becomes a pursuit in seconds | 0 of 3 (509 is a first step on collisions) |
 | Force | build 37 | Weapons carried and used under the law; police force by policy and threat; injuries and aftermath; a combat presentation | 0 of 4 |
 | Calm interface | build 37 | Toasts restyled and rate-limited; HUD decluttered; looked at on desktop and phone | 0 of 3 |

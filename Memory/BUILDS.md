@@ -1,5 +1,31 @@
 # Builds register
 
+**[VERIFIED] Build 101 · Beta AE 0.1B** · [Empty clothing stack and wardrobe base](log/release-101.md), stage 776. Folder 99 preserves build 100. The download remains `out-on-parole.html`.
+
+**[RECORDED] Build 100 · Beta AE 0.1B** · [Encounters, firearms, TV sets, fire response and homes](log/release-100.md), audit stages 769–775. Folder 98 preserves build 99. The download remains `out-on-parole.html`.
+
+**[VERIFIED] Build 99 · Beta AE 0.1B** · [Road scale, ramp access and traffic](log/release-99.md), audit stages 763–768. Folder 97 preserves build 98. The public download remains `out-on-parole.html`.
+
+**[VERIFIED] Build 98 · Beta AE 0.1B** · [Shared dance floors, county edges and park residents](log/release-98.md), audit stages 759–762. Folder 96 preserves build 97. The public download remains `out-on-parole.html`.
+
+**[RECORDED] Build 97 · Beta AE 0.1B** · [Teleporter, parking, life histories and clothing layers](log/release-97.md), audit stages 753–758. Folder 95 preserves build 96. The public download remains `out-on-parole.html`.
+
+**[VERIFIED] Build 96 · Beta AE 0.1B** · [Walking, reactions, wheel travel and night instruments](log/release-96.md), audit stages 749–751. Folder 94 preserves build 95. The public download remains `out-on-parole.html`.
+
+**[RECORDED] Build 95 · Beta AE 0.1B** · [Linked lives and city services](log/release-95.md), audit stages 739–748. Folder 93 preserves build 94.
+
+**[VERIFIED] Build 94 · Beta AE 0.1B** · [Parked cars, glove-box keys, debug controls and challenge gear](log/release-94.md), audit stages 736–738. Folder 92 preserves build 93. The public download remains `out-on-parole.html`.
+
+**[VERIFIED] Build 93 · Beta AE 0.1B** · [Mod-shop driver, handoff and exterior stability](log/release-93.md), audit stages 734–735. Folder 91 preserves build 92. The public download remains `out-on-parole.html`.
+
+**[VERIFIED] Build 86 · Beta AE 0.1B** · [Map readability, saved devices, movement and sports](log/release-86.md), stages 690–694. Folder 84 preserves build 85's source, standalone and note. The public download remains `out-on-parole.html`.
+
+**[VERIFIED] Build 85 · Beta AE 0.1B** · [audit, debug menu and reversible HUD](log/release-85.md), stages 685–689. Folder 83 preserves build 84's source, standalone and note. The public download remains `out-on-parole.html`.
+
+**[VERIFIED] Build 84 · Beta AE 0.1B** · [phone and driving audit follow-up](log/release-84.md), stages 683–684 following 678–682. Folder 82 preserves the matching packaged build 83, source and note. Folder 81 preserves build 82. Neither the letter nor the fixed value changed.
+
+**[RECORDED] Build 82 · Beta AE 0.1B** · audit stages 672–677 · folder 80 preserves the matching source, standalone and note for Beta OE 0.1A 81. See [release 82](log/release-82.md).
+
 **[RECORDED 2026-12-29] Build 81** · stages 670-671 · folder 79 preserves build 80. See `log/release-81.md`.
 
 **[RECORDED 2026-12-29] Build 79** · stages 654-659 · folder 77 preserves build 78. See `log/release-79.md`.
@@ -74,8 +100,12 @@ Every build we can point to. The game's own line comes first, newest to oldest; 
 
 | # | Build | Where | Stage | Form | Bytes | SHA-256 (first 16) | Sure? |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
-| **Latest** | Beta OE 0.1A 52 | `Latest Build (standalone)/Beta OE 0.1A 52.html` and `dist/out-on-parole.html` | 594 | Single offline HTML | 22,048,297 | `4da83310612594dd` | **[VERIFIED 2026-12-27]** |
-| same | Hosted source | `palmera.html` | 594 | 529 numbered scripts | 7,007,044 | `ad085fb6f6713f23` | **[VERIFIED 2026-12-27]** Assembled |
+| **Latest** | Beta AE 0.1B 84 | `Latest Build (standalone)/out-on-parole Beta AE 0.1b 84.html` and `dist/out-on-parole.html` | 684 | Single offline HTML | 22,473,015 | `b20d8d99948bbcf9` | **[VERIFIED]** |
+| same | Hosted source | `palmera.html` | 684 | 603 numbered scripts | 7,431,762 | `e1b5237ba285d047` | **[VERIFIED]** Assembled |
+| 82 | Beta AE 0.1B 83 | `Older Builds/82 - Beta AE 0.1B 83 (stages to 682)/` | 682 | Single offline HTML, source and note | 22,472,255 | `c801541c1da94ca7` | **[VERIFIED]** Unpacked source matches |
+| 81 | Beta AE 0.1B 82 | `Older Builds/81 - Beta AE 0.1B 82 (stages to 677)/` | 677 | Single offline HTML, source and note | 22,462,115 | `f21d5b24e6a51b38` | **[RECORDED]** |
+| 53 | Beta OE 0.1A 52 | Folder 53, historical release | 594 | Single offline HTML | 22,048,297 | `4da83310612594dd` | **[VERIFIED 2026-12-27]** |
+| same | Hosted source | Historical source for build 52 | 594 | 529 numbered scripts | 7,007,044 | `ad085fb6f6713f23` | **[VERIFIED 2026-12-27]** Assembled |
 | 52 | Beta AE 0.1A 51 | `Older Builds/52 - Beta AE 0.1A 51 (stages to 587)/` | 587 | Single offline HTML and note | 22,032,421 | `60a4c85f540a1ac1` | **[VERIFIED 2026-12-27]** |
 | 45 | Beta AE 0.1A 44 | Folder 45 in an earlier workspace, not here | 540 | Single offline HTML | 21,765,107 | `271a53526b864307` | **[VERIFIED 2026-12-19]** See `log/release-44.md` |
 | same | Hosted source | `palmera.html` | 540 | 475 numbered scripts | 6,723,854 | `ef20144b8513c054` | **[VERIFIED 2026-12-19]** Assembled |

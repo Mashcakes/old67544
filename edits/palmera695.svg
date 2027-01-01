@@ -1,0 +1,21 @@
+<linearGradient id="sand695" x2="0" y2="1"><stop stop-color="#fffef5"/><stop offset=".66" stop-color="#fff0c8"/><stop offset="1" stop-color="#f3c480"/></linearGradient>
+<linearGradient id="lagoon695" x2="0" y2="1"><stop stop-color="#174d56"/><stop offset="1" stop-color="#06242f"/></linearGradient>
+<linearGradient id="sun695" x2="0" y2="1"><stop stop-color="#ffe6a0"/><stop offset=".51" stop-color="#f4a569"/><stop offset="1" stop-color="#d46751"/></linearGradient>
+<path id="star695" d="M0 -13L3 -4 13 -4 5 2 8 12 0 6 -8 12 -5 2 -13 -4 -3 -4Z"/>
+<g id="frond695"><path d="M0 2Q19 -32 57 -17L48 -16 55 -11 44 -13 39 -14 44 -9 31 -12 28 -8 24 -10 21 -7 19 -8Z"/></g>
+<g id="palm695"><path d="M-8 58Q-6 21 0 -1L3 -1Q-.8 20 1 57Z"/><use href="#frond695"/><use href="#frond695" transform="rotate(37) scale(.86)"/><use href="#frond695" transform="rotate(75) scale(.65)"/><use href="#frond695" transform="scale(-1 1) rotate(-11) scale(.87)"/><use href="#frond695" transform="scale(-1 1) rotate(26) scale(.94)"/><use href="#frond695" transform="scale(-1 1) rotate(69) scale(.68)"/><use href="#frond695" transform="rotate(-40) scale(.72)"/></g>
+<clipPath id="rise695"><path d="M243 84H414V68H243ZM243 64H414V54H243ZM243 51H414V42H243ZM243 40H414V0H243Z"/></clipPath>
+</defs>
+<g transform="translate(46 22) rotate(-3.3 320 106)">
+<g transform="translate(4 0)">
+ <circle cx="330" cy="86" r="82" fill="url(#sun695)" clip-path="url(#rise695)"/>
+ <g fill="#102632" stroke="#102632" stroke-width="1" stroke-linejoin="round"><use href="#palm695" transform="translate(278 46) rotate(-15) scale(.91)"/><use href="#palm695" transform="translate(327 62) rotate(18) scale(.56)"/></g>
+ <path d="M347 32q8 -1 12 4 5 -6 13 -6M366 48q6 -1 10 3 5 -5 11 -4" fill="none" stroke="#273238" stroke-width="3" stroke-linecap="round"/>
+ <g fill="#ffe9b6"><path d="M11 80L234 70 242 80ZM623 80L419 70 412 80Z"/><use href="#star695" transform="translate(174 48) scale(.83)"/><use href="#star695" transform="translate(204 45) scale(1.1)"/><use href="#star695" transform="translate(447 45) scale(1.1)"/><use href="#star695" transform="translate(477 48) scale(.83)"/></g>
+</g>
+<g transform="translate(4 85) skewX(-10)" stroke-linejoin="round">
+ <use href="#palm669" transform="translate(-1 11)" fill="#101e26" stroke="#101e26" stroke-width="12"/>
+ <use href="#palm669" transform="translate(-1 8)" fill="#d77252" stroke="#d77252" stroke-width="6"/>
+ <use href="#palm669" fill="url(#lagoon695)" stroke="#0c2834" stroke-width="10"/>
+ <use href="#palm669" fill="url(#sand695)" stroke="#ffedc7" stroke-width="1.75"/>
+ <g transform="translate(0 145)"><path d="M-4 -6H282L0 2ZM630 -6H348L627 2Z" fill="#f3b777"/><path d="M13 6L279 0 15 11ZM615 6L351 0 612 11Z" fill="#7ec6c0"/><use href="#star695" transform="translate(315 -1)" fill="#fff0c9"/></g>

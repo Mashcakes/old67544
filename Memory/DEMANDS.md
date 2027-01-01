@@ -6,6 +6,10 @@ What the owner has asked for that applies to every session, not just one task. E
 
 **Leave it as it is.** All ten needs stay visible in every size, in their place under the minimap. The owner: "I liked how it worked before and did not ask to hide or simplify any needs."
 
+## Debug coverage · build 85 onward
+
+**[RECORDED]** “also add the new things we add and systems to the debug menu or cheat menu always so that everything remains cohesive”. With every added or changed system, include its relevant inspection and controls in the existing debug menu in the same build. Use the live model and its checks; verify editing and save/reload or session reset. This applies if the earlier passes are separately resumed; it does not authorize them. [Request](PROMPTS.md#build-85--audit-debug-coverage-and-reversible-hud-trial).
+
 ## A. How to work on the game
 
 **[RECORDED]** from the owner's requests, quoted in full in `PROMPTS.md`.
@@ -90,6 +94,8 @@ Feature-by-feature "preserve and check" lists (stages 22–53) are long; they li
 7. **[RECORDED]** Build 38 supersedes only the fixed value: “change the fixed version value from Fe to AE”. Use `Beta AE`, with the space. This does not advance the letter, reset the build counter or rename a historical release.
 
 8. **[RECORDED]** Build 52: “first change the fixed version value from AE to OE”. Use `Beta OE`. The letter and number did not advance: no scope closed.
+
+9. **[RECORDED]** Build 82: “change the fixed OE value to AE and update the version number/letter, whichever is applicable”. The separate phone and driving audit scope advances `0.1A` to `0.1B`. This does not relabel build 81 or close or [resume any earlier pass](PLAN.md#earlier-passes-on-hold).
 
 ## G. Standing decisions from the older prompt history
 

@@ -1,0 +1,30 @@
+#panel.slotPanel651 .stack727.wash791{margin-top:6px}
+#panel.slotPanel651 .wash791 small{margin-left:auto}
+#panel.slotPanel651 .foldRow791{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 9px;font:560 11px/1.36 City,sans-serif;color:var(--mint707)}
+#panel.slotPanel651 .foldRow791 .btn{min-height:27px;padding:5px 9px;font-size:11px;color:var(--mint707);border-color:#94d9cc35}
+#panel.slotPanel651 .mark791{display:grid;place-items:center;position:absolute;top:3px;left:3px;border-radius:5px;color:#ffca90;background:#102234e6;width:17px;height:17px;pointer-events:none}
+#panel.slotPanel651 .mark791.fold{color:var(--mint707)}#panel.slotPanel651 .mark791.water{color:#9ad4ff}
+#panel.slotPanel651 .thing707 .mark791 svg{width:13px;height:13px;margin:0;transform:none;rotate:none}
+#panel .laundry184 .row184 .item707{width:44px;height:46px;flex:none}
+#panel .laundry184 .pick184 .item707{width:30px;height:32px;flex:none}
+#panel .laundry184 .wear184{padding:12px;gap:9px}
+.laundry184 .on791,.laundry184 .filters791{display:flex;gap:5px;min-width:0}
+.laundry184 .on791{flex-wrap:wrap}
+#panel .laundry184 :is(.on791,.filters791) button{color:#c5d4e3;background:#0d1c2c61;border:1px solid #ffffff21;border-radius:8px;min-width:0;padding:0;margin:0;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center}
+#panel .laundry184 :is(.on791,.filters791) button:hover{border-color:#a4c3d6}
+#panel .laundry184 :is(.on791,.filters791) button[aria-pressed=true]{color:#a0e1d3;background:#8fcfc617;border-color:#85d1c27d}
+#panel .laundry184 .on791 button{width:37px;height:36px}
+#panel .laundry184 .on791 button i{position:absolute;right:2px;top:2px;width:6px;height:6px;background:#ffb274;border-radius:50%}
+#panel .laundry184 .on791 button svg{width:24px;height:24px}
+#panel .laundry184 .filters791 button{min-height:34px;flex:auto;gap:4px;font:650 12px/1.24 City,sans-serif}
+#panel .laundry184 .filters791 button span{font-weight:500;font-size:11px;opacity:.8}
+.laundry184 .capacity791{display:flex;align-items:center;gap:12px;margin-top:-6px}
+.laundry184 .capacity791>div{display:flex;flex:1;gap:4px}
+.laundry184 .capacity791 i{height:5px;flex:1;border-radius:3px;background:linear-gradient(to right,#8fddcb var(--filled),#aecde22e var(--filled))}
+#panel .laundry184 .basket79{min-width:0;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;max-height:min(30dvh,250px);padding-right:2px}
+#panel .laundry184 .pick184 span{min-width:0}#panel .laundry184 .pick184 b{overflow-wrap:anywhere}
+#panel .laundry184 .pick184:disabled{opacity:.62;cursor:default}
+#panel .laundry184 .info791{flex-wrap:wrap;gap:6px}#panel .laundry184 .info791 small{flex:1 1 148px}
+#panel .laundry184 .empty791{text-align:center;padding:16px 0}
+#panel .laundry184 .saved791{color:#a0e1d3}
+@media(max-width:420px){#panel .laundry184 .filters791 button{font-size:11px;gap:3px}#panel .laundry184 .pick184{padding:8px;gap:7px}#panel .laundry184 .filters791{gap:3px}}

@@ -1,0 +1,47 @@
+/* Screen ink, not a dimmer on the HUD. Glass is painted behind individual
+   targets. Native previews, alarms, projected maps and cabin trim are separate. */
+.clear689{
+ --smoke689:linear-gradient(152deg,rgba(23,34,48,.29),rgba(9,18,30,.44));
+ --deep689:linear-gradient(164deg,rgba(16,26,39,.42),rgba(8,15,26,.56));
+ --rim689:inset 0 0 0 1px #eff8ff54,inset 0 1px 0 #fffbec21,0 1px 3px #0712205c,0 5px 14px #09132320;
+ --ink689:0 1px 1px #040b16,0 1px 4px #020814a8;
+ --float689:0 1px 2px #050914,0 2px 5px #030916de,0 0 1px #050714;
+}
+.clear689 #hud{--fill615:var(--deep689);--quiet615:#f1f2f6;--seam615:#f6faff3b;--edge615:inset 0 0 0 1px #e6f7ff3b}
+.clear689 #hud :is(#status,#rate,#sneak52,#equip,#mood,#speed,#state443,#shortcuts button,#queue button,#prompts .prompt,#directions286,#cruise517),
+.clear689 #touch-buttons button:not(.main){background:var(--smoke689);box-shadow:var(--rim689);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);text-shadow:var(--ink689);color:#fffaf3}
+.clear689 #hud #status{box-shadow:inset 0 1px 0 #effaff6b,inset 1px 0 #effaff45,inset -1px 0 #effaff45,0 -1px 5px #07111f25}
+.clear689 #hud #rate{background:#0c172865;box-shadow:inset 0 -1px #effaff45,inset 1px 0 #effaff45,inset -1px 0 #effaff45,0 3px 5px #07111f32}
+.clear689 #hud #rate button{color:#fffcf8;text-shadow:var(--ink689)}
+.clear689 #hud #rate button.on,.clear689 #hud #prompts .prompt kbd{color:#29140f;text-shadow:none;box-shadow:inset 0 1px #fff7df73,0 1px 3px #100e1544}
+.clear689 #hud #status .meter,.clear689 #hud #radar-wrap #state443 .rail443{background-color:#09142678;box-shadow:0 0 0 1px #06122247,0 1px 0 #eff9ff33}
+.clear689 #hud #radar-wrap #state443{background:var(--smoke689)}
+.clear689 #hud #radar-wrap :is(#size443,.level443,#map448),.clear689 #hud #radio{ text-shadow:var(--ink689)}
+.clear689 #hud #radar-wrap #state443 #needs443 .rail443>i{filter:saturate(1.14) brightness(1.12)}
+.clear689 #hud #tr .loadout52 #equip{background:var(--smoke689);box-shadow:var(--rim689);border-radius:var(--radius615);color:#fff9ef}
+.clear689 #hud #tr #sneak52[aria-pressed=true],.clear689 #hud #quick #cruise517[aria-pressed=true]{background:#0f4c3fb0!important;box-shadow:var(--rim689);color:#a5ffde}
+.clear689 #hud #tr .cash518,.clear689 #hud #tr #wanted:not(:empty),.clear689 #hud #helpbar:not(.voice523),.clear689 #hud:not([hidden])~#banner:not(.arrival) span,.clear689 #hud:not([hidden])~#toast .toast{
+ background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:var(--float689);color:#fffaf2
+}
+.clear689 #hud #helpbar:not(.voice523){font-weight:620}
+.clear689 #hud :is(#helpbar,#shortcuts,#sneak52) kbd{color:#fff;background:#08142066;box-shadow:inset 0 0 0 1px #fffffe75;text-shadow:var(--ink689)}
+.clear689 #hud #tr .cash518 svg,.clear689 #hud #status svg,.clear689 #hud #equip svg,.clear689 #hud #shortcuts svg,.clear689 #hud #sneak52 svg,.clear689 #hud #prompts .prompt>svg,.clear689 #hud #state443 svg,.clear689 #hud #mood .face svg,.clear689 #toast .toast i{filter:drop-shadow(0 1px 1px #020919c9) drop-shadow(0 0 1px #0611237d)}
+.clear689 #hud #shortcuts button,.clear689 #hud #prompts .prompt{background:var(--smoke689);box-shadow:var(--rim689)}
+.clear689 #hud #mood strong{color:color-mix(in srgb,var(--moodcolor,#ffd0a0) 75%,white)}
+.clear689 #hud #quick #speed,.clear689 #hud #quick #cruise517:not([hidden]){background:var(--deep689);box-shadow:var(--rim689)}
+.clear689 #hud #quick #speed .tells671:not(:empty){background:none}
+.clear689 #hud #speed :is(.signal671,.dials644,.lamp671){filter:drop-shadow(0 1px 1px #060c15be)}
+.clear689 #hud #speed .road-limit{text-shadow:none}
+.clear689 #hud.room448:not(.linked389) #radar-wrap #radar-btn{background:var(--smoke689);box-shadow:var(--rim689)}
+.clear689 #hud :is(#incoming,#dialogue,#mixer294,#directions286,#street-caption,#helpbar.voice523),.clear689 #radio430,.clear689 #banner.arrival,.clear689 #hud #match-hud{--fill615:var(--deep689);text-shadow:var(--ink689)}
+.clear689 #hud :is(#dialogue,#incoming,#street-caption,#helpbar.voice523){backdrop-filter:blur(6px)}
+.clear689 #touch-buttons button:not(.main){border-color:#f6fbff33}
+.clear689 #stick{background-color:#111d302e;box-shadow:inset 0 0 0 1px #f0f7ff3d}
+@supports (paint-order:stroke fill){
+ .clear689 #hud :is(#helpbar:not(.voice523),#tr .cash518,#tr #wanted,#tr #money),.clear689 #hud:not([hidden])~#banner:not(.arrival) span,.clear689 #hud:not([hidden])~#toast .toast{paint-order:stroke fill;-webkit-text-stroke:2.45px #080e1de8}
+ .clear689 #hud :is(.grade675,#equip,#mood,#size443,.level443,#radio,#map448,#speed .read644,#speed .info645,#speed .signal671 small,#prompts .prompt,#queue button,#directions286,#rate button,#cruise517),.clear689 #touch-buttons button:not(.main){paint-order:stroke fill;-webkit-text-stroke:1.45px #07101cba}
+ .clear689 #hud :is(.road-limit,.road-limit *,#rate button.on,#prompts .prompt kbd,svg,kbd){-webkit-text-stroke:0}
+}
+@supports not (paint-order:stroke fill){.clear689 #hud #tr .cash518,.clear689 #hud #helpbar:not(.voice523),.clear689 #hud:not([hidden])~#toast .toast,.clear689 #hud:not([hidden])~#banner span{text-shadow:1px 0 1px #080915,-1px 0 1px #080915,0 -1px 1px #080915,0 1px 1px #080915,var(--float689)}}
+@media(hover:hover){.clear689 #hud :is(#status,#equip,#sneak52,#mood,#speed,#cruise517,#shortcuts button,#prompts .prompt,#queue button):hover{box-shadow:inset 0 0 0 1px #fff4ddbe,0 1px 6px #03091673;background-color:#0f1b2b52}}
+.clear689 #hud :is(#shortcuts button,#prompts .prompt,#rate button,#equip,#mood):active,.clear689 #touch-buttons button:active{filter:brightness(1.23)}

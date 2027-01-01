@@ -1,0 +1,30 @@
+/* Title camera network package, independent of the menu controls. */
+#cover #fixture63{padding:0;border:none;background:none;backdrop-filter:none;border-radius:5px;overflow:hidden;box-shadow:0 5px 22px #050d2073;max-width:90vw;width:clamp(335px,32.6vw,440px);color:white;font-family:City,system-ui;text-shadow:none;letter-spacing:0;container-type:inline-size;line-height:1}
+.score721{text-align:left;background:#0a1522f5;font-weight:750;isolation:isolate;font-variant-numeric:tabular-nums}
+.score721 :is(header,footer,.club721){display:flex;align-items:center;min-width:0}
+.score721 header{height:6.65cqw;font-size:2.57cqw;text-transform:uppercase;letter-spacing:.1em;gap:2.7cqw;background:linear-gradient(103deg,#f3f0e5 34%,#0e1a29 34.2%,#152538);padding:0 2.6cqw;color:#dce6ee}
+.score721 header b{color:#101b28;font:italic 800 3.87cqw/1 Drive,Impact,sans-serif;letter-spacing:.02em;flex:0 0 32%;display:flex;align-items:center;gap:1.2cqw}
+.score721 header i{display:inline-block;width:3.7cqw;height:2.75cqw;transform:skew(-18deg);background:repeating-linear-gradient(to right,#db4331 0 .87cqw,transparent .87cqw 1.29cqw)}
+.score721 header em{margin-left:auto;font-style:normal;display:flex;align-items:center;gap:1.15cqw;color:white;font-weight:900}
+.score721 header em:before{content:'';width:1.55cqw;height:1.55cqw;background:#ff5942;box-shadow:0 0 7px #fe5a43a6;border-radius:50%}
+.pair721{display:grid;grid-template-columns:1fr 1fr;gap:1px}
+.club721{position:relative;height:12.9cqw;gap:1.36cqw;padding:0 0 0 1.7cqw;overflow:hidden;background:linear-gradient(118deg,#0001 12%,#ffffff12 12.3% 18%,transparent 18.3% 21%,#ffffff12 21.3% 25%,transparent 25.3%),linear-gradient(105deg,var(--team721),color-mix(in srgb,var(--team721),#060e19 48%));border-bottom:.55cqw solid var(--trim721)}
+.crest721{width:10.8cqw;height:10.8cqw;flex-shrink:0;display:block;filter:drop-shadow(0 1px 1px #00102742)}
+.nick721{min-width:0;text-transform:uppercase;white-space:nowrap;display:grid;gap:.35cqw;letter-spacing:.1em;font-size:2.17cqw;color:var(--trim721)}
+.nick721 span,.nick721 b{overflow:hidden;text-overflow:ellipsis}
+.nick721 b{color:white;font:italic 800 4.8cqw/1.04 Drive,Impact,sans-serif;letter-spacing:.005em}
+.club721 strong{margin-left:auto;background:#080f1d40;padding-inline:1.9cqw;min-width:10.6cqw;display:grid;align-items:center;text-align:center;height:100%;font:italic 800 7.9cqw/.94 Drive,Impact,sans-serif;letter-spacing:-.025em}
+.ball721:after{position:absolute;content:'';bottom:-.15cqw;left:38%;border:1.4cqw solid transparent;border-bottom:1.43cqw solid var(--trim721)}
+.score721 footer{height:7.3cqw;white-space:nowrap;gap:2cqw;padding-right:2.7cqw;font-size:3.55cqw}
+.score721 footer>:first-child{padding:0 2.6cqw;align-self:stretch;display:flex;align-items:center;background:#24374c;color:#ffe3a6;text-transform:uppercase;letter-spacing:.03em;font-size:3.15cqw}
+.score721 footer .cue721{display:block;text-align:right;margin-left:auto;font-size:2.95cqw;color:#f2f2f2;letter-spacing:.005em;font-weight:625;overflow:hidden;text-overflow:ellipsis}
+.score721 footer .bases568{margin-inline:1cqw 0}
+#match-hud .bug568 .team568{gap:5px;background:linear-gradient(104deg,var(--team721),color-mix(in srgb,var(--team721),#080e19 46%));padding:0 0 0 12px;border-left:3px solid var(--trim721)}
+#match-hud .bug568 .team568 strong{background:#09122159;padding:5px 8px;margin-left:auto;min-width:31px;text-align:center;font:italic 800 22px/.98 Drive,Impact,sans-serif}
+.team568 .crest721{width:24px;height:24px}
+#panel .team-logo:has(.crest721){display:inline-grid;place-items:center;background:var(--team721);border-radius:6px}
+.team-logo .crest721{width:23px;height:23px}
+@media(orientation:portrait){#cover #fixture63{width:min(91vw,390px);max-width:91vw;right:4.5%}}
+@media(orientation:landscape) and (max-width:860px){#cover #fixture63{width:min(47vw,333px)}}
+@media(orientation:landscape) and (max-height:480px){#cover #fixture63{width:min(45vw,280px);bottom:19%}}
+@media(max-width:370px){#match-hud .bug568 .team568 strong{font-size:19px;padding-inline:6px}.team568 .crest721{width:19px;height:19px}}

@@ -12,7 +12,7 @@ def papers(q):
   const b=open651('shelf');move651(b,'obj:'+obj652('license').id,'wallet');o.back=has652('license');move651(b,'obj:'+obj652('home').id,'wallet');o.noKeyInWallet=b.result;
   move651(b,'wallet','box');o.withWallet=[has652('id'),has652('bank')];move651(b,'boxwallet','pocket:2');residentCard().license=0;ensure652();o.revoked=!obj652('license');residentCard().license=33;
   // Keys: no start without them; a spare set only through a locksmith.
-  const k='obj:'+obj652('car',car.id).id;move651(b,k,'box');closeAll();exitLot();Object.assign(car,{x:p.x+2.2,z:p.z,s:0,removed:false,stored:false,ai:false,hp:100,fuel:80});$('toast').replaceChildren();o.keyless=[keyless652(car),/No keys/.test($('toast').innerText)];enterCar(car);let n=0;while(n++<80)simulate(.05);o.sat=!!car.id&&p.ride===car.id;
+  const k='obj:'+obj652('car',car.id).id;move651(b,k,'box');closeAll();exitLot();Object.assign(car,{x:p.x+2.2,z:p.z,s:0,removed:false,stored:false,ai:false,hp:100,fuel:80});$('toast').replaceChildren();o.keyless=[keyless652(car),current()?.id==='key700'&&/Keys required/i.test($('panel').innerText)];closeAll();enterCar(car);let n=0;while(n++<80)simulate(.05);o.sat=!!car.id&&p.ride===car.id;closeAll();
   obj652('car',car.id).at=me652('pocket:1');const s=keyless652(car);o.ok=s;
   obj652('home').at='car:'+car.id+':cabin';for(const id of G.house)if(id!==p.id)G.people[id].lot='';Object.assign(p,coords(homeLot().entry));G.cash=300;enterLot(homeId());o.locked=[current()?.id,p.lot,current()?.arg.title];current().arg.fn();o.smith=[p.lot===homeId(),G.cash,has652('home')];
   const sold=car.own;car.own=false;ensure652();o.sold=!G.slots651.objs.some(x=>x.t==='car'&&x.ref===car.id);car.own=sold;ensure652();return o})()""")

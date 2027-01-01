@@ -1,0 +1,77 @@
+/* Native controls and scrollbars inherit from the display they belong to. */
+#panel:is(.shell83,.net84,.service135,.wave49,.room98,.film190,.set770,.shade225,.handset){color-scheme:dark}
+#panel.handset.prefs170:not(.dark170),#panel.shade225.light225,#panel.quick214:not(.night214),#panel .quick214:not(.night214){color-scheme:light}
+#panel.quick214.night214,#panel .quick214.night214{color-scheme:dark}
+#panel.handset .phone-icon em{color:#fff;background:#ce2441;text-shadow:none}
+#panel.handset.fruit-os .row170>i{background:color-mix(in srgb,var(--d) 82%,#142433)}
+#panel.handset.clone-os .row170>i{color:color-mix(in srgb,var(--d) 62%,var(--fg170))}
+#panel .os170 select option{color:var(--fg170);background:var(--sheet170)}
+#panel.native305.fruit305:not(.dark305),#panel .pc305.fruit305:not(.dark305){--sub305:#596171;--accent305:#0861c9}
+#panel .surface305 :is(input,textarea)::placeholder{color:var(--sub305);opacity:1}
+#panel .surface305 :is(select,textarea,input:not([type=checkbox],[type=radio],[type=range])){caret-color:currentColor}
+#panel .surface305 select option{color:var(--ink305);background:var(--paper305)}
+#panel .mail305 .count305{background:var(--accent305);color:var(--paper305)}
+#panel .cal317 .dates227 .out227{opacity:1;color:var(--tone317)}
+#panel .cal317 .agenda317 :is(.night-link,.strip297,.occasion297)>svg:last-child{color:var(--tone317)}
+#panel .service135 .line135,#panel.service135 .line135{color:#102332}
+#panel .hours151 button:is([aria-pressed=true],:hover){background-color:#35639a}
+/* Ink belongs to the note, not the dark window surrounding it. */
+#panel .paper228 .by228{opacity:.9}
+#panel .write228{color-scheme:light}
+#panel .write228 :is(input,textarea){color:#302835;caret-color:#302835;background-color:transparent}
+#panel .write228 :is(input,textarea)::placeholder{color:#635349;opacity:1}
+#panel .app214 .find214:focus-within{box-shadow:inset 0 0 0 1.5px var(--red214)}
+#panel .app214 #find214::placeholder{color:var(--muted214);opacity:1}
+
+/* Vylo keeps its evergreen masthead, lime driver badge and map keys. The
+   route editor is one field: typing must not create a second dark box. */
+#panel.vylo106{
+ color-scheme:light;--mut106:#52645e;--text:var(--ink106);--gold:#a25a09;
+ --selected793:#e7f3eb;--star793:#61786f;--chip793:#e9f0ea;
+ scrollbar-color:var(--star793) transparent;scrollbar-width:thin
+}
+#panel.vylo106 .top106{background:#13231f;color:white;border-bottom:1px solid #ffffff15}
+#panel.vylo106 .top106 button svg{color:inherit}
+#panel.vylo106 .trip-field{background:var(--soft106);border-color:var(--line106)}
+#panel.vylo106 .trip-field:focus-within{border-color:var(--accent106);box-shadow:0 0 0 1px var(--accent106)}
+#panel.vylo106 .query-line,#panel.vylo106 #map-choice>svg:last-child,#panel.vylo106 .seats454>svg{color:var(--accent106)}
+#panel.vylo106 .from-line b,#panel.vylo106 #destination-search{color:var(--ink106)}
+#panel.vylo106 #destination-search{background:transparent;border:0;box-shadow:none;caret-color:var(--accent106)}
+#panel.vylo106 #destination-search::placeholder{color:var(--mut106);opacity:1}
+#panel.vylo106 :is(.result-summary,.query-line button,.fareLine106 span){color:var(--mut106)}
+#panel.vylo106 .ride-scope button:not([aria-pressed=true]){color:var(--mut106)}
+#panel.vylo106 .ride-scope button[aria-pressed=true],#panel.vylo106 .trip-empty .btn{color:var(--base106);background:var(--ink106)}
+#panel.vylo106 .ride-row{border-color:var(--line106)}
+#panel.vylo106 .ride-row:is(.hovered,:hover){background:var(--selected793)}
+#panel.vylo106 .ride-row [data-fav]{color:var(--star793)}
+#panel.vylo106 .ride-row [data-fav]:is(:hover,[aria-pressed=true]){color:var(--gold)}
+#panel.vylo106 #ride-list{scrollbar-color:var(--star793) transparent}
+#panel.vylo106 .place-icon{color:color-mix(in srgb,var(--tone) 45%,var(--ink106));background:color-mix(in srgb,var(--tone) 17%,var(--base106))}
+#panel.vylo106 .seats454 small{opacity:1}
+#panel.vylo106 .arrival-line svg{color:var(--accent106)}
+#panel.vylo106 .arrival-line.gold{color:var(--gold)}
+#panel.vylo106 .fares106 button,#panel.vylo106 .method106{border-color:var(--line106)}
+#panel.vylo106 :is(.fares106 button,.method106,.past106,.soft106):hover:not(:disabled){background:var(--chip793)}
+#panel.vylo106 :is(.fares106 button,.method106)[aria-pressed=true]{border-color:var(--accent106);background:var(--selected793);box-shadow:inset 0 0 0 .65px var(--accent106)}
+#panel.vylo106.night793{
+ color-scheme:dark;--base106:#101917;--ink106:#f0f7f3;--soft106:#202e2b;--line106:#374b45;--mut106:#b1c5bd;--accent106:#85dec1;--gold:#ffbe71;
+ --selected793:#1b3a30;--star793:#9cb5ab;--chip793:#2c4039;
+ & .trip-map,& .trip-map canvas,& .geo106{background:#243034;border-color:var(--line106)}
+ & .trip-zoom button,& .mapTag106{background:#132420f5;color:var(--ink106);border:1px solid #a5c1b953}
+ & .trip-zoom button:hover,& .seek106,& .bubble106,& .mileBar106{background:var(--chip793)}
+ & .run106{background:var(--selected793);color:var(--accent106)}
+ & .run106:hover{background:var(--chip793)}
+ & .cta106,& .cta106:hover:not(:disabled){background:var(--lime106);color:#132b21}
+ & .cta106 svg,& .driver106 small svg{color:inherit;fill:currentColor}
+ & .seats454 button[aria-pressed=true]{background:var(--accent106);color:#0c211c}
+ & :is(.fares106 button,.method106)[aria-pressed=true] i{border-color:var(--accent106);background:#13231f}
+ & .bills106 .fareLine106:last-child{border-color:var(--line106)}
+ & .pad351{background:var(--base106)}
+ & .pad351 :is(nav,article,.car351){background:var(--soft106);border-color:var(--line106)}
+ & .pad351 .do351:not(.primary351):not(:hover){background:var(--chip793)}
+ & .pad351 nav .do351:not(.chosen351):not(:hover){background:transparent;color:var(--mut106)}
+ & .pad351 :is(.demand351,article .row351){color:var(--mut106);border-color:var(--line106)}
+ & .pad351 :is(.demand351 b,article header,summary){color:var(--accent106)}
+ & .pad351 .point351 i{border-color:var(--accent106)}
+ & .pad351 .issue351{color:var(--gold)}
+}

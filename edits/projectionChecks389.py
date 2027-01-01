@@ -24,7 +24,7 @@ def run(touch):
         for w,h in ([(320,568),(375,812),(768,1024),(812,375),(667,375),(568,320),(915,412),(1080,720)] if touch else [(1180,770),(940,640),(812,375),(412,842)]):
             pg.set_viewport_size({'width':w,'height':h});pg.wait_for_timeout(150);b=rect();assert not b,(w,h,b)
             if '--shots' in sys.argv:pg.wait_for_timeout(145);pg.screenshot(path='.tmp/p'+str(w)+os+'.png')
-        a=q('''let d=handUnit().data,old=G.pin;d.charge=.95;let low=hud389();d.charge=65;let wired=hud389();forget287(d,car());let off=hud389();d.mount=true;let cord=hud389();G.pin=null;let free=hud389();[low,wired,off,cord,free,!!roadTrip(),$('maneuver389').title.includes(name287(handUnit()))]''');off=[False,360,False,None,False,0];assert a==[off,state,off,state,state,False,True],a
+        a=q('''let d=handUnit().data,old=G.pin;d.charge=.95;let low=hud389();d.charge=65;let wireless=hud389();forget287(d,car());let off=hud389();d.mount=true;let idle=hud389();cable672(car(),d);let cord=hud389();G.pin=null;let free=hud389();[low,wireless,off,idle,cord,free,!!roadTrip(),$('maneuver389').title.includes(name287(handUnit()))]''');off=[False,360,False,None,False,0];assert a==[off,state,off,off,state,state,False,True],a
         print('PASS · power, disconnect, cable, no automatic steering, no pin, clear of navigation and driving controls')
     finally:pg.close()
 if __name__=='__main__':

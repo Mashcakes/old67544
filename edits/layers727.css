@@ -1,0 +1,12 @@
+#panel.slotPanel651 .stack727{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:36px;margin:11px 0 0;padding:6px 10px;gap:7px;white-space:nowrap;font:650 12px/1.3 City,Arial,sans-serif;color:var(--ink707);border:1px solid var(--rim707);background:#91bfd812;border-radius:8px;text-shadow:none}
+.stack727 svg{flex:none;color:var(--mint707)}.stack727 small{font-size:11px;font-weight:520;color:var(--secondary707)}.stack727 i{flex:1;display:flex;justify-content:flex-end;overflow:hidden}.stack727 i b{width:12px;height:12px;border:1px solid #dbeefe80;border-radius:50%;margin-left:-2px}.stack727[aria-expanded=true] svg:last-child{transform:rotate(90deg)}
+.slotPanel651 .pieces727{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:6px}.slotPanel651 .pieces727 .gear707{border-radius:8px}
+#panel.slotPanel651 .pieces727 .thing707.gear707{min-height:56px}#panel.slotPanel651 .pieces727 .gear707.empty707:after{font-size:16px}
+.rail727{margin-top:15px}.sizes727{display:flex;align-items:end;gap:9px}.sizes727 label.field{flex:1;margin:0 0 12px}.sizes727 label+label.field{flex:.58}
+.cuts727{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 15px}
+#panel .cuts727 button{display:flex;align-items:center;text-align:left;gap:8px;min-width:0;min-height:53px;padding:8px 9px;border:1px solid #c4e7f11f;background:#0c213447;color:#ecf4f5;border-radius:9px;font:610 12px/1.25 City,Arial,sans-serif;text-shadow:none}
+#panel .cuts727 button:is(:hover,:focus-visible),#panel.slotPanel651 .stack727:is(:hover,:focus-visible){background:#91bfd825;border-color:#bedbef52}
+#panel .cuts727 button[aria-pressed=true]{border-color:#e5c18a;background:#f1c59415;box-shadow:inset 0 0 0 1px #e7bd7733}
+.cuts727 svg.item707{width:31px;height:31px;flex:none}.cuts727 button small{display:block;color:#a3ddcc;font-weight:600;font-size:11px;margin-top:3px}.rail727 .swatches{margin-top:4px;gap:5px;display:flex;flex-wrap:wrap}.rail727 .swatches button{width:24px;height:24px;min-width:0;border-radius:50%}
+.care727{padding:9px 2px 0;color:#c4dbde;line-height:1.4;font-size:12px}.care727 small{display:block;font-size:12px;margin:4px 0 9px}.care727 .btn{color:#a3ddcc}
+@media(max-width:390px){#panel .cuts727 button{padding:7px 6px;gap:5px;font-size:11px}.cuts727 svg.item707{width:25px;height:25px}.stack727 i b{width:9px;height:9px}}
